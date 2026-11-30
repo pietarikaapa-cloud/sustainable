@@ -1,4 +1,4 @@
-# Morning Signal
+# Sustainable AI Podcast
 
 A daily two-host audio briefing plus a reading edition, covering **AI**, **Media & Creative** and
 **Sustainability**. You listen in the phone's browser, so no podcast app is needed. The file formats are in

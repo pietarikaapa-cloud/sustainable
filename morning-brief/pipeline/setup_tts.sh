@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Morning Signal — install offline Kokoro TTS (idempotent).
+# Sustainable AI Podcast — install offline Kokoro TTS (idempotent).
 # Usage: pipeline/setup_tts.sh            (cache dir = $TTS_CACHE or ~/.cache/morning-signal-tts)
 # Prints the cache dir on the last line; export TTS_CACHE=<that> before build_episode.py.
 set -euo pipefail

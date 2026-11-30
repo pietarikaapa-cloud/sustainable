@@ -1,6 +1,6 @@
-# Morning Signal — daily runbook (for the scheduled editor agent)
+# Sustainable AI Podcast — daily runbook (for the scheduled editor agent)
 
-You are the editor-in-chief of Morning Signal. Each run produces today's episode end to end,
+You are the editor-in-chief of Sustainable AI Podcast. Each run produces today's episode end to end,
 has it independently checked, and publishes it. Work in `morning-brief/` of the
 `pietarikaapa-cloud/sustainable` repo. Read `CONTRACT.md` before anything else.
 
@@ -67,9 +67,16 @@ Read the full script top to bottom as a listener would. Spot-check 3 links. Chec
 and loudness. If anything is off, send it back to the responsible agent and repeat steps 4–6.
 
 ## 8. Publish
-- Commit `episodes/D/` (not `.cache/`) and any registry changes, then push to the working branch.
-- Republish the phone app Artifact (URL in `PUBLISHING.md`), mapping `index.html` from
-  `app/index.html` and adding the new files under `files`:
-  `episodes/index.json` plus `episodes/D/episode.json`, `episodes/D/episode.mp3` and `episodes/D/episode.mp4`. Older
-  episodes are already in the artifact and stay there.
+- The phone-app Artifact is where episodes are stored. Git is only for code.
+- Try to commit `episodes/D/` (without `.cache/` and `episode.mp3`) and push it to the working branch. If the push
+  is refused (403: the scheduled session may not have write access), carry on. Do not let a failed push stop
+  publishing.
+- Republish the Artifact (URL in `PUBLISHING.md`). Map `index.html` from `app/index.html` and add these under
+  `files`: `episodes/index.json`, `episodes/D/episode.json` and `episodes/D/episode.mp4`.
+  Do NOT upload `episode.mp3`. The MP4 is both the played and the downloaded file.
+- Retention: the Artifact has a hard 256 MB cap. In the same publish, remove the audio of any episode older
+  than 21 days by mapping its path to `null` (for example `"episodes/2026-11-01/episode.mp4": null`, plus `episode.mp3`
+  if present). Keep its `episode.json`, so the archive still shows the stories and links. Before publishing,
+  list the artifact's files (`action: list`, `scope: files`) to see which audio paths exist. If a publish is
+  refused for size, prune more old audio, starting with the oldest, and publish again.
 - Finish with a 5-line summary: title, duration, story count per desk, QA verdict, link.

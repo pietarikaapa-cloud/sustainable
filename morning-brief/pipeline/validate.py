@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Morning Signal — validate an episode folder against CONTRACT.md.
+"""Sustainable AI Podcast — validate an episode folder against CONTRACT.md.
 
 Usage: python3 pipeline/validate.py episodes/2026-11-04
 Exit code 0 = PASS (warnings allowed), 1 = FAIL.
@@ -227,7 +227,7 @@ def main():
         if st.get("channels") != 1:
             rep.warn(f"audio has {st.get('channels')} channels (expected mono)")
         tags = {k.lower(): v for k, v in pr.get("format", {}).get("tags", {}).items()}
-        if tags.get("artist") != "Morning Signal":
+        if tags.get("artist") != "Sustainable AI Podcast":
             rep.warn(f"ID3 artist is {tags.get('artist')!r}")
         try:
             x, sr = audio_stats(mp3)
@@ -255,7 +255,7 @@ def main():
             rep.err(f"could not decode audio: {ex}")
 
     # ---- report
-    print(f"Morning Signal validation: {ep}")
+    print(f"Sustainable AI Podcast validation: {ep}")
     for m in rep.oks:
         print(f"  ok    {m}")
     for m in rep.warnings:

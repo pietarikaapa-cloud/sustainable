@@ -1,6 +1,6 @@
 {
-  "name": "Morning Signal",
-  "short_name": "Signal",
+  "name": "Sustainable AI Podcast",
+  "short_name": "Sustainable AI",
   "description": "Daily two-host briefing on AI, media & creative industries, and sustainability.",
   "start_url": "./",
   "scope": "./",

@@ -6,9 +6,10 @@ The phone app is a private claude.ai Artifact:
 
 - Page: `app/index.html`. Capabilities: `downloads` (saves the episode as an audio-only `.mp4`,
   since the viewer allow-list has no mp3).
-- Supporting files: `episodes/index.json` and `episodes/<date>/{episode.json, episode.mp3, episode.mp4}`,
-  at those exact paths. Later publishes only need to add the new day's files plus `index.json`; older
-  episodes stay in the artifact.
+- Supporting files: `episodes/index.json` and `episodes/<date>/{episode.json, episode.mp4}`,
+  at those exact paths. The audio is an AAC `.mp4`, used for both playback and download; MP3s are not
+  uploaded. Later publishes only add the new day's files plus `index.json`. Audio older than 21 days is
+  removed (its JSON stays) to keep under the 256 MB cap; see DAILY_RUNBOOK step 8.
 - From a new session: run the Artifact tool's `read` on the URL first, then publish with
   `url` set to it, `file_path` set to `app/index.html`, and `files` set to the new paths. Omit
   `capabilities` so the stored set is kept.

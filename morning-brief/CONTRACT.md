@@ -1,4 +1,4 @@
-# Morning Signal — data contract
+# Sustainable AI Podcast — data contract
 
 Daily audio + reading briefing covering **AI**, **Media & Creative industries**, and
 **Sustainability** (incl. where they intersect). Every agent in the pipeline reads and writes

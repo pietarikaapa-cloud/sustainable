@@ -37,10 +37,10 @@ for desk, items in FAKE.items():
 
 L = lambda sp, t, sid, sec: {"speaker": sp, "text": t, "story_id": sid, "section": sec}
 script = {
-    "date": DATE, "title": "Fixture episode", "tagline": "A ten-line test of the Morning Signal pipeline.",
+    "date": DATE, "title": "Fixture episode", "tagline": "A ten-line test of the Sustainable AI Podcast pipeline.",
     "hosts": {"A": {"name": "Max", "voice": "am_michael"}, "B": {"name": "Nova", "voice": "af_heart"}},
     "lines": [
-        L("A", "Good morning, this is Morning Signal. I'm Max.", None, "intro"),
+        L("A", "Good morning, this is Sustainable AI Podcast. I'm Max.", None, "intro"),
         L("B", "And I'm Nova. This is a short test episode.", None, "intro"),
         L("A", "First up in AI, a test lab released a small open speech model.", "ai-1", "ai"),
         L("B", "Small models matter, because they can run on a phone without the cloud.", "ai-1", "ai"),

@@ -1,4 +1,4 @@
-<title>Morning Signal</title>
+<title>Sustainable AI Podcast</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F2F3EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101615" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Signal">
+<meta name="apple-mobile-web-app-title" content="Sustainable AI">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -271,7 +271,7 @@ footer { color: var(--muted); font-size: .875rem; padding-top: 8px; }
   <header class="mast">
     <div class="brand">
       <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="var(--ink)"/><path d="M96 330h320" stroke="var(--paper)" stroke-width="22" stroke-linecap="round"/><path d="M176 330a80 80 0 0 1 160 0" fill="var(--onair)"/><path d="M136 262a136 136 0 0 1 240 0" fill="none" stroke="var(--paper)" stroke-width="20" stroke-linecap="round" opacity=".7"/></svg>
-      <span>Morning Signal</span>
+      <span>Sustainable AI Podcast</span>
     </div>
     <div class="eyebrow" id="mast-date">AI · Media · Sustainability</div>
   </header>
@@ -288,7 +288,7 @@ footer { color: var(--muted); font-size: .875rem; padding-top: 8px; }
     <ul class="archive" id="archive"></ul>
   </section>
 
-  <footer>Morning Signal is assembled each morning from published reporting. Summaries link to the original articles; read them for the full story.</footer>
+  <footer>Sustainable AI Podcast is assembled each morning from published reporting. Summaries link to the original articles; read them for the full story.</footer>
 </div>
 
 <div class="mini" id="mini" aria-hidden="true">
@@ -416,7 +416,7 @@ footer { color: var(--muted); font-size: .875rem; padding-top: 8px; }
     if (token !== loadToken) return;
     ep = data; epBase = base;
     ep.date = ep.date || entry.date;
-    ep.title = ep.title || entry.title || "Morning Signal";
+    ep.title = ep.title || entry.title || "Sustainable AI Podcast";
     ep.tagline = ep.tagline || entry.tagline || "";
     if (!ep.duration_sec) ep.duration_sec = entry.duration_sec;
     try { history.replaceState(null, "", entry === index[0] ? location.pathname + location.search : "#ep-" + ep.date); } catch (e) {}
@@ -464,7 +464,7 @@ footer { color: var(--muted); font-size: .875rem; padding-top: 8px; }
         <div class="speeds" role="group" aria-label="Playback speed">
           ${SPEEDS.map(s => `<button type="button" data-speed="${s}" aria-pressed="false" aria-label="${s} times speed">${s}×</button>`).join("")}
         </div>
-        <a class="dl" id="dl" href="${esc(audioUrl)}" download="morning-signal-${esc(ep.date)}.mp3" data-dl="${ep.download ? esc(epBase + ep.download) : ""}" data-name="morning-signal-${esc(ep.date)}.mp4">${ICON.dl}<span class="dl-label">Download episode</span></a>
+        <a class="dl" id="dl" href="${esc(audioUrl)}" download="sustainable-ai-podcast-${esc(ep.date)}.mp4" data-dl="${ep.download ? esc(epBase + ep.download) : ""}" data-name="sustainable-ai-podcast-${esc(ep.date)}.mp4">${ICON.dl}<span class="dl-label">Download episode</span></a>
       </div>
     </section>`;
 
@@ -528,7 +528,7 @@ footer { color: var(--muted); font-size: .875rem; padding-top: 8px; }
     $("#archive-h").textContent = "All episodes";
     ul.innerHTML = index.map(e => `<li><button type="button" data-date="${esc(e.date)}" aria-current="${e.date === currentDate}">
       <span class="a-date">${esc(shortDate(e.date))}</span>
-      <span style="min-width:0"><span class="a-title">${esc(e.title || "Morning Signal")}</span>${e.tagline ? `<span class="a-tag">${esc(e.tagline)}</span>` : ""}</span>
+      <span style="min-width:0"><span class="a-title">${esc(e.title || "Sustainable AI Podcast")}</span>${e.tagline ? `<span class="a-tag">${esc(e.tagline)}</span>` : ""}</span>
       <span class="a-dur">${esc(fmtMins(+e.duration_sec))}</span>
     </button></li>`).join("");
   }
@@ -605,7 +605,7 @@ footer { color: var(--muted); font-size: .875rem; padding-top: 8px; }
 
   function play() {
     const p = audio.play();
-    if (p && p.catch) p.catch(err => { if (err && err.name !== "AbortError") flashNow("Audio couldn’t start. Check that episode.mp3 is available."); });
+    if (p && p.catch) p.catch(err => { if (err && err.name !== "AbortError") flashNow("Audio couldn’t start. Check your connection and try again."); });
   }
   function toggle() { audio.paused ? play() : audio.pause(); }
   function skip(delta) { seekTo(audio.currentTime + delta, false); }
@@ -762,7 +762,7 @@ footer { color: var(--muted); font-size: .875rem; padding-top: 8px; }
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: cur ? cur.headline : ep.title,
-        artist: "Morning Signal",
+        artist: "Sustainable AI Podcast",
         album: `${longDate(ep.date)} · ${ep.title}`,
         artwork: [{ src: new URL("icon.svg", location.href).href, sizes: "512x512", type: "image/svg+xml" }]
       });

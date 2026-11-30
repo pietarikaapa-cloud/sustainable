@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Morning Signal — build episode.mp3 + episode.json from stories-*.json and script.json.
+"""Sustainable AI Podcast — build episode.mp3 + episode.json from stories-*.json and script.json.
 
 Usage:
     TTS_CACHE=~/.cache/morning-signal-tts python3 pipeline/build_episode.py episodes/2026-11-04
@@ -269,8 +269,8 @@ def main():
         wav = os.path.join(td, "mix.wav")
         sf.write(wav, mix, SR, subtype="FLOAT")
         mp3 = os.path.join(ep, "episode.mp3")
-        meta = {"title": f"Morning Signal — {date}: {script.get('title', '')}".rstrip(": "),
-                "artist": "Morning Signal", "album": "Morning Signal", "date": date,
+        meta = {"title": f"Sustainable AI Podcast — {date}: {script.get('title', '')}".rstrip(": "),
+                "artist": "Sustainable AI Podcast", "album": "Sustainable AI Podcast", "date": date,
                 "genre": "Podcast"}
         t_enc = time.time()
         in_lufs = loudnorm_encode(wav, mp3 + ".tmp.mp3", meta)
@@ -280,7 +280,7 @@ def main():
         m4 = os.path.join(ep, "episode.mp4")
         subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", mp3,
                         "-vn", "-c:a", "aac", "-b:a", "64k", "-ac", "1",
-                        "-metadata", f"title={meta['title']}", "-metadata", "artist=Morning Signal",
+                        "-metadata", f"title={meta['title']}", "-metadata", "artist=Sustainable AI Podcast",
                         "-movflags", "+faststart", m4 + ".tmp.mp4"], check=True)
         os.replace(m4 + ".tmp.mp4", m4)
         t_enc = time.time() - t_enc
@@ -302,9 +302,9 @@ def main():
                    "section": l.get("section")} for i, l in enumerate(lines)]
     episode = {
         "date": date,
-        "title": script.get("title", f"Morning Signal — {date}"),
+        "title": script.get("title", f"Sustainable AI Podcast — {date}"),
         "tagline": script.get("tagline") or intro,
-        "audio": "episode.mp3",
+        "audio": "episode.mp4",
         "download": "episode.mp4",
         "duration_sec": duration,
         "hosts": hosts,
