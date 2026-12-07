@@ -1,1 +1,3 @@
 src/
+# site/ is the encrypted build; committed once the new film render is in
+site/
