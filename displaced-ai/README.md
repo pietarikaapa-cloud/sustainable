@@ -1,44 +1,44 @@
-# Displaced AI website
+# Displaced AI
 
-A free, static website for the Displaced AI project. It hosts **articles** (Markdown), **video** (YouTube, Vimeo or your own .mp4 files) and **links**. No database, no build step, no paid hosting.
+A password-locked site for the Displaced AI project: a landing page on how AI's footprint is displaced into data
+centres, grids, water and mines, two teaching resources (Going Green, Virtual sets) and two films
+(The Sustainable Set, The Displaced Shoot).
 
-## Put it online for free (GitHub Pages)
+## What is in this folder
 
-1. On GitHub, open this repository → **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**, pick `main` and `/ (root)`, then **Save**.
-3. After a minute the site is live at `https://<your-username>.github.io/sustainable/displaced-ai/`.
+| Path | What it is |
+|---|---|
+| `site/` | The published site. Every page is AES-encrypted and asks for the password once per device. |
+| `source.tar.gz.enc` | An encrypted backup of the site source (without videos and the copied 3D walkthrough). |
+| `tools/lock.mjs` | Builds `site/` from `src/` (and, with `--backup`, refreshes `source.tar.gz.enc`). |
+| `tools/unlock-src.mjs` | Restores `src/` from the encrypted backup. |
+| `src/` | The plain source. Not committed (it would make the lock pointless in a public repository). |
 
-Prefer a cleaner address? Create a new repository (for example `displaced-ai`), copy the contents of this folder into it, and enable Pages there: the site will be at `https://<your-username>.github.io/displaced-ai/`. You can also add a custom domain under Settings → Pages.
+## Putting it online (GitHub Pages)
 
-The same folder works unchanged on other free hosts (Netlify, Cloudflare Pages): just upload the folder.
+1. On GitHub open the repository → **Settings → Pages**.
+2. Under **Build and deployment** choose **Deploy from a branch**, pick the branch that holds this folder and `/ (root)`.
+3. The site is then at `https://<user>.github.io/sustainable/displaced-ai/site/`.
 
-## Update content
+## Changing the site later
 
-Everything lives in `content/`:
-
-| What | Where |
-| --- | --- |
-| Site title, headline, tagline, footer | `content/site.json` → `"site"` |
-| Articles | one `.md` file in `content/articles/` + an entry in `"articles"` |
-| Videos | an entry in `"videos"` with `youtube`, `vimeo` or `file` |
-| Links | an entry in `"links"` (grouped by `"group"`) |
-| About page | `content/about.md` |
-| Images | upload to `content/images/`, use `![alt](content/images/name.jpg)` |
-
-The "How to add articles, videos and links" article on the site walks through this step by step.
-
-## Preview on your own computer
-
-The pages load content with `fetch`, so opening `index.html` directly from disk won't work. From this folder run:
-
-```
-python3 -m http.server 8000
+```bash
+DAI_PASSWORD='…' node tools/unlock-src.mjs          # restores src/
+# copy the videos back into src/videos/ and the walkthrough into src/resources/sustainable-set/
+#   (from going-green/vp-walkthrough: everything except film/ and tools/)
+# edit src/…
+DAI_PASSWORD='…' node tools/lock.mjs --backup       # rebuild site/ and the encrypted backup
 ```
 
-and open http://localhost:8000.
+To change the password, run `lock.mjs --backup` with the new one; the old password stops working.
 
-## Files
+## Adding The Displaced Shoot video
 
-- `index.html`: page shell
-- `styles.css`: design (colours and fonts are set at the top)
-- `app.js`: loads `content/site.json` and draws each page
+Put the file at `src/videos/the-displaced-shoot.mp4` and rebuild. The page plays the storyboard animatic until the
+file exists, then switches to the film on its own.
+
+## What the lock does and does not cover
+
+Every HTML page (its text, layout and inline scripts) is encrypted. Separate files are copied as they are:
+images, video, fonts, and the 3D walkthrough's code and models. They are only linked from encrypted pages and search engines are told not to index the site, but someone
+who knows an exact file address could open it. For a complete lock, make the repository private.
