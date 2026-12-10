@@ -48,7 +48,8 @@ Round 3 (The Displacement Machine):
 
 ## Round 3, later edits
 - `how-made.html` (new): pictures are the existing `assets/sustainable-set/poster.jpg`, `assets/walkthroughs/stage-lapland.jpg` and `assets/displaced-shoot/poster.jpg`. Footprint rows are measured: the Film 1 render log and Playwright transfer sizes. No energy figure is given for the render or the agent build.
-- `videos/the-displaced-shoot.vtt`: a caption track with the film's on-screen text; garbled wording on the cards ("415 sumed 415 TWh", "945 TWI", "at at least") is corrected.
+- `videos/the-displaced-shoot.mp4`: Pietari Kääpä's one-minute film. In December 2026 its three text cards (0:15, 0:39, 0:52) were corrected with ffmpeg: garbled wording fixed, and the data-centre card updated to the IEA's 2026 figures (485 TWh in 2025, 950 TWh by 2030; IEA, *Key Questions on Energy and AI*, 16 April 2026). Replacement text set in Inter Display Bold (SIL OFL).
+- `videos/the-displaced-shoot.vtt`: a caption track with the corrected on-screen text.
 - `videos/the-sustainable-set.mp4`, `.srt`, `.vtt` and the new `the-sustainable-set-480p.mp4`: re-rendered in round 3 from the walkthrough with `tools/render-film.mjs` (software WebGL), encoded with ffmpeg. The stills in `assets/sustainable-set/` were re-extracted from the new film.
 - Further reading (index and going-green): Bozak (2011, Rutgers UP), Vaughan (2019, Columbia UP), Parikka (2015, University of Minnesota Press), Cubitt (2017, Duke UP), Crawford (2021, Yale UP), each checked against publisher or library records.
 - Going Green tool and page: the Task 2 options carry a kind (physical, AI, non-fix) and are scored so an AI answer never beats a non-AI fix at the same station (Station 8 exempt). The score appears only after a one-line reason.
