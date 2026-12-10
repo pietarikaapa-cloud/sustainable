@@ -34,7 +34,7 @@ async function enc(text) {
 function walk(dir, out = []) {
   for (const n of readdirSync(dir)) {
     const p = join(dir, n);
-    if (n === '.DS_Store' || n === 'BRIEF.md') continue;
+    if (n === '.DS_Store' || n === 'BRIEF.md' || /^ROUND\d*\.md$/.test(n)) continue;
     statSync(p).isDirectory() ? walk(p, out) : out.push(p);
   }
   return out;
