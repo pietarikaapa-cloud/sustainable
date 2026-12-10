@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build the password-locked Displaced AI site.
+// Build the password-locked Displacement Machine site.
 //   DAI_PASSWORD='…' node tools/lock.mjs            src/ → site/  (every .html encrypted, other files copied)
 //   DAI_PASSWORD='…' node tools/lock.mjs --backup   also writes source.tar.gz.enc (encrypted copy of src/, videos excluded)
 // Restore the source in a fresh checkout:  DAI_PASSWORD='…' node tools/unlock-src.mjs
@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid #e9e7e1;outline-offset:3px}
 #err{color:#ff8a7a;min-height:1.2em}
 </style></head>
 <body><main hidden id="g"><form id="f">
-<h1>Displaced AI</h1><p>This site is private. Enter the password to continue.</p>
+<h1>The Displacement Machine</h1><p>This site is private. Enter the password to continue.</p>
 <input type="password" id="pw" autocomplete="current-password" aria-label="Password" required>
 <label class="r"><input type="checkbox" id="rm" checked> Remember on this device</label>
 <button>Open</button><p id="err" role="alert"></p></form></main>
@@ -92,7 +92,7 @@ for (const f of walk(SRC)) {
   mkdirSync(dirname(dst), { recursive: true });
   if (extname(f) === '.html') {
     const html = readFileSync(f, 'utf8');
-    writeFileSync(dst, gate(await enc(html), 'Displaced AI'));
+    writeFileSync(dst, gate(await enc(html), 'The Displacement Machine'));
     pages++;
   } else { copyFileSync(f, dst); files++; }
 }

@@ -1,6 +1,6 @@
-# Displaced AI
+# The Displacement Machine
 
-A password-locked site for the Displaced AI project: a landing page on how AI's footprint is displaced into data
+A password-locked site for The Displacement Machine project: a landing page on how AI's footprint is displaced into data
 centres, grids, water and mines, two teaching resources (Going Green, Virtual sets) and two films
 (The Sustainable Set, The Displaced Shoot).
 
