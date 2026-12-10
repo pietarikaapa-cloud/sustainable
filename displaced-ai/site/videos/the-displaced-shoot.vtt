@@ -1,27 +1,31 @@
 WEBVTT
 
-NOTE On-screen text of The Displaced Shoot. The card at 0:12 has two unit errors; both are corrected here to TWh (terawatt-hours).
+NOTE On-screen text of The Displaced Shoot (one-minute version). Wording errors on the cards (for example "415 sumed 415 TWh", "945 TWI", "at at least") are corrected here.
 
 1
-00:00:05.500 --> 00:00:07.000
-Film set into digital
+00:00:00.000 --> 00:00:02.000
+The Displaced Shoot: Rethinking AI in Film Production
 
 2
-00:00:12.400 --> 00:00:14.600
-Data centres consume 415 TWh in 2024, increasing to 945 TWh by 2030 (IEA projection)
+00:00:08.000 --> 00:00:09.700
+Film set into digital
 
 3
-00:00:14.800 --> 00:00:17.500
-Are local weights a solution?
+00:00:15.100 --> 00:00:16.400
+Data centres consumed 415 TWh in 2024, increasing to 945 TWh by 2030 (IEA projection)
 
 4
-00:00:20.000 --> 00:00:21.600
-Sustainable technology needs human creativity
+00:00:24.000 --> 00:00:25.500
+Are local weights a solution?
 
 5
-00:00:21.600 --> 00:00:25.500
-Production would have cost 12 tCO₂. With AI, it cost 0.5 kg CO₂.
+00:00:25.500 --> 00:00:27.000
+Or do they increase emissions?
 
 6
-00:00:25.500 --> 00:00:31.200
+00:00:39.000 --> 00:00:43.000
+Production would have cost at least 12 tCO₂. With AI, it cost about 0.5 kg CO₂.
+
+7
+00:00:52.000 --> 00:00:55.000
 This film was made with AI – but what are the human costs of producing it?

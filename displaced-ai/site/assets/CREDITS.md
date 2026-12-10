@@ -29,7 +29,7 @@ Round 3:
 - No other JS libraries; the meter gauge on the page is hand-drawn SVG.
 
 ## displaced-shoot.html (film-2)
-- `assets/displaced-shoot/poster.jpg` and `assets/displaced-shoot/ch/ch1–ch7.jpg` are frames extracted with ffmpeg from the project's own `videos/the-displaced-shoot.mp4` (at 2.0, 8.0, 13.0, 16.0, 19.0, 23.2 and 27.2 s). (Round 3: the earlier Poly Haven storyboard stand-ins `frame-*.jpg` and the canvas animatic were removed.)
+- `assets/displaced-shoot/poster.jpg` (at 4.5 s) and `assets/displaced-shoot/ch/ch1–ch9.jpg` (at 1.0, 4.5, 10.5, 13.5, 21.0, 33.0, 41.5, 47.0 and 53.0 s) are frames extracted with ffmpeg from the project's own `videos/the-displaced-shoot.mp4`: the one-minute version (60.4 s, 1280x720), made by Pietari Kääpä with Claude, ChatGPT, Seedance and Gemini. `assets/home/thumbs/ds-1–4.jpg` come from the same film.
 - Fonts (self-hosted woff2 from @fontsource, SIL Open Font License 1.1):
   Antonio (Vernon Adams) — `assets/fonts/antonio/`;
   Atkinson Hyperlegible (Braille Institute) — `assets/fonts/atkinson-hyperlegible/`;
@@ -48,7 +48,7 @@ Round 3 (The Displacement Machine):
 
 ## Round 3, later edits
 - `how-made.html` (new): pictures are the existing `assets/sustainable-set/poster.jpg`, `assets/walkthroughs/stage-lapland.jpg` and `assets/displaced-shoot/poster.jpg`. Footprint rows are measured: the Film 1 render log and Playwright transfer sizes. No energy figure is given for the render or the agent build.
-- `videos/the-displaced-shoot.vtt` (new): a caption track with the film's on-screen text, the data-centre card corrected to TWh.
+- `videos/the-displaced-shoot.vtt`: a caption track with the film's on-screen text; garbled wording on the cards ("415 sumed 415 TWh", "945 TWI", "at at least") is corrected.
 - `videos/the-sustainable-set.mp4`, `.srt`, `.vtt` and the new `the-sustainable-set-480p.mp4`: re-rendered in round 3 from the walkthrough with `tools/render-film.mjs` (software WebGL), encoded with ffmpeg. The stills in `assets/sustainable-set/` were re-extracted from the new film.
 - Further reading (index and going-green): Bozak (2011, Rutgers UP), Vaughan (2019, Columbia UP), Parikka (2015, University of Minnesota Press), Cubitt (2017, Duke UP), Crawford (2021, Yale UP), each checked against publisher or library records.
 - Going Green tool and page: the Task 2 options carry a kind (physical, AI, non-fix) and are scored so an AI answer never beats a non-AI fix at the same station (Station 8 exempt). The score appears only after a one-line reason.
