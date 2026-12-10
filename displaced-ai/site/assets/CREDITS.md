@@ -6,45 +6,54 @@
   Big Shoulders Display (Patric King / Tyler Finck) — `assets/fonts/big-shoulders-display/`;
   Martian Mono (Evil Martians) — `assets/fonts/martian-mono/`;
   Instrument Sans (Instrument) — `assets/fonts/instrument-sans/`.
+- Sources cited on the page for the figures quoted in the film (round 3): IEA (2025) *Energy and AI*; Epoch AI (You 2025) "How much energy does ChatGPT use?"; Luccioni, Jernite & Strubell (2024) "Power Hungry Processing", ACM FAccT; O'Donnell & Crownhart (2025) MIT Technology Review; Li, Yang, Islam & Ren (2023) "Making AI Less Thirsty", arXiv:2304.03271; CSO Ireland (2024) *Data Centres Metered Electricity Consumption 2023*; EPRI (2024) *Powering Intelligence*; Baldé et al. (2024) *Global E-waste Monitor 2024* (ITU/UNITAR).
 
 ## walkthroughs.html (teach-2)
-- `assets/walkthroughs/stage-*.jpg` — frames rendered headlessly from the project's own Sustainable Set walkthrough (`vp-walkthrough`, film/render mode, overlays hidden). Stage 6 ("The cost of AI") data hall is painted at runtime in canvas, no external asset.
+- `assets/walkthroughs/stage-*.jpg` — screenshots of the project's own Sustainable Set walkthrough (`vp-walkthrough`, re-taken in round 3 with the UI hidden; stage 6 from its render mode). No external asset. The painted canvas stand-in for stage 6 was removed in round 3.
+- Fonts on this page: Archivo (variable width) only, from `assets/fonts/archivo/` (SIL Open Font License, via @fontsource). The Azeret Mono labels were removed in round 3.
+- Facts shown in the 3D walkthrough (stage panels, captions, footprint ledger) carry their sources in each stage's "Sources" list inside the walkthrough (`resources/sustainable-set/stations/*.js`, `meta.sources`).
 - `assets/walkthroughs/loc-*.jpg` — thumbnails cropped from the project's own Desert Island tour panoramas (`resources/desert-island/p_*.jpg`); the 360° hero loads those panoramas directly.
-- Fonts (self-hosted woff2 from @fontsource, SIL Open Font License 1.1):
-  Archivo variable, width + weight axes (Omnibus-Type) — `assets/fonts/archivo/`;
-  Azeret Mono (Displaay) — `assets/fonts/azeret-mono/`.
 - No JS libraries; the panorama viewer is a small hand-written WebGL shader.
 
-## going-green.html (teach-1)
-- `assets/going-green/*.webp` — screenshots captured with Playwright from the project's own teaching tool `resources/going-green/index.html` (3D island, 360° location card using the project's `p_power.jpg`, station hub, meter, field report). No external imagery.
-- Fonts (self-hosted woff2 from @fontsource):
-  Saira Stencil One (Omnibus-Type, SIL OFL 1.1) — `assets/fonts/saira-stencil-one/`;
-  Sofia Sans Extra Condensed (Lettersoup / Botio Nikoltchev & Ani Petrova, SIL OFL 1.1) — `assets/fonts/sofia-sans-extra-condensed/`;
-  Courier Prime (Quote-Unquote Apps / Alan Dague-Greene, SIL OFL 1.1) — `assets/fonts/courier-prime/`;
-  Permanent Marker (Font Diner, Apache License 2.0) — `assets/fonts/permanent-marker/`.
-- No JS libraries; the meter gauge is hand-drawn SVG.
+## going-green.html (teach-1), resources/going-green/, resources/desert-island/
+Round 3:
+- `assets/going-green/*.webp` were recaptured with Playwright from the updated tool `resources/going-green/index.html` (3D island game, the 360° power stop, station hub, station meter, results on a phone). No external imagery. The unused `station-power.webp` and `tool-cover.webp` were deleted.
+- `resources/going-green/g_*.jpg` (10 gateway pictures) and `led-wall.jpg` are reprojected crops of the project's own 360° panoramas `resources/desert-island/p_*.jpg`. They replace 10 embedded AI-generated portrait images with text baked in, and a CSS-drawn LED wall. The duplicate `p_*.jpg` copies inside `resources/going-green/` were deleted; the tool now loads `../desert-island/p_*.jpg`.
+- `resources/desert-island/index.html` now loads `p_*.jpg` from its folder; the embedded base64 copies and the procedural stand-in panorama generator were removed.
+- three.js r128 (MIT) is the vendored `assets/vendor/three-r128.min.js`; the CDN fallbacks were removed.
+- Fonts (self-hosted woff2 from @fontsource, SIL Open Font License 1.1), used by the page and both tools:
+  Sofia Sans Extra Condensed (Lettersoup / Botio Nikoltchev & Ani Petrova), display — `assets/fonts/sofia-sans-extra-condensed/`;
+  Libre Franklin (Impallari Type), text — `assets/fonts/libre-franklin/` (@fontsource/libre-franklin 5.3.1).
+- Removed from these files: Saira Stencil One, Courier Prime, Permanent Marker, and the Google Fonts links (Space Grotesk, Space Mono, Bodoni Moda) in the tools.
+- Data cited on the page and in the tools: BFI/Arup/BAFTA albert (2020) *A Screen New Deal*; Sustainable Production Alliance (2021) *Close Up*; US DOE *Guide to Energy-Efficient Lighting*; IEA (2025) *Energy and AI*; Li, Yang, Islam & Ren (2023) arXiv:2304.03271, accepted by *Communications of the ACM*.
+- No other JS libraries; the meter gauge on the page is hand-drawn SVG.
 
 ## displaced-shoot.html (film-2)
-- `assets/displaced-shoot/frame-*.jpg` — storyboard frame backgrounds made from Poly Haven tonemapped HDRI panoramas (CC0, https://polyhaven.com/license), reprojected from equirectangular to a 2.39:1 rectilinear view and colour-graded by us:
-  frame-01, frame-02 `cambridge` · frame-03 `ferndale_studio_12` · frame-04 `autumn_road` · frame-05 `misty_pines` ·
-  frame-06 `boiler_room` · frame-07 `pine_attic` · frame-09 `autumn_meadow` · frame-10a `evening_field` ·
-  frame-10b `lakeside_dawn` · frame-10c `belfast_open_field` (all https://polyhaven.com/a/<name>).
-- `assets/displaced-shoot/frame-08.jpg` — Poly Haven texture `wood_table_001` (CC0), diffuse map, rotated/cropped.
-- All overlays (LED volume, smoke, holographic panels, server lights, storyboard sketches, AR carbon layer, saplings, titles) are drawn live in canvas; no people are depicted.
+- `assets/displaced-shoot/poster.jpg` and `assets/displaced-shoot/ch/ch1–ch7.jpg` are frames extracted with ffmpeg from the project's own `videos/the-displaced-shoot.mp4` (at 2.0, 8.0, 13.0, 16.0, 19.0, 23.2 and 27.2 s). (Round 3: the earlier Poly Haven storyboard stand-ins `frame-*.jpg` and the canvas animatic were removed.)
 - Fonts (self-hosted woff2 from @fontsource, SIL Open Font License 1.1):
   Antonio (Vernon Adams) — `assets/fonts/antonio/`;
-  Spline Sans Mono (Eben Sorkin / SorkinType) — `assets/fonts/spline-sans-mono/`;
-  Atkinson Hyperlegible (Braille Institute) — `assets/fonts/atkinson-hyperlegible/`.
-- No JS libraries. The film slot plays `videos/the-displaced-shoot.mp4` once that file exists.
+  Atkinson Hyperlegible (Braille Institute) — `assets/fonts/atkinson-hyperlegible/`;
+  Spline Sans Mono (Eben Sorkin / SorkinType), player timecode only — `assets/fonts/spline-sans-mono/`.
+- Data: International Energy Agency (2025) *Energy and AI* (415 TWh in 2024, about 945 TWh by 2030). The 12 tCO2 / 0.5 kg CO2 comparison shown in the film is the film-maker's own estimate and is labelled as such.
+- No JS libraries.
 
 ## index.html (home)
-- `assets/home/compute.jpg, power.jpg, water.jpg, ground.jpg, scrap.jpg` are chapter backgrounds reprojected from Poly Haven tonemapped HDRI panoramas (CC0, https://polyhaven.com/license) to a 16:9 rectilinear view and darkened in CSS. They are atmospheric stand-ins, labelled as such on the page, and do not show the places named on the globe:
-  compute `boiler_room` (Oliksiy Yakovlyev) · power `spruit_dawn` (Greg Zaal) · water `dam_wall` (Dimitrios Savva & Jarod Guest) ·
-  ground `minedump_flats` (Dimitrios Savva & Jarod Guest) · scrap `distribution_board` (Sergej Majboroda). All are at https://polyhaven.com/a/<name>.
-- `assets/home/set-aurora.jpg` is a frame (0:52) extracted with ffmpeg from the project's own `videos/the-sustainable-set.mp4`.
-- `assets/home/thumbs/*.jpg` are timeline thumbnails made from project material: `gg-*` and `vs-3/4` are reprojected from `resources/desert-island/p_*.jpg`, `vs-1/2` and `ss-3/4` are cropped from `assets/stills/`, `ss-1/2` are film frames (0:52, 1:32), and `ds-*` are cropped from `assets/displaced-shoot/frame-03/06/09/10b.jpg`.
+Round 3 (The Displacement Machine):
+- Removed: the five Poly Haven stand-in chapter backgrounds (`compute/power/water/ground/scrap.jpg`) – they did not show the places named and were placeholders; the fake text-prompt bar and "Generate" button; the "Rec"/timecode HUD; DM Mono.
+- `assets/home/set-aurora.jpg` is a still from an earlier render of stage one (northern Lapland) of the project's own film *The Sustainable Set*, made in the project's 3D virtual studio (`resources/sustainable-set/`). It is not a frame of the current `videos/the-sustainable-set.mp4`, whose render adds captions and labels.
+- `assets/home/thumbs/*.jpg` are timeline thumbnails made from project material: `gg-*` and `vs-3/4` are reprojected from `resources/desert-island/p_*.jpg`, `vs-1/2` and `ss-3/4` are cropped from `assets/stills/`, `ss-1/2` are film frames. `ds-1..4` were re-made in round 3 with ffmpeg from the finished `videos/the-displaced-shoot.mp4` (0:01, 0:03, 0:08, 0:10.5), replacing crops of storyboard stand-in frames.
 - `assets/home/land.js` holds land dots sampled on a Fibonacci sphere from Natural Earth 1:50m land (public domain), using the `world-atlas` package (ISC) with d3-geo/topojson-client at build time only. No runtime library is used.
-- Fonts (self-hosted woff2 from @fontsource, SIL Open Font License 1.1):
-  Anybody variable, width + weight axes (Tyler Finck / Etcetera Type Co) is in `assets/fonts/anybody/`;
-  DM Mono (Colophon Foundry) is in `assets/fonts/dm-mono/`.
-- Figures and their sources: IEA (2025) *Energy and AI* gives data centres about 415 TWh in 2024, about 1.5% of global electricity. CSO Ireland (2024) *Data Centres Metered Electricity Consumption 2023* gives 21% of metered electricity.
+- Fonts (self-hosted woff2 from @fontsource, SIL Open Font License 1.1): Anybody variable, width + weight axes (Tyler Finck / Etcetera Type Co), `assets/fonts/anybody/`; Instrument Sans 400/600 (The Instrument Sans Project Authors), `assets/fonts/instrument-sans/`.
+- Figures and places: every one is cited on the page (footer "Sources", 1–12): IEA *Energy and AI* (2025); Loudoun County *Data Centers: The Loudoun Story*; EirGrid *Data Centre Constrained Area Overview* (May 2026); CSO Ireland *Data Centres Metered Electricity Consumption 2025* (2026); OPB (15 Jan 2026) on The Dalles; Context/Thomson Reuters Foundation (2024) on Colón, Querétaro; Albemarle *Salar de Atacama*; NASA Earth Observatory *Copper Mining at Chuquicamata*; Amnesty International (2023) *DRC: Powering Change or Business as Usual?*; TSMC *TSMC Fabs*; Huo et al. (2007) *Environmental Health Perspectives* on Guiyu; Baldé et al. (2024) *Global E-waste Monitor 2024*.
+
+## Round 3, later edits
+- `how-made.html` (new): pictures are the existing `assets/sustainable-set/poster.jpg`, `assets/walkthroughs/stage-lapland.jpg` and `assets/displaced-shoot/poster.jpg`. Footprint rows are measured: the Film 1 render log and Playwright transfer sizes. No energy figure is given for the render or the agent build.
+- `videos/the-displaced-shoot.vtt` (new): a caption track with the film's on-screen text, the data-centre card corrected to TWh.
+- `videos/the-sustainable-set.mp4`, `.srt`, `.vtt` and the new `the-sustainable-set-480p.mp4`: re-rendered in round 3 from the walkthrough with `tools/render-film.mjs` (software WebGL), encoded with ffmpeg. The stills in `assets/sustainable-set/` were re-extracted from the new film.
+- Further reading (index and going-green): Bozak (2011, Rutgers UP), Vaughan (2019, Columbia UP), Parikka (2015, University of Minnesota Press), Cubitt (2017, Duke UP), Crawford (2021, Yale UP), each checked against publisher or library records.
+- Going Green tool and page: the Task 2 options carry a kind (physical, AI, non-fix) and are scored so an AI answer never beats a non-AI fix at the same station (Station 8 exempt). The score appears only after a one-line reason.
+
+## index.html (landing page)
+- Design: supplied by the project owner (Pietari Kääpä), "Displaced Machine landing page" export, version A (full-bleed hero).
+- `assets/landing/ai-film-set.jpg`: AI-generated image supplied by the project owner, as stated in the page's disclaimer.
+- Fonts, self-hosted from @fontsource (SIL Open Font License 1.1): Space Grotesk, Inter, IBM Plex Mono (`assets/fonts/space-grotesk/`, `inter/`, `ibm-plex-mono/`, licence files alongside).

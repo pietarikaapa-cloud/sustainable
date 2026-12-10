@@ -1,16 +1,16 @@
-// Shared tab bar for every Displaced AI page. Include with <script src="(../)shared/nav.js" defer data-root="(../)"></script>.
+// Shared tab bar for page of The Displacement Machine. Include with <script src="(../)shared/nav.js" defer data-root="(../)"></script>.
 // It injects a fixed, self-styled tab bar (scoped under #dai-nav) so each page can keep its own visual style.
 (() => {
   const s = document.currentScript; const root = (s && s.dataset.root) || './';
   const tabs = [
-    ['index.html', 'Displaced AI', 'home', 'Home'],
+    ['home.html', 'The Displacement Machine', 'home', 'Home'],
     ['going-green.html', 'Going Green', 'teach-1', 'Going Green'],
     ['walkthroughs.html', 'Virtual sets', 'teach-2', 'Virtual sets'],
     ['sustainable-set.html', 'Film: The Sustainable Set', 'film-1', 'Film 1'],
     ['displaced-shoot.html', 'Film: The Displaced Shoot', 'film-2', 'Film 2'],
   ];
   const here = (document.body.dataset.page || '');
-  const nav = document.createElement('nav'); nav.id = 'dai-nav'; nav.setAttribute('aria-label', 'Displaced AI');
+  const nav = document.createElement('nav'); nav.id = 'dai-nav'; nav.setAttribute('aria-label', 'The Displacement Machine');
   nav.innerHTML = tabs.map(([href, label, id, short]) => `<a href="${root}${href}" data-id="${id}" aria-label="${label}"${id === here ? ' aria-current="page"' : ''}><span class="l">${label}</span><span class="s" aria-hidden="true">${short}</span></a>`).join('');
   const st = document.createElement('style');
   st.textContent = `#dai-nav{position:fixed;z-index:9999;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:2px;padding:4px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;
