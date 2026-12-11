@@ -71,3 +71,11 @@ Round 3 (The Displacement Machine):
 
 - Drafted by Claude agents for the author: ethics research, emissions estimates, visual design, a critical-friend review and a check of that review; the page discloses this at the top. Every source carries a label saying how it was checked.
 - Charts are hand-written inline SVG built from the estimates file; no chart library.
+
+## The Displacement Ledger (ledger.html, assets/ledger/)
+
+- A briefing tool for screen funders, made in a Claude chat on 11 December 2026 and handed over on the `displacement-ledger` branch. Brought into the site with the site's tab bar and the Project Design sub-tabs, and linked from a new section on `project-design.html`.
+- The Google Fonts link was replaced with the site's self-hosted Archivo and Atkinson Hyperlegible (SIL OFL); the page makes no network requests beyond its own files.
+- `assets/ledger/clips/` (eight 640 px clips with stills) are cut from the project's own films, The Displaced Shoot and The Sustainable Set.
+- `assets/ledger/displacement-ledger.zip` is the page, clips and fonts (with their licences) as one folder that works offline.
+- Energy and grid factors were checked against `resources/sustainable-set/stations/ai-impacts.js` and match (video ≈0.19 kWh/s, images ≈2.9 kWh per 1,000 with PUE 1.54, prompts ≈0.3 Wh; grids 30 / 125 / 224 / 662 g/kWh). The albert category split and the 0.4 t residual are assumptions and are labelled as such on both pages.
