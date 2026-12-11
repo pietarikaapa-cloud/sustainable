@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Displacement Ledger</title>
+<meta name="claude:search" content="An interactive briefing tool for screen funders and sustainability bodies that compares a conventional production carbon footprint with the compute cost of making the same film with AI, and shows avoided (Scope 4) emissions as a separate ledger. Viewers move sliders, watch short clips from two AI-era films, test policy options and copy a short brief. Dark cinematic page with ledger bars, video clips and a reporting form preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111312;--bg2:#191c1b;--line:#2c302e;--ink:#ece9e1;--mute:#a3a7a2;--co:#e2683c;--ai:#4f9be0;--av:#ece9e1}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:80%;line-height:1.05;margin:0 0 .4em;font-weight:700}
+h2{font-size:clamp(28px,4.4vw,44px)}h3{font-size:20px;font-stretch:90%}
+p{max-width:68ch;margin:0 0 1em}a{color:var(--ink)}small,.note{color:var(--mute);font-size:13.5px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:64px 0;border-top:1px solid var(--line)}
+video{width:100%;display:block;border-radius:6px;background:#000;aspect-ratio:16/9}
+.g2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:820px){.g2{grid-template-columns:minmax(0,1fr)}}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;min-height:min(92vh,760px);display:grid;align-items:end;overflow:hidden}
+header video{position:absolute;inset:0;height:100%;border-radius:0;object-fit:cover;opacity:.55;aspect-ratio:auto}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,var(--bg) 96%)}
+.hero{position:relative;z-index:1;padding-bottom:48px}
+.hero h1{font-size:clamp(40px,7vw,84px);font-stretch:75%;max-width:15ch}
+.hero p{font-size:18px}
+.figs{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:22px}
+.figs b{display:block;font-family:Archivo;font-stretch:75%;font-size:clamp(32px,5vw,52px);line-height:1}
+.figs span{color:var(--mute);font-size:14px}
+</style>
+<header>
+  <video src="clips/ds-open.mp4" poster="clips/ds-open.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="w hero">
+    <h1>Counting the shoot that didn't happen</h1>
+    <p>A briefing tool from The Displacement Machine. It sets the albert footprint next to the compute used by an AI version of the same shoot, with avoided emissions kept in a separate ledger.</p>
+    <div class="figs">
+      <div><b style="color:var(--co)">12 tCO₂</b><span>conventional shoot, project baseline</span></div>
+      <div><b style="color:var(--ai)">≈0.5 kgCO₂</b><span>AI version, inference on the GB grid</span></div>
+      <div><b>0 counted</b><span>AI compute lines in the current albert footprint</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px;padding:0;list-style:none}
+.steps a{display:block;padding:9px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14.5px}
+.steps a:hover{border-color:var(--mute)}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:900px){nav.top{position:static}}
+</style>
+<nav class="top"><div class="w"><ul class="steps scroll" style="flex-wrap:nowrap;overflow-x:auto">
+  <li><a href="#albert">1 What albert counts</a></li>
+  <li><a href="#compute">2 What it misses</a></li>
+  <li><a href="#avoided">3 The avoided shoot</a></li>
+  <li><a href="#displaced">4 What moves elsewhere</a></li>
+  <li><a href="#levers">5 Policy options</a></li>
+  <li><a href="#brief">6 Your brief</a></li>
+</ul></div></nav>
+
+<style>
+.bar{display:flex;height:46px;border-radius:4px;overflow:hidden;gap:2px;margin:10px 0 6px}
+.bar i{display:block;background:var(--co);height:100%}
+.rows{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5em;gap:12px;align-items:center;font-size:15px}
+.row .t{height:14px;background:var(--bg2);border-radius:3px}
+.row .t i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--co)}
+.row output{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 4.5em}.row .t{grid-column:1/-1;order:3}}
+.cap{color:var(--mute);font-size:14px;margin-top:8px}
+</style>
+<section id="albert"><div class="w g2">
+  <div>
+    <h2>1. What albert counts</h2>
+    <p>BFI Filmmaking Fund features seek albert certification, so an AI line would most likely sit here. The calculator follows a physical shoot through travel, accommodation, power, materials and waste.</p>
+    <p>The Displaced Shoot's 12 tCO₂ baseline, split into those categories:</p>
+    <div class="rows" id="albertRows"></div>
+    <p class="note" style="margin-top:12px">Category split is illustrative, pending a real albert prediction.</p>
+  </div>
+  <figure style="margin:0">
+    <video src="clips/ss-lapland.mp4" poster="clips/ss-lapland.jpg" controls muted playsinline preload="none"></video>
+    <figcaption class="cap">The Sustainable Set: an Arctic location without the flight.</figcaption>
+  </figure>
+</div></section>
+
+<style>
+.ctl{display:grid;gap:14px;margin:18px 0}
+.ctl label{display:grid;gap:4px;font-size:15px}
+.ctl .lab{display:flex;justify-content:space-between;gap:10px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--ai);height:32px}
+select{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:10px;min-height:44px}
+.big{display:flex;flex-wrap:wrap;gap:12px 36px;margin:8px 0 4px}
+.big b{font-family:Archivo;font-stretch:75%;font-size:44px;line-height:1;display:block}
+.big span{color:var(--mute);font-size:14px}
+.row.ai .t i{background:var(--ai)}
+</style>
+<section id="compute"><div class="w g2">
+  <div>
+    <h2>2. The compute</h2>
+    <p>Generated locations use electricity in someone else's data centre, often abroad, and stay out of the footprint unless a production is asked for them. Factors as on the site:</p>
+    <div class="ctl">
+      <label><span class="lab">Seconds of AI video generated, discarded takes included <output id="oVid"></output></span><input id="vid" type="range" min="0" max="600" step="5" value="20"></label>
+      <label><span class="lab">Images generated (plates, concepts) <output id="oImg"></output></span><input id="img" type="range" min="0" max="5000" step="50" value="50"></label>
+      <label><span class="lab">Chatbot prompts (scripts, shot lists) <output id="oTxt"></output></span><input id="txt" type="range" min="0" max="5000" step="50" value="300"></label>
+      <label><span class="lab">Where the data centre is</span>
+        <select id="grid">
+          <option value="30">Norway, hydro (≈30 g/kWh)</option>
+          <option value="125" selected>Great Britain 2024 (125 g/kWh)</option>
+          <option value="224">Ireland 2024 (224 g/kWh)</option>
+          <option value="662">Poland 2023 (662 g/kWh)</option>
+        </select></label>
+    </div>
+    <div class="big">
+      <div><b id="kwh" style="color:var(--ai)"></b><span>kWh, central estimate</span></div>
+      <div><b id="kg" style="color:var(--ai)"></b><span id="kgRange"></span></div>
+    </div>
+    <div class="rows" id="aiRows"></div>
+    <p class="note" style="margin-top:12px">Defaults give the film's ≈0.5 kg. Video ≈0.19 kWh/s (MIT Technology Review 2025), images ≈2.9 kWh per 1,000 (Luccioni et al. 2024), prompts ≈0.3 Wh (Epoch AI 2025); range is half to double. Carbon Trust lifecycle method, US grid: <span id="ct"></span>.</p>
+  </div>
+  <figure style="margin:0">
+    <video src="clips/ss-datacentre.mp4" poster="clips/ss-datacentre.jpg" controls muted playsinline preload="none"></video>
+    <figcaption class="cap">The Sustainable Set, stage six.</figcaption>
+  </figure>
+</div></section>
+
+<style>
+.ledger{border:1px solid var(--line);border-radius:8px;padding:18px;margin:14px 0;background:var(--bg2)}
+.ledger.sep{border-style:dashed;border-color:var(--mute)}
+.lt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px}
+.lt b{font-variant-numeric:tabular-nums}
+.track{position:relative;height:30px;margin-top:8px;background:var(--bg);border-radius:4px}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.hair{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ai)}
+</style>
+<section id="avoided"><div class="w">
+  <h2>3. The avoided shoot</h2>
+  <div class="g2">
+  <div>
+    <p>An avoided-emissions ("Scope 4") figure rests on a shoot that never took place. WBCSD guidance keeps it beside the footprint, not subtracted from it, and a funder would probably want the baseline tested before accepting it.</p>
+    <div class="ctl">
+      <label><span class="lab">How likely is it that the conventional shoot would really have gone ahead? <output id="oP"></output></span><input id="p" type="range" min="0" max="100" step="5" value="60"></label>
+      <label><span class="lab">Physical production still needed (studio day, edit, pickups), tCO₂ <output id="oRes"></output></span><input id="res" type="range" min="0" max="6" step="0.1" value="0.4"></label>
+      <label><span class="lab">Rebound: extra AI material made because it is cheap <output id="oReb"></output></span><input id="reb" type="range" min="1" max="20" step="1" value="1"></label>
+    </div>
+  </div>
+  <div>
+    <div class="ledger">
+      <div class="lt"><span>Ledger A · albert footprint, as filed today</span><b id="lA"></b></div>
+      <div class="track"><i id="bA" style="background:var(--co)"></i></div>
+    </div>
+    <div class="ledger">
+      <div class="lt"><span>Ledger B · AI compute, added to the footprint</span><b id="lB"></b></div>
+      <div class="track"><i id="bB" style="background:var(--ai)"></i><span class="hair" id="hB"></span></div>
+      <p class="note" style="margin:8px 0 0" id="scaleNote"></p>
+    </div>
+    <div class="ledger sep">
+      <div class="lt"><span>Ledger C · avoided emissions, reported separately</span><b id="lC"></b></div>
+      <div class="track"><i id="bC" style="background:repeating-linear-gradient(135deg,var(--av) 0 3px,transparent 3px 8px)"></i></div>
+      <p class="note" style="margin:8px 0 0" id="cNote"></p>
+    </div>
+    <p class="note">Full width = 12 t.</p>
+  </div>
+  </div>
+  <div class="g2" style="margin-top:28px">
+    <figure style="margin:0"><video src="clips/ds-ledger.mp4" poster="clips/ds-ledger.jpg" controls muted playsinline preload="none"></video>
+    <figcaption class="cap">The Displaced Shoot, closing figures.</figcaption></figure>
+    <div><h3>Most of the uncertainty is in Ledger C</h3><p>On a clean grid the compute is small. If the location shoot was never likely, say the budget only covered a studio day, the avoided figure shrinks accordingly. Evidence might be a budget, schedule or recce, along with some check on how much extra material cheap generation produced.</p></div>
+  </div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:20px}
+.card{background:var(--bg2);border-radius:8px;overflow:hidden}
+.card div{padding:14px 16px 18px}.card p{font-size:15px;margin:0}
+.card video{border-radius:0}
+</style>
+<section id="displaced"><div class="w">
+  <h2>4. What moves elsewhere</h2>
+  <p>Some of the footprint shifts to grids, water, mines and work off the call sheet, which a carbon figure does not capture well.</p>
+  <div class="cards">
+    <div class="card"><video src="clips/ss-crowd.mp4" poster="clips/ss-crowd.jpg" controls muted playsinline preload="none"></video><div><h3>Crowds and consent</h3><p>Generated walkers in place of extras. Fewer emissions, with open questions about work and likeness.</p></div></div>
+    <div class="card"><video src="clips/ss-flood.mp4" poster="clips/ss-flood.jpg" controls muted playsinline preload="none"></video><div><h3>Simulation hours</h3><p>No water tank, though the GPU and render hours need logging to appear anywhere.</p></div></div>
+    <div class="card"><video src="clips/ss-displaced.mp4" poster="clips/ss-displaced.jpg" controls muted playsinline preload="none"></video><div><h3>Water, minerals, e-waste</h3><p>Cooling water and the metals in the hardware sit outside a production's carbon boundary.</p></div></div>
+    <div class="card"><video src="clips/ds-human.mp4" poster="clips/ds-human.jpg" controls muted playsinline preload="none"></video><div><h3>The human cost</h3><p>The film ends by asking who loses work when a shoot is avoided.</p></div></div>
+  </div>
+</div></section>
+
+<style>
+.lev{display:grid;gap:10px;margin:18px 0}
+.lev label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.lev input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ai)}
+.lev b{display:block}.lev span{color:var(--mute);font-size:14.5px}
+.form{background:#ece9e1;color:#151716;border-radius:6px;padding:20px;font-size:14.5px}
+.form h3{font-size:18px}.form .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:7px 0;border-top:1px solid #c9c5bb}
+.form .r.new{background:#dbe8f6;margin:0 -8px;padding:7px 8px}
+.form .r.sep{background:repeating-linear-gradient(135deg,#ece9e1 0 6px,#e0ddd4 6px 12px);margin:0 -8px;padding:7px 8px}
+.cov{font-family:Archivo;font-stretch:75%;font-size:40px;line-height:1}
+</style>
+<section id="levers"><div class="w g2">
+  <div>
+    <h2>5. Policy options for a funder</h2>
+    <p>Each option adds a line to a funded production's return. Proposals for discussion.</p>
+    <div class="lev" id="levs"></div>
+  </div>
+  <div>
+    <div class="form" aria-live="polite">
+      <h3>Production sustainability return, preview</h3>
+      <div id="formRows"></div>
+      <p style="margin:14px 0 0"><span class="cov" id="cov"></span> <span id="covT"></span></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+textarea{width:100%;min-height:260px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:14px;line-height:1.5}
+.btn{min-height:44px;padding:10px 18px;border-radius:99px;border:0;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;margin-top:10px}
+.meter{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px;padding:16px;border:1px dashed var(--line);border-radius:8px}
+</style>
+<section id="brief"><div class="w g2">
+  <div>
+    <h2>6. Your brief</h2>
+    <p>A note built from the settings above, editable and as reliable as its assumptions.</p>
+    <textarea id="out" aria-label="Generated brief"></textarea>
+    <button class="btn" id="copy">Copy brief</button> <small id="copied"></small>
+  </div>
+  <div>
+    <h3>This page's own footprint</h3>
+    <div class="meter">
+      <div><b id="mB" style="font-family:Archivo;font-size:30px"></b><br><small>data loaded so far</small></div>
+      <div><b id="mG" style="font-family:Archivo;font-size:30px"></b><br><small>this viewing, est.</small></div>
+    </div>
+    <p class="note" style="margin-top:10px">Assumes 0.06 kWh/GB, a 20 W device, 125 g/kWh.</p>
+    <details style="margin-top:22px"><summary>Sources</summary><ul class="note">
+      <li>BFI / BAFTA albert: certification requirement for BFI Filmmaking Fund features; albert Accelerate 2025 report.</li>
+      <li>WBCSD Guidance on Avoided Emissions v2.0 (2025): avoided emissions reported separately from Scope 1–3.</li>
+      <li>Carbon Trust / DIMPACT (June 2026), The carbon impact of AI video generation: ≈50–100 gCO₂e lifecycle per 5.4 s 720p clip, US grid.</li>
+      <li>BFI and CoSTAR, generative AI in the screen industries: recommendation on data-driven guidelines for AI's carbon impact.</li>
+      <li>Task energy and grid factors as used on The Displacement Machine: MIT Technology Review (2025), Luccioni, Jernite and Strubell (2024), Epoch AI (2025), NESO, EPA Ireland, Electricity Maps, Ember.</li>
+      <li>Clips: The Displaced Shoot and The Sustainable Set, The Displacement Machine project.</li>
+    </ul></details>
+  </div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=(n,d=1)=>n>=100?Math.round(n).toLocaleString('en-GB'):n.toLocaleString('en-GB',{maximumFractionDigits:d});
+const BASE=12000;
+const CATS=[['Travel and transport',5900],['Accommodation',1700],['Production energy (generators, studio)',2300],['Materials and set build',1250],['Catering and waste',850]];
+$('albertRows').innerHTML=CATS.map(([n,v])=>`<div class="row"><span>${n}</span><div class="t"><i style="width:${v/CATS[0][1]*100}%"></i></div><output>${f(v/1000)} t</output></div>`).join('');
+const LEV=[
+ ['l1','AI compute line in the albert footprint','Seconds and images incl. discarded takes, model, provider.',1],
+ ['l2','Lifecycle default where providers don\'t disclose','Carbon Trust / DIMPACT method, covering training and hardware.',1],
+ ['l3','Avoided emissions reported separately','With evidence the conventional shoot was planned.',1],
+ ['l4','Disclose data-centre region and grid','Treated as a production choice, like a grid tie-in.',0],
+ ['l5','Displacement statement','Crew days replaced, consent, water and hardware where known.',0]];
+$('levs').innerHTML=LEV.map(([id,t,s,on])=>`<label><input type="checkbox" id="${id}" ${on?'checked':''}><div><b>${t}</b><span>${s}</span></div></label>`).join('');
+const ids=['vid','img','txt','grid','p','res','reb',...LEV.map(l=>l[0])];
+function calc(){
+ const v=+$('vid').value,im=+$('img').value,tx=+$('txt').value,g=+$('grid').value/1000,p=+$('p').value/100,res=+$('res').value*1000,reb=+$('reb').value;
+ const k=[v*0.19,im*0.0029*1.54,tx*0.0003];
+ const kwh=k.reduce((a,b)=>a+b,0)*reb, kg=kwh*g;
+ const ctLo=v*reb/5.4*0.05,ctHi=v*reb/5.4*0.1;
+ const avoided=Math.max(0,(BASE-res-kg)*p);
+ return {v,im,tx,g,p,res,reb,k,kwh,kg,ctLo,ctHi,avoided,on:Object.fromEntries(LEV.map(l=>[l[0],$(l[0]).checked]))};
+}
+function render(){
+ const c=calc();
+ $('oVid').textContent=f(c.v)+' s';$('oImg').textContent=f(c.im);$('oTxt').textContent=f(c.tx);
+ $('oP').textContent=Math.round(c.p*100)+'%';$('oRes').textContent=f(c.res/1000)+' t';$('oReb').textContent='×'+c.reb;
+ $('kwh').textContent=f(c.kwh);$('kg').textContent=f(c.kg,2)+' kg';$('kgRange').textContent=`kgCO₂, range ${f(c.kg/2,2)}–${f(c.kg*2,2)}`;
+ const names=['AI video','Images','Prompts'],mx=Math.max(...c.k,0.001);
+ $('aiRows').innerHTML=c.k.map((x,i)=>`<div class="row ai"><span>${names[i]}</span><div class="t"><i style="width:${x/mx*100}%"></i></div><output>${f(x*c.reb,2)} kWh</output></div>`).join('');
+ $('ct').textContent=`${f(c.ctLo,2)}–${f(c.ctHi,2)} kgCO₂e`;
+ const A=BASE,B=c.kg+c.res;
+ $('lA').textContent=f(A/1000)+' t';$('bA').style.width='100%';
+ $('lB').textContent=B>=1000?f(B/1000,2)+' t':f(B,1)+' kg';$('bB').style.width=Math.min(100,B/BASE*100)+'%';$('hB').style.left=Math.min(99.5,B/BASE*100)+'%';
+ $('scaleNote').textContent=`Residual physical production ${f(c.res/1000,1)} t plus compute ${f(c.kg,2)} kg. The compute alone is ${(c.kg/BASE*100).toPrecision(2)}% of the baseline, `;
+ $('lC').textContent=f(c.avoided/1000,2)+' t';$('bC').style.width=(c.avoided/BASE*100)+'%';
+ $('cNote').textContent=`(12 t − residual − compute) × ${Math.round(c.p*100)}% likelihood the shoot would have happened.`+(c.reb>1?` Rebound at ×${c.reb} multiplies the compute; production made only because generation was cheap should also count against the claim.`:'');
+ const rows=[['Travel, accommodation, energy, materials, waste','albert today','',1],
+  ['AI compute: seconds, images, region, kWh',c.on.l1?f(c.kg,2)+' kg':'not asked','new',c.on.l1],
+  ['Lifecycle default for undisclosed models',c.on.l2?`${f(c.ctLo,2)}–${f(c.ctHi,2)} kg`:'not asked','new',c.on.l2],
+  ['Avoided emissions, separate ledger + baseline evidence',c.on.l3?f(c.avoided/1000,2)+' t, not netted':'not asked','sep',c.on.l3],
+  ['Data-centre region and grid',c.on.l4?f(c.g*1000)+' g/kWh':'not asked','new',c.on.l4],
+  ['Displacement statement (work, consent, water, hardware)',c.on.l5?'narrative':'not asked','new',c.on.l5]];
+ $('formRows').innerHTML=rows.map(([a,b,cl,on])=>`<div class="r ${on?cl:''}" style="${on?'':'opacity:.45'}"><span>${a}</span><b>${b}</b></div>`).join('');
+ const n=[c.on.l1,c.on.l2,c.on.l3,c.on.l4,c.on.l5].filter(Boolean).length;
+ $('cov').textContent=`${n+1} of 6`;$('covT').textContent=' return lines filled.';
+ const lines=[
+ `Briefing note: AI displacement and production carbon reporting`,``,
+ `Baseline. A conventional location shoot estimated at 12 tCO₂ (The Displaced Shoot, project baseline), filed through the existing albert categories.`,
+ `AI version. About ${f(c.kwh)} kWh of compute (${f(c.v*c.reb)} s of video, ${f(c.im*c.reb)} images, ${f(c.tx*c.reb)} prompts), or ${f(c.kg,2)} kgCO₂ at ${f(c.g*1000)} g/kWh. Range ${f(c.kg/2,2)}–${f(c.kg*2,2)} kg. A lifecycle view (Carbon Trust/DIMPACT method) suggests ${f(c.ctLo,2)}–${f(c.ctHi,2)} kgCO₂e for the same seconds on a US grid. Residual physical production: ${f(c.res/1000,1)} t.`,
+ `Avoided emissions. ${f(c.avoided/1000,2)} t, assuming a ${Math.round(c.p*100)}% likelihood that the conventional shoot would have gone ahead${c.reb>1?` and a ×${c.reb} rebound in generated material`:''}. Following WBCSD guidance this is reported separately and never subtracted from the footprint.`,``,
+ `Options proposed:`,...LEV.filter(l=>c.on[l[0]]).map(l=>`- ${l[1]}.`),``,
+ `Caveat. Per-task energy factors are published estimates with wide ranges; the main uncertainty lies in the counterfactual, not the kilowatt-hours. Labour, consent, water and hardware impacts move outside the carbon boundary and need their own reporting.`];
+ $('out').value=lines.join('\n');
+}
+ids.forEach(i=>$(i).addEventListener('input',render));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').value);$('copied').textContent='Copied'}catch(e){$('out').select();$('copied').textContent='Select and copy manually'}});
+render();
+const t0=performance.now();
+function meter(){
+ let bytes=0;try{for(const e of performance.getEntriesByType('resource'))bytes+=e.transferSize||e.encodedBodySize||0;const n=performance.getEntriesByType('navigation')[0];if(n)bytes+=n.transferSize||0}catch(e){}
+ const gb=bytes/1e9,hrs=(performance.now()-t0)/3.6e6,kwh=gb*0.06+hrs*0.02;
+ $('mB').textContent=(bytes/1e6).toFixed(1)+' MB';$('mG').textContent=(kwh*125).toFixed(2)+' g';
+}
+meter();const mt=setInterval(meter,2000);
+}
+</script>
+</body>
+</html>
