@@ -4,14 +4,15 @@
   const s = document.currentScript; const root = (s && s.dataset.root) || './';
   const tabs = [
     ['home.html', 'The Displacement Machine', 'home', 'Home'],
-    ['going-green.html', 'Going Green', 'teach-1', 'Going Green'],
-    ['walkthroughs.html', 'Virtual sets', 'teach-2', 'Virtual sets'],
+    ['going-green.html', 'Going Green', 'teach-1', 'Going Green', 'Green'],
+    ['walkthroughs.html', 'Virtual sets', 'teach-2', 'Virtual sets', 'Sets'],
     ['sustainable-set.html', 'Film: The Sustainable Set', 'film-1', 'Film 1'],
     ['displaced-shoot.html', 'Film: The Displaced Shoot', 'film-2', 'Film 2'],
+    ['podcast.html', 'Sustainable AI Podcast', 'podcast', 'Podcast'],
   ];
   const here = (document.body.dataset.page || '');
   const nav = document.createElement('nav'); nav.id = 'dai-nav'; nav.setAttribute('aria-label', 'The Displacement Machine');
-  nav.innerHTML = tabs.map(([href, label, id, short]) => `<a href="${root}${href}" data-id="${id}" aria-label="${label}"${id === here ? ' aria-current="page"' : ''}><span class="l">${label}</span><span class="s" aria-hidden="true">${short}</span></a>`).join('');
+  nav.innerHTML = tabs.map(([href, label, id, short, xs]) => `<a href="${root}${href}" data-id="${id}" aria-label="${label}"${id === here ? ' aria-current="page"' : ''}><span class="l">${label}</span><span class="s" aria-hidden="true">${short}</span><span class="x" aria-hidden="true">${xs || short}</span></a>`).join('');
   const st = document.createElement('style');
   st.textContent = `#dai-nav{position:fixed;z-index:9999;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:2px;padding:4px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;
   background:rgba(12,12,12,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.14);border-radius:999px;font:500 13px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:.01em}
@@ -20,9 +21,10 @@
   #dai-nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
   #dai-nav a[aria-current=page]{color:#111;background:#f2f0ea}
   #dai-nav a:focus-visible{outline:2px solid #fff;outline-offset:2px}
-  #dai-nav .s{display:none}
+  #dai-nav .s,#dai-nav .x{display:none}
   @media (max-width:820px){#dai-nav .l{display:none}#dai-nav .s{display:inline}}
   @media (max-width:640px){#dai-nav{bottom:10px;font-size:12px}#dai-nav a{padding:9px 11px}}
+  @media (max-width:480px){#dai-nav .s{display:none}#dai-nav .x{display:inline}#dai-nav a{padding:9px 9px}}
   @media print{#dai-nav{display:none}}`;
   document.head.appendChild(st);
   (document.body || document.documentElement).appendChild(nav);

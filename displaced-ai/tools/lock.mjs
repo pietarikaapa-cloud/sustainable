@@ -100,9 +100,9 @@ writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 console.log(`site/: ${pages} encrypted pages, ${files} other files`);
 
 if (process.argv.includes('--backup')) {
-  const tar = execFileSync('tar', ['-czf', '-', '--exclude=videos', '--exclude=resources/sustainable-set', '-C', SRC, '.'], { maxBuffer: 1 << 30 });
+  const tar = execFileSync('tar', ['-czf', '-', '--exclude=videos', '--exclude=*.m4a', '--exclude=resources/sustainable-set', '-C', SRC, '.'], { maxBuffer: 1 << 30 });
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, tar));
   writeFileSync(join(ROOT, 'source.tar.gz.enc'), Buffer.concat([Buffer.from('DAI1'), Buffer.from(SALT), Buffer.from(iv), Buffer.from(ct)]));
-  console.log(`source.tar.gz.enc: ${(ct.length / 1e6).toFixed(1)} MB (videos and the copied walkthrough excluded)`);
+  console.log(`source.tar.gz.enc: ${(ct.length / 1e6).toFixed(1)} MB (videos, podcast audio and the copied walkthrough excluded)`);
 }

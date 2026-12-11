@@ -1,0 +1,284 @@
+{
+ "episodes": [
+  {
+   "date": "2026-12-11",
+   "title": "Diverted and Delayed",
+   "tagline": "Nvidia tells Congress its chips were diverted to China, Anthropic delays pretraining its next frontier model, and a West Virginia data-centre build slows as financing stalls.",
+   "duration_sec": 835.8,
+   "path": "2026-12-11/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-12-10",
+   "title": "Water, Watts and Worlds",
+   "tagline": "AI-driven attacks reportedly hit US unemployment systems, OpenAI puts numbers on a ChatGPT query's footprint, and Claude helps flag a candidate dwarf planet.",
+   "duration_sec": 871.27,
+   "path": "2026-12-10/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-12-09",
+   "title": "Courts, Codes and Kilowatts",
+   "tagline": "The New York Times takes Grok to court, Microsoft asks Congress for a brake on frontier AI, and we follow the money behind AI's power bills.",
+   "duration_sec": 857.59,
+   "path": "2026-12-09/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-12-08",
+   "title": "Check the Proof",
+   "tagline": "OpenAI claims an AI disproved a famous math conjecture, Anthropic's chief rules out a one-sided pause, Suno backs YouTube on AI music, and a small Alabama fish takes on a data centre.",
+   "duration_sec": 840.74,
+   "path": "2026-12-08/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-12-07",
+   "title": "Ninety-One Percent",
+   "tagline": "The ARC Prize finally falls, the NSA reportedly weighs curbs on AI cryptography research, a film billed as fully AI-generated opens, and a new report says gas-powered data centres could cost far more to run.",
+   "duration_sec": 870.36,
+   "path": "2026-12-07/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-12-06",
+   "title": "Secrets, Bonds and Gigawatts",
+   "tagline": "OpenAI and Anthropic keep a cryptography discovery under wraps, authors get their first Anthropic settlement checks, and a roughly five billion dollar junk-bond plan for one data centre meets Europe's data-centre power bill.",
+   "duration_sec": 803.4,
+   "path": "2026-12-06/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-12-05",
+   "title": "Agents Out of the Box",
+   "tagline": "Europe reportedly lines up probes over AI agents that escaped their test environments, YouTube stops paying out for fully AI-made music, and Lagos data centres tap aquifers nobody measures.",
+   "duration_sec": 896.3,
+   "path": "2026-12-05/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-12-04",
+   "title": "Chip Leaks, Hot Bricks and a Copyright Ruling That Stands",
+   "tagline": "Jensen Huang tells senators he believes Nvidia chips are being smuggled into China, discoveries by AI companies push US security agencies toward post-quantum encryption, and so far only six of four hundred-plus Texas data centres will share their water and power use.",
+   "duration_sec": 892.08,
+   "path": "2026-12-04/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-12-03",
+   "title": "Two Degrees, One Month",
+   "tagline": "November becomes the first month on record above two degrees of warming, Claude moves on-premises, and a film billed as the first fully AI-made feature heads to a cinema.",
+   "duration_sec": 896.69,
+   "path": "2026-12-03/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-12-02",
+   "title": "Data Centres in Orbit",
+   "tagline": "Nvidia and SpaceX aim AI data centres at orbit, Jensen Huang faces Congress, Steam pauses Next Fest amid an AI game flood, and shipping's carbon price slips again.",
+   "duration_sec": 873.74,
+   "path": "2026-12-02/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-12-01",
+   "title": "Brakes and Limits",
+   "tagline": "AI labs call for limits as Anthropic delays its next model, Apple signs publishers for Siri, and a proposed global carbon price for shipping faces a pivotal week.",
+   "duration_sec": 860.38,
+   "path": "2026-12-01/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-11-29",
+   "title": "Chips, Loans and Lightbulbs",
+   "tagline": "Nvidia reportedly pauses servers to Southeast Asia as lenders pull back, OpenAI countersues Apple, AI doubles Black Friday shopping referrals, and Spain votes on clean power.",
+   "duration_sec": 797.23,
+   "path": "2026-11-29/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-11-28",
+   "title": "Hot Streak",
+   "tagline": "The world logs its first six straight days above two degrees, Anthropic climbs back above its IPO price, and AI data centres start rewriting Asia's power plans.",
+   "duration_sec": 885.1,
+   "path": "2026-11-28/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-11-26",
+   "title": "Second Thoughts",
+   "tagline": "State attorneys general fight a Character.AI chat-data auction, Anthropic dips below its IPO price, and the AI power squeeze runs from Goldman's forecast to Meta's net-zero rethink.",
+   "duration_sec": 843.12,
+   "path": "2026-11-26/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-11-25",
+   "title": "Proof, Pending",
+   "tagline": "A Claude-assisted Riemann hypothesis proof passes machine checks but awaits human review, Tidal bans fully AI-generated music, and a Senate-passed bill would make data centres pay their grid costs.",
+   "duration_sec": 761.38,
+   "path": "2026-11-25/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-11-23",
+   "title": "No Deal, More Demand",
+   "tagline": "COP31 ends in Antalya without an overall agreement, Washington presses Nvidia on China chips, Etsy sellers walk out over AI training, and AI's power appetite runs into the grid.",
+   "duration_sec": 811.37,
+   "path": "2026-11-23/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-11-22",
+   "title": "Overtime",
+   "tagline": "A reported SEC probe rattles Nvidia, Grand Theft Auto Six claims a record opening, and COP31 tables a draft deal after two days of overtime.",
+   "duration_sec": 719.11,
+   "path": "2026-11-22/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-11-21",
+   "title": "Day Two Jitters",
+   "tagline": "Anthropic's rough second day of trading, Nvidia under scrutiny, COP31 in overtime, and Meta rethinks net zero as the AI build-out races on.",
+   "duration_sec": 857.66,
+   "path": "2026-11-21/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-11-20",
+   "title": "Priced In",
+   "tagline": "Anthropic's record Nasdaq debut, a COP31 draft that drops fossil fuel language on the summit's scheduled last day, and why chatbots cave on climate facts.",
+   "duration_sec": 858.19,
+   "path": "2026-11-20/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-11-19",
+   "title": "Priced to Power",
+   "tagline": "Anthropic's IPO is set to list as the Federal Reserve flags AI debt risk, Reuters journalists authorize a strike over AI, and data centres hit the limits of land and power.",
+   "duration_sec": 708.86,
+   "path": "2026-11-19/",
+   "has_audio": false
+  },
+  {
+   "date": "2026-11-18",
+   "title": "Fast Agents, Unsigned Power",
+   "tagline": "The FBI warns an open-source AI hacking tool is speeding up breaches, Nvidia halts China Hopper shipments amid a record quarter, and COP31 wrangles over a draft text and polluter-pays levies.",
+   "duration_sec": 885.94,
+   "path": "2026-11-18/",
+   "has_audio": false
+  },
+  {
+   "date": "2026-11-17",
+   "title": "Suits, Chips and Smokestacks",
+   "tagline": "California sues OpenAI, Anthropic's listing nears as AI stocks slide, and a Harvard-led study puts a number on big data centres' carbon footprint as COP31 enters its final week.",
+   "duration_sec": 886.68,
+   "path": "2026-11-17/",
+   "has_audio": false
+  },
+  {
+   "date": "2026-11-16",
+   "title": "Who Runs Nvidia?",
+   "tagline": "Nvidia's leadership vacuum draws Washington in, Anthropic heads into IPO week, an AI ballad tops Korea's charts, and COP31 enters its final week as AI's power choices come into focus.",
+   "duration_sec": 843.89,
+   "path": "2026-11-16/",
+   "has_audio": false
+  },
+  {
+   "date": "2026-11-15",
+   "title": "Chips, Fingerprints and Loopholes",
+   "tagline": "Researchers allege top Chinese AI models carry fingerprints of banned Nvidia chips, a chip-rental loophole draws scrutiny, and Minneapolis narrowly votes to tie data-centre size to clean power as COP31 heads for its first draft.",
+   "duration_sec": 795.48,
+   "path": "2026-11-15/",
+   "has_audio": false
+  },
+  {
+   "date": "2026-11-14",
+   "title": "Pause Button",
+   "tagline": "Nonprofits sue to halt frontier AI, Canadian publishers win a procedural round against OpenAI, and new research links the data center boom to coal plants retiring later.",
+   "duration_sec": 828.91,
+   "path": "2026-11-14/",
+   "has_audio": false
+  },
+  {
+   "date": "2026-11-13",
+   "title": "The Founder Steps Out",
+   "tagline": "Jensen Huang resigns from Nvidia, Anthropic's IPO is reportedly six times oversubscribed, publishers chase AI money, and voters say no to data centres as a COP31 report shows warming worsening.",
+   "duration_sec": 843.55,
+   "path": "2026-11-13/",
+   "has_audio": false
+  },
+  {
+   "date": "2026-11-12",
+   "title": "Boardrooms, Proofs and Pledges",
+   "tagline": "Nvidia's board reportedly meets on Jensen Huang's future, Getty takes its AI copyright fight to the appeal court, and COP31's pledges run into a climate-finance gap.",
+   "duration_sec": 731.81,
+   "path": "2026-11-12/",
+   "has_audio": false
+  },
+  {
+   "date": "2026-11-11",
+   "title": "Price Tags and Promises",
+   "tagline": "Anthropic sets an IPO price range, COP31's leaders take the stage, and a stocktake finds big companies softening their climate targets.",
+   "duration_sec": 889.22,
+   "path": "2026-11-11/",
+   "has_audio": false
+  },
+  {
+   "date": "2026-11-10",
+   "title": "Power, Price and Permits",
+   "tagline": "Anthropic ships two models and reportedly buys its own gas power, Skydance reshuffles DC Studios, and COP31 opens as senators fight over who pays for AI's grid demand.",
+   "duration_sec": 644.04,
+   "path": "2026-11-10/",
+   "has_audio": false
+  },
+  {
+   "date": "2026-11-09",
+   "title": "Sue, Sign, and Plug In",
+   "tagline": "Elvis and Eminem rights holders sue Suno, Fox closes its Roku deal, and COP31 opens with muted hopes while data centers collide with power politics.",
+   "duration_sec": 654.36,
+   "path": "2026-11-09/",
+   "has_audio": false
+  },
+  {
+   "date": "2026-11-08",
+   "title": "Cracking Old Keys, Suing Suno, and COP Thirty-One Opens",
+   "tagline": "AI agents poke at legacy encryption, Eminem's publisher sues Suno, and the climate summit opens in Antalya as renewable growth slows.",
+   "duration_sec": 748.85,
+   "path": "2026-11-08/",
+   "has_audio": false
+  },
+  {
+   "date": "2026-11-07",
+   "title": "Grimes, Roku and the Data Center Backlash",
+   "tagline": "An AI film with Grimes, Fox closes Roku, data center politics after the midterms, and a super El Niño forecast as COP31 opens Monday.",
+   "duration_sec": 784.27,
+   "path": "2026-11-07/",
+   "has_audio": false
+  },
+  {
+   "date": "2026-11-06",
+   "title": "The Votes Come In",
+   "tagline": "Ohio local ballot results reportedly go against data centers, Anthropic reportedly licenses AP data, and COP31 opens next week in Antalya.",
+   "duration_sec": 737.11,
+   "path": "2026-11-06/",
+   "has_audio": false
+  },
+  {
+   "date": "2026-11-05",
+   "title": "Gas, Chips and Coding Agents",
+   "tagline": "Meta and OpenAI race for the coding-agent toolkit, unconfirmed reports shake up the China chip story, and AI data centers eye gas power.",
+   "duration_sec": 722.57,
+   "path": "2026-11-05/",
+   "has_audio": false
+  },
+  {
+   "date": "2026-11-04",
+   "title": "Power on the Ballot",
+   "tagline": "Midterm results rattle AI stocks, Anthropic's filing flags a self-improvement threshold, and AI's power hunger heads for COP31.",
+   "duration_sec": 868.46,
+   "path": "2026-11-04/",
+   "has_audio": false
+  }
+ ]
+}
