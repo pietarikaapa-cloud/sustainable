@@ -9,6 +9,7 @@
     ['sustainable-set.html', 'Film: The Sustainable Set', 'film-1', 'Film 1'],
     ['displaced-shoot.html', 'Film: The Displaced Shoot', 'film-2', 'Film 2'],
     ['podcast.html', 'Sustainable AI Podcast', 'podcast', 'Podcast'],
+    ['project-design.html', 'Project Design', 'design', 'Design'],
   ];
   const here = (document.body.dataset.page || '');
   const nav = document.createElement('nav'); nav.id = 'dai-nav'; nav.setAttribute('aria-label', 'The Displacement Machine');
@@ -24,7 +25,7 @@
   #dai-nav .s,#dai-nav .x{display:none}
   @media (max-width:820px){#dai-nav .l{display:none}#dai-nav .s{display:inline}}
   @media (max-width:640px){#dai-nav{bottom:10px;font-size:12px}#dai-nav a{padding:9px 11px}}
-  @media (max-width:480px){#dai-nav .s{display:none}#dai-nav .x{display:inline}#dai-nav a{padding:9px 9px}}
+  @media (max-width:480px){#dai-nav{gap:0;padding:3px}#dai-nav .s{display:none}#dai-nav .x{display:inline}#dai-nav a{padding:9px 6.5px}}
   @media print{#dai-nav{display:none}}`;
   document.head.appendChild(st);
   (document.body || document.documentElement).appendChild(nav);

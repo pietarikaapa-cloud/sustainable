@@ -65,3 +65,8 @@ Round 3 (The Displacement Machine):
 - Voices "Max" and "Nova" are synthetic (text-to-speech). Audio re-encoded to 40 kbit/s mono AAC for the site.
 - Each story links to the report it summarises; those reports belong to their publishers.
 - Home page thumbnails `assets/home/thumbs/pc-1..4.jpg`: waveforms drawn from episode audio with ffmpeg.
+
+## Project Design (project-design.html) and Ethics and footprint pages (ethics/*.html)
+
+- Drafted by Claude agents for the author: ethics research, emissions estimates, visual design, a critical-friend review and a check of that review; the page discloses this at the top. Every source carries a label saying how it was checked.
+- Charts are hand-written inline SVG built from the estimates file; no chart library.
