@@ -30,3 +30,17 @@ Made in a Claude chat, 11 December 2026, and dropped here unencrypted so it can 
 
 A companion 10-slide deck (live calculations beside each clip) lives in Claude as
 "The Displacement Machine pitch deck"; its closing slide points to this page.
+
+## Task for the site build (requested 11 Dec 2026)
+
+Set this up under the **research design page** (`project-design.html` in `src/`):
+
+- Add a section with its own heading, e.g. "The Displacement Ledger: a briefing tool for screen funders",
+  and one or two lines on what it is (albert footprint, AI compute, avoided emissions kept separate).
+- Add a tab or sub-tab in that page's existing tab pattern (`shared/subtabs.js`) that opens the ledger page
+  (`ledger.html` once moved into `src/`).
+- Offer it as a download: link `displacement-ledger.zip` (page + clips, works offline from a folder)
+  with a plain "Download the briefing tool (zip, 3 MB)" link.
+- Optionally also link the hosted Claude version: https://claude.ai/artifact/GyeuopnRFAtZrQfvao42v2
+  (private until it is shared from claude.ai, so only add this once sharing is switched on).
+- Rebuild and lock as usual, then remove `displaced-ai/incoming/`.
