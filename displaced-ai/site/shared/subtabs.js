@@ -15,7 +15,7 @@
   if (pg === 'design') {
     // Project Design has its own pair: the research page and the Displacement Ledger briefing tool
     const onLedger = b.dataset.sub === 'ledger';
-    bar.innerHTML = `<div class="in"><a href="${root}project-design.html"${onLedger ? '' : ' aria-current="page"'}>Project Design</a><a href="${root}ledger.html"${onLedger ? ' aria-current="page"' : ''}>Displacement Ledger</a><a class="pd" href="${root}assets/ledger/displacement-ledger.zip" download>Download the ledger<span class="sr"> (zip, 2.9 MB)</span></a></div>`;
+    bar.innerHTML = `<div class="in"><a href="${root}project-design.html"${onLedger ? '' : ' aria-current="page"'}>Project Design</a><a href="${root}ledger.html"${onLedger ? ' aria-current="page"' : ''}>Displacement Ledger</a><a class="pd" href="${root}assets/ledger/displacement-ledger.zip" download>Download the ledger<span class="sr"> (zip, 2.8 MB)</span></a></div>`;
   } else {
   const m = map[pg]; if (!m) return;
   const onEthics = b.dataset.sub === 'ethics';
@@ -35,4 +35,7 @@
   @media print{#dai-sub{display:none}}`;
   document.head.appendChild(st);
   b.insertBefore(bar, b.firstChild);
+  // let pages size full-screen heroes to the space below this bar
+  const setH = () => document.documentElement.style.setProperty('--dai-sub-h', bar.offsetHeight + 'px');
+  setH(); addEventListener('resize', setH);
 })();

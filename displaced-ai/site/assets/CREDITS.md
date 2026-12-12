@@ -76,6 +76,13 @@ Round 3 (The Displacement Machine):
 
 - A briefing tool for screen funders, made in a Claude chat on 11 December 2026 and handed over on the `displacement-ledger` branch. Brought into the site with the site's tab bar and the Project Design sub-tabs, and linked from a new section on `project-design.html`.
 - The Google Fonts link was replaced with the site's self-hosted Archivo and Atkinson Hyperlegible (SIL OFL); the page makes no network requests beyond its own files.
-- `assets/ledger/clips/` (eight 640 px clips with stills) are cut from the project's own films, The Displaced Shoot and The Sustainable Set.
+- `assets/ledger/clips/` (eight 640 px clips with stills) are cut from the project's own films, The Displaced Shoot and The Sustainable Set. On 12 December 2026 the five Sustainable Set clips were recut from the current render (same timecodes) and the data-centre clip was moved to stage six, which its caption names (it had shown the LED lighting stage). The hero clip is now 3 to 15 s of The Displaced Shoot, footage without on-screen titles, so no text sits behind the page heading.
 - `assets/ledger/displacement-ledger.zip` is the page, clips and fonts (with their licences) as one folder that works offline.
 - Energy and grid factors were checked against `resources/sustainable-set/stations/ai-impacts.js` and match (video ≈0.19 kWh/s, images ≈2.9 kWh per 1,000 with PUE 1.54, prompts ≈0.3 Wh; grids 30 / 125 / 224 / 662 g/kWh). The albert category split and the 0.4 t residual are assumptions and are labelled as such on both pages.
+
+## Layout pass, 12 December 2026
+
+- Home: the film still stays at the top of the page and scrolls away, instead of shrinking into a corner that followed the scroll over the globe. The globe's "Diagram, not measured flows" label was removed; the notes now explain that the lines show connections, not amounts. On phones the place labels stack above the globe instead of over it. The "Five ways in" titles and lines sit under the picture strips, and the Sustainable Set strip uses frames from the current render.
+- The tab bar slides away while scrolling down and returns on scrolling up, at the top and at the end of a page. Players on the film and podcast pages and the walkthroughs location picker were resized or spaced so the tab bar does not cover them on the first screen.
+- Going Green: the collage captions sit under the screenshots, the tool's "Part 1 / Part 2" tags no longer overlap the card headings, and `island-world.webp` was recaptured with the current figures.
+- An audit agent checked every page at 1440 and 390 px for covered content; the fixes above follow its report.

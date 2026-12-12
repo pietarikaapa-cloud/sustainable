@@ -26,7 +26,24 @@
   @media (max-width:820px){#dai-nav .l{display:none}#dai-nav .s{display:inline}}
   @media (max-width:640px){#dai-nav{bottom:10px;font-size:12px}#dai-nav a{padding:9px 11px}}
   @media (max-width:480px){#dai-nav{gap:0;padding:3px}#dai-nav .s{display:none}#dai-nav .x{display:inline}#dai-nav a{padding:9px 6.5px}}
+  #dai-nav{transition:transform .28s ease,opacity .28s ease}
+  #dai-nav.away:not(:focus-within){transform:translate(-50%,calc(100% + 24px));opacity:0;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){#dai-nav{transition:none}}
   @media print{#dai-nav{display:none}}`;
   document.head.appendChild(st);
   (document.body || document.documentElement).appendChild(nav);
+  // slide the bar out of the way while the reader scrolls down, so it never sits over a picture or a
+  // player they are scrolling to; bring it back on any scroll up, near the top and at the end of the page
+  let lastY = scrollY, ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const y = scrollY, dy = y - lastY;
+      const atEnd = innerHeight + y >= document.documentElement.scrollHeight - 48;
+      if (y < 120 || atEnd || dy < -6) nav.classList.remove('away');
+      else if (dy > 6) nav.classList.add('away');
+      if (Math.abs(dy) > 6) lastY = y;
+    });
+  }, { passive: true });
 })();
