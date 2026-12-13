@@ -86,3 +86,11 @@ Round 3 (The Displacement Machine):
 - The tab bar slides away while scrolling down and returns on scrolling up, at the top and at the end of a page. Players on the film and podcast pages and the walkthroughs location picker were resized or spaced so the tab bar does not cover them on the first screen.
 - Going Green: the collage captions sit under the screenshots, the tool's "Part 1 / Part 2" tags no longer overlap the card headings, and `island-world.webp` was recaptured with the current figures.
 - An audit agent checked every page at 1440 and 390 px for covered content; the fixes above follow its report.
+
+## Review fixes, 13 December 2026
+
+Two critical reviews of the site (an environmental media scholar's and a production sustainability manager's) were commissioned as AI agents. First round of changes:
+- The Displaced Shoot: the closing card that set "at least 12 tCO₂" against "~0.5 kg" was re-cut. It now reads "The shoot it replaced was never costed. Made with AI: an estimated 0.2–48 kg CO₂e." (Inter Display Bold, over the original black card, same timing). The two chapter stills that showed earlier card text (`ch7.jpg`, `ch9.jpg`) were regrabbed from the current film.
+- The Displacement Ledger no longer uses a 12 t baseline or a 0.5 kg default. Defaults follow the Project Design estimate for The Displaced Shoot; the conventional shoot is entered by the user, and an avoided-emissions figure appears only when that estimate comes from a planned shoot. `ds-ledger` clip recut from the current film; the download zip rebuilt.
+- Unfinished drafting (placeholders, notes to the author and "awaiting the author's answer" blocks) removed from Project Design and the ethics pages, along with duplicated open-question lists and the comparison of the agent build with 300 hours of human work.
+- Desert Island tour: options are shuffled each visit, and locations are weighted by their rough share of a location shoot's footprint (weights in the page source). Going Green: answer order is shuffled once per browser.
