@@ -62,7 +62,7 @@ Round 3 (The Displacement Machine):
 
 ## Sustainable AI Podcast (podcast.html)
 
-- Episodes, scripts, story summaries and transcripts: the Sustainable AI Podcast, a daily briefing designed by Pietari Kääpä and produced with Claude from published reporting. Snapshot of 35 episodes, 4 November to 11 December 2026; 19 with audio.
+- Episodes, scripts, story summaries and transcripts: the Sustainable AI Podcast, a daily briefing designed by Pietari Kääpä and produced with Claude from published reporting. The site keeps only the five most recent episodes: every five days a scheduled task copies the newest five from the briefing (`tools/podcast-sync.mjs`) and deletes the rest.
 - Voices "Max" and "Nova" are synthetic (text-to-speech). Audio re-encoded to 40 kbit/s mono AAC for the site.
 - Each story links to the report it summarises; those reports belong to their publishers.
 - Home page thumbnails `assets/home/thumbs/pc-1..4.jpg`: waveforms drawn from episode audio with ffmpeg.
