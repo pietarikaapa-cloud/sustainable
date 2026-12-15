@@ -2,6 +2,7 @@
 // Build the password-locked Displacement Machine site.
 //   DAI_PASSWORD='…' node tools/lock.mjs            src/ → site/  (every .html encrypted, other files copied)
 //   DAI_PASSWORD='…' node tools/lock.mjs --backup   also writes source.tar.gz.enc (encrypted copy of src/, videos excluded)
+//   DAI_PASSWORD='…' node tools/lock.mjs --open --backup   publish plain pages (no password); the source backup stays encrypted
 // Restore the source in a fresh checkout:  DAI_PASSWORD='…' node tools/unlock-src.mjs
 //
 // Pages are AES-256-GCM encrypted with a key derived from the password (PBKDF2-SHA256). The browser asks for the
@@ -16,14 +17,16 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src'), OUT = join(ROOT, 'site');
 const PASS = process.env.DAI_PASSWORD;
-if (!PASS) { console.error('Set DAI_PASSWORD'); process.exit(1); }
+// --open publishes plain pages (no password); the password is then only needed for --backup
+const OPEN = process.argv.includes('--open');
+if (!PASS && (!OPEN || process.argv.includes('--backup'))) { console.error('Set DAI_PASSWORD'); process.exit(1); }
 const ITER = 250000;
 // one salt for the whole site so a key derived on one page opens all of them; it changes on every build
 const SALT = crypto.getRandomValues(new Uint8Array(16));
 const b64 = (u) => Buffer.from(u).toString('base64');
 
-const keyMaterial = await crypto.subtle.importKey('raw', new TextEncoder().encode(PASS), 'PBKDF2', false, ['deriveKey']);
-const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: SALT, iterations: ITER, hash: 'SHA-256' }, keyMaterial, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+const keyMaterial = PASS && await crypto.subtle.importKey('raw', new TextEncoder().encode(PASS), 'PBKDF2', false, ['deriveKey']);
+const key = PASS && await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: SALT, iterations: ITER, hash: 'SHA-256' }, keyMaterial, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
 // a check value lets the page tell a wrong password from a damaged file
 async function enc(text) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -92,12 +95,12 @@ for (const f of walk(SRC)) {
   mkdirSync(dirname(dst), { recursive: true });
   if (extname(f) === '.html') {
     const html = readFileSync(f, 'utf8');
-    writeFileSync(dst, gate(await enc(html), 'The Displacement Machine'));
+    writeFileSync(dst, OPEN ? html : gate(await enc(html), 'The Displacement Machine'));
     pages++;
   } else { copyFileSync(f, dst); files++; }
 }
 writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
-console.log(`site/: ${pages} encrypted pages, ${files} other files`);
+console.log(`site/: ${pages} ${OPEN ? 'open' : 'encrypted'} pages, ${files} other files`);
 
 if (process.argv.includes('--backup')) {
   const tar = execFileSync('tar', ['-czf', '-', '--exclude=videos', '--exclude=*.m4a', '--exclude=resources/sustainable-set', '-C', SRC, '.'], { maxBuffer: 1 << 30 });

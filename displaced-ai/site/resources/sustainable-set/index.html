@@ -1,42 +1,172 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<title>The Displacement Machine</title>
-<style>
-:root{color-scheme:dark}
-html,body{margin:0;height:100%;background:#0b0c0c;color:#e9e7e1;font:16px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{min-height:100%;display:grid;place-items:center;padding:24px;box-sizing:border-box}
-form{width:min(340px,100%);display:grid;gap:14px}
-h1{margin:0 0 4px;font-size:15px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
-p{margin:0;color:#a7a49c;font-size:14px}
-input[type=password]{font:inherit;padding:12px 14px;border-radius:2px;border:1px solid #4a4a46;background:#141514;color:inherit}
-input[type=password]:focus{outline:2px solid #e9e7e1;outline-offset:2px}
-label.r{display:flex;gap:8px;align-items:center;font-size:14px;color:#c9c6bd}
-button{font:inherit;font-weight:600;padding:12px;border:0;border-radius:2px;background:#e9e7e1;color:#0b0c0c;cursor:pointer;min-height:44px}
-button:focus-visible{outline:2px solid #e9e7e1;outline-offset:3px}
-#err{color:#ff8a7a;min-height:1.2em}
-</style></head>
-<body><main hidden id="g"><form id="f">
-<h1>The Displacement Machine</h1><p>This site is private. Enter the password to continue.</p>
-<input type="password" id="pw" autocomplete="current-password" aria-label="Password" required>
-<label class="r"><input type="checkbox" id="rm" checked> Remember on this device</label>
-<button>Open</button><p id="err" role="alert"></p></form></main>
-<script>
-(async()=>{
-const P="HGfMVuuWwJz2ao+0.k+7wJ56/yuug1qXI+ymw3qqwL0g61o/ae0QsFtkXKqI9pr3hORGIFmr71mp9FlyfW0jAQZD//ToX6u/UFPn0rUvG5CtFV2sV/oBNajukti2gChShpNRd0mSbhswl4U+i30Z1cAIMoyZclzksIHO90bZUjldsXVdzDyCw5CVquPp1oCSLEKcWW4MYhQZ1CbA6BO2eShMgt+sw2yWfJDCsSRISMIAMYEaWgRT5dt5L6jOPp14aBOE8+bbbYYGnpbnUfRDI/M+EAJqQeKlmjVhmFGn9m7NhdQ47E47407mlsK5cmxUO+TOjJdsBcrHJv9GnW3xVildjrjJFs54aU3B2c822jycXYhE5jX7cmm0aaCOiItgkfTqb4f5VDJIvV15YCtC0JV7jZ2Bsqk2TLO8V5qraBKr965x9iPmTYZnpu8WxtURrBs1bTFf2qhnlRl5k3oeZkPrt8+wUx/80YT0DaCx36YFpo043enfFgSaPY8sLioa4D+DCYc9t584cz6KbvGt7GPGYGoHnjXUAaCzVlufz5hIF9/mQ3eRpCePNSSQusfD26b6chMK+HfwQZayb9Da+VlVaFzbDjQ6cT9wyTBJPJGkidEDQ4jzvuHVDwKj+XspQpNfrflhMNf0t77I9rQ0nDKoD3DxflileNThrdGHyp+wLUUr4q1PSeRHUzn+zdpiuYuPrc2TqmHA4VlKZdjUGvKkYxt61VnSUFlmJTr9hPM9BokgCY3wvBNSCXjsH5GlGgKQ/K6MbAyAnYkA2Hb0rIOq/Np9ynyP77LtG9hIRHfDoGruUsSQwfA1VsPJiPJld2ro07DUiD3yGg44foh+yTjgopurRJmUQVnSXc1j93xkJHJsWeLOnfuAw21e4dWrwZUxQMNO/hO6KCvRvAFPfXQVKO+KZqtHQoH7l+K4INbWDypIMBddW3Dg6IEyjcuZQyO7zIQD5W0pfTEG8YTp4c9slOJFY0gCVTSzwrMb7XKsjvt4v3oxFO2pGX60hT+oo9N/feVtekZrfAK++gLi6mOcb2aBoyeRZ2xK1b5qof2Cb9+6rkAKMmAxurxUBgDrbCP+JKZviSd5JQ8McQiz6f8up1UIBPSAj7wk2lOkQPR0dILrd33Vq0hWriP5gxL9ikpUQnxRULNsPR2d42DSnqw96EC2O6dg7Dp0wWV5x3pyxqVdrRDbHzdJwFw1xWsduvDCKGuluob3+XmS9iAm9YsIG/vuTKP1YyLNa7lxTeH4CNlV6wkzSMoA03GvoFPzDhKXG1QKpSZFlddThZoyY7uhT/1wopVVcjgKnD80LfNfbdvwr7hNo5JjF4uq7uWOWY5T1xqOKY7BhAJPURW6CHqEMKct//dVs3+BgAw9IsB2AwF9rRQaeBerydbegWR+QoBnZFpc/5Eg+Bqp5P8VomL0KC3zKH64JjC1im3PJ9TwE3AITmrAZs3X554ns+ApxB9r3biFQVLgaIf5q3z0c6v/inPtpJHpZ3kVnFP+f5IOxLAGjH6plkDM/eXVdxLvBSX1PYKsADNisw3vU2eeJfnajTdCHgVW8/LHJZFJean/uqbD3z0fEnv0zRE4GharXxuivccWlfG+ErRhrhj/88cIrVOxx8zjJUjR/gN26I0SmFaLA9w2d/eclyK801/vPHa8eUMeCcQLRZXQ7bbY7XMzPNM1NNnSN5OnAkmo8apjTLzGDtzm+FQOPj5muMZscoWEMN7oVgzRjiHrVTbNrwT4OYsU80ykJ1XyGGf03YVQ/vtUWufcBRf/qDIqtdNXotAVIrbq8IaDrpRmuaLw6dxTDnh4JDG5H8j3QsJdtWzWA/H5YKsT/5U3LBHdXuBK8QxjR2vJjb5R/WuNDFqHGJ/eUih9qJf8PHE9XiKFfQ6ury1KZ82JkUPRXvkkeVtrT2g7zIvLlHNa3iG2RxhogMuyXxc3NRVL7VBlBXyn/ZsL7S0/F5qK8xZA2a9UPDjJK8q8/VB4oifImMChzVXDTK7lgMzsoo6xPSxiwx3AjV8cURmcDJNiNDnDnJv9tdoHHmgf/5HZSeM57rlYYlRoB8DBKbPRnFZtkeZkZztbl3T2LYr+0KwPPXhyCMvxt+u6fkgiK7iQ9lOADz2x0+n6x4rRDN0w2mJJtCc68tZEry3rWF+Xze1PhGCDMqZB2+TdQvoTvyLTHowEgsmcs2ygFTe5ZC75PygpWnf6jc6ZFoqAHdN0WgBs294GjrOHDR2bf328KA/RIpzugPOfvZSOr6gcXuE1sLVfR3DWdPMf7n7sfA/fJdgWCixvZ09cC66yKkqb6t51MAgQGyzSH4m/6TVG5QdiOKv+efUdPGCdPpi/csA9onkVQcLU6wJmKtbydMJbqYRWUDn+Q7jJ9E3/LnODI17e+xg/Eo1PdYPcDMBlDw6x74ii0Fadoox+gWj2LbaFvwxOEu5iYiMZBEtNljE+/BLy9Q1p8u7zmvdXKPy1BeZbb8jY4GPq8rXxUgzpcGfoTHybgKtHCWNGKkJ9cWVz7sz7c64DJixwOFyU7ChIWfZ5ngYHUTsNSsSA7WKrs+S6E1z3u+0Yld5vi58hvNGR4ExxgnBJNJ3DU37qcLPtI4xs5weisaSC48cdtSH0n1D43mtVhBNIAxModkN3Dr10tw5TkmKt6lw2ylYJYpAVOi/inhuMMIgRC1bbrOhzw3Gu8GpToyDiH7csLHIXLewFK4zruecMk86xjZXNZK/1rT8fDnMLyrhcr/mMUloltZFjTzUk2PaMSDX6RImVklYiLnVcM5LCr8uHdO9MkiS6QljSaGPccbYJXVrtkdZ222K/gB7D7QOc0kW9wIS4/qnF3XM7xD94IbTZZ2BvqIUE6ogBGsXSz8hyfir6c5LpxgGxEL3G2EhcrqVIPDpfle+7078PsGp9cntC6Jct/EWZrZPTGpOpXFTFyNP9tdzjqQg6LPE2id+tYqPAArN3BdRJoLfc+Q4oZwBZmmqY0D5NhgEmmRCDf4zOj6CUCJYrm4Jge9Gpwr+3IE4kkkjT7NJ9FP416l5xx9QClt0Leil5er+L5xLHqk9+dMWvFJus6bGKxad+REO/XH9H5/wLOPbFU0K7T3pwSFw6XnRpK1n4bYaf+5JNgGq66+4dAskbK+3QdV6AxwQQr/s2VZjAaXQhy08pTr+HHMVyP4bcBWSP5IG/D1KRDJn1e313DZxCUNOZ0vJTZQWzxE6KQdLklUBOjsjVT211dfKRXrmfUnTb/Pt4/KUJCK2YvA4JA3uS4d8vIPieOVKs0khpaSjMBYwOlPP4W8DOdNZEYfpboCyOdqAlOT/3hgPHYWn7n8YKqbdjDBc6/qWeK7DMyEMjKPUlEKpl0DwHsXPKuUgwXQAOIxVfooJosJGPh/xCqVDoiVYQb0FV+zmoLgNFJiv4bi8LgN5wmZsY9CYzgYlk0+2NvBJerBQ10UeUV9jU3WgEqZkjzQ2NxoU+SSts4rtNUs/3dyAE+txbxbfPV/tjoKykqcNKXDRrgnjjLiTYB3u6X6Z3uIQLCkcrYVKpn97+C/3C/TO4yh+S2GYDD7FMa6zswvCP8RQmNwAVgPU8tWZ6u27TSNhhvLnbRMjLFhiUJYHvrysR/j0YleEFCp19lIpf0uSnGIPk3h1vs5as14DYA+XB7sdH999lB6g5RcyTWJwN/q47KVabZXVs63wvcRyTwbrvt7a62WNC/7KjTVc9Dfngh3yhmlniIcoexzC5aSLbolrbiBTM8U1pyNhhOBeWwm8PnHh85P/buaJhh7Euj8U86eOY9LxBne25YI/OZ3Zco596siUcghd+fFV/1CH7qAO+KxEAvtMpRPwNaf3VZmVbo9y1ltX5reGtTKSD2EfDKcPOGk+zo+UXG5h9kkofCqTjc5AiJtZAHGs3Q3Y7eb8+cjrHfWxWLmnI7bun7uJU1i/96jbRcvwvyGmBk8xMZZP0G/biUYldUmxMIdwVi3R/roFu30QwjwGhaKjqCTCycMjqWhT/R2NCs2RrsOveQWl0Vu0zD0yzuE60arHugDr4qAOnLHdcxbh0oBQazExdcm1QpFPlrsVWJWNZJn1af5WyYVJuhyLSkilVk6hu79oftGC+v39NLCqhQKuDyT3Kc14no3ltbZCZ32v6eV7Cwf87IEHCooufRVNnbqsene2Thk6BNDmepV6s+qHL0XRnPT6GYS4mD5kXTiYfkh9H0dH6K2KJDU245c47NyR3qvqeZ7Iot/rzlVLmRE0/feR82H5m0lV7BgOXgAm1Si+/CIouMt9oixgZDkAVogccppJEzmYHjcG24Dvg0fo0ywI7nTGkWznfzaqwriWWgdbEaWvAkADFj+y/LX00XjgiEyelmyIW4d1jqLgvCWh7XJ3dGX+M7hrxiK2wlJNlQGsI71TgPkgLjRP3b/BTtqs4Uk8TML/Et1AMHmB9GG72oh8B4OcMC638RXnHTGzqlMbbU5Gfkl3Gq4g/uXuYCsWSg3IljjzVGn3tCOKwqZAIdS6fGTj97Di3TniCL4rhTu9RfvyvRMITYoCxhb5Y+h6563mxJ7tjftE90OMhMNEXCA3OAS403KlrHK8wONOOwImDzoWgBG1B/P53+uUE2JHuOunUQ6/mh7vtieGW2ydHtVsbtJUZScLQf0HiLqDdDDT97xVbScdgHe3sFPohEOZhwcleikGmO3lIRZn4GYMhsBViWXNP1qGEfaz+neQIpNkSB63Gr9P6xAnykCXM7VihScIgJDJMXGirUe56GG5OHEx843B5qG60A/w43rWv0g+i+duVg6oOSDYg+vATqfKOhbW3V2rb6UlxPbnEdOt2jaRpU6n08nWO1tIKaQOXXBkpK5Ocx2BptT0oKw8AT7xaN2u5PPrdmaNQ5LSGKT4Bn1RMECrR4LRHTGYVg3/6tnnAw8AWhq61yLtW87BfB35tDkFg7iEnA+IZl2V77hjQm87Ww+Tkl58uTqdfcfWySwxmyBHLUB6uQr0ELLar1pBEtUfxccT5n6Kyxahi/dOP5QWfhDR1bFBZhIF9pcU4hWFwTtfI4Jp9sU2H9qHjMQOFCuNDo8daTAd7fJeO2iqpQD6t3/Y20mS5gvrRosZIj1XEIApecTsXk2n7C3zGyJfPH2k1WegnVWDoUSBr0UgJzXWqha3dJ8mJP7MJzTMb9DU02kI33MiYTooN0qOFlCSU9KA4eOGEaGpYCibSqqYszJFI/m4eIRu2JPiniWcSpTwafWhP78WA9KfudtlZEfDuiq3wFNmFGZ8gpzwTAcumhMAVpMD1JyVZ+J0eOVgDGIP+oXxfWx+0mOrWhc7Z9LdmeMcx4uraiNVLgFgP0f2OMpYQH003ZWHOoQJl0L3S+onouAeKM3Mh0Rb+/Wy8ZHiKXKJ12gKTM/U9+NcpOirg1qfynE/cYu6IYPKYqWfCvpkpLrJSnBlKTSz5p/4S8H5IMBWu74uKK5M+4zOQFTNK3h6lribfS761dFwli09/c5cHvEt9ay/vfRmjqEdw3wNUzgdQowS4jCMv4o4MHIqQ4kr4aox0FfFD1fyY1j5GveOF7WAKjobmllu9CNxS3Vc3zXyLPIS620p+6MugaRT/FIe3DhscJygwikWsSWe9Gskk6ckrkIoyhxDoQvUo1IXC8Fd5iwZDCekuGpqVeH4RYFQKO5AjJFJfxjPRCKdMHIA0UZms7XSyvnYHq+gkHEgYJLr079kcW1PIW9suevPxNfhZ/Zq2fY5qI0GT2w5syBPzAhCDv+fCW7L8G13ZAO8SbjobawcqUO4TlmJCHTAhDp7ogQWaoOnk1TOcoYtzGiVgJvmlCu7B3wo3SjyPja0s4S5uzEfc3h2v+4VlToZM24omtt/wgBReeb8Ukr8A7BS+jO2CsJ/jDq8Lcrj6UW/vom6LJ93J2C8yDAyBMVxCEJ5Zu8LVkaIj8EjxFz+tsk68itFHB5vP7xsvDg4CzYQ5r+IkEEGftTCesUS+VBornwx6kiJfeScVIzCMxGAc5hKiR//Fp4Z1EyfhvZXmxBi+qGxhLt6+RbThExi2aumXoyiF5oM4Eq04omenplgtCr9t+lPfieX6APHZlghL5CzfFzTvs5+Objz05EfCd7aDXKQAhlQsGrOMI97uDqIjnLOf8clhLYq6pU6IG1MTTQHbbObeG0ZIKhpGwOAx9Pfxro2O7mvcol9oEOvcR3trdzba/I53P0bu3OpzpfSPOZVLiwPZt2QjqSHavscKbZxeP/J0xciRr4DTB9iMb1WMC9rbuS2+QlsRwDo7P2Ri3IcsphlISjsq4undgmkFZgHrOmiuVeOMSsszpCt+uYP3LWP+pTVidyVYcfuJP9WfzTZHKKvDQh6FHbKz1aaNzTFPbtEvBW+0qOX3NdrzMwDGVLPNfcVd9Fgo+ld0VU3TnY/WQ+h5rPDSwDeADYk3J2pD4COE1pKQoeFDbHya5QDlJO4EcezWbSqDvsXIAlXStfzx9UyBuUE6lcxaZnRZe2QpZviZucdpLL2RRo3ukLrK/qrO88dL1rNERWWc+ay1UIb0CBj6Vkm6f99A3e4TPqcgEtwn8JGKoiFfO2pD3/GB/kU/EHMP0X5Y2glxDo/KNvi53sOdWFUSj/CMNxTGt9GHisYmwQQ/8HuPIkESEwjk8n3avGGz9VxIYF2GHgnGltIofO2L92LbdhWUNJBnY+hxjCpwkF1CfMCX+WOj/EayVQsxJQlcrwGfmavZvnABp4HcgmA/oqE8dcKOIZvoQM4eY1/izWa95SsQlMBH0FWMqQUQDcLNSHqnVX1HVGnAHbRXj3VuGGeqisnbP+/BS57Z9HrflqagFn+p6UVBdwoZrLkvW9uqI6EPILgY3jrKGYi7J5u5VcvCakGIjy8QZFHDuWLrWmiiCll+qJx7h1kvm/nM/NXY/2l0QBOawvj9Qc36DRIHNL5ClmyErnBf6R/1loTVhCJ3RNI17F6S2vYVjB48DOscvXhadKwj/opotp4w3ZPQpla4ok6sX9qh6mrf6DTIjdi7R4wyj60QH8hqGr3v6QecuA7jQFtNVTPJGfORP1vRIRptAMMFuQ6Qg82CHkAN3P99uIJ8ZUUb63eqwXOr08q9I+G5KCxPe0zp2iG2Nj6DfylKfG01nCe0CnfokbCprHYa7Kcvyrb4hF2L+uflogkK4pj7t3ZlFmneoRMjxilMLFqhLmki8VEPZfEr7n3y20rgsfUG6h+lfcEz3I1fUn6HamhkzwpXzYzedqP9OKz3Fp85jL+cVfqDM7UlgfbnkQWxSlGdghXC8HvxOtMj2QBBPYRFbVi16uKOxw6sY29x8Z+/M5PW2Pk9BQ1EU8J/tAj/X1eJ+IRxpGU56dve0a6HhxPF/3xT41OlLOpu671nipnslWs11Bwkumd3q5vjmDHHy/0jEZ26NPt1VlmklIJHtEYWwaPVe3GC565su7GSNdTTEb/FdOzxpyxv6xwM/HbNAPmKaHbcDlURw8rCjxltszCDxIFt0nRgr/eR7byFkhf26hEUtYFfLV0LGqZ3BtjlzR84EJn6U/1+FJx71MKKn3s3d/s3GZlrHtNTgQY1ByqzHEg5uNe+PLU80OUadzvRdYlXOG/+hss0Ezix/A8B1mKzVcGEczuqpWSDLA3QcCBH4dOWac5BIkIxE8ZHmuxf2XPY7B/ioMmPhCdx3+T23SWtBnPYTCqmY+hoAX/gu6DfUJQzKTmakT4h8VmCmGnm1yupLZkdbZjhwh6fAly/O+tl5V3eWFweg0Y16ZimIDjfAn6sJpzm7QsteH9pq2GzUJnK5q1sjJu7rw4lrmvTM1x0rNQOpyyGRjHPrC392hVzzx5oqoesg6gDZlf5CKRO0VGtH0WqYCY8McBMVH8UlkS5IvmF8jOoZyLEm1hMbGjQ/YyTwzM9HkvttF4YI8EWmXCh6bu7GlbXVJbCgvrSv/cpQBa2u9YuBDhaH+QD2dIjKvEki5OTMQ/q1sjkoG3pZeHAlcg3kokRhcIIGo48PpB9F/+ycx/3rze5HO81MrPRggCCyxJjIt4lJd+kYUi3Tm/n8qWgOq4XLYkEsMxZx+fFurzJ3B2UTRT2uQ+QMN7dlf95zwvGUXw05oSqCKNPbV/SdfIwAcEfnn9pj+8EoII6kqX7R57VrxtcUqYX9c4q87+9ipww2aGt1P2L/6IYp5ZiRduzSfLzlZby6S3ZQK0wz9anjq3c699Mf3Kc74ctLUbn7E0epz8rllZCPS/YWxpDZvpCLpTb3WmlNYMgxZlqh0dQ8QhpMEqxKxyB7PzDvU9KtM7KrhLI63rqxwAz1wigAWkjwghNAneBDFlRvOFbkr2h9n1hRE2TF59MuXkJN8dzrM5rHKxCW5d3F6YIWxAjw0uDWiI3YhrbFSboovr9/NxSH+DsxUxbLbsX7l3x5qOPYzeAfClq/F4pmRYSgPrbOZq/SIYRf2ubkeWRcygSNuOR0WuSm5qiMS9UrFKOhyqfnkhcqPLvAUaQ1ix+m4kTg3b5/xQyt4iiyb74c2IuJ05+rm3DgU15WoW08BPkhwqprsmJwNf6K3xba++piwKhh9HcbLhE2WBMyA91RVSjfz6K87+uOKUMpHR+a00IMFUNubb0FhXrKFp270jaWIbpN573sKXo1sjxYP2x7Hx4O+BWcCiGCwf34F/FziHC7kwmed37kzh1yb7LgGRcCMqXpFCwmwXcAvr6/vxipTpcKAuITFxbelmivN8u4PemC2i7osJVEeQXCNHipKLQHA8W32tei4c7+Y4tow/dXMHyjMYP9EFi50yJYyMQFe9r4ilIH9hUABxiOuRvdCE8Cqix9gocjlGh4VmaKeGh2OyhC0mhU25J1ilWPRC1FERl1Kc55Hhllh+l8WPOh3u/fTQXpO7tKpPMXPp0KxUefvU87L5Ys21y1Iid04ZOILMe5dKXmPpJHB8r0bjjh6VdP8t3xDs+xYQ5opfP7a6HIShcQSA4QKNdDDS0bEW30qVFncvl5Vg7zaVB24PyL67h4W+2SjSZ9nrM6C55v13ooU0HoQGQ1HoPmZ06jPIuZrrQdzQFUT5PoewNFEjFb7clJA8bZPGFApNGEwV19aX6SgowNFdmNF0twoVh+WNiW7K+53NL6dWdpsAOy0qyIA+24kRouQe50ew3suPWh2VM4CWMM+q4UtCdBpI1oCQk7LpHCImtBFL2/873Hl8vzgmwIBvU5yRClzxzQcp2gIRP5GPiLlA+CVOHOcz1QnwaB2fXjySYrzFyAsvGI+iuSYeX6s9Hse9kKgOGf7dZNDtX/zEyNNaAoP6ZFCpKorKcDFPS7pqoGVLNZjDRBH3cOev+c6hZ0BjldUyZFuuw1pADGqwbhVzkizOM15DoedypfkVQedHL+ZrvAbOVQ9SG3arDEenok0bv/oB95Qzvx3ycwehW/hU+nSIuyxeHVf/6oC6A4/OsFdHIgIL4C0jPAFT3pYCcP2+OWjx/VcLslhxlNZNWKjKy/twK40gyGDN2xFYPTUfUamUw6MUkaaZfm+ZuTBsF8+eh7tMDJ94bFkWpBtURn//KM7SSUeZZtl9QBPzLRWWa1F61Q3RgV/6b7sw17d9S5S8Ntjj61eRuq+Pwqm71LQi2LoJ5Y7bDZ8KxRP5FTbRC9VvRA0o/IlBXil/9Y9DIbYQToS3i+AcCRLxwHNUyHkIzwzBFdxp6fUVVpSECFB9Tj+RjgFRbqatSR8xsOEUTkXIa12PezgQUA8YElwQs/uTfnoSVsML79p8YyACsmjkow79l5Zup+KCgvP3HXjhRTEvdvu5Vi6OZv4XxQ+mffzPGaZ/P0LgLZ5H37MSDc0VYXh/EUwziM5bLTjTcRWX72FV4aDoZ/6GCaeru/0gHvy6ZOaZHoEYwxcqOzPQEwb4sXHjFOR1OgTqE6MYJttTaQFez/TnG4Yiy1Ihk/aqetLOV+R2zKXSGJGB3b0fIvxMw5p4HGuXfRYD5HoC1RJ1nehAjAI+QnLr0QvIM3Zl0kUnKCA1isPbLF7AWVhxOqf3ffjvqg32ugrXxFUAcPJnke8TJDeasmYrJPtanhXX9M+0U+ymayLdyBL8TyFudvFNSs2h3HaMKMJS/j55nIGgOK+0MUN6Gl0uvvAsIC9JAktq6UrFXpn9XtTokH4V2AgvAj3hlLn5Dtq6zrMSefreyo2XtlBubgupgyl//yEQOGWbtkv8vwtOIhIOPlRR9P73WTnIsga1pTBFnvBMsvwOcTzlChfTJie1gvxOnX3IlpZ4U5BEwuFC0iDNiIAsJi6nCKO09FdJwKcM1BnCsg93WgS1ApgJC+ux8FrQREi+HS7jBr31gcf0/xbNcB72OSBiCeKfKxc4ypNKORs9rVaennr9PaL7mGnid8OOZzzLlia/zvHAhZ4VJnIon5xNot99TAglh8sn7ZL1oeVBbvBv1IFbWsmr90bvqRIBtQ7Bw0Aezu+kELJqYyV15jx9sYRN6YTYWILb5wRTmxriAm3i9VjW1dp0USthkbZuPOyXvlFajrNqWlob2L7umvkrZ5CpegyRfZOFoOEzRMpZOBPTdCAmPeDvW9luli2Dg6TGelYH49daDEQC4W8PKn5DsJK5lowRNhLujsSc58LwUt3p2fk8/DBR7PN+DYAVEJE3u7JIF6TJs2JlqKOkK6ydB2Zfx4cLaAywaCOPSTUomi3ZlcCABISfkVrrlfvpITkjMntjNtZA4qv3ZcexHhJaQ0RW9ZdwXksojqe4iBvtJptx7Ci9+u7lQDrEmqx0gjZIQqwNAtEAg8/jnHM+zRevdSD2yEaGdaWBLDMpeCKiX1dx1fwxyjMU+bWGVg+CDOTEfu0R7n1OGma+cbJ9+ZIbZI6lPqhsAmD7q78X461BP+CKLfVd6F+3DlzSIj3bwYvmQN2jCvLfPG7LgMG4iUgoO4XByy17lhK0rDjnvsrt3Mq2zNuzXKQSI7XsGSLtBwRyhPHPNbSAODKaGM0aHEQ1Zp4n3znhS7Gu0UR2C3Xw0mbCAxCvGvUhqRjVZqW5PpLl2d5JTdGLEvZ8kxiOx3b1LC96ukV4rkKPbfwSlDfM99iLUqQfteuxNH8z0ueGNyWxEYgST05u0ByANGjK2rKfN2ThMQk4FxcQudVBc/gjP7tntfNU+WR9AwypzOXNQDhJiEmddkfoyCnhJC6qHF9ubXq96pDZy5sw7SJnoXTxVxrNpZRuh1+y5ItAe2d32ul5nocC/hBdWTJUt1rfKaZNedYsyaLpPtS85qOcu3uXvxuXllygXFacPnB1JHKmgGO3gfTEnh6Uu2NzD/LfNkR1ZEVqDWpMJlnVlqDOTEPl7M2jXd/j5pM+RmKJQXC+ryF7jeXV9NC2MC6IgM3CggsjEL4l3Skptp/+UpfknAwMkJHwNjA3EvPyGvNNwKR1z78+pkuu0m+qP1aPVPleHWjTLsw+vmjMESHVp7pdm6TfKDyD/GSpxds+afVnkiI3C40yLqdz44Fv2oci8KM1LW5BRMpJpCldqUf163+AsMsYgIQPHeQuQfgucmMa4qeCEyyiIXwylDettBUZNj9n8dpjmRbqd3UNiSftxd1E7bo9Fu4Fo0ahdVAnuEb7w1qzDLS5/7Xy7ZPrkkWT83g2vQf1FNzzVUGkLL8yo8ldp5wki1VrXRtuch/qSwCrRS+mFaOBroBVBT/mYexkYFvig/+aathkMVq74BaeQjTw/B4C7HkoexR1SesnRx5PbotT0Mbia12TWxNcXktMmwewDor7I7NFbo7GPWPWCUqhUC+5hzj/FbUSN1MrEs1B0gumqHGKqnWVMttp3RYxknFM1rMCFOjmBID3UoEgsxinib1E4ajTwgzNVRwM2iu0P1MOt74a26TYwp/glr1/nkDgZjZCeL0Son11opiHKBDLFCFrURaIdoogqkL2n2tk6Zl/wOiDTUpTIpXsLSaLpMg0ss1KVpFBI/YXi6iB0pjOZMBHxsT4QUa9NWf2DjzDzV22IU6AXgB4QCBMpFTnogQQNVoB6uh/8carcxAgqdiJZ/TJP9/YUhtUHwlx/7f3vD8mlo/vhIpaw8zfB8Kgsdd9NmMZHOnmXmayQ+w8H7JU3TxicaV2ejos5PI5TRiKxPatOHmrrtAfELr+JW6JtdmEGnpB1efQriDwW9CCUtwr1C8yPO/UXKtmSrmpHYSwlPfTD08oQR6bSrceUUqiUHBSeEYFkdPKXr+ckbzvF6Ngd8nFZNNxBlFJdABWpzP/Zs3ao9+5MgyzYUzMWSu10E+WEUqvkn6yw7lZfIddsWQ0sA",S="iF0deguGp/vS+XwE1mq2HA==",I=250000,K="dai-key:"+S;
-const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function open(key){const[iv,ct]=P.split(".");const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:d(iv)},key,d(ct));const h=new TextDecoder().decode(pt);if(document.readyState!=="complete")await new Promise(r=>addEventListener("load",r,{once:true}));document.open();document.write(h);document.close();}
-async function fromStore(){let j=null;try{j=sessionStorage.getItem(K)||localStorage.getItem(K)}catch(e){}if(!j)return false;try{const o=JSON.parse(j);if(o.exp&&o.exp<Date.now())return false;const k=await crypto.subtle.importKey("jwk",o.jwk,"AES-GCM",true,["decrypt"]);await open(k);return true}catch(e){return false}}
-if(await fromStore())return;
-const g=document.getElementById("g");g.hidden=false;document.getElementById("pw").focus();
-document.getElementById("f").addEventListener("submit",async e=>{e.preventDefault();const err=document.getElementById("err");err.textContent="Checking…";
-try{const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(document.getElementById("pw").value),"PBKDF2",false,["deriveKey"]);
-const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:d(S),iterations:I,hash:"SHA-256"},m,{name:"AES-GCM",length:256},true,["decrypt"]);
-const[iv,ct]=P.split(".");await crypto.subtle.decrypt({name:"AES-GCM",iv:d(iv)},k,d(ct));
-const jwk=await crypto.subtle.exportKey("jwk",k);const v=JSON.stringify({jwk,exp:Date.now()+30*864e5});
-try{sessionStorage.setItem(K,v);if(document.getElementById("rm").checked)localStorage.setItem(K,v)}catch(e){}
-await open(k);
-}catch(x){err.textContent="That password didn't work."}});
-})();
-</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Sustainable Set</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A first-person walkthrough and film of a virtual production studio: stages showing how LED volumes and AI tools cut the footprint of filmmaking, and what the digital tools cost in turn.">
+<link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="view" aria-label="3D view of the studio"></canvas>
+<div id="hotspots" class="hotspots" data-mode="quiz"></div>
+
+<!-- film overlays (also rendered into the film) -->
+<div id="titlecard" class="titlecard" hidden></div>
+<div id="captions" class="captions" aria-live="polite"></div>
+<div id="letterbox" class="letterbox" hidden>
+  <i></i>
+  <i></i>
+</div>
+
+<!-- start screen: a clapper slate -->
+<section id="intro" class="intro" aria-labelledby="intro-title">
+  <div class="slate">
+    <div class="slate-sticks" aria-hidden="true"><i></i><i></i></div>
+    <div class="slate-board">
+      <h1 id="intro-title">The Sustainable Set</h1>
+      <p class="lede">Walk through a virtual production studio with six stages. Each one starts bare. Bring up the virtual world on the LED wall, switch the lights and effects on and off, and work out what would be physical, on the LED wall or made with AI on a real stage.</p>
+      <p class="lede">Everything here was rendered in a 3D engine; no image or video generator made it. <a href="../../how-made.html">How this site was made</a></p>
+      <ol class="intro-stations" id="intro-stations"></ol>
+      <div class="intro-actions">
+        <button type="button" class="btn btn-primary" id="btn-walk" disabled>Walk the set</button>
+        <button type="button" class="btn" id="btn-film" disabled>Watch the film</button>
+      </div>
+      <p class="intro-help" id="loading" role="status">Loading the studio…</p>
+      <p class="intro-help"><b>Walk:</b> drag to look, <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to move, <kbd>Shift</kbd> to hurry, <kbd>1</kbd>–<kbd id="intro-maxkey">6</kbd> to glide to a stage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- walkthrough HUD: an on-set monitor -->
+<div id="hud" class="hud" hidden>
+
+  <header class="topbar" data-occlude>
+    <button type="button" class="tb-btn" id="btn-menu" aria-label="Menu: back to the start screen"><span class="burger" aria-hidden="true"></span><span class="tb-name">The Sustainable Set</span></button>
+    <span class="slug" id="slug">Corridor</span>
+    <span class="score" id="score" title="Quiz score">Score <b id="score-n">0</b></span>
+    <button type="button" class="tb-btn" id="btn-identify" aria-pressed="true">Markers: <b>on</b></button>
+  </header>
+
+  <div class="spot-banner" id="spot-banner" role="status" aria-live="polite" hidden></div>
+
+  <aside id="panel" class="panel" hidden data-occlude aria-label="Stage monitor">
+    <button type="button" class="sheet-handle" id="btn-collapse" aria-expanded="true" aria-controls="panel-more"><span aria-hidden="true"></span><b id="collapse-t">Hide controls</b></button>
+    <header class="p-slate">
+      <div class="p-slate-row"><span class="p-sc" id="p-eyebrow">Stage 1</span></div>
+      <h2 id="p-title"></h2>
+      <p class="panel-sub" id="p-sub"></p>
+    </header>
+
+    <section class="mod mod-wipe" aria-labelledby="wipe-h">
+      <div class="mod-h"><h3 id="wipe-h">Transform the stage</h3><output id="wipe-out" for="wipe">0%</output></div>
+      <div class="wipe">
+        <button type="button" id="btn-bare" class="wipe-end">Bare stage</button>
+        <input type="range" id="wipe" class="fader" min="0" max="100" step="1" value="0" aria-label="Bare stage to virtual world" aria-describedby="wipe-hint">
+        <button type="button" id="btn-world" class="wipe-end">Virtual world</button>
+      </div>
+      <p class="hint" id="wipe-hint">Drag to switch the LED wall on, module by module.</p>
+    </section>
+
+    <div class="panel-more" id="panel-more">
+      <p class="prose" id="p-summary"></p>
+
+      <section class="mod" aria-labelledby="layers-h">
+        <div class="mod-h"><h3 id="layers-h">Switch elements</h3></div>
+        <div class="keys" id="layers"></div>
+      </section>
+
+      <section class="mod" aria-labelledby="quiz-h">
+        <div class="mod-h"><h3 id="quiz-h">What is what?</h3><span class="mod-meta" id="p-score"></span></div>
+        <div class="seg" role="group" aria-label="Quiz mode">
+          <button type="button" id="q-identify" aria-pressed="true">Identify</button>
+          <button type="button" id="q-spot" aria-pressed="false">Spot it</button>
+        </div>
+        <p class="hint" id="quiz-hint">Tap a numbered marker in the scene and say what it is.</p>
+        <div class="legend" aria-hidden="true"><span class="k-physical">Physical</span><span class="k-virtual">On the wall</span><span class="k-ai">AI</span><span class="k-tech">Stage tech</span></div>
+      </section>
+
+      <section class="mod mod-ctl" id="mod-ctl" aria-labelledby="ctl-h">
+        <div class="mod-h"><h3 id="ctl-h">On this stage</h3></div>
+        <div id="p-controls" class="panel-controls"></div>
+      </section>
+
+      <section class="mod mod-power" aria-labelledby="pw-h">
+        <div class="mod-h"><h3 id="pw-h">Stage power</h3><output id="pw-kw">0 kW</output></div>
+        <div class="meter" aria-hidden="true"><i id="pw-bar"></i><span class="meter-ticks"></span></div>
+        <p class="pw-line"><b id="pw-co2">0 kg</b> CO₂ for a 10-hour day</p>
+        <div class="seg seg-3" role="group" aria-label="Power source">
+          <button type="button" data-src="grid" aria-pressed="true">Grid</button>
+          <button type="button" data-src="battery" aria-pressed="false">Battery</button>
+          <button type="button" data-src="diesel" aria-pressed="false">Diesel</button>
+        </div>
+        <p class="hint" id="pw-note">A rough model, not a measurement: about 30 kW for the LED wall at full output, plus render computers and lights. AI, cloud rendering and making the hardware are extra: stage 6 follows them.</p>
+      </section>
+
+      <details class="mod">
+        <summary>Why it is greener</summary>
+        <ul id="p-benefits" class="prose-list"></ul>
+      </details>
+      <details class="mod">
+        <summary>Digital tools used</summary>
+        <ul id="p-tools" class="tools"></ul>
+      </details>
+      <details class="mod" id="mod-sources">
+        <summary>Sources</summary>
+        <ul id="p-sources" class="sources"></ul>
+      </details>
+    </div>
+  </aside>
+
+  <nav class="stations" id="stations" aria-label="Stages" data-occlude></nav>
+
+  <div class="camview" id="camview" hidden>
+    <div class="cv-frame" aria-hidden="true"><i></i><i></i></div>
+    <div class="cv-osd" data-occlude>
+      <span class="cv-tag">Camera view</span>
+      <button type="button" class="tb-btn" id="btn-cam-exit">Back to eye view</button>
+    </div>
+    <p class="cv-note" id="cv-note" data-occlude>This is the tracked camera's view. The wall renders the virtual world for this exact position, so its perspective lines up with the real set.</p>
+  </div>
+
+  <div class="pad" id="pad" aria-hidden="true" data-occlude>
+    <button type="button" data-f="1" tabindex="-1">▲</button>
+    <button type="button" data-r="-1" tabindex="-1">◀</button>
+    <button type="button" data-f="-1" tabindex="-1">▼</button>
+    <button type="button" data-r="1" tabindex="-1">▶</button>
+  </div>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+</div>
+
+<!-- film controls -->
+<div id="filmbar" class="filmbar" hidden>
+  <button type="button" class="tb-btn" id="btn-film-pause">Pause</button>
+  <input type="range" class="fader" id="film-scrub" min="0" max="100" step="0.1" value="0" aria-label="Film position">
+  <span class="tc" id="film-time">0:00</span>
+  <button type="button" class="tb-btn" id="btn-film-exit">Exit film</button>
+</div>
+
+<!-- end -->
+<section id="end" class="intro" hidden aria-labelledby="end-title">
+  <div class="slate">
+    <div class="slate-sticks" aria-hidden="true"><i></i><i></i></div>
+    <div class="slate-board">
+            <h1 id="end-title">Now count the cost</h1>
+      <p class="lede">Virtual production removes flights, set builds and generators. It adds LED walls, render computers, cloud storage and AI models. Next you will estimate the emissions of the digital tools used in this studio.</p>
+      <div id="end-score" class="end-score"></div>
+      <div class="intro-actions">
+        <button type="button" class="btn btn-primary" id="btn-back">Back to the studio</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

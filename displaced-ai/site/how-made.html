@@ -1,42 +1,123 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<title>The Displacement Machine</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How this site was made · The Displacement Machine</title>
+<meta name="description" content="Who and what made each part of The Displacement Machine, and what we can say about the footprint of making and delivering it.">
 <style>
-:root{color-scheme:dark}
-html,body{margin:0;height:100%;background:#0b0c0c;color:#e9e7e1;font:16px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{min-height:100%;display:grid;place-items:center;padding:24px;box-sizing:border-box}
-form{width:min(340px,100%);display:grid;gap:14px}
-h1{margin:0 0 4px;font-size:15px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
-p{margin:0;color:#a7a49c;font-size:14px}
-input[type=password]{font:inherit;padding:12px 14px;border-radius:2px;border:1px solid #4a4a46;background:#141514;color:inherit}
-input[type=password]:focus{outline:2px solid #e9e7e1;outline-offset:2px}
-label.r{display:flex;gap:8px;align-items:center;font-size:14px;color:#c9c6bd}
-button{font:inherit;font-weight:600;padding:12px;border:0;border-radius:2px;background:#e9e7e1;color:#0b0c0c;cursor:pointer;min-height:44px}
-button:focus-visible{outline:2px solid #e9e7e1;outline-offset:3px}
-#err{color:#ff8a7a;min-height:1.2em}
-</style></head>
-<body><main hidden id="g"><form id="f">
-<h1>The Displacement Machine</h1><p>This site is private. Enter the password to continue.</p>
-<input type="password" id="pw" autocomplete="current-password" aria-label="Password" required>
-<label class="r"><input type="checkbox" id="rm" checked> Remember on this device</label>
-<button>Open</button><p id="err" role="alert"></p></form></main>
-<script>
-(async()=>{
-const P="Ve4a3t2+DMY4Xbyw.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",S="iF0deguGp/vS+XwE1mq2HA==",I=250000,K="dai-key:"+S;
-const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function open(key){const[iv,ct]=P.split(".");const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:d(iv)},key,d(ct));const h=new TextDecoder().decode(pt);if(document.readyState!=="complete")await new Promise(r=>addEventListener("load",r,{once:true}));document.open();document.write(h);document.close();}
-async function fromStore(){let j=null;try{j=sessionStorage.getItem(K)||localStorage.getItem(K)}catch(e){}if(!j)return false;try{const o=JSON.parse(j);if(o.exp&&o.exp<Date.now())return false;const k=await crypto.subtle.importKey("jwk",o.jwk,"AES-GCM",true,["decrypt"]);await open(k);return true}catch(e){return false}}
-if(await fromStore())return;
-const g=document.getElementById("g");g.hidden=false;document.getElementById("pw").focus();
-document.getElementById("f").addEventListener("submit",async e=>{e.preventDefault();const err=document.getElementById("err");err.textContent="Checking…";
-try{const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(document.getElementById("pw").value),"PBKDF2",false,["deriveKey"]);
-const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:d(S),iterations:I,hash:"SHA-256"},m,{name:"AES-GCM",length:256},true,["decrypt"]);
-const[iv,ct]=P.split(".");await crypto.subtle.decrypt({name:"AES-GCM",iv:d(iv)},k,d(ct));
-const jwk=await crypto.subtle.exportKey("jwk",k);const v=JSON.stringify({jwk,exp:Date.now()+30*864e5});
-try{sessionStorage.setItem(K,v);if(document.getElementById("rm").checked)localStorage.setItem(K,v)}catch(e){}
-await open(k);
-}catch(x){err.textContent="That password didn't work."}});
-})();
-</script></body></html>
+@font-face{font-family:"Antonio";src:url(assets/fonts/antonio/antonio-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(assets/fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(assets/fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --bg:#0a0b0b; --panel:#141615; --line:#2b2e2c; --ink:#ece6da; --dim:#aaa498; --accent:#5fd3c9;
+  --disp:"Antonio","Arial Narrow",sans-serif; --text:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --gut:clamp(16px,3vw,40px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:96px}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1100px,100% - 2*var(--gut));margin-inline:auto}
+header{padding:40px 0 10px}
+h1{margin:0 0 14px;font:700 clamp(46px,7vw,96px)/.9 var(--disp)}
+.lede{margin:0;max-width:56ch;color:var(--dim)}
+section{padding-top:52px}
+h2{margin:0 0 18px;font:700 clamp(30px,3.6vw,46px)/1 var(--disp)}
+.made{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.made li{background:var(--panel);border-top:3px solid var(--accent)}
+.made img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.made .t{display:block;font:700 24px/1.1 var(--disp);margin:14px 16px 6px}
+.made p{margin:0 16px 18px;font-size:16px;color:#cfc9bd}
+.code{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 18px}
+.code .glyph{font:700 64px/1 var(--disp);color:var(--accent);padding:14px 4px 14px 18px}
+.code .t{margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+caption{text-align:left;color:var(--dim);font-size:15px;padding-bottom:10px}
+th,td{text-align:left;vertical-align:top;padding:14px 12px 14px 0;border-top:1px solid var(--line)}
+th{font:700 22px/1.15 var(--disp);width:24%}
+td.n{font:700 30px/1 var(--disp);white-space:nowrap;width:1%;padding-right:20px;color:var(--accent)}
+td p{margin:0 0 6px;color:#cfc9bd}
+td p:last-child{margin:0}
+.pages{margin:8px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 18px;font-size:15px;color:var(--dim)}
+.pages b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+h3{margin:36px 0 10px;font:700 24px/1.1 var(--disp)}
+.est{margin:0;padding-left:1.2em;max-width:62ch;color:#cfc9bd}
+.est li{margin:0 0 4px}
+.fn{margin:12px 0 0;max-width:62ch;color:var(--dim);font-size:15px}
+footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 28px}
+@media (max-width:860px){ .made{grid-template-columns:1fr 1fr} }
+@media (max-width:560px){
+  .made{grid-template-columns:1fr}
+  .code{grid-template-columns:1fr}
+  .code .glyph{padding:14px 16px 0}
+  th,td{display:block;width:auto;padding:0 0 8px}
+  tr{display:block;border-top:1px solid var(--line);padding-top:14px}
+  th,td{border:0}
+  td.n{width:auto}
+}
+</style>
+</head>
+<body data-page="how-made">
+<main class="wrap">
+  <header>
+    <h1>How this site was made</h1>
+    <p class="lede">Who and what made each part of The Displacement Machine, and what we can say about the footprint of making it and sending it to you.</p>
+  </header>
+
+  <section aria-labelledby="h-made">
+    <h2 id="h-made">What made what</h2>
+    <ul class="made">
+      <li class="code"><span class="glyph" aria-hidden="true">&lt;/&gt;</span><div><span class="t">Website code and text</span>
+        <p>Written with Claude, Anthropic’s AI model, working as coding agents under Pietari Kääpä’s direction.</p></div></li>
+      <li><img src="assets/sustainable-set/poster.jpg" alt="Frame from The Sustainable Set: a virtual-production stage with an LED wall" width="640" height="360" loading="lazy">
+        <span class="t">The Sustainable Set (film 1)</span>
+        <p>Rendered from the 3D walkthrough, frame by frame. No image or video generator made it.</p></li>
+      <li><img src="assets/walkthroughs/stage-lapland.jpg" alt="The 3D walkthrough: a stage with a snowy forest on the LED wall" loading="lazy">
+        <span class="t">The 3D walkthrough</span>
+        <p>three.js, CC0 models and textures (Poly Haven, ambientCG), MakeHuman characters with Mixamo animations. Where it labels something “made with AI”, that is what it would be on a real stage; here code draws it like everything else.</p></li>
+      <li><img src="assets/displaced-shoot/poster.jpg" alt="Frame from The Displaced Shoot" width="1280" height="720" loading="lazy">
+        <span class="t">The Displaced Shoot (film 2)</span>
+        <p>Made by Pietari Kääpä with Claude, ChatGPT, Seedance and Gemini.</p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-fp">
+    <h2 id="h-fp">Footprint of this site</h2>
+    <table>
+      <caption>Measured values. Where nothing was measured, the table says so. Estimates follow below the table.</caption>
+      <tr><th scope="row">Rendering film 1</th><td class="n">42 min</td><td>
+        <p>42 minutes 9 seconds of wall-clock time on 10 December 2026 for the first, 4 min 44 s cut: 6,828 frames at 1280×720 and 24 frames a second, encode included. The machine: 4 virtual CPUs (Intel Xeon), 15 GB of memory and no graphics card, so WebGL ran in software (SwiftShader) in a headless browser with two render workers. The current 3 min 57 s cut is 5,688 frames, rendered on the same kind of machine with three workers in about 23 minutes.</p>
+        <p>Time and hardware only: the render ran on a shared cloud machine with no power meter and an unknown grid, so no energy was measured. <a href="project-design.html#film-1">Project Design</a> estimates the render, re-renders included, at about 30 g CO₂e (3 to 210 g).</p></td></tr>
+      <tr><th scope="row">Building the site with AI agents</th><td class="n">–</td><td>
+        <p>Not measured. <a href="project-design.html#site">Project Design</a> gives an estimate of about 19 kg CO₂e (5 to 95 kg).</p></td></tr>
+      <tr><th scope="row">Sending it to you</th><td class="n">47 MB</td><td>
+        <p>One visit to every page, measured in a desktop browser with an empty cache, before any compression by the web server. Most of it is the 3D walkthrough, with its models, textures and characters: 41.8 MB.</p>
+        <ul class="pages"><li>Landing <b>282 KB</b></li><li>Home <b>604 KB</b></li><li>Going Green <b>509 KB</b></li><li>Virtual sets <b>1.6 MB</b></li><li>Film 1 page <b>490 KB</b></li><li>Film 2 page <b>474 KB</b></li><li>Podcast page <b>139 KB</b></li><li>This page <b>348 KB</b></li><li>Going Green tool <b>338 KB</b></li><li>Island tour <b>744 KB</b></li><li>3D walkthrough <b>41.8 MB</b></li></ul></td></tr>
+      <tr><th scope="row">Playing a film once</th><td class="n">65 MB</td><td>
+        <p>The Sustainable Set: 65 MB at 720p, or 13 MB at 480p, which narrow screens get by default. The Displaced Shoot: 30 MB.</p></td></tr>
+      <tr><th scope="row">Playing a podcast episode</th><td class="n">4–5 MB</td><td>
+        <p>Each Sustainable AI Podcast episode is 12 to 15 minutes of speech, stored at 40 kbit/s: 3.9 to 4.9 MB.</p></td></tr>
+    </table>
+    <h3 id="h-est">Estimates*</h3>
+    <ul class="est">
+      <li>Building the site with AI agents: about 19 kg CO₂e (5 to 95 kg).</li>
+      <li>Rendering film 1, re-renders included: about 30 g (3 to 210 g).</li>
+      <li>Making film 2: about 6 kg (0.2 to 48 kg).</li>
+      <li>Making the first 35 podcast episodes: about 2 kg (0.8 to 12 kg).</li>
+      <li>One visit to the site: about 1 g.</li>
+    </ul>
+    <p class="fn">* This is a live site, and these estimates are updated as it changes. The working is on the <a href="project-design.html">Project Design</a> page.</p>
+  </section>
+
+  <footer>
+    <a href="home.html">The Displacement Machine</a>
+    <span>Pictures on this page: frames from the two films and the walkthrough</span>
+  </footer>
+</main>
+<script src="shared/nav.js" defer data-root="./"></script>
+</body>
+</html>

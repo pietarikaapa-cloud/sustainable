@@ -1,6 +1,6 @@
 # The Displacement Machine
 
-A password-locked site for The Displacement Machine project: an entry page (`index.html`), a home page (`home.html`) on how AI's footprint is displaced into data
+The site for The Displacement Machine project: an entry page (`index.html`), a home page (`home.html`) on how AI's footprint is displaced into data
 centres, grids, water and mines, two teaching resources (Going Green, Virtual sets) and two films
 (The Sustainable Set, The Displaced Shoot).
 
@@ -8,9 +8,9 @@ centres, grids, water and mines, two teaching resources (Going Green, Virtual se
 
 | Path | What it is |
 |---|---|
-| `site/` | The published site. Every page is AES-encrypted and asks for the password once per device. |
+| `site/` | The published site. Since 15 December 2026 it is open: pages are published as plain HTML, with no password. |
 | `source.tar.gz.enc` | An encrypted backup of the site source (without videos and the copied 3D walkthrough). |
-| `tools/lock.mjs` | Builds `site/` from `src/` (and, with `--backup`, refreshes `source.tar.gz.enc`). |
+| `tools/lock.mjs` | Builds `site/` from `src/`: `--open` publishes plain pages, without it every page is encrypted behind the password; `--backup` refreshes `source.tar.gz.enc`. |
 | `tools/unlock-src.mjs` | Restores `src/` from the encrypted backup. |
 | `src/` | The plain source. Not committed (it would make the lock pointless in a public repository). |
 
@@ -27,7 +27,7 @@ DAI_PASSWORD='…' node tools/unlock-src.mjs          # restores src/
 # copy the videos back into src/videos/ and the walkthrough into src/resources/sustainable-set/
 #   (from going-green/vp-walkthrough: everything except film/ and tools/)
 # edit src/…
-DAI_PASSWORD='…' node tools/lock.mjs --backup       # rebuild site/ and the encrypted backup
+DAI_PASSWORD='…' node tools/lock.mjs --open --backup   # rebuild the open site/ and the encrypted backup
 ```
 
 To change the password, run `lock.mjs --backup` with the new one; the old password stops working.
@@ -37,7 +37,7 @@ To change the password, run `lock.mjs --backup` with the new one; the old passwo
 Put the file at `src/videos/the-displaced-shoot.mp4` and rebuild. The page plays the storyboard animatic until the
 file exists, then switches to the film on its own.
 
-## What the lock does and does not cover
+## What the lock did and did not cover (before the site was opened)
 
 Every HTML page (its text, layout and inline scripts) is encrypted. Separate files are copied as they are:
 images, video, fonts, and the 3D walkthrough's code and models. They are only linked from encrypted pages and search engines are told not to index the site, but someone
