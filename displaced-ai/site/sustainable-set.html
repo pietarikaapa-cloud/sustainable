@@ -225,6 +225,65 @@ footer a{color:var(--dim)}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* ---------- other ways to make this film (research) ---------- */
+.alt-lede{max-width:70ch;margin:0 0 18px;color:var(--paper)}
+.alt-lede b{color:var(--real);font-weight:600}
+.alt-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 22px}
+.alt-figs div{background:var(--deck);padding:14px 16px}
+.alt-figs b{display:block;font:900 clamp(34px,4.4vw,52px)/.9 var(--disp);color:var(--paper)}
+.alt-figs span{display:block;font-size:14px;color:var(--dim);margin-top:6px}
+.alt{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+.alt-view{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;user-select:none}
+.alt-view img,.alt-view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.alt-view .top{clip-path:inset(0 0 0 var(--cut,50%))}
+.alt-view .seam{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;margin-left:-1px;background:var(--paper);pointer-events:none}
+.alt-view .seam::after{content:"";position:absolute;top:50%;left:50%;width:28px;height:28px;transform:translate(-50%,-50%);border:2px solid var(--paper);border-radius:50%;background:rgba(8,8,7,.6)}
+.alt-view .tag{position:absolute;top:8px;font:600 12.5px/1.2 var(--sans);background:rgba(8,8,7,.8);padding:4px 7px;pointer-events:none;max-width:45%}
+.alt-view .tag.l{left:8px}.alt-view .tag.r{right:8px;text-align:right;color:var(--real)}
+.alt-view input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.alt-view:has(input:focus-visible){outline:2px solid var(--real);outline-offset:3px}
+.alt-view.clip .top,.alt-view.clip .seam,.alt-view.clip input,.alt-view.clip .tag.l,.alt-view.same .seam,.alt-view.same input,.alt-view.same .tag.l{display:none}
+.alt-view.same .top{clip-path:none}
+.alt-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.alt-bar .small{margin-right:auto}
+.alt-bar .btn{border-color:var(--rule);height:36px;font-size:14px}
+.alt-bar .btn[hidden]{display:none}
+.alt-info{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+.alt-info h3{margin:0 0 4px;font:800 24px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.alt-info .eng{margin:0 0 8px;font-size:13px;color:var(--dim)}
+.alt-info p{margin:0 0 10px;max-width:62ch}
+.alt-info dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0}
+.alt-info dl div{background:var(--deck);padding:8px 10px}
+.alt-info dt{font-size:12px;color:var(--dim)}
+.alt-info dd{margin:2px 0 0;font:600 15px/1.25 var(--sans);font-variant-numeric:tabular-nums}
+.alt-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.alt-axis{display:grid;grid-template-columns:1fr;font:400 11px/1 var(--mono);color:var(--faint);position:relative;height:18px;margin:0 0 2px}
+.alt-axis span{white-space:nowrap;position:absolute;transform:translateX(-50%);top:4px}
+.alt-opt{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 8px 11px;border-bottom:1px solid var(--rule);cursor:pointer}
+.alt-opt:hover{background:var(--deck)}
+.alt-opt[aria-pressed=true]{background:var(--deck2);box-shadow:inset 3px 0 0 var(--real)}
+.alt-opt:focus-visible{outline:2px solid var(--real);outline-offset:-2px}
+.alt-opt .row{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.alt-opt b{font-weight:600;font-size:15px}
+.alt-opt .st{font-size:12px;color:var(--dim);margin-left:auto;white-space:nowrap}
+.alt-opt .meter{display:block;position:relative;height:12px;margin-top:7px;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 25%)}
+.alt-opt .rng{display:block;position:absolute;top:5px;height:2px;background:var(--faint)}
+.alt-opt .ctr{display:block;position:absolute;top:0;height:12px;left:0;background:var(--wall);opacity:.85}
+.alt-opt.base .ctr{background:var(--paper)}
+.alt-opt .val{display:block;margin-top:5px;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.alt-opt .val em{font-style:normal;color:var(--paper)}
+.alt-key{font-size:13px;color:var(--dim);margin:8px 0 0}
+.alt-key i{display:inline-block;width:14px;height:8px;background:var(--wall);vertical-align:middle;margin-right:4px}
+.alt-key s{display:inline-block;width:14px;height:2px;background:var(--faint);vertical-align:middle;margin:0 4px 0 10px;text-decoration:none}
+.alt-notes{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.alt-notes h3{margin:0 0 6px;font:800 20px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.alt-notes p{margin:0 0 10px;font-size:15px;max-width:62ch;color:var(--paper)}
+.alt-notes ol{margin:0;padding-left:20px;font-size:14px;color:var(--dim)}
+.alt-notes li{margin-bottom:6px}
+.alt-notes sup a,.alt-info sup a{color:var(--real)}
+@media (max-width:900px){.alt{grid-template-columns:1fr}.alt-notes{grid-template-columns:1fr}}
+@media (max-width:560px){.alt-figs{grid-template-columns:1fr}.alt-info dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body data-page="film-1">
@@ -602,6 +661,69 @@ footer a{color:var(--dim)}
     </ol>
   </section>
 
+  <section class="sect" id="other-ways" aria-labelledby="h-alt">
+    <div class="sect-h"><h2 id="h-alt">Other ways to make this film</h2><span class="small">Research: picture quality against the energy it takes to render</span></div>
+    <p class="alt-lede">This is part of the research. The same two seconds of the rainy street (1:32 to 1:34) were rendered seven ways with free software, on the same kind of four-CPU cloud machine with no graphics card, and the CPU time of each was measured. <b>Drag across the picture</b> to compare an option with the film above. The list ranks the options by the emissions of rendering the whole film that way.</p>
+    <div class="alt-figs">
+      <div><b>243×</b><span>the CPU time of the film above for Blender Cycles, which fixes the light but not the boxy buildings</span></div>
+      <div><b>+13%</b><span>CPU time on this street for better free 3D models, which the film above now uses</span></div>
+      <div><b>33 g</b><span>CO₂e for this study itself, about seven times the 4.5 g of rendering the film once</span></div>
+    </div>
+    <div class="alt">
+      <div>
+        <div class="alt-view" id="alt-view" style="--cut:50%">
+          <img class="base" id="alt-base" alt="" decoding="async">
+          <img class="top" id="alt-top" alt="" decoding="async">
+          <video id="alt-vid" muted loop playsinline preload="none" hidden></video>
+          <span class="seam" aria-hidden="true"></span>
+          <span class="tag l" aria-hidden="true">The film above</span>
+          <span class="tag r" id="alt-tag" aria-hidden="true"></span>
+          <input type="range" id="alt-cut" min="0" max="100" value="50" aria-label="Wipe between the film above, on the left, and the selected option, on the right">
+        </div>
+        <div class="alt-bar">
+          <span class="small" id="alt-when">Film time 1:32</span>
+          <button class="btn" type="button" id="alt-t92" aria-pressed="true">1:32</button>
+          <button class="btn" type="button" id="alt-t100" aria-pressed="false">1:40</button>
+          <button class="btn" type="button" id="alt-play" aria-pressed="false">Play 2 s clip</button>
+        </div>
+        <div class="alt-info" aria-live="polite">
+          <h3 id="alt-name"></h3>
+          <p class="eng" id="alt-eng"></p>
+          <p id="alt-note"></p>
+          <dl>
+            <div><dt>CPU-seconds a frame</dt><dd id="alt-cpu"></dd></div>
+            <div><dt>Against the film above</dt><dd id="alt-x"></dd></div>
+            <div><dt>Whole film on this machine</dt><dd id="alt-h"></dd></div>
+            <div><dt>CO₂e, whole film</dt><dd id="alt-g"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div>
+        <div class="alt-axis" aria-hidden="true"><span style="left:0;transform:none">1 g</span><span style="left:25%">10 g</span><span style="left:50%">100 g</span><span style="left:75%">1 kg</span><span style="left:100%;transform:translateX(-100%)">10 kg</span></div>
+        <ul class="alt-list" id="alt-list" aria-label="Ways to render the film, ranked by CO₂e for the whole film"></ul>
+        <p class="alt-key"><i></i>central estimate<s></s>low to high, log scale</p>
+      </div>
+    </div>
+    <div class="alt-notes">
+      <div>
+        <h3>What it shows</h3>
+        <p>On this machine, better free models improved the picture more per gram than a heavier renderer. Blender's path tracer gives true reflections and soft light, but the street is still made of boxes, and it costs one hundred to several hundred times the CPU time. Replacing the boxes with seven free Poly Haven models<sup><a href="#alt-s-5">5</a></sup> and drawing the shop windows as rooms costs 13% more on this street and about the same over the whole film, so the film above now uses that version.</p>
+        <p>The Blender options show only the street seen through the LED wall, without the film's captions and labels. On a machine with a graphics card the ranking would change: EEVEE in particular is built for one.</p>
+      </div>
+      <div>
+        <h3>How it was measured</h3>
+        <p>CPU time is the machine's busy time while only that job ran. Energy is CPU-seconds × 0.74, 2.12 or 3.5 W per virtual CPU<sup><a href="#alt-s-1">1</a></sup> × a data-centre overhead of 1.1, 1.2 or 1.56<sup><a href="#alt-s-2">2</a></sup>; emissions use 125 g CO₂/kWh (Britain, 2024)<sup><a href="#alt-s-3">3</a></sup>, 473 g (world) and 560 g (China)<sup><a href="#alt-s-4">4</a></sup> for the low, central and high figures. Whole-film figures multiply the cost of these street frames, about twice the film's average, by its 5,688 frames, so they overstate every option by the same factor. Rendered in full, the first version and the film above each took about 27 minutes and 4.5 g CO₂e, counting the whole machine. The 720p file grew by 1.4 MB, which adds about 0.04 g CO₂e to each viewing.</p>
+        <ol>
+          <li id="alt-s-1">Cloud Carbon Footprint, Methodology: 0.74 to 3.5 W per vCPU. <a href="https://www.cloudcarbonfootprint.org/docs/methodology/">cloudcarbonfootprint.org</a></li>
+          <li id="alt-s-2">Uptime Institute (2024) Global Data Center Survey 2024: average PUE 1.56. <a href="https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2024.GlobalDataCenterSurvey.Report.pdf">uptimeinstitute.com (PDF)</a></li>
+          <li id="alt-s-3">National Energy System Operator (2025) Britain's Electricity Explained: 2024 Review: 125 g CO₂/kWh. <a href="https://www.neso.energy/news/britains-electricity-explained-2024-review">neso.energy</a></li>
+          <li id="alt-s-4">Ember (2025) Global Electricity Review 2025: world 473, China 560 g CO₂/kWh in 2024. <a href="https://ember-energy.org/latest-insights/global-electricity-review-2025/major-countries-and-regions/">ember-energy.org</a></li>
+          <li id="alt-s-5">Poly Haven, CC0 models: Modular Urban Apartments Facade and Utility Box 01 (James Ray Cock), Rollershutter Door and Covered Car (MP), Exterior Aircon Unit (Monsta3D), Metal Trash Can (GurJas Studios), Water Manhole Cover (Raunox). <a href="https://polyhaven.com/models">polyhaven.com</a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section class="sect" aria-labelledby="h-src">
     <div class="sect-h"><h2 id="h-src">Sources</h2><span class="small">For the figures the film quotes. Select a time to see it.</span></div>
     <ol class="srcs" id="srcs">
@@ -816,6 +938,90 @@ footer a{color:var(--dim)}
   layout();
   // burnt-in subtitles are tiny on phones: start with the caption strip on there
   if (matchMedia('(max-width: 640px)').matches) setCC(true);
+})();
+</script>
+<script>
+(() => {
+  const P = 'assets/sustainable-set/options/';
+  const O = [
+    {id:'threejs-current', name:'First version', eng:'three.js in a browser, with software graphics', st:'Whole film rendered', cpu:'1.99', x:'0.89×', h:'0.9 h', g:[0.32,3.79,9.63], clip:1, t100:1,
+     note:'How the film looked until December 2026. Real-time rendering: the wet road reflects the signs, and the lamps throw cones of light through the rain. The buildings are boxes with painted windows, the shop windows look like lit fridges and the parked cars are boxes.'},
+    {id:'threejs-cc0kit', name:'The film above', eng:'three.js, plus seven free (CC0) Poly Haven models', st:'Whole film rendered', cpu:'2.24', x:'1×', h:'1.0 h', g:[0.36,4.27,10.8], clip:1, t100:1,
+     note:'The first version\u2019s renderer and lighting, with better models. The nearer buildings get modelled facades with lit windows, closed shops get roller shutters, the cars are under covers, and bins, cabinets and manholes line the street. Shop windows are drawn as rooms with shelves and counters. Facades stay dark between lit windows, and the crowd is unchanged.'},
+    {id:'cycles-48spp', name:'Blender Cycles, 48 samples', eng:'Path tracing on the CPU, with a denoiser', st:'Clip rendered', cpu:'544', x:'243×', h:'217 h', g:[87.5,1040,2630], clip:1, t100:1,
+     note:'Every sign and window reflects in the wet road, light spills softly onto the stage and the mist glows. The buildings, shop windows and cars are the same boxes as in the first version, so it looks like a game cinematic.'},
+    {id:'cycles-16spp', name:'Blender Cycles, 16 samples', eng:'Path tracing on the CPU, with a denoiser', st:'Clip rendered', cpu:'194', x:'87×', h:'78 h', g:[31.3,370,939], clip:1, t100:1,
+     note:'At this size it is hard to tell from 48 samples, because the denoiser does most of the work. A third of the cost, and still nearly a hundred times the film above.'},
+    {id:'eevee-16spp-rt', name:'Blender EEVEE, ray traced', eng:'EEVEE, 16 samples, with its graphics work done on the CPU', st:'Stills only', cpu:'849', x:'379×', h:'813 h', g:[136,1610,4100], t100:1,
+     note:'Close to Cycles on reflections and mist. EEVEE is made for a graphics card; without one it is the slowest option here. A two-second clip would have taken about seven hours, so only stills were made.'},
+    {id:'eevee-4spp', name:'Blender EEVEE, 4 samples', eng:'EEVEE without ray tracing, graphics work on the CPU', st:'Stills only', cpu:'268', x:'120×', h:'247 h', g:[43.1,509,1290], t100:1,
+     note:'Faster settings without ray tracing. The mist is softer than in the first version, but the wet road loses its reflections.'},
+    {id:'workbench', name:'Blender Workbench', eng:'Blender\u2019s preview renderer, on the CPU', st:'3 frames, stopped', cpu:'about 98', x:'about 44×', h:'about 91 h', g:[15.7,186,472],
+     note:'It cannot show the street through the LED wall, which renders as a blank grey screen, so the run was stopped after three frames.'},
+    {id:'godot', name:'Godot 4', eng:'Open-source game engine', st:'Not tried', none:1,
+     note:'Not tried. It would mean rewriting all six stages and about 30 custom shaders, weeks of work, and without a graphics card it would also draw on the CPU.'}
+  ];
+  const $ = id => document.getElementById(id);
+  const view = $('alt-view'), top = $('alt-top'), base = $('alt-base'), vid = $('alt-vid'), list = $('alt-list');
+  if (!view) return;
+  const fmt = g => g >= 1000 ? (g/1000).toFixed(g >= 10000 ? 0 : 1).replace(/\.0$/,'') + ' kg' : (g >= 10 ? Math.round(g) : g.toFixed(1)) + ' g';
+  const pos = g => Math.max(0, Math.min(100, Math.log10(g) * 25));
+  const ranked = O.slice().sort((a,b) => (a.none?1e9:a.g[1]) - (b.none?1e9:b.g[1]));
+  let cur = O[0], t = 92, playing = false, near = false;
+  ranked.forEach(o => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'alt-opt' + (o.id === 'threejs-cc0kit' ? ' base' : ''); b.dataset.id = o.id;
+    b.innerHTML = '<span class="row"><b></b><span class="st"></span></span>' +
+      (o.none ? '<span class="val">No measurement</span>' :
+       '<span class="meter" aria-hidden="true"><span class="rng"></span><span class="ctr"></span></span><span class="val"><em></em> CO₂e, range <span class="lo"></span> to <span class="hi"></span></span>');
+    b.querySelector('b').textContent = o.name; b.querySelector('.st').textContent = o.st;
+    if (!o.none) {
+      const l = pos(o.g[0]), h = pos(o.g[2]), c = pos(o.g[1]);
+      Object.assign(b.querySelector('.rng').style, {left: l + '%', width: (h - l) + '%'});
+      b.querySelector('.ctr').style.width = Math.max(c, 0.8) + '%';
+      b.querySelector('em').textContent = fmt(o.g[1]);
+      b.querySelector('.lo').textContent = fmt(o.g[0]); b.querySelector('.hi').textContent = fmt(o.g[2]);
+    }
+    b.addEventListener('click', () => select(o));
+    li.appendChild(b); list.appendChild(li);
+  });
+  function stopClip() { playing = false; vid.pause(); vid.hidden = true; view.classList.remove('clip'); $('alt-play').setAttribute('aria-pressed','false'); $('alt-play').textContent = 'Play 2 s clip'; }
+  function render() {
+    const same = cur.id === 'threejs-cc0kit';
+    view.classList.toggle('same', same);
+    const tt = (t === 100 && !cur.t100) ? 92 : t;
+    const shown = cur.none ? 'threejs-cc0kit' : cur.id;
+    if (near) { base.src = P + 'threejs-cc0kit-' + tt + '.jpg'; top.src = P + shown + '-' + tt + '.jpg'; }
+    top.alt = cur.none ? 'No picture: this option was not tried. The film above is shown.' :
+      'Film time ' + (tt === 92 ? '1:32' : '1:40') + ' rendered with ' + cur.name + (same ? '' : ', on the right of the wipe, with the film above on the left');
+    $('alt-tag').textContent = cur.none ? 'Not tried' : cur.name;
+    $('alt-when').textContent = 'Film time ' + (tt === 92 ? '1:32' : '1:40') + (t === 100 && !cur.t100 ? ' (no 1:40 picture for this option)' : '');
+    $('alt-t92').setAttribute('aria-pressed', String(t === 92)); $('alt-t100').setAttribute('aria-pressed', String(t === 100));
+    $('alt-play').hidden = !cur.clip;
+    $('alt-name').textContent = cur.name; $('alt-eng').textContent = cur.eng + '. ' + cur.st + '.'; $('alt-note').textContent = cur.note;
+    $('alt-cpu').textContent = cur.cpu || '–'; $('alt-x').textContent = cur.x || '–'; $('alt-h').textContent = cur.h || '–';
+    $('alt-g').textContent = cur.none ? '–' : fmt(cur.g[1]) + ' (' + fmt(cur.g[0]) + '–' + fmt(cur.g[2]) + ')';
+    list.querySelectorAll('.alt-opt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === cur.id)));
+  }
+  function select(o) { cur = o; stopClip(); render(); }
+  $('alt-cut').addEventListener('input', e => view.style.setProperty('--cut', e.target.value + '%'));
+  $('alt-t92').addEventListener('click', () => { t = 92; stopClip(); render(); });
+  $('alt-t100').addEventListener('click', () => { t = 100; stopClip(); render(); });
+  $('alt-play').addEventListener('click', () => {
+    if (playing) { stopClip(); return; }
+    playing = true; vid.src = P + cur.id + '.mp4'; vid.hidden = false; view.classList.add('clip');
+    vid.setAttribute('aria-label', 'Two-second clip, film time 1:32 to 1:34, rendered with ' + cur.name);
+    vid.play().catch(() => {});
+    $('alt-play').setAttribute('aria-pressed','true'); $('alt-play').textContent = 'Stop clip';
+  });
+  render();
+  // pictures load only when the reader comes near the section
+  const go = () => { near = true; render(); };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, {rootMargin: '400px 0px'});
+    io.observe(view);
+  } else go();
 })();
 </script>
 <script src="shared/subtabs.js" defer data-root="./"></script>

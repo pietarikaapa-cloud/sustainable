@@ -2,6 +2,8 @@
 ## sustainable-set.html (film-1)
 - `assets/sustainable-set/*.jpg` — stills extracted with ffmpeg from `videos/the-sustainable-set.mp4` (project's own film).
 - `videos/the-sustainable-set.vtt` — converted with ffmpeg from the project's `.srt`.
+- Stage 3 (rainy street), from December 2026: seven CC0 1.0 models from Poly Haven (https://polyhaven.com): Modular Urban Apartments Facade and Utility Box 01 (James Ray Cock), Rollershutter Door and Covered Car (MP), Exterior Aircon Unit (Monsta3D), Metal Trash Can (GurJas Studios), Water Manhole Cover (Raunox). Shop interiors are drawn in code; nothing is AI-generated.
+- `assets/sustainable-set/options/` — stills and two-second clips from the render comparison ("Other ways to make this film"): three.js renders of the film, and Blender 5.3 (Cycles, EEVEE, Workbench) renders of the same stage-3 scene, all made for this project.
 - Fonts (self-hosted woff2 from @fontsource, SIL Open Font License 1.1):
   Big Shoulders Display (Patric King / Tyler Finck) — `assets/fonts/big-shoulders-display/`;
   Martian Mono (Evil Martians) — `assets/fonts/martian-mono/`;
