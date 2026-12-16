@@ -5,7 +5,7 @@
   const s = document.currentScript; const root = (s && s.dataset.root) || './';
   const map = {
     'teach-1': ['going-green.html', 'Teaching resource', 'going-green'],
-    'teach-2': ['walkthroughs.html', 'Walkthroughs', 'virtual-sets'],
+    'teach-2': ['walkthroughs.html', 'Walkthrough', 'virtual-sets'],
     'film-1': ['sustainable-set.html', 'Film', 'film-1'],
     'film-2': ['displaced-shoot.html', 'Film', 'film-2'],
     'podcast': ['podcast.html', 'Episodes', 'podcast'],
