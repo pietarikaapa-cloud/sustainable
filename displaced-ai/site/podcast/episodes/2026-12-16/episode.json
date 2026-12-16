@@ -1,0 +1,979 @@
+{
+ "date": "2026-12-16",
+ "title": "Sticks and Kilowatts",
+ "tagline": "Democrats in Congress propose taxing AI data centers' electricity, The New York Times licenses its journalism to Google, and New York's governor weighs a one-year pause on permits for big data centers.",
+ "audio": "episode.m4a",
+ "duration_sec": 834.79,
+ "hosts": {
+  "A": {
+   "name": "Max",
+   "voice": "am_michael"
+  },
+  "B": {
+   "name": "Nova",
+   "voice": "af_heart"
+  }
+ },
+ "sections": [
+  {
+   "id": "ai",
+   "name": "AI",
+   "stories": [
+    {
+     "id": "ai-1",
+     "headline": "Senate Democrats propose per-kilowatt-hour tax on big AI data centers",
+     "source": "The Hill",
+     "url": "https://thehill.com/homenews/senate/6283221-democrats-unveil-ai-data-center-tax/",
+     "published": "2026-12-15",
+     "summary": "Senators Elizabeth Warren and Lisa Blunt Rochester, with Rep. Brad Schneider, introduced the Tax AI Data Centers Act, an excise tax on electricity used by large AI data centers. As reported, it would charge 10 cents per kWh for facilities above 20 megawatts, rising to 20 cents above 500 megawatts, with data centers run by universities, federally funded research centers, governments and tribes exempt. A Yale Budget Lab analysis commissioned by Warren's office estimates about $441 billion in revenue over ten years. It is a newly introduced proposal, with no vote scheduled.",
+     "why_it_matters": "It is the most direct attempt yet to put a federal price on AI's electricity demand, and it lands as power bills have become a political issue.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 58.31
+    },
+    {
+     "id": "ai-2",
+     "headline": "Bipartisan Senate bill would let Commerce pause risky frontier AI",
+     "source": "The Hill",
+     "url": "https://thehill.com/policy/technology/6279364-banks-kim-ai-bill-commerce/",
+     "published": "2026-12-14",
+     "summary": "Senators Jim Banks (R-Ind.) and Andy Kim (D-N.J.) introduced the Frontier Model Visibility Act. As reported, it would let the Commerce Department issue temporary cease-and-desist orders, subject to judicial review, when an AI practice poses an imminent or substantial national security threat. It would cover only closed-source models from developers with over $500 million in revenue or over $1 billion in compute spending, and would require them to report 'material events' such as unauthorized access to model weights within 72 hours.",
+     "why_it_matters": "A bipartisan pause power for the federal government would be a major shift in US AI oversight. It builds on the past week's emergency-shutoff and nationalization debates.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 107.49
+    },
+    {
+     "id": "ai-3",
+     "headline": "UK watchdog orders Meta to keep rival AI agents on WhatsApp",
+     "source": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+     "published": "2026-12-15",
+     "summary": "The UK Competition and Markets Authority imposed interim measures requiring Meta to let third-party AI agents keep running on WhatsApp on the terms in place before it opened an investigation on December 9. Meta had begun removing assistants such as Instinct while promoting its own agent, Muse. The order is not a finding of wrongdoing, and Meta says there is no reason for the CMA to intervene. Separately, Reuters reported that Florida's attorney general has subpoenaed Meta over privacy concerns about Muse.",
+     "why_it_matters": "Who controls access to AI agents inside the big messaging platforms is becoming the next competition fight. Regulators are stepping in early, before the market settles.",
+     "crossover": [
+      "media"
+     ],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 156.79
+    },
+    {
+     "id": "ai-4",
+     "headline": "Cloudflare signs $8.6 billion compute deal with unnamed AI lab",
+     "source": "Bloomberg",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-14/cloudflare-signs-8-6-billion-computing-deal-with-major-ai-lab",
+     "published": "2026-12-14",
+     "summary": "Cloudflare signed a seven-year agreement worth more than $8.6 billion with an unnamed leading US AI company, the first time it has dedicated hardware capacity to a single customer. Reports say the deal centres on CPUs rather than GPUs, because the customer expects AI agents to drive a sharp rise in traffic. Cloudflare expects about $2.3 billion in additional capital spending.",
+     "why_it_matters": "It suggests the agent era will need large amounts of general-purpose compute, not just GPUs, which widens the AI infrastructure and energy footprint.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "deal",
+     "confidence": "medium",
+     "start_sec": 198.84
+    },
+    {
+     "id": "ai-5",
+     "headline": "Oracle says AI build-out is fully funded despite $24B cash burn",
+     "source": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
+     "published": "2026-12-14",
+     "summary": "Reporting its fiscal Q2 results, Oracle said it is 'fully funded' through fiscal 2030 for its AI data center build-out. Free cash flow for the quarter was negative $24.4 billion because of accelerated capital spending. Oracle says it will defer about $110 billion of upfront costs through customer prepayments, customer-provided hardware and vendor financing. It expects to return to positive free cash flow in the second half of fiscal 2028.",
+     "why_it_matters": "Oracle is a bellwether for whether AI infrastructure spending can be financed. Leaning on customers such as OpenAI to fund it concentrates the risk.",
+     "crossover": [],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 233.6
+    },
+    {
+     "id": "ai-6",
+     "headline": "OpenAI's Skydive lets ChatGPT operate a Mac in near real time",
+     "source": "MacRumors",
+     "url": "https://www.macrumors.com/2026/12/14/openai-skydive-real-time-mac-control/",
+     "published": "2026-12-14",
+     "summary": "OpenAI launched Skydive, a mode in the ChatGPT macOS app that takes typed or spoken instructions and operates the computer, streaming a live feed of the desktop to the model rather than repeated screenshots. OpenAI says it is many times faster than ChatGPT's earlier computer-use tool, and it pauses for review before actions such as sending messages or deleting files. It is initially limited to Pro users outside the EEA, UK and Switzerland, and Business Premium users globally.",
+     "why_it_matters": "Agents that control the whole desktop by voice are now a mainstream consumer product, which raises new security and prompt-injection questions.",
+     "crossover": [],
+     "kind": "launch",
+     "confidence": "medium",
+     "start_sec": 269.85
+    },
+    {
+     "id": "ai-7",
+     "headline": "Allstate tells SEC it believes AI-driven attacks caused November outage",
+     "source": "WGCU (NPR)",
+     "url": "https://www.wgcu.org/science-tech/2026-12-15/allstate-says-ai-sourced-attack-behind-november-outage-issues",
+     "published": "2026-12-15",
+     "summary": "In a December 15 SEC filing, Allstate said it now believes suspicious activity that began on November 18 consisted of artificial intelligence-driven cyberattacks. The weeks-long disruption affected customer service, agent support and new sales. Allstate has not said how AI was involved or whether data was taken, and its investigation is ongoing.",
+     "why_it_matters": "A major US company formally blaming an outage on AI-driven attacks adds weight to warnings from G20 leaders about an AI hacking wave.",
+     "crossover": [],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 300
+    }
+   ]
+  },
+  {
+   "id": "media",
+   "name": "Media & Creative",
+   "stories": [
+    {
+     "id": "media-1",
+     "headline": "New York Times signs AI content licensing deal with Google",
+     "source": "The Washington Post",
+     "url": "https://www.washingtonpost.com/business/2026/12/15/new-york-times-signs-deal-let-google-use-its-content-ai-products/",
+     "published": "2026-12-15",
+     "summary": "The New York Times has expanded its existing commercial partnership with Google into a multiyear AI content licensing deal. Reports say it lets Google show AI-generated summaries and short excerpts of Times journalism across its AI products, and some reports say it also covers model training. Financial terms were not disclosed. It is the Times' second AI licensing deal after Amazon, and comes while the paper continues to sue other AI companies, including OpenAI.",
+     "why_it_matters": "The most litigious publisher in AI is now also a licensor. Suing some AI firms while licensing to others is becoming the standard playbook for big news brands.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "deal",
+     "confidence": "medium",
+     "start_sec": 338.4
+    },
+    {
+     "id": "media-2",
+     "headline": "Google launches Lyria 4, an AI music model pitched as a studio collaborator",
+     "source": "Music Business Worldwide",
+     "url": "https://www.musicbusinessworldwide.com/google-launches-lyria-4-an-ai-music-model-built-to-work-like-a-collaborator-in-the-studio/",
+     "published": "2026-12-15",
+     "summary": "Google has released Lyria 4, its latest music-generation model, in Google Flow Music, the Gemini API and AI Studio, with an early preview in the Gemini app for AI Ultra subscribers. Google says users can build songs from their own recordings and edit individual sections, instruments or lyrics without regenerating the whole track. Wider Gemini app access is promised 'in the coming months.' Independent quality tests were not yet available.",
+     "why_it_matters": "It arrives as YouTube stops paying subscription royalties on fully AI-made tracks and Tidal moves to remove them, so tools that keep a human editing each part may matter for how those new rules treat AI-assisted music.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "launch",
+     "confidence": "medium",
+     "start_sec": 372.37
+    },
+    {
+     "id": "media-3",
+     "headline": "OpenAI reportedly signs Chinese ad agencies to sell ChatGPT ads",
+     "source": "Bloomberg",
+     "url": "https://bloomberg.com/news/articles/2026-12-15/openai-taps-chinese-ad-firms-to-boost-revenue-ahead-of-ipo",
+     "published": "2026-12-15",
+     "summary": "Bloomberg reports that OpenAI has signed three Chinese digital ad agencies, BlueMedia, Meetsocial and Tec-Do, to sell ChatGPT ads to Chinese companies that market to consumers outside China, where ChatGPT is available. Ads for Trip.com and TCL have reportedly already appeared in ChatGPT. An OpenAI spokesperson confirmed the partnerships, according to reports; the value was not disclosed. Bloomberg ties the move to OpenAI building revenue ahead of a planned 2027 IPO.",
+     "why_it_matters": "ChatGPT is becoming a real ad channel sold through traditional agency networks, which puts it in competition with Google and Meta for brand budgets.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 408.67
+    },
+    {
+     "id": "media-4",
+     "headline": "Cheaper AI lets CMOs cut agency retainers and build in-house teams",
+     "source": "Digiday",
+     "url": "https://digiday.com/marketing/ai-is-giving-in-house-marketing-teams-a-bigger-role-and-agency-fees-are-paying-the-price/",
+     "published": "2026-12-14",
+     "summary": "Digiday reports that lower AI costs are letting chief marketing officers unwind expensive agency retainers and move that money into media buying and specialist in-house hires. Gartner analyst Jay Wilson is cited saying agency fees have fallen to 19.2% of marketing spend, the lowest in a decade. A GoodLeap CMO says an in-house hire plus an AI tool built with Claude costs about half what an agency would have, though he gave no dollar figures.",
+     "why_it_matters": "Creative and production work is the agency revenue most exposed to AI, and the money is moving to in-house teams and media rather than disappearing.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 452.29
+    },
+    {
+     "id": "media-6",
+     "headline": "Character.ai reaches tentative deals to sell assets to Disney and investment firm",
+     "source": "Bloomberg Law",
+     "url": "https://news.bloomberglaw.com/bankruptcy-law/states-agree-to-character-ai-sales-to-disney-investment-firm",
+     "published": "2026-12-14",
+     "summary": "Bankrupt chatbot company Character.ai reached tentative deals with Disney Worldwide Services and a buyer backed by Octave Advisors, its attorney told a hearing in the US Bankruptcy Court in Delaware. A coalition of state attorneys general agreed to privacy and safety language allowing the license and asset sales to proceed. Earlier reports said Disney's part is a $20 million non-exclusive, perpetual license to some Character.ai intellectual property and legal claims, not the platform itself. Court approval was still pending.",
+     "why_it_matters": "A major studio is picking up AI-character technology cheaply from a failed startup, while regulators decide what happens to millions of users' chats.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "deal",
+     "confidence": "medium",
+     "start_sec": 489.41
+    },
+    {
+     "id": "media-7",
+     "headline": "Film London wants a power manager on every film and TV set",
+     "source": "The Hollywood Reporter",
+     "url": "https://hollywoodreporter.com/news/general-news/power-manager-on-every-film-tv-set-film-london-fuel-project-1236775801",
+     "published": "2026-12-14",
+     "summary": "The third report from the Fuel Project, a partnership between Film London and Creative Zero co-authored by Neptune Sustainability, recommends that every production name one person responsible for fuel and power, from the budget line to meter readings. On large shoots this would be a head-of-department role; on smaller ones it would be folded into existing jobs. The package also calls for clean-power duties to be written into industry mandates, job descriptions and contracts. The report was funded by Amazon MGM Studios, ITV Studios and Netflix.",
+     "why_it_matters": "Diesel generators are among the largest sources of production emissions. Giving one named person responsibility for power is a practical step that the funding streamers could make standard.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 528.39
+    }
+   ]
+  },
+  {
+   "id": "sustainability",
+   "name": "Sustainability",
+   "stories": [
+    {
+     "id": "sustainability-1",
+     "headline": "New York's one-year pause on big data centres awaits Hochul's decision",
+     "source": "WCAX",
+     "url": "https://www.wcax.com/2026/12/15/bill-pause-large-data-center-permits-awaits-hochuls-signature/",
+     "published": "2026-12-15",
+     "summary": "The Responsible Data Center Development Act (S10642) passed in June and would pause state environmental permits for one year for new data centres with peak demand of 20 megawatts or more. That is a lower threshold than the 50-megawatt cutoff in Governor Hochul's July executive order. Hochul has until 23 December to act. More than 120 environmental, labour, faith and consumer groups are urging her to sign it without weakening amendments. Her office says the bill is still under consideration, and its sponsor says changes are being negotiated.",
+     "why_it_matters": "This would be one of the strictest state-level brakes on AI data-centre growth in the US, decided within a week. Coverage also points to a fight over whether big AI facilities should supply their own power or pay a premium for it.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 560.84
+    },
+    {
+     "id": "sustainability-3",
+     "headline": "Eight states sue to void $1.1bn payout to cancel New York offshore wind lease",
+     "source": "Reuters (via Investing.com)",
+     "url": "https://www.investing.com/news/stock-market-news/eight-states-sues-trump-administration-over-deal-to-cancel-offshore-wind-lease-5085800",
+     "published": "2026-12-14",
+     "summary": "Eight Democratic-led states, led by New York Attorney General Letitia James, sued the Trump administration on 14 December in federal court in Brooklyn. The suit targets an Interior Department agreement to pay RWE's Community Offshore Wind $1.1 billion from the federal Judgment Fund to give up its New York Bight lease. The states call it an unlawful 'backroom deal' and say required cancellation procedures were not followed. Interior has said its lease cancellations are lawful, voluntary agreements. The claims have not been tested in court.",
+     "why_it_matters": "The case tests whether the administration can use taxpayer settlement funds to unwind clean-energy leases, at a time when Northeastern grids need new supply.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 602.95
+    },
+    {
+     "id": "sustainability-4",
+     "headline": "Solar to supply a record 15% of EU power in 2026, but growth stalls",
+     "source": "SolarPower Europe",
+     "url": "https://www.solarpowereurope.org/press-releases/new-report-eu-solar-breaks-generation-and-installation-records-easing-the-impact-of-europe-s-energy-crisis",
+     "published": "2026-12-15",
+     "summary": "SolarPower Europe's annual outlook says EU solar will generate a record 416 TWh in 2026, over 15% of the bloc's electricity. Solar was the EU's largest single power source in May and June. The EU is set to install 69.2 GW this year, roughly flat on 2025, bringing total capacity to 480 GW. Trade coverage of the report says annual additions are projected to fall to about 60 GW in 2027 and stay below that through 2030, leaving the EU about 5% short of its 750 GW 2030 target.",
+     "why_it_matters": "Solar is now central to Europe's energy-crisis response. A plateau in installations, though, could squeeze the clean power available for electrification and new demand such as data centres.",
+     "crossover": [],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 640.54
+    },
+    {
+     "id": "sustainability-7",
+     "headline": "UN Global Compact: boards engage on ESG, but supply-chain action lags",
+     "source": "edie",
+     "url": "https://www.edie.net/un-global-compact-businesses-boost-esg-governance-but-lag-on-scope-3-action/",
+     "published": "2026-12-15",
+     "summary": "edie reports on the UN Global Compact's analysis of disclosures from more than 11,500 participating companies. It finds sustainability increasingly embedded in internal governance, with almost three-quarters saying their top governing body helps monitor disclosures. Gaps remain across value chains: more than half measure at least part of their Scope 3 emissions, about 80% lack third-party validation of Scope 3 targets, and due diligence across the wider value chain declined compared with the previous year.",
+     "why_it_matters": "Scope 3, which covers suppliers, purchased services and products in use, is where most corporate emissions sit, including for tech and media firms buying cloud and AI compute. The data show governance improving faster than real action on those emissions.",
+     "crossover": [],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 683.27
+    },
+    {
+     "id": "sustainability-5",
+     "headline": "UK resets hydrogen strategy around industrial demand",
+     "source": "GOV.UK",
+     "url": "https://www.gov.uk/government/publications/hydrogen-policy-update-december-2026/backing-uk-industry-a-focused-approach-to-hydrogen",
+     "published": "2026-12-15",
+     "summary": "The UK government published a hydrogen policy update committing to projects that are 'strategic, demand-focused' and lowest-cost, and acknowledged that demand from high-value uses is still limited. It opened market engagement on a third Hydrogen Allocation Round, which proposes that projects show signed demand agreements matching their planned output. The Financial Times, as cited by other outlets, reportedly said that the 10-gigawatt-by-2030 production target has been dropped. This could not be confirmed in the official text.",
+     "why_it_matters": "This is a notable retreat from supply-led hydrogen targets in a major economy. Support is being narrowed to hard-to-electrify industry and backup power.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 784.25
+    },
+    {
+     "id": "sustainability-6",
+     "headline": "Australia has warmed 1.59C since 1910, State of the Climate finds",
+     "source": "CSIRO",
+     "url": "https://www.csiro.au/en/news/All/News/2026/December/State-of-the-Climate-2026",
+     "published": "2026-12-15",
+     "summary": "CSIRO and the Bureau of Meteorology released their ninth biennial State of the Climate report. It finds Australian land temperatures up about 1.59C since 1910 and surrounding oceans up about 1.08C since 1900, with ocean records in 2024 and 2025. It reports less cool-season rain across much of the south, more wet-season rain in the north, more extreme fire-weather days and longer fire seasons. It also says tropical cyclones are becoming less frequent but possibly more intense. New sections cover Antarctica, humid heat, algal blooms and coastal hazards.",
+     "why_it_matters": "This is the national science baseline for a major fossil-fuel exporter, and it arrives during a record El Niño. Adaptation, insurance and energy planning will lean on it.",
+     "crossover": [],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 801.81
+    }
+   ]
+  }
+ ],
+ "transcript": [
+  {
+   "speaker": "Max",
+   "text": "What if every big AI data center paid a tax on every kilowatt-hour it burns? That's the idea in a new bill from Democrats in Congress. Ten cents a kilowatt-hour for the big ones, twenty cents for the giants.",
+   "start_sec": 1.2,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And one estimate puts the take at about four hundred forty-one billion dollars over ten years. It's only a proposal, no vote scheduled. But it's a very loud proposal.",
+   "start_sec": 15.47,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Good morning, it's Wednesday the sixteenth of December, twenty twenty-six. I'm Max.",
+   "start_sec": 25.91,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And I'm Nova. This is the Sustainable AI Podcast.",
+   "start_sec": 31.04,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Here's the rundown. Washington floats a tax on AI's electricity, and a bipartisan pause button for risky models.",
+   "start_sec": 34.55,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "The New York Times signs an AI deal with Google, while still suing others, and ChatGPT ads go on sale through Chinese agencies.",
+   "start_sec": 42.76,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "And New York's governor has one week to decide on a pause for big data centers.",
+   "start_sec": 51.28,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Let's go.",
+   "start_sec": 56.03,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Let's start with that tax. The Hill reports Senators Elizabeth Warren and Lisa Blunt Rochester, with Representative Brad Schneider, have introduced the Tax AI Data Centers Act.",
+   "start_sec": 58.31,
+   "story_id": "ai-1",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "How would it work?",
+   "start_sec": 70.54,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "As reported, it's an excise tax on electricity. Ten cents per kilowatt-hour for facilities above twenty megawatts, rising to twenty cents above five hundred megawatts. Universities, governments and tribes would be exempt.",
+   "start_sec": 71.69,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And that four hundred forty-one billion figure comes from a Yale Budget Lab analysis that Warren's office commissioned. So, a number commissioned by the bill's backers.",
+   "start_sec": 87.26,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Fair. But it's the most direct attempt yet to put a federal price on AI's electricity demand, and it lands as power bills have become a political issue.",
+   "start_sec": 97.26,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "The Hill again. Republican Senator Jim Banks of Indiana and Democratic Senator Andy Kim of New Jersey have introduced the Frontier Model Visibility Act.",
+   "start_sec": 107.49,
+   "story_id": "ai-2",
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "The pause button?",
+   "start_sec": 117.55,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Pretty much. As reported, it would let the Commerce Department issue temporary cease-and-desist orders, subject to judicial review, when an AI practice poses an imminent or substantial national security threat.",
+   "start_sec": 118.83,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Who's covered?",
+   "start_sec": 132.38,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Only closed-source models from developers with over five hundred million dollars in revenue or over a billion dollars in compute spending. They would have to report material events, like unauthorized access to model weights, within seventy-two hours.",
+   "start_sec": 133.54,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "A bipartisan pause power. That would be a major shift in American AI oversight.",
+   "start_sec": 148.57,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "If it passes. It's a bill, not a law.",
+   "start_sec": 154.24,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Over to Britain. TechCrunch reports the Competition and Markets Authority, the C M A, has imposed interim measures on Meta over AI agents on WhatsApp.",
+   "start_sec": 156.79,
+   "story_id": "ai-3",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "What did Meta do?",
+   "start_sec": 167.69,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "It began removing assistants such as Instinct while promoting its own agent, Muse. The C M A now requires Meta to let rival agents keep running on the terms in place before it opened an investigation on December ninth.",
+   "start_sec": 168.94,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Important caveat: the order is not a finding of wrongdoing, and Meta says there's no reason for the C M A to intervene. And Reuters reported Florida's attorney general has subpoenaed Meta over privacy concerns about Muse.",
+   "start_sec": 184.36,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Now, infrastructure. Bloomberg reports Cloudflare has signed a seven-year deal worth more than eight point six billion dollars with an unnamed leading American AI company.",
+   "start_sec": 198.84,
+   "story_id": "ai-4",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Unnamed. Of course.",
+   "start_sec": 210.3,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "It's the first time Cloudflare has dedicated hardware capacity to a single customer. And reports say it centers on C P Us rather than G P Us, because the customer expects AI agents to drive a sharp rise in traffic.",
+   "start_sec": 211.76,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "So agents may need lots of general-purpose compute, not just G P Us. A wider energy footprint.",
+   "start_sec": 227.09,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "And speaking of spending. TechCrunch reports Oracle says its AI data center build-out is fully funded through fiscal twenty thirty.",
+   "start_sec": 233.6,
+   "story_id": "ai-5",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Even with that cash burn?",
+   "start_sec": 242.16,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Free cash flow for the quarter was negative twenty-four point four billion dollars, because of accelerated capital spending. Oracle says it will defer about one hundred ten billion dollars of upfront costs through customer prepayments, customer-provided hardware and vendor financing.",
+   "start_sec": 243.71,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "So customers help pay for the building. And leaning on customers such as OpenAI to fund it concentrates the risk.",
+   "start_sec": 262.56,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "MacRumors reports OpenAI has launched Skydive, a mode in the ChatGPT Mac app that takes typed or spoken instructions and operates your computer.",
+   "start_sec": 269.85,
+   "story_id": "ai-6",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Operates it how?",
+   "start_sec": 280.87,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "By streaming a live feed of the desktop to the model, instead of repeated screenshots. It pauses for review before actions like sending messages or deleting files.",
+   "start_sec": 282.1,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "An agent driving your whole desktop by voice. That raises fresh security and prompt-injection questions.",
+   "start_sec": 293.19,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "N P R station W G C U reports that in a December fifteenth filing with the Securities and Exchange Commission, Allstate said it now believes suspicious activity that began November eighteenth consisted of AI-driven cyberattacks.",
+   "start_sec": 300,
+   "story_id": "ai-7",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "What was affected?",
+   "start_sec": 317.22,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "A weeks-long disruption to customer service, agent support and new sales. But Allstate hasn't said how AI was involved, or whether data was taken. The investigation is ongoing. Still, it adds weight to warnings from G twenty leaders about an AI hacking wave.",
+   "start_sec": 318.42,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "To media and creative. The Washington Post reports The New York Times has expanded its partnership with Google into a multiyear AI content licensing deal.",
+   "start_sec": 338.4,
+   "story_id": "media-1",
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "The paper that's suing OpenAI?",
+   "start_sec": 348.57,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "The very same, and it still is. Reports say this deal lets Google show AI-generated summaries and short excerpts of Times journalism across its AI products, and some reports say it also covers model training. No financial terms.",
+   "start_sec": 350.77,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "It's their second AI licensing deal, after Amazon. Sue some, license to others.",
+   "start_sec": 366.12,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Google has a music story too. Music Business Worldwide reports Google has released Lyria four, its latest music-generation model.",
+   "start_sec": 372.37,
+   "story_id": "media-2",
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "What's new?",
+   "start_sec": 380.71,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Google says you can build songs from your own recordings and edit individual sections, instruments or lyrics without regenerating the whole track.",
+   "start_sec": 381.75,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "No independent quality tests yet, though.",
+   "start_sec": 390.38,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "True. But the timing matters. YouTube has stopped paying subscription royalties on fully AI-made tracks, and Tidal is moving to remove them. So tools that keep a human editing each part may matter for how those rules treat AI-assisted music.",
+   "start_sec": 393.11,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Now, advertising. Bloomberg reports OpenAI has signed three Chinese digital ad agencies, BlueMedia, Meetsocial and Tec-Do, to sell ChatGPT ads.",
+   "start_sec": 408.67,
+   "story_id": "media-3",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Ads to Chinese consumers?",
+   "start_sec": 420.78,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "No, Chinese companies that market to consumers outside China, where ChatGPT is available. Ads for Trip dot com and T C L have reportedly already appeared. An OpenAI spokesperson confirmed the partnerships, according to reports. Value not disclosed.",
+   "start_sec": 422.61,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Bloomberg ties it to revenue building ahead of a planned twenty twenty-seven I P O. ChatGPT is becoming a real ad channel, competing with Google and Meta.",
+   "start_sec": 441.73,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Meanwhile, the agencies themselves. Digiday reports cheaper AI is letting chief marketing officers unwind expensive agency retainers.",
+   "start_sec": 452.29,
+   "story_id": "media-4",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And put the money where?",
+   "start_sec": 462.3,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Into media buying and specialist in-house hires. Digiday cites Gartner analyst Jay Wilson saying agency fees have fallen to nineteen point two percent of marketing spend, the lowest in a decade.",
+   "start_sec": 463.56,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And a GoodLeap marketing chief says an in-house hire plus an AI tool built with Claude costs about half what an agency would have.",
+   "start_sec": 477.22,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "No dollar figures, though. But the money is moving, not vanishing.",
+   "start_sec": 485.04,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Now a bankruptcy story. Bloomberg Law reports bankrupt chatbot company Character dot A I has reached tentative deals with Disney Worldwide Services and a buyer backed by Octave Advisors.",
+   "start_sec": 489.41,
+   "story_id": "media-6",
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Disney is buying a chatbot company?",
+   "start_sec": 501.55,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Not the platform. Earlier reports said Disney's part is a twenty million dollar non-exclusive, perpetual license to some of its intellectual property and legal claims. A coalition of state attorneys general agreed to privacy and safety language so the sales can proceed.",
+   "start_sec": 503.88,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "And the court still has to approve.",
+   "start_sec": 521.11,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Still pending. And regulators are deciding what happens to millions of users' chats.",
+   "start_sec": 523.17,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Last one for the desk. The Hollywood Reporter covers the third report from the Fuel Project, a partnership between Film London and Creative Zero.",
+   "start_sec": 528.39,
+   "story_id": "media-7",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "It recommends every production name one person responsible for fuel and power, from the budget line to the meter readings.",
+   "start_sec": 538.26,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Unglamorous, but practical.",
+   "start_sec": 545.45,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Diesel generators are among the largest sources of production emissions. And the report was funded by Amazon M G M Studios, I T V Studios and Netflix, so the funders could make it standard.",
+   "start_sec": 547.28,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "To sustainability. W C A X reports New York's Responsible Data Center Development Act is waiting on Governor Hochul.",
+   "start_sec": 560.84,
+   "story_id": "sustainability-1",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "What would it do?",
+   "start_sec": 569.39,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Lawmakers passed it in June, but it isn't law until she acts. It would pause state environmental permits for one year for new data centers with peak demand of twenty megawatts or more.",
+   "start_sec": 570.43,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And the deadline?",
+   "start_sec": 582.66,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "She has until December twenty-third. More than one hundred twenty environmental, labour, faith and consumer groups want her to sign it without weakening amendments. Her office says it's still under consideration, and the sponsor says changes are being negotiated.",
+   "start_sec": 583.77,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "So, one week to decide.",
+   "start_sec": 601.03,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Offshore wind now. Reuters reports eight Democratic-led states, led by New York Attorney General Letitia James, have sued the Trump administration in federal court in Brooklyn.",
+   "start_sec": 602.95,
+   "story_id": "sustainability-3",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Over what?",
+   "start_sec": 614.83,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "An Interior Department agreement to pay R W E's Community Offshore Wind one point one billion dollars to give up its New York Bight lease. The states call it an unlawful backroom deal and say required cancellation procedures weren't followed.",
+   "start_sec": 615.78,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Those are the states' claims, untested in court. Interior says its lease cancellations are lawful, voluntary agreements.",
+   "start_sec": 632.74,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Some brighter news from Europe. SolarPower Europe's annual outlook says E U solar will generate a record four hundred sixteen terawatt-hours in twenty twenty-six. That's over fifteen percent of the bloc's electricity.",
+   "start_sec": 640.54,
+   "story_id": "sustainability-4",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "I sense a but.",
+   "start_sec": 655.65,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "There's a but. Installations are roughly flat, sixty-nine point two gigawatts this year. Trade coverage says annual additions are projected to fall to about sixty gigawatts in twenty twenty-seven and stay below that through twenty thirty.",
+   "start_sec": 656.81,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Leaving the E U about five percent short of its seven hundred fifty gigawatt target for twenty thirty. And that's clean power that new demand, data centers included, would want.",
+   "start_sec": 672.33,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "And one on corporate climate action. edie reports on the U N Global Compact's analysis of disclosures from more than eleven thousand five hundred companies.",
+   "start_sec": 683.27,
+   "story_id": "sustainability-7",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Almost three-quarters say their top governing body helps monitor disclosures. But only just over half measure even part of their Scope three emissions, the ones from suppliers, purchased services and products in use. About eighty percent lack third-party validation of their Scope three targets.",
+   "start_sec": 694.31,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "For tech and media firms buying cloud and AI compute, that's where it bites. Governance is improving faster than action.",
+   "start_sec": 711.71,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Time for the crossover.",
+   "start_sec": 721.19,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Put the Warren bill next to the New York pause. In Washington, a proposed stick, a federal tax on data center electricity. In New York, a possible brake, a one-year pause on permits for big new data centers.",
+   "start_sec": 722.68,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Sticks and kilowatts.",
+   "start_sec": 737.02,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Both go at the same question. Who pays for AI's electricity demand, and where those energy-hungry facilities get built.",
+   "start_sec": 738.47,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Let me push back. The federal tax has no vote scheduled, and Hochul's office says the New York bill is still under consideration, with changes being negotiated. Isn't this more noise than shift?",
+   "start_sec": 746.52,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Maybe today. But look at the direction. Power bills have become a political issue, and New York may pause permits within a week. So the question for next year is the one raised in coverage of the New York bill. Should big AI facilities supply their own power, or pay a premium for it?",
+   "start_sec": 758.54,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Either way, how AI pays for power is now on the table.",
+   "start_sec": 776.95,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Okay, quick hits. One line each.",
+   "start_sec": 780.47,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "The U K government has published a hydrogen policy update committing to strategic, demand-focused, lowest-cost projects. The Financial Times reportedly says the ten gigawatt production target for twenty thirty has been dropped, but that's not confirmed in the official text.",
+   "start_sec": 784.25,
+   "story_id": "sustainability-5",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "And C S I R O and Australia's Bureau of Meteorology say in their State of the Climate report that Australian land temperatures are up about one point five nine degrees Celsius since nineteen ten, with more extreme fire-weather days and longer fire seasons.",
+   "start_sec": 801.81,
+   "story_id": "sustainability-6",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "That's the Sustainable AI Podcast for Wednesday. Links to every story are in the app.",
+   "start_sec": 821.42,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Watch New York. Governor Hochul has until the twenty-third. I'm Max.",
+   "start_sec": 826.57,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And I'm Nova. Have a good morning.",
+   "start_sec": 831.18,
+   "story_id": null,
+   "section": "outro"
+  }
+ ],
+ "generated_at": "2026-12-16T05:56:45+00:00"
+}

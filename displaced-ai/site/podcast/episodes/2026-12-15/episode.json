@@ -1,0 +1,876 @@
+{
+ "date": "2026-12-15",
+ "title": "Spines, Stages and Shades of Red",
+ "tagline": "Unsealed court files detail Meta's plan to scan millions of books, an Epic executive's GTA claim draws fire, and November's heat forces Europe's climate service to invent new shades of red.",
+ "audio": "episode.m4a",
+ "duration_sec": 862.51,
+ "hosts": {
+  "A": {
+   "name": "Max",
+   "voice": "am_michael"
+  },
+  "B": {
+   "name": "Nova",
+   "voice": "af_heart"
+  }
+ },
+ "sections": [
+  {
+   "id": "ai",
+   "name": "AI",
+   "stories": [
+    {
+     "id": "ai-1",
+     "headline": "G20 leaders find rare common ground: AI needs guardrails",
+     "source": "Associated Press (via KSAT)",
+     "url": "https://www.ksat.com/business/2026/12/14/the-need-for-ai-guardrails-brings-some-early-consensus-among-world-leaders-at-the-g20-summit/",
+     "published": "2026-12-14",
+     "summary": "At the opening session of the G20 summit in Miami, leaders raised AI concerns despite little expected agreement on other issues. Finnish President Alexander Stubb warned of a possible 'AI catastrophe in one form or another' within six months, without giving specifics for that timeline, UK Prime Minister Andy Burnham pledged to build on guardrails proposed by the Trump administration, Vladimir Putin, in a virtual message, called for 'strict control' over AI, especially in the military sphere, and Xi Jinping urged G20 nations to 'diffuse risks' of emerging technologies.",
+     "why_it_matters": "This follows last episode's item on Albanese pressing AI chiefs ahead of the summit. What's new is that the summit has opened and AI safety is one of the few areas where leaders broadly agree, at a meeting hosted by a deregulation-minded US administration.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 101.68
+    },
+    {
+     "id": "ai-2",
+     "headline": "South Korea launches free, homegrown 'AI for All' assistants",
+     "source": "Reuters (via US News)",
+     "url": "https://money.usnews.com/investing/news/articles/2026-12-14/south-korea-to-launch-free-homegrown-ai-service-in-challenge-to-foreign-rivals",
+     "published": "2026-12-14",
+     "summary": "South Korea unveiled a free, government-backed AI service built by SK Telecom, KT and Kakao on domestically developed models. It is available from Tuesday, December 15, through apps, the web, phone and text, and the government pitches it as a homegrown alternative to foreign services such as ChatGPT. The science minister claimed close to 90% of the performance of paid foreign services but did not say which ones.",
+     "why_it_matters": "A live test of 'sovereign AI' as a public service. Its value depends on whether domestic models that independent benchmarks rate far below frontier systems can actually serve citizens well.",
+     "crossover": [],
+     "kind": "launch",
+     "confidence": "medium",
+     "start_sec": 146.62
+    },
+    {
+     "id": "ai-3",
+     "headline": "Unsealed files: Meta planned to buy, slice and scan millions of books",
+     "source": "Engadget (following Politico)",
+     "url": "https://www.engadget.com/2345900/court-docs-detail-meta-plan-to-buy-millions-of-dollars-worth-of-books-for-ai-training/",
+     "published": "2026-12-14",
+     "summary": "Court documents unsealed in publishers' copyright lawsuits against Meta describe 'Project Vellum', a reported plan to buy physical books, cut off their spines and scan them for AI training, at a scale of up to 20 million books. The documents tie the strategy to the Anthropic ruling that training on purchased books could be fair use, while training on pirated copies was not. Publishers argue Meta should have paid for full licences instead. No court has ruled on whether Vellum itself is legal, and Meta pointed to the Anthropic case without saying whether the project is still active.",
+     "why_it_matters": "This shows how a single fair-use ruling changed AI companies' data strategies, with direct consequences for publishers and authors.",
+     "crossover": [
+      "media"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 1.2
+    },
+    {
+     "id": "ai-4",
+     "headline": "Google rolls out free Gemini agent that messages you first",
+     "source": "9to5Google",
+     "url": "https://9to5google.com/2026/12/14/gemini-app-agent/",
+     "published": "2026-12-14",
+     "summary": "Google launched a 'Gemini agent' in the Gemini app: one continuous chat that can message users first, starting with a morning briefing on their schedule, inbox and calendar. It is rolling out at no cost in the US, Canada, Australia and South Korea on web, Android, iOS, macOS and Windows. Google says it asks for confirmation before sending messages, booking or paying.",
+     "why_it_matters": "Consumer AI is moving from answering questions to acting on its own initiative, which raises the stakes for privacy, trust and how much compute each user consumes.",
+     "crossover": [],
+     "kind": "launch",
+     "confidence": "medium",
+     "start_sec": 193.17
+    },
+    {
+     "id": "ai-5",
+     "headline": "DeepSeek ships open-weight V4.1-Flash update with stronger computer use",
+     "source": "VentureBeat",
+     "url": "https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control",
+     "published": "2026-12-14",
+     "summary": "DeepSeek released DeepSeek-V4.1-Flash-1214 as open weights under the MIT licence. The update is aimed at operating a computer autonomously on long tasks and adds parallel tool calling. It is live in DeepSeek's app and API under the existing model name, at unchanged prices. Reports say it was trained on Huawei Ascend chips as well as Nvidia GPUs.",
+     "why_it_matters": "A capable, cheap Chinese open model trained partly on domestic chips arrives just as US lawmakers float bills to restrict open-weight model downloads.",
+     "crossover": [],
+     "kind": "launch",
+     "confidence": "medium",
+     "start_sec": 778.18
+    },
+    {
+     "id": "ai-6",
+     "headline": "Meta study: AI agents rarely match experts at running AI research",
+     "source": "Dataconomy (on Meta FAIR arXiv paper)",
+     "url": "https://dataconomy.com/2026/12/14/meta-study-finds-ai-agents-reach-expert-results-in-just-34/",
+     "published": "2026-12-14",
+     "summary": "Meta FAIR's Mini-Frontier-Lab benchmark (arXiv 2612.17333) has 29 open-ended tasks covering LLM pre-training through serving. Agents worked on each task for hours on an eight-GPU node. The best agent reached the expert 'Frontier' bar in only 3.4% of trials. The authors conclude there is still a meaningful gap between current AI and fully automated AI research, or recursive self-improvement.",
+     "why_it_matters": "This is useful counter-evidence to recent forecasts that AI will soon automate its own development, a question that drives both policy urgency and compute demand.",
+     "crossover": [],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 232.69
+    },
+    {
+     "id": "ai-7",
+     "headline": "Building unions warn 2028 Democrats against data-centre bans",
+     "source": "Axios",
+     "url": "https://www.axios.com/2026/12/13/unions-democrats-data-centers",
+     "published": "2026-12-13",
+     "summary": "Officials from the Sheet Metal Workers and Iron Workers unions told Axios they would withhold support from potential 2028 Democratic presidential candidates who back data-centre moratoriums, which Sen. Bernie Sanders and other progressives are pushing. Some unions formed a coalition this autumn with companies including Blackstone, OpenAI, QTS and SoftBank to oppose calls to halt construction. Other unions are more hostile to AI companies.",
+     "why_it_matters": "Data centres' energy and water footprint is becoming a political fault line: jobs on one side, local environmental and grid costs on the other.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 675.8
+    }
+   ]
+  },
+  {
+   "id": "media",
+   "name": "Media & Creative",
+   "stories": [
+    {
+     "id": "media-1",
+     "headline": "Epic COO claims AI could build a GTA 6-scale game in months",
+     "source": "Kotaku",
+     "url": "https://kotaku.com/grand-theft-auto-6-fortnite-ai-epic-games-coo-daniel-vogel-2001008621",
+     "published": "2026-12-14",
+     "summary": "Epic Games COO Daniel Vogel said in a reply on X on 13 December that Grand Theft Auto 6 is 'a masterpiece of decomposable features, but none of them are out of reach of AI', suggesting AI could produce a game of that scale in a few months, with humans mainly needed to judge whether it is fun. Kotaku reports the response was hostile, with many calling the comment disrespectful to Rockstar. Follow-up coverage says Epic CEO Tim Sweeney backed the claim; the posts were personal, not an Epic statement.",
+     "why_it_matters": "It comes as gamer backlash against generative AI is growing and Epic leans harder into the technology. The argument over whether AI can replace large dev teams is now coming from the top of a major platform.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "opinion",
+     "confidence": "medium",
+     "start_sec": 272.77
+    },
+    {
+     "id": "media-2",
+     "headline": "HBO Max Turkey buys three AI-generated films from Istanbul studio",
+     "source": "Variety",
+     "url": "https://variety.com/2026/digital/news/hbo-max-ai-generated-movies-turkey-1236973675/",
+     "published": "2026-12-14",
+     "summary": "Variety reports that HBO Max has acquired exclusive Turkish streaming rights to three English-language AI-generated films from Istanbul studio Spongeworthy, including the feature 'A Woman Asleep' and the 2025 documentary 'Post Truth'. The feature is due a cinema release in 20 Turkish cities in 2027 via Başka Sinema before it reaches the streamer. Spongeworthy says it is in talks with HBO on future projects.",
+     "why_it_matters": "A major streamer is licensing fully AI-made films, even if only for one territory. That tests whether audiences and platforms will treat AI features like any other title.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "deal",
+     "confidence": "medium",
+     "start_sec": 324.19
+    },
+    {
+     "id": "media-3",
+     "headline": "AI training fees become a new music revenue stream, and a fight over shares",
+     "source": "The Asia Business Daily",
+     "url": "https://view.asiae.co.kr/en/article/2026121400242385864",
+     "published": "2026-12-14",
+     "summary": "The Asia Business Daily reports that licensing fees from AI companies training on music are becoming a new revenue source, but disputes are growing over how they are split. Label deals cover sound recordings, so songwriters and composers are not automatically paid. Korea's KOMCA is reportedly in talks with Suno and is pushing for a Copyright Act provision requiring generative AI firms to pay human creators.",
+     "why_it_matters": "Licensing is replacing litigation as the main way AI and music deal with each other, so the next fight is over who gets paid within the rights chain.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 361.22
+    },
+    {
+     "id": "media-4",
+     "headline": "People Inc. sells brands help showing up in AI answers",
+     "source": "Digiday",
+     "url": "https://digiday.com/media/people-inc-is-turning-its-publisher-authority-into-an-ai-visibility-business/",
+     "published": "2026-12-15",
+     "summary": "Digiday reports that People Inc. (formerly Dotdash Meredith) is turning its editorial authority into an 'AI visibility' business called Imprint, helping brands shape how they appear in AI answer engines. Imprint has been in development since spring, has been tested with more than a dozen clients, and will be pitched more heavily at CES in January.",
+     "why_it_matters": "Search traffic to publishers is falling, and this shows them looking for revenue in being cited by AI systems rather than only blocking or licensing to them.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "launch",
+     "confidence": "medium",
+     "start_sec": 803.62
+    },
+    {
+     "id": "media-5",
+     "headline": "Australian festival report: travel causes about 85% of emissions",
+     "source": "Green Music Australia",
+     "url": "https://www.greenmusic.org.au/festival-snapshot-2026",
+     "published": "2026-12-14",
+     "summary": "Green Music Australia's Festival Sustainability Snapshot 2026 draws on data and surveys from 39 Australian festivals. It finds roughly 85% of festival emissions come from audiences, artists and crew travelling to and from events. Festivals divert an average of 50% of waste, short of the national 80% resource-recovery target for 2030, and fewer than one in five employs a dedicated sustainability person.",
+     "why_it_matters": "Festival emissions mostly come from travel, not stages or generators, so the biggest gains depend on transport and audience behaviour.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 434.93
+    },
+    {
+     "id": "media-6",
+     "headline": "Eurovision 2026 carbon report: audience travel and stays made up 93% of emissions",
+     "source": "OTS (ORF / City of Vienna press release)",
+     "url": "https://www.ots.at/presseaussendung/OTS_20261210_OTS0198/eurovision-song-contest-2026-orf-und-stadt-wien-veroeffentlichen-gemeinsamen-nachhaltigkeitsbericht",
+     "published": "2026-12-10",
+     "summary": "Host broadcaster ORF and the City of Vienna published a joint sustainability report on the 2026 Eurovision Song Contest, putting total emissions at 33,983 tonnes of CO2 equivalent. Around 93% came from audience travel, with audience flights alone making up about 72% of the total, while venue operations accounted for only about 3%. Carbon credits covering the full total were supplied by Vienna firm Econetix, and the report is being passed to Bulgaria, host of the 2027 contest.",
+     "why_it_matters": "This is one of the largest live TV events to publish a full carbon account. It matches festival data showing that fan travel, not production, drives the footprint.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 393.67
+    },
+    {
+     "id": "media-7",
+     "headline": "Live music's year in sustainability: battery and hydrogen stages, greener merch",
+     "source": "Pollstar",
+     "url": "http://news.pollstar.com/2026/12/14/the-year-in-sustainability-innovation-greener-merch-more/",
+     "published": "2026-12-14",
+     "summary": "Pollstar's year-end round-up highlights Ultra Music Festival's 'RESISTANCE Cove Stage', described as the first zero-emission battery-powered stage at a major US electronic music festival. The year also saw Boomtown's green-hydrogen HYDRO XL main stage in the UK. It also notes REVERB's Responsible Merch Guide, made with The CSO Shop and Green Music Australia. Pollstar says severe weather cancelled more shows and Trump administration policies hampered some industry sustainability goals.",
+     "why_it_matters": "Clean temporary power is moving from pilots to main stages, while extreme weather and politics are working against it.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 460.65
+    }
+   ]
+  },
+  {
+   "id": "sustainability",
+   "name": "Sustainability",
+   "stories": [
+    {
+     "id": "sus-1",
+     "headline": "November was so hot that Copernicus added new shades of red",
+     "source": "Grist",
+     "url": "https://grist.org/science/november-heat-record-map-ugly-red/",
+     "published": "2026-12-14",
+     "summary": "November 2026 was the first month on record more than 2C hotter than preindustrial levels. The EU's Copernicus climate service had run out of dark-red shades on its temperature maps, so it extended the scale with greyish-red tones. Copernicus deputy director Samantha Burgess said the old scale had been judged inadequate for some time. A climate scientist quoted in the piece said that keeping the old scale would turn the maps into a red blob, but also worried that rescaling dilutes how intense the heat looks.",
+     "why_it_matters": "This is the first month above 2C, and it raises a design question for anyone who makes data visuals: how do you keep showing extremes once they have become normal?",
+     "crossover": [
+      "media"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 490.28
+    },
+    {
+     "id": "sus-2",
+     "headline": "Study suggests climate models underestimate extreme heatwave risk",
+     "source": "Inside Climate News",
+     "url": "https://insideclimatenews.org/news/14122026/weather-extremes-underestimated/",
+     "published": "2026-12-14",
+     "summary": "New research on the record March 2026 heatwave in the southwestern US points to how hard it is to forecast regional extremes as the climate warms. Michael Mann, who co-authored the study with Xueke Li in the Proceedings of the National Academy of Sciences, argues that current models do not capture shifting atmospheric dynamics such as the structure of the jet stream. As a result they may underestimate the risk of long, intense heatwaves. The March event affected more than 70 million people and broke temperature records in at least 10 states.",
+     "why_it_matters": "If the models understate extremes, then risk planning for grids, insurers and infrastructure (data centres included) may be too optimistic.",
+     "crossover": [],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 532.98
+    },
+    {
+     "id": "sus-3",
+     "headline": "Study finds warming thresholds for Antarctica's two largest ice shelves",
+     "source": "British Antarctic Survey (Nature Climate Change study)",
+     "url": "https://www.bas.ac.uk/news/new-study-identifies-critical-climate-tipping-points-for-antarcticas-two-largest-ice-shelves/",
+     "published": "2026-12-11",
+     "summary": "A modelling study led by the British Antarctic Survey and published in Nature Climate Change gives the first estimates of how much warming could tip Antarctica's two largest ice shelves. It puts the threshold at about 4.1C for the Ross Ice Shelf and about 5.5C for Filchner-Ronne, each with roughly ±1.3C uncertainty. Past those points, warm ocean water could sharply increase melting beneath the shelves. The authors say limiting warming could avoid those tipping points.",
+     "why_it_matters": "It is a rare piece of good news: the thresholds are still avoidable, but only if global warming is limited.",
+     "crossover": [],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 561.65
+    },
+    {
+     "id": "sus-4",
+     "headline": "Big Tech data-centre emissions vary widely by accounting method, analysis says",
+     "source": "Investor Ideas (Greenly Carbon Institute analysis)",
+     "url": "https://www.investorideas.com/news/2026/technology/12141-data-centers-google-microsoft-meta-emissions-vary.asp",
+     "published": "2026-12-14",
+     "summary": "An analysis by the Greenly Carbon Institute looked at electricity emissions for Google, Microsoft and Meta, which used about 105 TWh combined. Depending on the accounting method, those emissions range from about 35 million down to 5.5 million tonnes of CO2e. Location-based figures use the average carbon intensity of the local grid. Market-based figures subtract renewable contracts and certificates. In North America, Google and Microsoft's location-based total is reportedly about 23 times their market-based figure.",
+     "why_it_matters": "Debates about AI's carbon footprint often depend on which number a company reports, so the gap matters for anyone checking claims of 'clean' AI.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 595.99
+    },
+    {
+     "id": "sus-5",
+     "headline": "Antares Nuclear raises $465M as AI power demand fuels reactor bets",
+     "source": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/14/antares-nuclear-has-raised-935m-in-less-than-5-months-as-ai-power-demand-continues-to-rise/",
+     "published": "2026-12-14",
+     "summary": "Antares, a startup building small fission reactors, raised a $465 million Series D led by Paradigm. The round values the company at $4 billion post-money and brings its total raised since July to $935 million. Antares expects to produce electricity from a reactor at Idaho National Laboratory next year, with its first commercial-scale reactor going to a military installation in 2028. TechCrunch notes that investors see nuclear as a possible supplier for data centres that are struggling to find power.",
+     "why_it_matters": "AI's demand for power is pulling large amounts of money into advanced nuclear, even though these reactors are still years from supplying data centres at any scale.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "deal",
+     "confidence": "medium",
+     "start_sec": 715.88
+    },
+    {
+     "id": "sus-6",
+     "headline": "California's 46-year solar and battery property-tax break is about to expire",
+     "source": "Canary Media",
+     "url": "https://www.canarymedia.com/articles/solar/california-tax-hike-for-solar-batteries",
+     "published": "2026-12-14",
+     "summary": "California's property-tax exclusion for solar panels and batteries expires at the end of 2026, and the solar industry is pushing to save it. From 1 January 2027, counties must assess newly installed systems, with the first higher tax bills arriving in 2028. Systems that qualify before the deadline keep the exclusion until the property changes hands. A bill to extend the break through 2031 stalled in committee in May, and advocates say the added taxes could run to hundreds or thousands of dollars a year, depending on system size.",
+     "why_it_matters": "The change adds a new cost to rooftop solar and home batteries in the largest US solar market, at the same time as federal support is shrinking.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 641.82
+    },
+    {
+     "id": "sus-7",
+     "headline": "High costs stall New York's push for thermal energy networks",
+     "source": "Inside Climate News",
+     "url": "https://insideclimatenews.org/news/14122026/new-york-thermal-energy-roadblocks/",
+     "published": "2026-12-14",
+     "summary": "New York wants thermal energy networks to cut buildings' reliance on fossil fuels, but regulators see high costs as a major obstacle. Only two of 11 utility proposals were advanced, and none of the three in New York City. The commission found that capital costs for the NYC projects were 1.4 to 2.4 times higher than electrifying individual buildings with heat pumps. A preliminary Black Swan Lab analysis, shared with Inside Climate News but not yet published, found that utility-run pilots cost 3.6 times more per unit of peak energy than networks built by other owners.",
+     "why_it_matters": "Cutting emissions from buildings at the scale of a district is turning out to be a cost problem, and that has lessons for cities and for schemes that reuse data-centre waste heat.",
+     "crossover": [],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 822.03
+    }
+   ]
+  }
+ ],
+ "transcript": [
+  {
+   "speaker": "Max",
+   "text": "Buy the book, slice off the spine, scan the pages, feed the machine. According to court documents unsealed in publishers' copyright lawsuits against Meta, that was the idea behind something called Project Vellum.",
+   "start_sec": 1.2,
+   "story_id": "ai-3",
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "At a scale of up to twenty million books. Engadget, following Politico, has the details, and we'll unpack them in a minute.",
+   "start_sec": 15.43,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Good morning, it's Tuesday the fifteenth of December, twenty twenty-six. I'm Max.",
+   "start_sec": 22.87,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And I'm Nova. This is the Sustainable AI Podcast.",
+   "start_sec": 27.97,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Here's the rundown. Meta's reported plan to cut up millions of books for AI training, and what it says about one fair-use ruling.",
+   "start_sec": 31.48,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "An Epic Games executive claims AI could build a game the size of Grand Theft Auto Six in months, and gamers are not impressed.",
+   "start_sec": 40.34,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "And November ran so hot that Europe's climate service added new shades of red to its maps. Let's go.",
+   "start_sec": 48.54,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "So, Project Vellum. Nova, why would anyone buy physical books just to cut them apart and scan them?",
+   "start_sec": 56.75,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Because of the Anthropic ruling. The unsealed documents tie the strategy to that decision, which said training on purchased books could be fair use, while training on pirated copies was not. So, buy the books, and you're on safer ground.",
+   "start_sec": 63.64,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "And the publishers' take?",
+   "start_sec": 77.99,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "They argue Meta should have paid for full licences instead. Now, important caveat: no court has ruled on whether Vellum itself is legal, and Meta pointed to the Anthropic case without saying whether the project is still active.",
+   "start_sec": 79.5,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "What strikes me is how one ruling seems to have rewritten a whole data strategy. That lands directly on authors and publishers.",
+   "start_sec": 93.28,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "From books to world leaders. The Associated Press reports that at the opening of the G twenty summit in Miami, AI turned out to be rare common ground.",
+   "start_sec": 101.68,
+   "story_id": "ai-1",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Finnish President Alexander Stubb warned of a possible AI catastrophe in one form or another within six months, though he gave no specifics. UK Prime Minister Andy Burnham pledged to build on guardrails proposed by the Trump administration.",
+   "start_sec": 112.17,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Vladimir Putin called for strict control over AI, especially in the military sphere, and Xi Jinping urged G twenty nations to diffuse the risks of emerging technologies.",
+   "start_sec": 127.51,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Quite a lineup to agree on anything, at a summit hosted by a deregulation-minded American administration.",
+   "start_sec": 139.82,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Meanwhile South Korea is going its own way. Reuters reports the government has unveiled a free, state-backed AI service called AI for All, built by SK Telecom, K T and Kakao on domestically developed models.",
+   "start_sec": 146.62,
+   "story_id": "ai-2",
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "And it goes live today, right?",
+   "start_sec": 161.35,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "From today, through apps, the web, phone and text. The government pitches it as a homegrown alternative to foreign services such as ChatGPT. The science minister claimed close to ninety percent of the performance of paid foreign services.",
+   "start_sec": 163.13,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Ninety percent of which services, though?",
+   "start_sec": 178.45,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "He didn't say. And that's the real test of sovereign AI as a public service: whether domestic models, which independent benchmarks rate well below frontier systems, actually serve citizens well.",
+   "start_sec": 180.86,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Next, an assistant that doesn't wait to be asked. 9to5Google reports Google has launched a Gemini agent in the Gemini app: one continuous chat that can message you first, starting with a morning briefing on your schedule, inbox and calendar.",
+   "start_sec": 193.17,
+   "story_id": "ai-4",
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "It's free, rolling out in the US, Canada, Australia and South Korea. Google says it asks for confirmation before sending messages, booking or paying.",
+   "start_sec": 209.73,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Which is reassuring, but the shift is real. AI going from answering questions to acting on its own initiative raises the stakes on privacy, trust, and how much compute each user burns.",
+   "start_sec": 220.45,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Now a reality check on the robots-building-robots story. Dataconomy covers a Meta research paper introducing a benchmark called Mini-Frontier-Lab: twenty-nine open-ended tasks spanning large language model pre-training all the way through serving.",
+   "start_sec": 232.69,
+   "story_id": "ai-6",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And how did the AI agents do?",
+   "start_sec": 250.03,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "They worked on each task for hours on an eight-G P U machine. The best agent hit the expert bar in only three point four percent of trials.",
+   "start_sec": 251.99,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Three point four. So the authors conclude there's still a meaningful gap between current AI and fully automated AI research, or recursive self-improvement.",
+   "start_sec": 261.79,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Over to Media and Creative, and that game claim. Kotaku reports Epic Games' chief operating officer Daniel Vogel replied on X on the thirteenth that Grand Theft Auto Six is, quote, a masterpiece of decomposable features, but none of them are out of reach of AI.",
+   "start_sec": 272.77,
+   "story_id": "media-1",
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Meaning AI could produce a game that size in a few months, with humans mainly there to judge whether it's fun.",
+   "start_sec": 290.06,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Kotaku says the response was hostile, with many calling it disrespectful to Rockstar. Follow-up coverage says Epic's CEO Tim Sweeney backed the claim, though these were personal posts, not an Epic statement.",
+   "start_sec": 296.94,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "I'll push back. Calling a game decomposable features is like calling a novel decomposable sentences.",
+   "start_sec": 309.92,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Ha. And it comes as gamer backlash against generative AI is growing, while Epic leans harder into the technology.",
+   "start_sec": 316.97,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "From games to film. Variety reports HBO Max has bought exclusive Turkish streaming rights to three English-language AI-generated films from Istanbul studio Spongeworthy.",
+   "start_sec": 324.19,
+   "story_id": "media-2",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Including a feature called A Woman Asleep and a twenty twenty-five documentary called Post Truth. The feature gets a cinema release in twenty Turkish cities in twenty twenty-seven through Başka Sinema before it reaches the streamer.",
+   "start_sec": 336.77,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Spongeworthy says it's in talks with HBO on future projects. Only one territory, but a major streamer is licensing fully AI-made films.",
+   "start_sec": 350.61,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Music next. The Asia Business Daily reports licensing fees from AI companies training on music are becoming a new revenue stream, and a new fight.",
+   "start_sec": 361.22,
+   "story_id": "media-3",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "The catch is that label deals cover sound recordings, so songwriters and composers aren't automatically paid. Korea's KOMCA is reportedly in talks with Suno, and is pushing for a Copyright Act provision requiring generative AI firms to pay human creators.",
+   "start_sec": 371.6,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "So licensing replaces litigation, and the fight moves inside the rights chain.",
+   "start_sec": 388.28,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Now, live events and their carbon footprint, where three stories line up neatly. Host broadcaster O R F and the City of Vienna have published a sustainability report on the twenty twenty-six Eurovision Song Contest.",
+   "start_sec": 393.67,
+   "story_id": "media-6",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Total emissions: thirty-three thousand, nine hundred and eighty-three tonnes of carbon dioxide equivalent. Around ninety-three percent came from audience travel, with audience flights alone about seventy-two percent. Venue operations were only about three percent.",
+   "start_sec": 408.64,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Carbon credits covering the full total came from Vienna firm Econetix, and the report is being passed to Bulgaria, which hosts in twenty twenty-seven.",
+   "start_sec": 424.71,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And the same pattern shows up down under. Green Music Australia's Festival Sustainability Snapshot, drawing on thirty-nine festivals, finds roughly eighty-five percent of festival emissions come from audiences, artists and crew travelling.",
+   "start_sec": 434.93,
+   "story_id": "media-5",
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "So it's not the stages or the generators. It's how everyone gets there.",
+   "start_sec": 449.92,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Right. It also finds fewer than one in five festivals has a dedicated sustainability person.",
+   "start_sec": 454.67,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Though the stages are getting cleaner. Pollstar's year-end round-up highlights Ultra Music Festival's RESISTANCE Cove Stage, described as the first zero-emission battery-powered stage at a major US electronic music festival. And the year also saw Boomtown's green-hydrogen main stage in the UK.",
+   "start_sec": 460.65,
+   "story_id": "media-7",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "But Pollstar says severe weather cancelled more shows, and Trump administration policies hampered some industry sustainability goals.",
+   "start_sec": 480.91,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Which brings us to the weather. Grist reports November twenty twenty-six was the first month on record more than two degrees Celsius hotter than preindustrial levels.",
+   "start_sec": 490.28,
+   "story_id": "sus-1",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And Copernicus, the EU's climate service, had run out of dark-red shades for its temperature maps, so it extended the scale with greyish-red tones. Deputy director Samantha Burgess said the old scale had been judged inadequate for some time.",
+   "start_sec": 501.08,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Is that the right call, though? Doesn't softer red make the heat look less alarming?",
+   "start_sec": 515.96,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "That's exactly the tension. A climate scientist quoted by Grist said keeping the old scale would turn the maps into a red blob, but also worried rescaling dilutes how intense the heat looks.",
+   "start_sec": 520.87,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And the models may be lagging too. Inside Climate News reports on research into the record March twenty twenty-six heatwave in the American southwest, which affected more than seventy million people and broke records in at least ten states.",
+   "start_sec": 532.98,
+   "story_id": "sus-2",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "What's the argument?",
+   "start_sec": 547.35,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Michael Mann, who co-authored the study, argues current models don't capture shifting atmospheric dynamics, like the structure of the jet stream, so they may underestimate the risk of long, intense heatwaves.",
+   "start_sec": 548.84,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "A rare bit of good news, carefully. A British Antarctic Survey-led modelling study, published in Nature Climate Change, estimates how much warming could tip Antarctica's two largest ice shelves.",
+   "start_sec": 561.65,
+   "story_id": "sus-3",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "The study puts it at about four point one degrees for the Ross Ice Shelf, and about five point five for Filchner-Ronne, each give or take roughly one point three degrees. Past those points, warm ocean water could sharply increase melting underneath.",
+   "start_sec": 574.78,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "And the authors say limiting global warming could avoid those tipping points. So, still avoidable.",
+   "start_sec": 589.6,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Now, a numbers story that matters for anyone judging green AI claims. An analysis by the Greenly Carbon Institute looked at electricity emissions for Google, Microsoft and Meta, which used about a hundred and five terawatt hours combined.",
+   "start_sec": 595.99,
+   "story_id": "sus-4",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "And the answer depends on how you count?",
+   "start_sec": 610.94,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Hugely. Anywhere from about thirty-five million down to five and a half million tonnes. Location-based figures use the local grid's average carbon intensity, market-based ones subtract renewable contracts and certificates. In North America, Google and Microsoft's location-based total is reportedly about twenty-three times their market-based figure.",
+   "start_sec": 613.32,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Twenty-three times. So when a company says its AI is clean, the first question is: which number?",
+   "start_sec": 635.29,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Rooftop solar in California is about to get pricier. Canary Media reports the state's forty-six-year property-tax break for solar panels and batteries expires at the end of this year.",
+   "start_sec": 641.82,
+   "story_id": "sus-6",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "What changes for homeowners?",
+   "start_sec": 653.68,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "From January first, counties must assess newly installed systems, with the first higher bills arriving in twenty twenty-eight. A bill to extend it through twenty thirty-one stalled in committee in May, and advocates say the added taxes could run to hundreds or thousands of dollars a year, depending on system size.",
+   "start_sec": 655.54,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Time for the Crossover, linking two of today's stories: power for data centres, from union politics to the reactor. Axios reports officials from the Sheet Metal Workers and Iron Workers unions say they'd withhold support from potential twenty twenty-eight Democratic presidential candidates who back data-centre moratoriums.",
+   "start_sec": 675.8,
+   "story_id": "ai-7",
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Moratoriums that Senator Bernie Sanders and other progressives are pushing. And some unions formed a coalition this autumn with companies including Blackstone, OpenAI, QTS and SoftBank to oppose halting construction. Other unions, to be fair, are more hostile to AI companies.",
+   "start_sec": 697.49,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Now pair that with TechCrunch: Antares, a startup building small fission reactors, has raised a four hundred and sixty-five million dollar Series D led by Paradigm.",
+   "start_sec": 715.88,
+   "story_id": "sus-5",
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Valuing it at four billion dollars post-money, and bringing its total raised since July to nine hundred and thirty-five million. Antares expects to produce electricity from a reactor at Idaho National Laboratory next year, with its first commercial-scale reactor going to a military installation in twenty twenty-eight.",
+   "start_sec": 727.79,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "TechCrunch notes investors see nuclear as a possible supplier for data centres struggling to find power. So here's the link: the political fight over whether to build data centres, and the money betting on how to power them.",
+   "start_sec": 747.42,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "But I'd push back on the timing. These reactors are still years from supplying data centres at any scale, while the moratorium fight is happening now.",
+   "start_sec": 761.63,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "And, as the Greenly analysis showed, even the emissions number in that argument depends on who's counting.",
+   "start_sec": 770.41,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Quick hits. VentureBeat reports DeepSeek has released an open-weight update to its V four point one Flash model, under the M I T licence, aimed at operating a computer autonomously on long tasks, at unchanged prices. Reports say it was trained on Huawei Ascend chips as well as Nvidia G P Us, arriving as US lawmakers float bills to restrict open-weight downloads.",
+   "start_sec": 778.18,
+   "story_id": "ai-5",
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Digiday reports People Inc., formerly Dotdash Meredith, is launching Imprint, a business helping brands shape how they appear in AI answer engines. It's been tested with more than a dozen clients and gets a bigger push at CES in January.",
+   "start_sec": 803.62,
+   "story_id": "media-4",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And Inside Climate News reports high costs are stalling New York's thermal energy networks. Regulators advanced only two of eleven utility proposals, none of the three in New York City, where capital costs ran one point four to two point four times higher than heat pumps in individual buildings.",
+   "start_sec": 822.03,
+   "story_id": "sus-7",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "That's the show. Today's thread, for me: who sets the terms, whether it's a fair-use ruling, a carbon accounting method, or a colour scale.",
+   "start_sec": 841.24,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And the reminder that how fans get to a show matters more than the stage lights. Thanks for listening to the Sustainable AI Podcast. I'm Nova.",
+   "start_sec": 850.19,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Max",
+   "text": "And I'm Max. See you tomorrow.",
+   "start_sec": 858.85,
+   "story_id": null,
+   "section": "outro"
+  }
+ ],
+ "generated_at": "2026-12-15T05:53:24+00:00"
+}

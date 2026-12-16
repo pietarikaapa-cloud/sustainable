@@ -1,6 +1,30 @@
 {
  "episodes": [
   {
+   "date": "2026-12-16",
+   "title": "Sticks and Kilowatts",
+   "tagline": "Democrats in Congress propose taxing AI data centers' electricity, The New York Times licenses its journalism to Google, and New York's governor weighs a one-year pause on permits for big data centers.",
+   "duration_sec": 834.79,
+   "path": "2026-12-16/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Spines, Stages and Shades of Red",
+   "tagline": "Unsealed court files detail Meta's plan to scan millions of books, an Epic executive's GTA claim draws fire, and November's heat forces Europe's climate service to invent new shades of red.",
+   "duration_sec": 862.51,
+   "path": "2026-12-15/",
+   "has_audio": true
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Proofs, Prices and Fog",
+   "tagline": "OpenAI posts AI-written proofs of famous maths conjectures, Korean publishers set a thirty-times floor for licensing books to AI, and Fiji Water draws fire as drought leaves communities dry.",
+   "duration_sec": 888.65,
+   "path": "2026-12-14/",
+   "has_audio": true
+  },
+  {
    "date": "2026-12-13",
    "title": "Water Versus Watts",
    "tagline": "Washington reportedly weighs soft nationalization of frontier AI, California drafts a shutoff plan, and Texas data centres trade water for power.",
@@ -14,30 +38,6 @@
    "tagline": "OpenAI ships GPT-6.3 Astra, Getty loses its UK appeal against Stability AI, and a satellite spots xAI's turbine pollution from space.",
    "duration_sec": 772.15,
    "path": "2026-12-12/",
-   "has_audio": true
-  },
-  {
-   "date": "2026-12-11",
-   "title": "Diverted and Delayed",
-   "tagline": "Nvidia tells Congress its chips were diverted to China, Anthropic delays pretraining its next frontier model, and a West Virginia data-centre build slows as financing stalls.",
-   "duration_sec": 835.8,
-   "path": "2026-12-11/",
-   "has_audio": true
-  },
-  {
-   "date": "2026-12-10",
-   "title": "Water, Watts and Worlds",
-   "tagline": "AI-driven attacks reportedly hit US unemployment systems, OpenAI puts numbers on a ChatGPT query's footprint, and Claude helps flag a candidate dwarf planet.",
-   "duration_sec": 871.27,
-   "path": "2026-12-10/",
-   "has_audio": true
-  },
-  {
-   "date": "2026-12-09",
-   "title": "Courts, Codes and Kilowatts",
-   "tagline": "The New York Times takes Grok to court, Microsoft asks Congress for a brake on frontier AI, and we follow the money behind AI's power bills.",
-   "duration_sec": 857.59,
-   "path": "2026-12-09/",
    "has_audio": true
   }
  ]
