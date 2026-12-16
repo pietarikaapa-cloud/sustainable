@@ -6,7 +6,8 @@ Usage:
 Options:
     --workers N     synthesis processes (default: os.cpu_count())
     --threads N     onnxruntime intra-op threads per worker (default 1)
-    --speed X       speaking rate (default 1.05)
+    --speed X       base speaking rate (default 1.0; each line varies slightly around it)
+    --plain         old flat delivery: one speed, fixed gaps, no studio processing
     --no-index      don't update ../index.json
 See CONTRACT.md for the file formats.
 """
@@ -16,6 +17,7 @@ import hashlib
 import json
 import multiprocessing as mp
 import os
+import random
 import subprocess
 import sys
 import tempfile
@@ -27,11 +29,44 @@ import soundfile as sf
 SR = 24000
 DESKS = [("ai", "AI"), ("media", "Media & Creative"), ("sustainability", "Sustainability")]
 SECTIONS = {"intro", "ai", "media", "sustainability", "crossover", "outro"}
-GAP_LINE = 0.25        # between lines in a conversation
+GAP_LINE = 0.25        # between lines in a conversation (--plain only; see turn_gap)
 GAP_STORY = 0.45       # when a new story starts inside a section
 GAP_SECTION_PRE = 0.35  # section change: pre-chime silence
 GAP_SECTION_POST = 0.45  # section change: post-chime silence (total ~0.8 s + chime)
 TARGET_LUFS = -16.0
+
+# Natural delivery (default). Synthetic speech sounds most artificial when every line has the
+# same pace, every pause is the same length and the pauses are digital silence. So: each host
+# has a slightly different base pace, each line varies a little around it, quick replies come
+# quicker, turn gaps depend on what was just said, and the mix gets a light studio chain plus
+# a faint room tone. Everything is seeded from the text/date, so rebuilds are identical.
+HOST_PACE = [-0.02, 0.0]          # offset for the first and second host in script["hosts"]
+LINE_JITTER = 0.03                # +/- per-line pace variation
+SHORT_LINE = 40                   # characters; shorter lines are reactions and come quicker
+STUDIO_CHAIN = ("highpass=f=75,equalizer=f=180:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=-1.5,"
+                "equalizer=f=7500:t=q:w=1.5:g=-3,lowpass=f=11500,"
+                "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,"
+                "aecho=0.9:0.85:23|37:0.06|0.035")
+ROOM_TONE_AMP = 0.0016            # pink noise, about -60 dBFS after mastering
+
+
+def line_speed(base, host_idx, text):
+    r = random.Random(hashlib.sha1(text.encode()).hexdigest())
+    sp = base + HOST_PACE[min(host_idx, len(HOST_PACE) - 1)] + r.uniform(-LINE_JITTER, LINE_JITTER)
+    if len(text) < SHORT_LINE:
+        sp += 0.04
+    return round(sp, 3)
+
+
+def turn_gap(rnd, prev_text, text):
+    """Pause before `text`, given the line before it in the same story."""
+    if prev_text.rstrip().endswith("?"):
+        return rnd.uniform(0.12, 0.22)       # answering a question
+    if len(text) < SHORT_LINE:
+        return rnd.uniform(0.10, 0.20)       # quick reaction
+    if len(prev_text) > 160:
+        return rnd.uniform(0.35, 0.50)       # breath after a long point
+    return rnd.uniform(0.20, 0.34)
 
 # ----------------------------------------------------------------- TTS workers
 _kokoro = None
@@ -103,6 +138,14 @@ def run(cmd):
     return r
 
 
+def studio(wav_in, wav_out, seconds):
+    """Light studio processing and a faint room-tone bed under the whole mix."""
+    fc = (f"[0:a]{STUDIO_CHAIN}[v];anoisesrc=d={seconds:.2f}:c=pink:r={SR}:a={ROOM_TONE_AMP}:s=7,"
+          f"lowpass=f=4000[n];[v][n]amix=inputs=2:duration=first:normalize=0[o]")
+    run(["ffmpeg", "-hide_banner", "-y", "-i", wav_in, "-filter_complex", fc, "-map", "[o]",
+         "-ar", str(SR), "-ac", "1", "-c:a", "pcm_f32le", wav_out])
+
+
 def loudnorm_encode(wav_in, mp3_out, meta):
     """Two-pass EBU R128 loudnorm (linear) then MP3 CBR 64k mono with ID3 tags."""
     af1 = f"loudnorm=I={TARGET_LUFS}:TP=-1.5:LRA=11:print_format=json"
@@ -170,9 +213,12 @@ def main():
     ap.add_argument("episode_dir")
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
     ap.add_argument("--threads", type=int, default=1)
-    ap.add_argument("--speed", type=float, default=1.05)
+    ap.add_argument("--speed", type=float, default=None)
+    ap.add_argument("--plain", action="store_true")
     ap.add_argument("--no-index", action="store_true")
     a = ap.parse_args()
+    if a.speed is None:
+        a.speed = 1.05 if a.plain else 1.0
 
     T0 = time.time()
     ep = os.path.abspath(a.episode_dir)
@@ -207,14 +253,16 @@ def main():
     os.makedirs(cache, exist_ok=True)
     ensure_gitignore(ep)
     paths, jobs = [], []
+    host_order = list(hosts)
     for i, l in enumerate(lines):
         voice = hosts[l["speaker"]]["voice"]
         text = " ".join(l["text"].split())
-        key = hashlib.sha1(f"{voice}|{a.speed}|{text}".encode()).hexdigest()[:20]
+        speed = a.speed if a.plain else line_speed(a.speed, host_order.index(l["speaker"]), text)
+        key = hashlib.sha1(f"{voice}|{speed}|{text}".encode()).hexdigest()[:20]
         out = os.path.join(cache, f"{key}.wav")
         paths.append(out)
         if not os.path.exists(out) and out not in {j[4] for j in jobs}:
-            jobs.append((i, text, voice, a.speed, out))
+            jobs.append((i, text, voice, speed, out))
     print(f"[build] {date}: {len(lines)} lines, {len(lines) - len(jobs)} cached, {len(jobs)} to synthesize "
           f"({a.workers} workers x {a.threads} threads, cpu_count={os.cpu_count()})", flush=True)
 
@@ -236,6 +284,8 @@ def main():
     parts, starts = [], []
     pos = 0
     prev_section = prev_story = None
+    prev_text = ""
+    rnd = random.Random(f"gaps|{date}")
 
     def add(x):
         nonlocal pos
@@ -252,11 +302,12 @@ def main():
             elif l.get("story_id") and l.get("story_id") != prev_story:
                 add(silence(GAP_STORY))
             else:
-                add(silence(GAP_LINE))
+                add(silence(GAP_LINE if a.plain else turn_gap(rnd, prev_text, l["text"])))
         audio, sr = sf.read(paths[i], dtype="float32")
         starts.append(pos / SR)
         add(trim(audio))
         prev_section = sec
+        prev_text = l["text"]
         if l.get("story_id"):
             prev_story = l["story_id"]
     add(silence(GAP_SECTION_PRE)); add(sting); add(silence(0.6))   # closing sting
@@ -268,6 +319,10 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         wav = os.path.join(td, "mix.wav")
         sf.write(wav, mix, SR, subtype="FLOAT")
+        if not a.plain:
+            wet = os.path.join(td, "studio.wav")
+            studio(wav, wet, len(mix) / SR)
+            wav = wet
         mp3 = os.path.join(ep, "episode.mp3")
         meta = {"title": f"Sustainable AI Podcast — {date}: {script.get('title', '')}".rstrip(": "),
                 "artist": "Sustainable AI Podcast", "album": "Sustainable AI Podcast", "date": date,

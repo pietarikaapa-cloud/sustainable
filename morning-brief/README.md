@@ -26,7 +26,7 @@ D=episodes/$(date +%F)
 
 # 4. Build: synthesizes the lines in parallel, adds chimes and gaps, normalizes to -16 LUFS,
 #    writes episode.mp3 + episode.json, and updates episodes/index.json
-python3 pipeline/build_episode.py $D        # --workers N --threads N --speed 1.05 --no-index
+python3 pipeline/build_episode.py $D        # --workers N --threads N --speed 1.0 --plain --no-index
 
 # 5. Validate: schemas, URLs, ids, audio duration/level/clipping. A non-zero exit means FAIL
 python3 pipeline/validate.py $D
