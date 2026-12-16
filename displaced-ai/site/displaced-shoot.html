@@ -78,17 +78,6 @@ h2{margin:0 0 6px;font:700 clamp(32px,4vw,50px)/1 var(--disp)}
 .note sup{font-size:.72em;line-height:0}
 .note sup a{color:var(--accent);text-decoration:none;padding:0 2px}
 
-/* ---------- longer version ---------- */
-details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:860px}
-summary{cursor:pointer;padding:16px 0;font-weight:700;list-style-position:inside}
-summary::marker{color:var(--accent)}
-.plan{margin:0;padding:0 0 18px;list-style:none}
-.plan h3{margin:22px 0 8px;font:700 22px/1.1 var(--disp)}
-.plan ol{margin:0;padding-left:1.4em}
-.plan li{margin:0 0 10px}
-.plan li span{color:var(--dim);font-variant-numeric:tabular-nums}
-.plan q{display:block;font-style:italic;color:#cfc9bd;quotes:"\201C" "\201D"}
-
 /* ---------- sources ---------- */
 .sources{margin:0;padding-left:1.4em;max-width:860px;font-size:15px;color:#cfc9bd}
 .sources li{margin:0 0 10px}
@@ -152,12 +141,8 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:v
   </section>
 
   <section aria-labelledby="planH">
-    <h2 id="planH">The planned longer version</h2>
-    <p class="intro">This one-minute film is a short cut. Pietari's storyboard of 25 October 2026 plans a longer film of about 4 minutes 50 seconds in ten scenes. That version has not been made yet. The outline below is the plan, with his draft voiceover.</p>
-    <details>
-      <summary>Read the storyboard outline (ten scenes)</summary>
-      <div class="plan" id="plan"></div>
-    </details>
+    <h2 id="planH">The longer version, in production</h2>
+    <p class="intro">This one-minute film is a short cut. A longer version, about 10 minutes long, is now in production. It will be made with different tools from Seedance, the video model used here, and will trial more local and more sustainable approaches to production.</p>
   </section>
 
   <section aria-labelledby="srcH">
@@ -256,26 +241,6 @@ document.addEventListener('keydown', e => {
 });
 layout();
 
-/* storyboard outline of the planned longer version (Pietari's draft voiceover, quoted as written) */
-const PLAN = [
-  ['Profile', [
-    ['0:00','Campus walk','A man in a dark overcoat walks across a university campus on an autumn morning.',"For twenty years I've studied how films and screen media are made – and what that making costs the planet."],
-    ['0:25','Credentials','Panels drift beside him: books, Westminster, the UN, Hong Kong, a Finnish lake. He reaches a studio door.',"My work spans Scandinavian cinema, environmental media and screen policy – from Westminster to the UN, from Coventry to Hong Kong."]]],
-  ['The cost of the shoot', [
-    ['0:50','Entering the volume','A dark virtual-production stage. A curved LED wall comes on panel by panel.',"Every film leaves a footprint – flights, trucks, generators, sets built and thrown away."],
-    ['1:15','The footprint made visible','The wall shows trucks, generators, a jet and a set being torn down; smoke drifts out of the screen.',"Virtual production promised to change this. Bring the location to the studio, and the emissions fall."]]],
-  ['The Displaced Shoot', [
-    ['1:45','The promise','The wall switches to a Nordic forest; the smoke goes; the camera pushes into the pixels.',"But emissions don't disappear. They move."],
-    ['2:05','Into the data centre','Through the pixels into a data centre: racks, cooling fans, power lines, water pipes.',"Rendering, generative AI, cloud storage – the shoot is displaced into data centres, onto grids and water tables we never see. The Displaced Shoot makes that hidden footprint visible – and accountable."]]],
-  ['Local weights, hybrid practice', [
-    ['2:35','Local weights','A single compact server in a small edit suite, powered by rooftop solar.',"Smaller, local models, run where the work happens, on energy we can account for."],
-    ['3:05','The hybrid interface','A hand sketches a storyboard; a drawn hand of light completes it while the director and camera operator look on.',"Not AI replacing people, but a hybrid interface – human judgement, craft and care, with machine assistance where it truly saves."]]],
-  ['Regenerative production', [
-    ['3:35','The filtered set','A real outdoor set with AI-extended backgrounds on the monitor and a live carbon readout.',"Conventional filmmaking, still built on people and places – but every decision filtered through data on its true cost."],
-    ['4:10','Regenerative close','Crew and kit dissolve into a regrowing landscape. End title: Sustainable Production and AI: A Regenerative Approach.',"Not just less harm, but production that gives back."]]]
-];
-let n = 0;
-$('plan').innerHTML = PLAN.map(([part, scenes]) => `<h3>${part}</h3><ol start="${n+1}">` + scenes.map(([t, ttl, d, vo]) => { n++; return `<li><b>${ttl}</b> <span>(${t})</span>. ${d}<q>${vo}</q></li>`; }).join('') + '</ol>').join('');
 })();
 </script>
 <script src="shared/subtabs.js" defer data-root="./"></script>
