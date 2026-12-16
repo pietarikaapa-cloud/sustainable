@@ -663,7 +663,8 @@ footer a{color:var(--dim)}
 
   <section class="sect" id="other-ways" aria-labelledby="h-alt">
     <div class="sect-h"><h2 id="h-alt">Other ways to make this film</h2><span class="small">Research: picture quality against the energy it takes to render</span></div>
-    <p class="alt-lede">This is part of the research. The same two seconds of the rainy street (1:32 to 1:34) were rendered seven ways with free software, on the same kind of four-CPU cloud machine with no graphics card, and the CPU time of each was measured. <b>Drag across the picture</b> to compare an option with the film above. The list ranks the options by the emissions of rendering the whole film that way.</p>
+    <p class="alt-lede"><b>Why compare?</b> A more realistic picture usually takes more computing, and more computing means more electricity and more emissions. This research asks how much better the film could look with other free tools, and what each would cost to render.</p>
+    <p class="alt-lede"><b>How:</b> the same two seconds of the rainy street (1:32 to 1:34) were rendered seven ways on the same kind of cloud computer, with four CPUs and no graphics card, and the computing time of each was measured. Drag across the picture to compare an option with the film above. The list ranks the options by the emissions of rendering the whole film that way.</p>
     <div class="alt-figs">
       <div><b>243×</b><span>the CPU time of the film above for Blender Cycles, which fixes the light but not the boxy buildings</span></div>
       <div><b>+13%</b><span>CPU time on this street for better free 3D models, which the film above now uses</span></div>
@@ -945,7 +946,7 @@ footer a{color:var(--dim)}
   const P = 'assets/sustainable-set/options/';
   const O = [
     {id:'threejs-current', name:'First version', eng:'three.js in a browser, with software graphics', st:'Whole film rendered', cpu:'1.99', x:'0.89×', h:'0.9 h', g:[0.32,3.79,9.63], clip:1, t100:1,
-     note:'How the film looked until December 2026. Real-time rendering: the wet road reflects the signs, and the lamps throw cones of light through the rain. The buildings are boxes with painted windows, the shop windows look like lit fridges and the parked cars are boxes.'},
+     note:'Real-time rendering: the wet road reflects the signs, and the lamps throw cones of light through the rain. The buildings are boxes with painted windows, the shop windows look like lit fridges and the parked cars are boxes.'},
     {id:'threejs-cc0kit', name:'The film above', eng:'three.js, plus seven free (CC0) Poly Haven models', st:'Whole film rendered', cpu:'2.24', x:'1×', h:'1.0 h', g:[0.36,4.27,10.8], clip:1, t100:1,
      note:'The first version\u2019s renderer and lighting, with better models. The nearer buildings get modelled facades with lit windows, closed shops get roller shutters, the cars are under covers, and bins, cabinets and manholes line the street. Shop windows are drawn as rooms with shelves and counters. Facades stay dark between lit windows, and the crowd is unchanged.'},
     {id:'cycles-48spp', name:'Blender Cycles, 48 samples', eng:'Path tracing on the CPU, with a denoiser', st:'Clip rendered', cpu:'544', x:'243×', h:'217 h', g:[87.5,1040,2630], clip:1, t100:1,
