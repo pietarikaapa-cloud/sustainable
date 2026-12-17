@@ -45,7 +45,7 @@ header::after{content:"";position:absolute;inset:0;background:linear-gradient(tr
     <h1>Counting the shoot that didn't happen</h1>
     <p>A briefing tool from The Displacement Machine. It sets a conventional shoot's footprint next to the compute used by an AI version of the same shoot. Avoided emissions are only shown when the conventional shoot has been costed, and are kept in a separate ledger.</p>
     <div class="figs">
-      <div><b style="color:var(--ai)">0.2–48 kgCO₂e</b><span>making The Displaced Shoot with AI, about 6 kg central</span></div>
+      <div><b style="color:var(--ai)">1–11 kgCO₂e</b><span>making The Displaced Shoot with AI, about 3 kg central</span></div>
       <div><b style="color:var(--co)">Not costed</b><span>the conventional shoot it replaced, so no saving can be claimed</span></div>
     </div>
   </div>
@@ -109,12 +109,12 @@ select{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padd
     <h2>2. The compute</h2>
     <p>Generated locations use electricity in someone else's data centre, often abroad, and stay out of the footprint unless a production is asked for them. Factors as on the site:</p>
     <div class="ctl">
-      <label><span class="lab">Seconds of AI video generated, discarded takes included <output id="oVid"></output></span><input id="vid" type="range" min="0" max="2000" step="10" value="600"></label>
+      <label><span class="lab">Seconds of AI video generated, discarded takes included <output id="oVid"></output></span><input id="vid" type="range" min="0" max="2000" step="10" value="240"></label>
       <label><span class="lab">Images generated (plates, concepts) <output id="oImg"></output></span><input id="img" type="range" min="0" max="5000" step="50" value="100"></label>
       <label><span class="lab">Chatbot prompts (scripts, shot lists) <output id="oTxt"></output></span><input id="txt" type="range" min="0" max="5000" step="50" value="200"></label>
       <label><span class="lab">Video model</span>
         <select id="vm">
-          <option value="0.012" selected>Commercial tool, estimate (≈12 Wh per generated second)</option>
+          <option value="0.0153" selected>Commercial tool, estimate (≈15 Wh per generated second)</option>
           <option value="0.19">Open model measured on known hardware (≈190 Wh per second)</option>
         </select></label>
       <label><span class="lab">Where the data centre is</span>
@@ -132,7 +132,7 @@ select{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padd
       <div><b id="kg" style="color:var(--ai)"></b><span id="kgRange"></span></div>
     </div>
     <div class="rows" id="aiRows"></div>
-    <p class="note" style="margin-top:12px">Defaults follow the central estimate for The Displaced Shoot on <a href="project-design.html#film-2">Project Design</a>: 60 seconds kept, about ten generated for every second kept, on a world-average grid where the provider does not say. That gives electricity only; Project Design adds hardware and a share of model training, for about 6 kg in all. Video ≈12 Wh per generated second (estimate for Seedance-1, as on Project Design) or ≈0.19 kWh/s (open model, MIT Technology Review 2025), images ≈2.9 kWh per 1,000 (Luccioni et al. 2024), prompts ≈0.3 Wh (Epoch AI 2025); range is half to double. Carbon Trust lifecycle method, US grid: <span id="ct"></span>.</p>
+    <p class="note" style="margin-top:12px">Defaults follow the central estimate for The Displaced Shoot on <a href="project-design.html#film-2">Project Design</a>: 60 seconds kept and 240 generated (four 15-second Seedance 2.0 clips, each generated four times), on a world-average grid where the provider does not say. That gives electricity only; Project Design adds hardware and a share of model training, for about 3 kg in all. Video ≈15 Wh per generated second (estimate for Seedance-1.5 with data-centre overhead, as on Project Design) or ≈0.19 kWh/s (open model, MIT Technology Review 2025), images ≈2.9 kWh per 1,000 (Luccioni et al. 2024), prompts ≈0.3 Wh (Epoch AI 2025); range is half to double. Carbon Trust lifecycle method, US grid: <span id="ct"></span>.</p>
   </div>
   <figure style="margin:0">
     <video src="assets/ledger/clips/ss-datacentre.mp4" poster="assets/ledger/clips/ss-datacentre.jpg" controls muted playsinline preload="none"></video>

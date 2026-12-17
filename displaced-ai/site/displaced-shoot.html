@@ -85,6 +85,22 @@ h2{margin:0 0 6px;font:700 clamp(32px,4vw,50px)/1 var(--disp)}
 .wh .fn{margin:12px 0 0;font-size:14px;color:var(--dim)}
 .wh sup,.intro sup{font-size:.72em;line-height:0}
 .wh sup a{color:var(--accent);text-decoration:none;padding:0 2px}
+.takes{margin:4px 0 26px;max-width:860px;padding:16px 18px;background:var(--panel);border:1px solid var(--line)}
+.takes figcaption{font-size:14px;color:var(--dim);margin-bottom:14px}
+.tk-grid{display:grid;gap:8px}
+.tk-row{display:grid;grid-template-columns:4.2em repeat(4,minmax(0,1fr));gap:6px;align-items:center}
+.tk-l{font:400 13px/1 var(--tc);color:var(--dim)}
+.tk-c{display:block;height:22px;border:1px solid #6d6a63;background:transparent}
+.tk-c.keep{background:var(--accent);border-color:var(--accent)}
+.tk-key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0;font-size:13.5px;color:var(--dim)}
+.tk-key span{display:inline-flex;align-items:center;gap:8px}
+.tk-key .tk-c{display:inline-block;width:22px;height:12px}
+.tk-n{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin:16px 0 0;background:var(--line);border:1px solid var(--line)}
+.tk-n div{background:var(--panel);padding:10px 12px}
+.tk-n dt{font-size:13px;color:var(--dim);margin-bottom:6px}
+.tk-n dd{margin:0;font:700 20px/1.1 var(--disp);color:var(--ink)}
+.tk-n small{display:block;margin-top:4px;font:400 12.5px/1 var(--tc);color:var(--dim)}
+@media (max-width:640px){.tk-n{grid-template-columns:repeat(2,minmax(0,1fr))}.tk-n div:last-child{grid-column:1/-1}}
 @media (max-width:1000px){ .factors{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:560px){ .factors{grid-template-columns:1fr} .wh li{grid-template-columns:1fr 4.5em} .wh .nm{grid-column:1/-1} .wh .ax .nm{display:none} }
 
@@ -156,7 +172,19 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:v
       </ol>
       <p class="fn">The two estimates leave out the data centre’s overhead; the measurement includes it. The emissions then depend on the grid: Britain’s averaged 125 g CO₂ per kWh in 2024<sup><a href="#src-3">3</a></sup>.</p>
     </figure>
-    <p class="intro">For this one-minute cut the number of generations was not recorded, so its footprint is a wide estimate: about 6 kg CO₂e, between 0.2 and 48 kg (<a href="project-design.html#film-2">Project Design</a>). To make the comparison possible, every generation for the longer version will be logged.</p>
+    <figure class="takes">
+      <figcaption>How the one-minute cut was generated: four 15-second clips from Seedance 2.0, each generated four times</figcaption>
+      <div class="tk-grid" role="img" aria-label="Four clips, each generated four times: 16 generations of 15 seconds, one of each four used in the film"><div class="tk-row"><span class="tk-l">Clip 1</span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c keep"></span></div><div class="tk-row"><span class="tk-l">Clip 2</span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c keep"></span></div><div class="tk-row"><span class="tk-l">Clip 3</span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c keep"></span></div><div class="tk-row"><span class="tk-l">Clip 4</span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c keep"></span></div></div>
+      <p class="tk-key" aria-hidden="true"><span><i class="tk-c keep"></i>In the film</span><span><i class="tk-c"></i>Generated, not used</span></p>
+      <dl class="tk-n">
+        <div><dt>Generations</dt><dd>16</dd></div>
+        <div><dt>Seconds generated</dt><dd>240</dd></div>
+        <div><dt>Seconds kept</dt><dd>60</dd></div>
+        <div><dt>Electricity, video</dt><dd>3.7 kWh<small>2.6–4.8</small></dd></div>
+        <div><dt>Making the film</dt><dd>3.1 kg CO₂e<small>1.0–11</small></dd></div>
+      </dl>
+    </figure>
+    <p class="intro">No energy figure has been published for Seedance 2.0, so the estimate borrows those for Seedance 1 and 1.5 and adds the data centre’s overhead. The working is on <a href="project-design.html#film-2">Project Design</a> and the <a href="ethics/film-2.html">ethics and footprint page</a>. Every generation for the longer version will be logged the same way, with the model, the hardware and the settings, so that each approach can be compared.</p>
   </section>
 
   <section aria-labelledby="srcH">
