@@ -149,8 +149,7 @@ footer p{margin:0 0 10px}
   .hero h1{flex-direction:column;align-items:flex-start;font-stretch:84%;font-size:min(14.2vw,9vh);top:max(18px,3.5vh);white-space:normal}
   .hero h1 .the{font-size:.36em}
   .hero .lede{bottom:auto;top:var(--ledeTop,70vh);width:auto;right:var(--g);font-size:18px}
-  .hero .cue{bottom:84px;right:auto;left:var(--g);width:auto;font-size:14px}
-  .hero .cue span{display:none}
+  .hero .cue{display:none}
   .chapnav{display:none}
   .frame .cap{font-size:14px;margin-top:9px}
   .frame .cap b{font-size:14px}
@@ -500,8 +499,11 @@ function applyDOM(){
   frame.style.setProperty('--glow', a>=0 ? hexA(CH[a].col,.45) : 'rgba(190,230,255,.3)');
   coda.classList.toggle('on',st.phase==='coda' && st.eCoda>0.6);
   nav.style.opacity = st.phase==='hero' ? '0' : '1';
-  // phone: put the lede just under the frame and its caption
-  if(mobile && st.phase==='hero'){ hero.style.setProperty('--ledeTop',(st.heroFrame.y+frame.offsetHeight+22)+'px'); }
+  // phone: put the lede just under the frame and its caption, and let the title and lede scroll away with the frame
+  if(mobile){
+    hero.style.setProperty('--ledeTop',(st.heroFrame.y+frame.offsetHeight+22)+'px');
+    hero.style.transform=`translate3d(0,${-scrolledPx}px,0)`;
+  } else hero.style.transform='';
 }
 
 /* target rotation */
