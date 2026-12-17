@@ -1,6 +1,14 @@
 {
  "episodes": [
   {
+   "date": "2026-12-17",
+   "title": "Who Gets Unplugged",
+   "tagline": "America's biggest grid operator warns it may cut power to data centers first, former OpenAI and Anthropic researchers' sworn statements land in a state lawsuit, and Clark Gable returns as an estate-approved AI star.",
+   "duration_sec": 831.36,
+   "path": "2026-12-17/",
+   "has_audio": true
+  },
+  {
    "date": "2026-12-16",
    "title": "Sticks and Kilowatts",
    "tagline": "Democrats in Congress propose taxing AI data centers' electricity, The New York Times licenses its journalism to Google, and New York's governor weighs a one-year pause on permits for big data centers.",
@@ -30,14 +38,6 @@
    "tagline": "Washington reportedly weighs soft nationalization of frontier AI, California drafts a shutoff plan, and Texas data centres trade water for power.",
    "duration_sec": 877.7,
    "path": "2026-12-13/",
-   "has_audio": true
-  },
-  {
-   "date": "2026-12-12",
-   "title": "Satellites, Chillers and an Appeal Court Win",
-   "tagline": "OpenAI ships GPT-6.3 Astra, Getty loses its UK appeal against Stability AI, and a satellite spots xAI's turbine pollution from space.",
-   "duration_sec": 772.15,
-   "path": "2026-12-12/",
    "has_audio": true
   }
  ]
