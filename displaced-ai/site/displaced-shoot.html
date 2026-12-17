@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Displaced Shoot · The Displacement Machine</title>
-<meta name="description" content="The Displaced Shoot: a one-minute film by Pietari Kääpä, made with Claude, ChatGPT, Seedance and Gemini, in nine chapters, with notes and sources.">
+<meta name="description" content="The Displaced Shoot: a one-minute film by Pietari Kääpä, made with Claude, ChatGPT, Seedance and Gemini, and the plan for a longer version that compares ways of generating video by picture quality and emissions.">
 <style>
 @font-face{font-family:"Antonio";src:url(assets/fonts/antonio/antonio-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Antonio";src:url(assets/fonts/antonio/antonio-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -57,26 +57,36 @@ h1{margin:0;font:700 clamp(48px,7.4vw,104px)/.9 var(--disp);letter-spacing:-.005
 .track:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .tc{font:400 14px/1 var(--tc);font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}
 .tc b{color:var(--ink);font-weight:400}
-.now{text-align:center;margin:12px 0 0;color:var(--dim);font-size:15px}
-.now b{color:var(--ink);font-weight:700}
 
-/* ---------- chapters ---------- */
+/* ---------- sections ---------- */
 section{padding-top:64px}
 h2{margin:0 0 6px;font:700 clamp(32px,4vw,50px)/1 var(--disp)}
 .intro{margin:0 0 22px;color:var(--dim);max-width:60ch}
-.chapters{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
-.ch{all:unset;box-sizing:border-box;display:block;cursor:pointer;width:100%}
-.ch:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.ch .pic{position:relative;border-top:3px solid transparent}
-.ch img{width:100%;aspect-ratio:16/9;object-fit:cover;filter:brightness(.82);transition:filter .2s}
-.ch:hover img,.ch[aria-current=true] img{filter:none}
-.ch[aria-current=true] .pic{border-top-color:var(--accent)}
-.ch .cap{position:absolute;left:8px;bottom:8px;background:var(--accent);color:#111;font:700 14px/1 var(--disp);padding:5px 8px 6px}
-.ch .when{display:block;margin-top:10px;color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}
-.ch .ttl{display:block;font:700 23px/1.1 var(--disp);margin:2px 0 6px}
-.chapters .note{margin:4px 0 0;font-size:15px;line-height:1.5;color:#cfc9bd}
-.note sup{font-size:.72em;line-height:0}
-.note sup a{color:var(--accent);text-decoration:none;padding:0 2px}
+
+/* ---------- plan ---------- */
+.plan .intro{color:var(--ink);max-width:68ch}
+.intro a{color:var(--accent)}
+.factors{list-style:none;margin:6px 0 26px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:1100px}
+.factors li{background:var(--panel);padding:14px 14px 16px}
+.factors b{display:block;font:700 22px/1 var(--disp);color:var(--accent);margin-bottom:8px}
+.factors span{display:block;font-size:15px;line-height:1.45;color:#cfc9bd}
+.wh{margin:4px 0 26px;max-width:860px;padding:16px 18px;background:var(--panel);border:1px solid var(--line)}
+.wh figcaption{font-size:14px;color:var(--dim);margin-bottom:12px}
+.wh ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.wh li{display:grid;grid-template-columns:minmax(0,15em) 1fr 4.5em;gap:12px;align-items:center}
+.wh .nm{font-size:15px;line-height:1.3}
+.wh .wbar{height:14px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 33.33%)}
+.wh .wbar i{display:block;height:100%;background:var(--accent)}
+.wh .v{font:400 14px/1 var(--tc);font-variant-numeric:tabular-nums;text-align:right}
+.wh .ax{margin-top:-6px}
+.wh .ticks{position:relative;height:14px;font:400 11px/1 var(--tc);color:var(--dim)}
+.wh .ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.wh .ticks span:nth-child(1){left:0;transform:none}.wh .ticks span:nth-child(2){left:33.33%}.wh .ticks span:nth-child(3){left:66.67%}.wh .ticks span:nth-child(4){left:100%;transform:translateX(-100%)}
+.wh .fn{margin:12px 0 0;font-size:14px;color:var(--dim)}
+.wh sup,.intro sup{font-size:.72em;line-height:0}
+.wh sup a{color:var(--accent);text-decoration:none;padding:0 2px}
+@media (max-width:1000px){ .factors{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px){ .factors{grid-template-columns:1fr} .wh li{grid-template-columns:1fr 4.5em} .wh .nm{grid-column:1/-1} .wh .ax .nm{display:none} }
 
 /* ---------- sources ---------- */
 .sources{margin:0;padding-left:1.4em;max-width:860px;font-size:15px;color:#cfc9bd}
@@ -86,7 +96,6 @@ h2{margin:0 0 6px;font:700 clamp(32px,4vw,50px)/1 var(--disp)}
 
 footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 28px}
 
-@media (max-width:1000px){ .chapters{grid-template-columns:repeat(2,1fr)} }
 @media (max-width:760px){
   header{grid-template-columns:1fr;padding-top:26px}
   .lede{justify-self:start}
@@ -98,14 +107,6 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:v
   .now{font-size:14px}
   section{padding-top:48px}
 }
-@media (max-width:560px){
-  .chapters{grid-template-columns:1fr;gap:18px}
-  .ch{display:grid;grid-template-columns:132px 1fr;gap:0 14px;align-items:start}
-  .ch .pic{grid-row:1/4}
-  .ch .when{margin-top:0}
-  .ch .cap{position:static;display:inline-block;margin-top:6px;font-size:13px}
-  .ch .ttl{font-size:20px}
-}
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 </style>
 </head>
@@ -113,7 +114,7 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:v
 <main class="wrap">
   <header>
     <h1>The Displaced Shoot</h1>
-    <p class="lede">A one-minute film by <strong>Pietari Kääpä</strong>. In nine short chapters it moves a shoot off the location, onto an LED stage and into data centres, then asks what that costs and who pays.</p>
+    <p class="lede">A one-minute film by <strong>Pietari Kääpä</strong>. It moves a shoot off the location, onto an LED stage and into data centres, then asks what that costs and who pays.</p>
     <p class="madewith">Made with Claude, ChatGPT, Seedance and Gemini.</p>
   </header>
 
@@ -128,30 +129,42 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div class="bar">
       <button class="btn" id="play" type="button" aria-label="Play"><svg viewBox="0 0 16 16" aria-hidden="true" id="playIcon"><path d="M4 2l10 6-10 6z"/></svg></button>
       <button class="btn" id="sound" type="button" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z"/><path id="wave" d="M11 5.5q2 2.5 0 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></button>
-      <div class="track"><div class="segs" id="segs"></div><div class="fill" id="fill"></div><input type="range" id="seek" min="0" max="60.45" step="0.05" value="0" aria-label="Position in film"></div>
+      <div class="track"><div class="segs"><span style="flex:1"></span></div><div class="fill" id="fill"></div><input type="range" id="seek" min="0" max="60.45" step="0.05" value="0" aria-label="Position in film"></div>
       <span class="tc" aria-hidden="true"><b id="tcNow">0:00</b> / <span id="tcTot">1:00</span></span>
     </div>
   </div>
-  <p class="now" aria-live="polite">Chapter <span id="nowNo">1</span> of 9: <b id="nowTitle">Title</b></p>
 
-  <section aria-labelledby="chH">
-    <h2 id="chH">Nine chapters</h2>
-    <p class="intro">Each picture is a frame from the film. Select one to play from that point.</p>
-    <ol class="chapters" id="chapters"></ol>
-  </section>
-
-  <section aria-labelledby="planH">
+  <section class="plan" aria-labelledby="planH">
     <h2 id="planH">The longer version, in production</h2>
-    <p class="intro">This one-minute film is a short cut. A longer version, about 10 minutes long, is now in production. It will be made with different tools from Seedance, the video model used here, and will trial more local and more sustainable approaches to production.</p>
+    <p class="intro">This one-minute film is a short cut. A longer version, about 10 minutes long, is now in production. It is also a research test, the same one <a href="sustainable-set.html#other-ways">Film 1</a> runs with 3D rendering: how much picture quality does each gram of emissions buy? Where could a production accept a slightly weaker picture and cut its footprint a lot, and where is a better picture worth the extra emissions?</p>
+    <p class="intro">Its scenes will be made with different approaches to AI video generation, from large models in commercial data centres to smaller open models run on a single graphics card. The emissions of each will be estimated from the same factors:</p>
+    <ul class="factors">
+      <li><b>Model</b><span>How it is built and how large it is, and whether its weights are open.</span></li>
+      <li><b>Hardware</b><span>Which GPUs, how many, how much power they draw, and whether they are local or in the cloud.</span></li>
+      <li><b>Generation</b><span>Seconds of video, resolution and frame rate, and how many takes were thrown away.</span></li>
+      <li><b>Place</b><span>The data centre’s overhead for cooling and power, and the carbon intensity of its grid.</span></li>
+      <li><b>Manufacture</b><span>A share of the emissions from making the GPUs and servers.</span></li>
+    </ul>
+    <p class="intro">The results will be charted here, picture quality against emissions, to show which kind of model gives the best picture for its footprint. Published figures already differ widely: the energy for one second of AI video ranges from a few watt-hours to nearly two hundred.</p>
+    <figure class="wh">
+      <figcaption>Energy for one second of AI video, published figures (watt-hours, log scale)</figcaption>
+      <ol>
+        <li><span class="nm">Google Veo 3, low end of an estimate<sup><a href="#src-2">2</a></sup></span><span class="wbar"><i style="width:13.3%"></i></span><span class="v">2.5 Wh</span></li>
+        <li><span class="nm">Seedance 1, estimate<sup><a href="#src-2">2</a></sup></span><span class="wbar"><i style="width:33.3%"></i></span><span class="v">10 Wh</span></li>
+        <li><span class="nm">An open model, measured by MIT Technology Review<sup><a href="#src-1">1</a></sup></span><span class="wbar"><i style="width:75.8%"></i></span><span class="v">188 Wh</span></li>
+        <li class="ax" aria-hidden="true"><span class="nm"></span><span class="ticks"><span>1</span><span>10</span><span>100</span><span>1,000</span></span><span class="v"></span></li>
+      </ol>
+      <p class="fn">The two estimates leave out the data centre’s overhead; the measurement includes it. The emissions then depend on the grid: Britain’s averaged 125 g CO₂ per kWh in 2024<sup><a href="#src-3">3</a></sup>.</p>
+    </figure>
+    <p class="intro">For this one-minute cut the number of generations was not recorded, so its footprint is a wide estimate: about 6 kg CO₂e, between 0.2 and 48 kg (<a href="project-design.html#film-2">Project Design</a>). To make the comparison possible, every generation for the longer version will be logged.</p>
   </section>
 
   <section aria-labelledby="srcH">
     <h2 id="srcH">Sources</h2>
     <ol class="sources">
-      <li id="src-1">International Energy Agency (2026) <cite>Key Questions on Energy and AI</cite>, 16 April. Paris: IEA. Executive summary: data-centre electricity use roughly doubles from 485 TWh in 2025 to 950 TWh in 2030, around 3% of global electricity demand; it grew by 17% in 2025. <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">iea.org</a>. Earlier figures: IEA (2025) <cite>Energy and AI</cite>, about 415 TWh in 2024 (about 1.5% of global electricity). <a href="https://www.iea.org/reports/energy-and-ai">iea.org/reports/energy-and-ai</a></li>
-      <li id="src-2">Loudoun County, Virginia, <cite>Data Centers: The Loudoun Story</cite>: “the county has the highest concentration of data centers anywhere in the world.” <a href="https://www.loudoun.gov/6408">loudoun.gov</a></li>
-      <li id="src-3">O’Donnell, J. and Crownhart, C. (2025) “We did the math on AI’s energy footprint. Here’s the story you haven’t heard.” <cite>MIT Technology Review</cite>, 20 May: about 3.4 million joules (0.94 kWh) for a five-second clip from an open video model, cooling and other overhead included. <a href="https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/">technologyreview.com</a></li>
-      <li id="src-4">National Energy System Operator (2025) <cite>Britain’s Electricity Explained: 2024 Review</cite>: Great Britain’s grid averaged 125 g CO₂ per kWh in 2024. <a href="https://www.neso.energy/news/britains-electricity-explained-2024-review">neso.energy</a></li>
+      <li id="src-1">O’Donnell, J. and Crownhart, C. (2025) “We did the math on AI’s energy footprint. Here’s the story you haven’t heard.” <cite>MIT Technology Review</cite>, 20 May: about 3.4 million joules (0.94 kWh) for a five-second clip from an open video model, cooling and other overhead included, or about 188 Wh a second. <a href="https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/">technologyreview.com</a></li>
+      <li id="src-2">Jegham, N., Gamazaychikov, B. and Luccioni, S. (2026) “Lights, Camera, Carbon: Architectural Scaling Laws for Video Generation Energy Consumption.” arXiv:2607.04553. Estimates of 19.8 Wh (Veo 3, low end) and 80 Wh (Seedance 1) for an eight-second clip, before data-centre overhead. Preprint, not peer reviewed. <a href="https://arxiv.org/abs/2607.04553">arxiv.org</a></li>
+      <li id="src-3">National Energy System Operator (2025) <cite>Britain’s Electricity Explained: 2024 Review</cite>: Great Britain’s grid averaged 125 g CO₂ per kWh in 2024. <a href="https://www.neso.energy/news/britains-electricity-explained-2024-review">neso.energy</a></li>
     </ol>
   </section>
 
@@ -166,59 +179,25 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:v
 <script>
 (() => {
 'use strict';
-const CH = [
-  {a:0,    t:'Title', n:'The title card: “The Displaced Shoot: Rethinking AI in Film Production”.'},
-  {a:2.1,  t:'Westminster on an LED stage', n:'The presenter stands in a studio. Behind him, London’s Houses of Parliament appear on an LED wall, then turn to snow. The location has come to the set. But an LED wall is a screen: snow in its picture cannot fall on him or the floor. The AI video invented that. See <a href="sustainable-set.html">The Sustainable Set</a>, stage one.'},
-  {a:8,    t:'Film set into digital', n:'A title card, then a walk down the aisle of a data centre. The set’s images are now made and stored on servers. Real data-centre clusters are in places like Loudoun County, Virginia.<sup><a href="#src-2" aria-label="Source 2">2</a></sup>'},
-  {a:12.8, t:'Data centres in the desert', n:'Data-centre buildings in a desert. The card gives the International Energy Agency’s latest figures: data centres used about 485 TWh of electricity in 2025, and the IEA projects about 950 TWh by 2030, roughly 3% of the world’s electricity.<sup><a href="#src-1" aria-label="Source 1">1</a></sup> Its previous report put 2024 at about 415 TWh, so use grew by about 17% in a year.'},
-  {a:17,   t:'Are local weights a solution?', n:'A single workstation on a stage, then its cooling fans up close. “Local weights” means running an AI model on your own machine instead of in a remote data centre. The card asks: “Are local weights a solution? Or do they increase emissions?” That moves the cost again, to your own GPU, grid and e-waste.'},
-  {a:29,   t:'Crews and the LED stage', n:'A crew filming in snow, the desert again, then a crew at work on a studio stage in front of an LED wall, with the presenter among them.'},
-  {a:39,   t:'What the shoot would have cost', n:'The card reads: “The shoot it replaced was never costed. Made with AI: an estimated 0.2–48 kg CO₂e.” An earlier cut set “at least 12 tCO₂” for a conventional shoot against “about 0.5 kg” for the AI version. I wrote both figures without a method, and neither held up, so the card was re-cut on 13 December 2026. The new range comes from <a href="project-design.html#film-2">Project Design</a>: about 6 kg CO₂e is the central estimate, counting discarded takes and a share of the video model’s training. It is wide because the number of generations was not recorded. No conventional version of this film was planned, so there is no honest figure to set against it.'},
-  {a:43,   t:'The machine in his hands', n:'A graphics card on a bench. The presenter lifts one out of a server, and his face turns into a machine.'},
-  {a:52,   t:'The human costs', n:'Final card: “This film was made with AI – but what are the human costs of producing it?” Then a cooling fan and the desert data centres again. The film’s answer is an image, not a figure: what would you count?'}
-];
+
 const $ = id => document.getElementById(id);
 const film = $('film'), player = $('player'), seek = $('seek');
-let dur = 60.45, cur = -1;
+let dur = 60.45;
 const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
-const endOf = i => i < CH.length-1 ? CH[i+1].a : dur;
-const idx = t => { let i = 0; CH.forEach((c,j) => { if(t >= c.a - .01) i = j; }); return i; };
 
-/* chapter cards */
-const list = $('chapters');
-CH.forEach((c,i) => {
-  const li = document.createElement('li');
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'ch'; b.dataset.i = i;
-  b.setAttribute('aria-label', `Play chapter ${i+1}, ${c.t}, from ${fmt(c.a)}`);
-  b.innerHTML = `<span class="pic"><img src="assets/displaced-shoot/ch/ch${i+1}.jpg" alt="" width="864" height="486" loading="lazy">${c.cap?`<span class="cap">${c.cap}</span>`:''}</span><span class="when">${i+1} · ${fmt(c.a)}</span><span class="ttl">${c.t}</span>`;
-  const note = document.createElement('p'); note.className = 'note'; note.innerHTML = c.n;
-  li.appendChild(b); li.appendChild(note);
-  list.appendChild(li);
-});
-list.addEventListener('click', e => { const b = e.target.closest('button.ch'); if(!b) return; jump(+b.dataset.i); player.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'center'}); });
-
-/* timeline segments */
+/* timeline */
 function layout(){
-  $('segs').innerHTML = CH.map((c,i) => `<span style="flex:${endOf(i)-c.a}"></span>`).join('');
   seek.max = dur; $('tcTot').textContent = fmt(dur);
-  cur = -1; update();
+  update();
 }
 function update(){
-  const t = film.currentTime || 0, i = idx(t);
+  const t = film.currentTime || 0;
   $('fill').style.width = (t/dur*100) + '%';
-  seek.value = t; seek.setAttribute('aria-valuetext', `${fmt(t)} of ${fmt(dur)}, chapter ${i+1}: ${CH[i].t}`);
+  seek.value = t; seek.setAttribute('aria-valuetext', `${fmt(t)} of ${fmt(dur)}`);
   $('tcNow').textContent = fmt(t);
-  if(i !== cur){
-    cur = i;
-    $('nowNo').textContent = i+1; $('nowTitle').textContent = CH[i].t;
-    $('segs').querySelectorAll('span').forEach((s,j) => s.classList.toggle('on', j===i));
-    list.querySelectorAll('button.ch').forEach((b,j) => { if(j===i) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
-  }
 }
 const play = () => { const p = film.play(); if(p && p.catch) p.catch(() => {}); };
 const toggle = () => film.paused || film.ended ? play() : film.pause();
-function jump(i){ film.currentTime = CH[i].a + .05; update(); play(); }
 
 $('bigplay').addEventListener('click', e => { e.stopPropagation(); play(); });
 $('viewport').addEventListener('click', toggle);

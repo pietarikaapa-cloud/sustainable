@@ -32,7 +32,7 @@ Round 3:
 - No other JS libraries; the meter gauge on the page is hand-drawn SVG.
 
 ## displaced-shoot.html (film-2)
-- `assets/displaced-shoot/poster.jpg` (at 4.5 s) and `assets/displaced-shoot/ch/ch1–ch9.jpg` (at 1.0, 4.5, 10.5, 13.5, 21.0, 33.0, 41.5, 47.0 and 53.0 s) are frames extracted with ffmpeg from the project's own `videos/the-displaced-shoot.mp4`: the one-minute version (60.4 s, 1280x720), made by Pietari Kääpä with Claude, ChatGPT, Seedance and Gemini. `assets/home/thumbs/ds-1–4.jpg` come from the same film.
+- `assets/displaced-shoot/poster.jpg` (at 4.5 s) is a frame extracted with ffmpeg from the project's own `videos/the-displaced-shoot.mp4`: the one-minute version (60.4 s, 1280x720), made by Pietari Kääpä with Claude, ChatGPT, Seedance and Gemini. `assets/home/thumbs/ds-1–4.jpg` come from the same film.
 - Fonts (self-hosted woff2 from @fontsource, SIL Open Font License 1.1):
   Antonio (Vernon Adams) — `assets/fonts/antonio/`;
   Atkinson Hyperlegible (Braille Institute) — `assets/fonts/atkinson-hyperlegible/`;
