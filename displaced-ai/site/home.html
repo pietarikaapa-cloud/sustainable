@@ -149,8 +149,13 @@ footer p{margin:0 0 10px}
   .hero h1{flex-direction:column;align-items:flex-start;font-stretch:84%;font-size:min(14.2vw,9vh);top:max(18px,3.5vh);white-space:normal}
   .hero h1 .the{font-size:.36em}
   .hero .lede{bottom:auto;top:var(--ledeTop,70vh);width:auto;right:var(--g);font-size:18px}
-  .hero .cue{bottom:84px;right:auto;left:var(--g);width:auto;font-size:14px}
+  .hero .lede{text-shadow:0 0 14px var(--ink),0 0 4px var(--ink)}
+  .hero .cue{bottom:auto;top:var(--cueTop,0);right:auto;left:var(--g);width:auto;font-size:13.5px;text-shadow:0 0 10px var(--ink)}
   .hero .cue span{display:none}
+  .hero.nocue .cue{display:none}
+  .hero.tight .lede{font-size:16.5px}
+  .hero.tight .lede .made{font-size:13px;margin-top:8px}
+  .frame.tight .cap .long{display:none}
   .chapnav{display:none}
   .frame .cap{font-size:14px;margin-top:9px}
   .frame .cap b{font-size:14px}
@@ -372,12 +377,26 @@ h1.querySelectorAll('.w').forEach(w=>{ w.innerHTML=[...w.textContent].map(ch=>`<
 const letters=[...h1.querySelectorAll('.ch')].map((el,i)=>({el, dx:(Math.sin(i*12.9898)*43758.5453%1), dy:(Math.sin(i*78.233)*12345.678%1)}));
 
 /* ── geometry ── */
-let W=0,H=0,DPR=1,mobile=false;
+let W=0,H=0,DPR=1,mobile=false,heroShrink=1;
 function resize(){
   W=stage.clientWidth; H=stage.clientHeight; mobile=W<761;
   DPR=Math.min(2,window.devicePixelRatio||1);
   canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
+  fitHero();
   lastP=-1;
+}
+// phone: keep the first screen clear of the bottom nav — first drop the long caption,
+// then tighten the lede, then shrink the film; the scroll hint shows only if it has room
+function fitHero(){
+  const lede=hero.querySelector('.lede'), NAV=74;
+  frame.classList.remove('tight'); hero.classList.remove('tight','nocue'); heroShrink=1;
+  if(!mobile) return;
+  const room=()=>{ const L=layouts(); frame.style.width=L.hero.w+'px'; return H-NAV-(L.hero.y+frame.offsetHeight+22+lede.offsetHeight); };
+  if(room()<0) frame.classList.add('tight');
+  if(room()<0) hero.classList.add('tight');
+  let r=room();
+  if(r<0){ const fh=(W-32)*9/16; heroShrink=Math.max(.6,(fh+r)/fh); r=room(); }
+  if(r<34) hero.classList.add('nocue');
 }
 const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -397,7 +416,7 @@ function layouts(){
     gHero={cx:W*0.5, cy:H+Rh*0.80, R:Rh};
     gCoda={cx:W*0.5, cy:H+Rh*0.74, R:Rh};
   } else {
-    const fw=W-32;
+    const fw=(W-32)*heroShrink;
     const fs=Math.min(W*0.142,H*0.09);
     const titleBottom = Math.max(18,H*0.035) + fs*0.36*1.2 + fs*0.86*2 + 8;
     hero={x:16, y:titleBottom+18, w:fw};
@@ -501,7 +520,11 @@ function applyDOM(){
   coda.classList.toggle('on',st.phase==='coda' && st.eCoda>0.6);
   nav.style.opacity = st.phase==='hero' ? '0' : '1';
   // phone: put the lede just under the frame and its caption
-  if(mobile && st.phase==='hero'){ hero.style.setProperty('--ledeTop',(st.heroFrame.y+frame.offsetHeight+22)+'px'); }
+  if(mobile && st.phase==='hero'){
+    const lt=st.heroFrame.y+frame.offsetHeight+22;
+    hero.style.setProperty('--ledeTop',lt+'px');
+    hero.style.setProperty('--cueTop',(lt+hero.querySelector('.lede').offsetHeight+14)+'px');
+  }
 }
 
 /* target rotation */
@@ -681,7 +704,7 @@ addEventListener('scroll',()=>{ if(reduce) requestAnimationFrame(stillRender); e
 addEventListener('resize',()=>{ resize(); if(reduce) stillRender(); else kick(); });
 RM.addEventListener?.('change',e=>{ reduce=e.matches; if(reduce) stillRender(); else kick(); });
 new IntersectionObserver(es=>{ inView=es[0].isIntersecting; if(inView && !reduce) kick(); }).observe(stage);
-document.fonts && document.fonts.ready.then(()=>{ lastP=-1; if(reduce) stillRender(); else kick(); });
+document.fonts && document.fonts.ready.then(()=>{ fitHero(); lastP=-1; if(reduce) stillRender(); else kick(); });
 
 /* playhead follows the pointer across the edit timeline */
 const tl=document.getElementById('timeline'), ph=tl.querySelector('.playhead');
