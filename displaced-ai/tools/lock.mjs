@@ -38,6 +38,7 @@ function walk(dir, out = []) {
   for (const n of readdirSync(dir)) {
     const p = join(dir, n);
     if (n === '.DS_Store' || n === 'BRIEF.md' || /^ROUND\d*\.md$/.test(n)) continue;
+    if (dir === SRC && n === 'drafts') continue; // unpublished drafts stay in the encrypted source only
     statSync(p).isDirectory() ? walk(p, out) : out.push(p);
   }
   return out;
