@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy · The Displacement Machine</title>
+<meta name="description" content="How the project's experiments with generative AI production, its own emissions, and its teaching tools connect to policy that is now shaping the screen industries.">
+<style>
+@font-face{font-family:"Antonio";src:url(assets/fonts/antonio/antonio-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(assets/fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(assets/fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --bg:#0a0b0b; --panel:#141615; --line:#2b2e2c; --ink:#ece6da; --dim:#aaa498; --body:#cfc9bd; --accent:#5fd3c9;
+  --s1:#5fd3c9; --s2:#e2b15b; --s3:#e07a8f; --s4:#9b8cf0;
+  --disp:"Antonio","Arial Narrow",sans-serif; --text:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --gut:clamp(16px,3vw,40px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:96px}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1100px,100% - 2*var(--gut));margin-inline:auto}
+.kick{margin:18px 0 0;font-size:14px;color:var(--accent);text-transform:uppercase;letter-spacing:.1em}
+header{padding:28px 0 10px}
+h1{margin:14px 0 22px;font:700 clamp(46px,7vw,96px)/.95 var(--disp)}
+.lede{margin:0 0 14px;max-width:62ch;color:var(--body)}
+section{padding-top:56px}
+h2{margin:0 0 16px;font:700 clamp(30px,3.6vw,46px)/1 var(--disp)}
+h3{margin:0 0 8px;font:700 24px/1.1 var(--disp)}
+p{max-width:68ch}
+sup{font-size:.72em;line-height:0}
+sup a{color:var(--accent);text-decoration:none;padding:0 1px}
+
+/* the article this page starts from */
+.article{margin:26px 0 0;padding:18px 20px;background:var(--panel);border-left:3px solid var(--accent);max-width:820px}
+.article .k{margin:0 0 6px;font-size:14px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.article .ref{color:var(--dim);font-size:15px}
+.article p{margin:0 0 8px}
+
+/* four strands at a glance */
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.map article{background:var(--panel);padding:16px 16px 18px;border-top:4px solid var(--c)}
+.map h3{color:var(--c);font-size:26px;margin-bottom:12px}
+.map dl{margin:0}
+.map dt{font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 4px}
+.map dt:first-child{margin-top:0}
+.map dd{margin:0;font-size:15.5px;line-height:1.45;color:var(--body)}
+.map a{color:var(--ink)}
+
+/* timeline */
+.tl{position:relative;margin:8px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-top:1px solid var(--line)}
+.tl>li{padding:12px 10px 0 0;border-left:1px solid var(--line);padding-left:10px;min-width:0}
+.tl .y{display:block;font:700 26px/1 var(--disp);margin-bottom:10px}
+.tl ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tl ul li{font-size:14px;line-height:1.35;color:var(--body);padding-left:14px;position:relative}
+.tl ul li::before{content:"";position:absolute;left:0;top:.42em;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tl ul li b{display:block;color:var(--ink);font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--dim)}
+.key li{display:flex;align-items:center;gap:8px}
+.key i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+
+/* strand sections */
+.strand{border-top:4px solid var(--c);margin-top:56px;padding-top:22px}
+.strand h2{color:var(--c)}
+.strand .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.strand h4{margin:0 0 6px;font-size:14px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.strand p{margin:0 0 14px;color:var(--body)}
+.ask{margin:6px 0 0;padding:14px 16px;background:var(--panel);border-left:3px solid var(--c);max-width:820px}
+.ask h4{color:var(--c)}
+.ask p{margin:0;color:var(--ink)}
+
+.oq{margin:0;padding-left:1.2em;max-width:68ch;color:var(--body)}
+.oq li{margin:0 0 8px}
+ol.src{margin:0;padding-left:1.6em;font-size:15px;color:var(--dim);max-width:900px}
+ol.src li{margin:0 0 8px;overflow-wrap:anywhere}
+ol.src a{color:var(--ink)}
+ol.src .v{color:#8f8a80}
+footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 28px}
+
+.c1{--c:var(--s1)} .c2{--c:var(--s2)} .c3{--c:var(--s3)} .c4{--c:var(--s4)}
+@media (max-width:980px){ .map{grid-template-columns:1fr 1fr} .tl{grid-template-columns:repeat(4,minmax(0,1fr))} .tl>li{padding-bottom:18px} }
+@media (max-width:640px){
+  .map{grid-template-columns:1fr}
+  .strand .cols{grid-template-columns:1fr;gap:4px}
+  .tl{grid-template-columns:1fr;border-top:0}
+  .tl>li{border-left:2px solid var(--line);padding:0 0 18px 14px}
+}
+</style>
+</head>
+<body data-page="policy">
+<div class="wrap">
+  <header>
+    <p class="kick">Where the project intervenes</p>
+    <h1>From practice to policy</h1>
+    <p class="lede">This project works on three fronts: creative production with generative AI, teaching tools for climate and media education, and policy. Policy is where it makes its intervention. The films, teaching tools and podcast count what generative AI costs in electricity and emissions, and add to the footprint they study. This page sets out how that work feeds into the policy now shaping how the screen industries will work: rules on measuring and disclosing the energy of AI, green production standards, labelling and consent, and AI and climate literacy in education and training.</p>
+    <div class="article" aria-label="Starting point">
+      <p class="k">Starting point</p>
+      <p>A study in <i>Nature Climate Change</i> models how AI could change global CO₂ emissions to 2040. Depending on how fast AI grows and on climate and AI policy, cumulative emissions range from 11% above to 1.4% below a future without AI’s effects<sup><a href="#p-1">1</a></sup>. Where AI lands in that range is not set by the technology alone. It is set by policy, which is why this project treats policy as the main lever, and its creative and educational work as evidence for it.</p>
+      <p class="ref">Beath, H., Mittal, S., Gambhir, A. et al. (2026) ‘Artificial intelligence drives divergent emission futures’, <i>Nature Climate Change</i>.</p>
+    </div>
+  </header>
+
+  <section aria-labelledby="mapH">
+    <h2 id="mapH">Four strands</h2>
+    <div class="map">
+      <article class="c1">
+        <h3>Counting the compute</h3>
+        <dl>
+          <dt>In the project</dt><dd>Film 1 and Film 2 estimate their own energy and emissions, from published figures, because no video tool tells its users what a generation costs.</dd>
+          <dt>Policy it meets</dt><dd>EU AI Act energy documentation; EU data centre reporting; ISO/IEC 21031.</dd>
+          <dt>What it suggests</dt><dd>Energy per output, shown to the people who make the output.</dd>
+        </dl>
+      </article>
+      <article class="c2">
+        <h3>Cutting back while generating</h3>
+        <dl>
+          <dt>In the project</dt><dd><a href="sustainable-set.html#other-ways">Film 1’s seven versions</a> set picture quality against emissions. Film 2’s longer version will log every generation.</dd>
+          <dt>Policy it meets</dt><dd>albert certification; the Nordic Ecological Standard, required for Finnish production support from 2027; UK AI Growth Zones.</dd>
+          <dt>What it suggests</dt><dd>Generated footage counted in the production’s carbon budget like any other department.</dd>
+        </dl>
+      </article>
+      <article class="c3">
+        <h3>Disclosure, likeness and labour</h3>
+        <dl>
+          <dt>In the project</dt><dd><a href="displaced-shoot.html#avatarH">Film 2’s presenter</a> is the author’s own likeness, and every page names the tools used.</dd>
+          <dt>Policy it meets</dt><dd>EU AI Act labelling, from August 2026; performer consent agreements; the UK copyright and AI report.</dd>
+          <dt>What it suggests</dt><dd>Credits that name the tools, the likenesses and the footprint.</dd>
+        </dl>
+      </article>
+      <article class="c4">
+        <h3>Education and training</h3>
+        <dl>
+          <dt>In the project</dt><dd><a href="going-green.html">Going Green</a>, the island tour and the podcast are teaching tools, and test a virtual tutor.</dd>
+          <dt>Policy it meets</dt><dd>EU AI Act AI literacy duty; UNESCO guidance; the English climate education strategy; the BFI’s call for AI skills.</dd>
+          <dt>What it suggests</dt><dd>AI literacy and carbon literacy taught together.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="tlH">
+    <h2 id="tlH">The policy timeline</h2>
+    <ol class="tl">
+      <li><span class="y">2020</span><ul><li class="c2"><b>July</b>A Screen New Deal: route map to sustainable film production<sup><a href="#p-8">8</a></sup></li></ul></li>
+      <li><span class="y">2022</span><ul><li class="c4"><b>April</b>Department for Education climate strategy, England<sup><a href="#p-17">17</a></sup></li></ul></li>
+      <li><span class="y">2023</span><ul><li class="c3"><b>Summer</b>Equity AI campaign; SAG-AFTRA consent terms for digital replicas<sup><a href="#p-11">11</a>, <a href="#p-12">12</a></sup></li><li class="c4"><b>September</b>UNESCO guidance on generative AI in education<sup><a href="#p-16">16</a></sup></li></ul></li>
+      <li><span class="y">2024</span><ul><li class="c1"><b>March</b>ISO/IEC 21031 software carbon intensity<sup><a href="#p-5">5</a></sup></li><li class="c1"><b>September</b>First EU data centre energy reports<sup><a href="#p-4">4</a></sup></li></ul></li>
+      <li><span class="y">2025</span><ul><li class="c4"><b>February</b>AI Act: AI literacy duty applies<sup><a href="#p-15">15</a></sup></li><li class="c4"><b>June</b>BFI report on AI in the screen sector<sup><a href="#p-18">18</a></sup></li><li class="c3"><b>June</b>Video game performers win AI consent terms<sup><a href="#p-13">13</a></sup></li><li class="c1"><b>August</b>AI Act: model makers must document energy use<sup><a href="#p-2">2</a></sup></li><li class="c2"><b>Through the year</b>UK AI Growth Zones and AI Energy Council<sup><a href="#p-9">9</a></sup></li></ul></li>
+      <li><span class="y">2026</span><ul><li class="c3"><b>March</b>UK report on copyright and AI<sup><a href="#p-14">14</a></sup></li><li class="c2"><b>Spring</b>Nordic Ecological Standard launched in Finland, voluntary<sup><a href="#p-7">7</a></sup></li><li class="c3"><b>June</b>EU code of practice on labelling AI content<sup><a href="#p-10">10</a></sup></li><li class="c3"><b>August</b>AI Act: labelling of AI-generated content applies<sup><a href="#p-10">10</a></sup></li></ul></li>
+      <li><span class="y">2027</span><ul><li class="c2"><b>January</b>Nordic Ecological Standard required for Finnish production support<sup><a href="#p-7">7</a></sup></li></ul></li>
+      <li><span class="y">Next</span><ul><li class="c1"><b>Open</b>No rule yet asks AI video tools to tell users the energy of a generation</li></ul></li>
+    </ol>
+    <ul class="key" aria-label="Strand colours">
+      <li class="c1"><i></i>Counting the compute</li><li class="c2"><i></i>Cutting back while generating</li><li class="c3"><i></i>Disclosure, likeness and labour</li><li class="c4"><i></i>Education and training</li>
+    </ul>
+  </section>
+
+  <section class="strand c1" aria-labelledby="s1H">
+    <h2 id="s1H">Counting the compute</h2>
+    <div class="cols">
+      <div>
+        <h4>In the project</h4>
+        <p>Every part of this project estimates its own footprint, and every estimate runs into the same gap. No provider publishes the energy of a generated video, so the figures for <a href="displaced-shoot.html">Film 2</a> borrow research estimates for earlier versions of the model that made it, and the range stays about tenfold even with the number of generations known. The longer version of Film 2 will log each generation, with the model, hardware and settings, so that methods can be compared.</p>
+      </div>
+      <div>
+        <h4>Policy it meets</h4>
+        <p>Since August 2025 the EU AI Act has required makers of general-purpose AI models to document the known or estimated energy consumption of each model<sup><a href="#p-2">2</a></sup>. That documentation goes to regulators and is about training, not each output, and the standards for measuring it have not yet been delivered<sup><a href="#p-3">3</a></sup>. Under the Energy Efficiency Directive, data centres with at least 500 kW of IT power have reported their energy performance to an EU database since September 2024, but the database is published only in aggregate<sup><a href="#p-4">4</a></sup>. ISO/IEC 21031 gives a method for the carbon intensity of a piece of software<sup><a href="#p-5">5</a></sup>.</p>
+      </div>
+    </div>
+    <div class="ask"><h4>What the project suggests</h4><p>The unit a production needs is energy per generation, shown to the person generating. The project’s own logs are a small test of what that reporting would look like in practice.</p></div>
+  </section>
+
+  <section class="strand c2" aria-labelledby="s2H">
+    <h2 id="s2H">Cutting back while generating</h2>
+    <div class="cols">
+      <div>
+        <h4>In the project</h4>
+        <p>The project cannot reduce emissions without also producing them. <a href="sustainable-set.html#other-ways">Film 1</a> was rendered seven ways, from a cheap preview to a heavy path-traced version, to show how much picture quality each gram buys. Film 2’s longer version will ask the same of AI video models, from large models in commercial data centres to small open models on one graphics card. Making everything on this site came to about 24 kg CO₂e, between 7 and 118 kg (<a href="project-design.html#summary">Project Design</a>).</p>
+      </div>
+      <div>
+        <h4>Policy it meets</h4>
+        <p>Green production is moving from guidance to conditions of funding. Productions for the major UK broadcasters generally use the albert carbon calculator and action plan, the route to albert certification<sup><a href="#p-6">6</a></sup>. In Finland the Nordic Ecological Standard asks a production for an emissions calculation before shooting and a final one with actual data after; it becomes a condition of Finnish Film Foundation production support at the start of 2027<sup><a href="#p-7">7</a></sup>. The Screen New Deal set out a route to net-zero production<sup><a href="#p-8">8</a></sup>. Where the computing happens is also policy: the UK’s AI Growth Zones and AI Energy Council are steering data centres to sites with grid capacity and cheaper power<sup><a href="#p-9">9</a></sup>.</p>
+      </div>
+    </div>
+    <div class="ask"><h4>What the project suggests</h4><p>When a production replaces a location, crowd or set with generated footage, the generation belongs inside the same carbon calculation as the travel it replaced, on the grid where it actually ran.</p></div>
+  </section>
+
+  <section class="strand c3" aria-labelledby="s3H">
+    <h2 id="s3H">Disclosure, likeness and labour</h2>
+    <div class="cols">
+      <div>
+        <h4>In the project</h4>
+        <p>Film 2’s presenter is the author’s own likeness, chosen to avoid using another person’s face or an invented avatar. The film says it was made with AI, and every page names its tools. None of this settles the question of displaced work: the film was made without a crew, a hired presenter or extras.</p>
+      </div>
+      <div>
+        <h4>Policy it meets</h4>
+        <p>From 2 August 2026 the EU AI Act requires AI-generated and manipulated content, including deep fakes, to be marked and disclosed, and a code of practice published in June 2026 sets out how<sup><a href="#p-10">10</a></sup>. Performers’ unions have won consent and payment terms for digital replicas, first in SAG-AFTRA’s 2023 contract and then, after an eleven-month strike, for video game performers in 2025<sup><a href="#p-11">11</a>, <a href="#p-12">12</a>, <a href="#p-13">13</a></sup>. In the UK, the government’s March 2026 report on copyright and AI did not change the law on training<sup><a href="#p-14">14</a></sup>.</p>
+      </div>
+    </div>
+    <div class="ask"><h4>What the project suggests</h4><p>Credits could carry three things together: the tools used, whose likeness appears and on what terms, and an estimate of the footprint.</p></div>
+  </section>
+
+  <section class="strand c4" aria-labelledby="s4H">
+    <h2 id="s4H">Education and training</h2>
+    <div class="cols">
+      <div>
+        <h4>In the project</h4>
+        <p><a href="going-green.html">Going Green</a> and the island tour are teaching tools for media production students. The podcast is a news aggregator, a potentially constructive use of AI. Film 2 also tests whether students identify more with a virtual tutor based on a real person than with an invented presenter, and that will be evaluated as part of the project.</p>
+      </div>
+      <div>
+        <h4>Policy it meets</h4>
+        <p>Since February 2025 the EU AI Act has required providers and those who use AI systems, universities included, to ensure their staff have sufficient AI literacy, without setting a level<sup><a href="#p-15">15</a></sup>. UNESCO’s 2023 guidance asks institutions to check generative AI tools for ethical and teaching value<sup><a href="#p-16">16</a></sup>. In England, climate education is the first action area of the Department for Education’s climate strategy<sup><a href="#p-17">17</a></sup>. For the screen sector, the BFI found AI training provision lacking, especially for freelancers<sup><a href="#p-18">18</a></sup>, and BAFTA albert’s university training follows Carbon Literacy Trust criteria<sup><a href="#p-19">19</a></sup>.</p>
+      </div>
+    </div>
+    <div class="ask"><h4>What the project suggests</h4><p>AI literacy and carbon literacy are being built as separate programmes. Teaching what a tool can do alongside what it costs would serve both.</p></div>
+  </section>
+
+  <section aria-labelledby="oqH">
+    <h2 id="oqH">Open questions</h2>
+    <ul class="oq">
+      <li>Do albert and the Nordic Ecological Standard count cloud computing and generated media, and if not, how should they?</li>
+      <li>Who should report the energy of a generation: the AI provider, the production or the funder?</li>
+      <li>Does teaching AI literacy and carbon literacy together change what students choose to make?</li>
+      <li>Will labelling AI content make its footprint visible, or only its origin?</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="srcH">
+    <h2 id="srcH">Sources</h2>
+    <ol class="src">
+      <li id="p-1">Beath, H., Mittal, S., Gambhir, A. et al. (2026) ‘Artificial intelligence drives divergent emission futures’, <i>Nature Climate Change</i>, published 16 December. <a href="https://doi.org/10.1038/s41558-026-02793-9">doi.org/10.1038/s41558-026-02793-9</a></li>
+      <li id="p-2">Regulation (EU) 2024/1689 (AI Act), Article 53 and Annex XI: technical documentation for general-purpose AI models includes the computational resources used for training and the known or estimated energy consumption of the model. AI Act Service Desk. <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-11">ai-act-service-desk.ec.europa.eu</a></li>
+      <li id="p-3">Bundesnetzagentur, Energy and resource efficiency under the AI Act: the standards requested for measuring energy have not yet been delivered; points to the model documentation form in the General-Purpose AI Code of Practice. <a href="https://bundesnetzagentur.de/EN/Areas/Digitalisation/AI/12_EnergyEfficiency/start.html">bundesnetzagentur.de</a></li>
+      <li id="p-4">Directive (EU) 2023/1791, Article 12, and Commission Delegated Regulation (EU) 2024/1364: operators of data centres with at least 500 kW of installed IT power report to a European database, first by 15 September 2024 and then each 15 May; the database is published in aggregate. <a href="https://eur-lex.europa.eu/eli/reg_del/2024/1364/oj">eur-lex.europa.eu</a></li>
+      <li id="p-5">ISO/IEC 21031:2024 Information technology — Software Carbon Intensity (SCI) specification, March 2024. <a href="https://www.iso.org/standard/86612.html">iso.org</a></li>
+      <li id="p-6">BAFTA, Championing sustainability on and off screen: productions for major UK broadcasters typically work with the albert toolkit, a carbon calculator and Carbon Action Plan leading to certification. <a href="https://www.bafta.org/stories/championing-sustainability-on-and-off-screen">bafta.org</a></li>
+      <li id="p-7">Finnish Film Foundation, NES: A Nordic Environmental Standard for Audiovisual Productions: voluntary from spring 2026, a requirement for production support from the beginning of 2027; preliminary and final greenhouse gas calculations. <a href="https://www.ses.fi/en/nes/">ses.fi</a></li>
+      <li id="p-8">BFI, BAFTA albert and Arup (2020) A Screen New Deal: A Route Map to Sustainable Film Production. <a href="https://www.bfi.org.uk/news/screen-new-deal-sustainability-report">bfi.org.uk</a></li>
+      <li id="p-9">UK Government, Delivering AI Growth Zones (policy paper), and AI Energy Council minutes, 1 December 2025: grid connection described as the biggest blocker; discounted electricity for qualifying zones. <a href="https://www.gov.uk/government/publications/delivering-ai-growth-zones/delivering-ai-growth-zones">gov.uk</a></li>
+      <li id="p-10">European Commission, Code of Practice on transparency of AI-generated content, final version 10 June 2026; Article 50(2) and (4) obligations apply from 2 August 2026. <a href="https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content">digital-strategy.ec.europa.eu</a></li>
+      <li id="p-11">SAG-AFTRA (2023) TV/Theatrical contracts: artificial intelligence resources; summarised by DLA Piper (20 December 2023). <a href="https://sagaftra.org/contracts-industry-resources/contracts/2023-tvtheatrical-contracts/artificial-intelligence-resources">sagaftra.org</a></li>
+      <li id="p-12">Equity, Stop AI Stealing the Show campaign and AI toolkit, reported by Lewis Silkin, 18 July 2023. <a href="https://www.lewissilkin.com/insights/2023/07/18/equity-releases-ai-toolkit-for-performers-as-part-of-its-campaign-to-stop-ai-ste-102ijo9">lewissilkin.com</a></li>
+      <li id="p-13">NPR (2025) Performers and video game companies reach deal that ends nearly yearlong strike, 11 June. <a href="https://www.npr.org/2025/06/11/nx-s1-5174160/video-game-strike-sag-aftra-agreement">npr.org</a></li>
+      <li id="p-14">Department for Science, Innovation and Technology (2026) Report on copyright and artificial intelligence, and economic impact assessment, 18 March, under sections 135 and 136 of the Data (Use and Access) Act 2025. <a href="https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence">gov.uk</a></li>
+      <li id="p-15">Regulation (EU) 2024/1689 (AI Act), Article 4, AI literacy, applying from 2 February 2025; European Commission AI literacy questions and answers. <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4">ai-act-service-desk.ec.europa.eu</a></li>
+      <li id="p-16">Miao, F. and Holmes, W. (2023) Guidance for generative AI in education and research. Paris: UNESCO. <a href="https://unesdoc.unesco.org/ark:/48223/pf0000386693">unesdoc.unesco.org</a></li>
+      <li id="p-17">Department for Education (2022) Sustainability and climate change: a strategy for the education and children’s services systems, 21 April. <a href="https://www.gov.uk/government/publications/sustainability-and-climate-change-strategy">gov.uk</a></li>
+      <li id="p-18">BFI and CoSTAR Foresight Lab (2025) AI in the Screen Sector: Perspectives and Paths Forward, 9 June. <a href="https://www.bfi.org.uk/industry-data-insights/reports/ai-screen-sector-perspectives-paths-forward">bfi.org.uk</a></li>
+      <li id="p-19">BAFTA, BAFTA and albert partner with UK universities to tackle environmental impact of screen industries: course materials meet the criteria of the Carbon Literacy Trust. <a href="https://www.bafta.org/media-centre/press-releases/bafta-and-albert-partner-with-uk-universities-to-tackle-environmental-impact-of-screen-industries/">bafta.org</a></li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>The Displacement Machine · Policy</span>
+    <a href="project-design.html">Project Design</a>
+  </footer>
+</div>
+<script src="shared/nav.js" defer data-root="./"></script>
+</body>
+</html>
