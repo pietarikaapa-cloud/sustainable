@@ -1,0 +1,1084 @@
+{
+ "date": "2026-12-18",
+ "title": "Hitting the Pause Button",
+ "tagline": "Four states sue to pause frontier AI, Newsweek seeks a class action against OpenAI for news publishers, and a Texas analysis finds data centres' real water bill at the power plant.",
+ "audio": "episode.m4a",
+ "duration_sec": 896.52,
+ "hosts": {
+  "A": {
+   "name": "Max",
+   "voice": "am_michael"
+  },
+  "B": {
+   "name": "Nova",
+   "voice": "af_heart"
+  }
+ },
+ "sections": [
+  {
+   "id": "ai",
+   "name": "AI",
+   "stories": [
+    {
+     "id": "ai-1",
+     "headline": "Four states sue top AI labs to halt high-risk frontier models",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/16/nx-s1-6080100/state-lawsuits-ai-safety-openai-anthropic",
+     "published": "2026-12-16",
+     "summary": "The attorneys general of Rhode Island, Kentucky, New Mexico and New Hampshire, two Republicans and two Democrats, have sued OpenAI, Anthropic, Google, Meta, SpaceX and Chinese developers in federal court in Rhode Island, according to reports. They want an expedited injunction that would stop the training and release of high-risk frontier models until independent experts can verify they are safe. The lawsuit claims public nuisance and negligence and calls frontier AI development 'ultrahazardous'. The states are not seeking money. Anthropic said it supports strong oversight but disputes the lawsuit's claims, and OpenAI said it supports government oversight of AI and will keep working with state and federal leaders. No judge has ruled.",
+     "why_it_matters": "This is the most direct legal attempt so far to slow frontier AI development. It relies on existing liability law instead of waiting for new AI legislation, so the outcome could shape how labs build and release models.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 1.2
+    },
+    {
+     "id": "ai-2",
+     "headline": "Google agrees to record $1B FTC settlement over Gemini and kids",
+     "source": "Fortune",
+     "url": "https://fortune.com/2026/12/16/what-is-the-google-ftc-1-billion-settlement-coppa-gemini-ai-mode-schools/",
+     "published": "2026-12-16",
+     "summary": "Google has agreed to a proposed $1 billion settlement with the FTC. The FTC alleged that Google turned on Gemini by default for children under 13 without parental consent. Reports call it the largest ever under the Children's Online Privacy Protection Act. Under the proposed order, Google must delete children's Gemini data unless parents consent, and must give parents and K-12 schools an AI-free search option and Gemini on/off controls. Google did not admit the allegations, a judge must still approve the deal, and no launch date for the controls has been given.",
+     "why_it_matters": "This is a large penalty for switching AI on by default. It sets a precedent for opt-out controls, which other AI products used in schools and families may now be held to.",
+     "crossover": [
+      "media"
+     ],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 115.3
+    },
+    {
+     "id": "ai-3",
+     "headline": "Thinking Machines opens preview of real-time model Inkling Interaction",
+     "source": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+     "published": "2026-12-17",
+     "summary": "Thinking Machines Lab has released a limited preview of Inkling Interaction, about seven months after it first showed the model. The model listens and talks at the same time across voice, video and screen-sharing. Reports say US users get a free web demo with session caps, and developers must join a waitlist. On the company's own benchmarks it scores slightly above Google's Gemini 4 Live on speech-to-speech quality but starts speaking more slowly. The company says the model often still waits for the user to stop talking before starting a task.",
+     "why_it_matters": "This is the first public product from one of the best-funded new labs. It also shows the race moving toward always-on assistants that talk while they listen.",
+     "crossover": [],
+     "kind": "launch",
+     "confidence": "medium",
+     "start_sec": 171.83
+    },
+    {
+     "id": "ai-4",
+     "headline": "Databricks raises $4B at $236B valuation, passes $8B run-rate",
+     "source": "Databricks (press release)",
+     "url": "https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year",
+     "published": "2026-12-16",
+     "summary": "Databricks says it has raised $4 billion at a $236 billion valuation. TPG led the round, with Clearlake, J.P. Morgan Asset Management and T. Rowe Price as co-leads. The company says it passed an $8 billion revenue run-rate, growing more than 70% year over year. Reports put the valuation about 24% above August's $190 billion and note that the valuation grew faster than revenue. The company also announced Unity Ontology, a context layer for AI agents.",
+     "why_it_matters": "This is one of the biggest private AI-infrastructure rounds of the year, and it shows investors still paying up for enterprise AI platforms even as people talk about an AI bubble.",
+     "crossover": [],
+     "kind": "deal",
+     "confidence": "medium",
+     "start_sec": 210.68
+    },
+    {
+     "id": "ai-5",
+     "headline": "Regulators approve gas pipeline for Oracle–OpenAI 'Project Jupiter' AI campus",
+     "source": "El Paso Matters",
+     "url": "https://elpasomatters.org/2026/12/17/project-jupiter-new-mexico-oracle-data-center-ferc-gas-pipeline-energy-transfer/",
+     "published": "2026-12-17",
+     "summary": "On Thursday the Federal Energy Regulatory Commission voted 5-0 to approve Energy Transfer's Green Chile pipeline, about 18 miles long. It will supply up to 400,000 dekatherms of natural gas a day to generate power at the Project Jupiter data center campus in Santa Teresa, New Mexico, which is linked to Oracle and OpenAI. The approved line does not run all the way to the campus's power plant, and the project still needs a state air permit. Community groups and New Mexico's attorney general had argued that the review should include emissions from the data center itself.",
+     "why_it_matters": "This is a concrete case of AI compute running on new fossil-gas supply. It also shows regulators declining to count a data center's downstream emissions when they review its fuel supply.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 721.22
+    },
+    {
+     "id": "ai-6",
+     "headline": "ByteDance lets creators license movie stars' likenesses for AI video",
+     "source": "Digital Trends",
+     "url": "https://www.digitaltrends.com/computing/bytedance-wants-you-to-rent-movie-stars-by-the-second-for-your-ai-generated-films/",
+     "published": "2026-12-16",
+     "summary": "At its FORCE conference in Shanghai, ByteDance said its Seedance AI video platform now offers nearly 100 licensed entertainment properties. Martial-arts star Jet Li is among the first celebrity likenesses available. Licensing is reportedly priced per second of footage that uses each character, and rights holders can review clips that use their property. Financial terms, including what rights holders are paid, have not been disclosed. Most titles so far are older Chinese and Asian films. Earlier this year Hollywood groups criticised Seedance 2.0 over unauthorised use of likenesses and studio IP.",
+     "why_it_matters": "This is an early attempt to make paid likeness licensing a business in its own right. It could set the template, and the prices, for how actors and studios get paid when their work is used in AI video.",
+     "crossover": [
+      "media"
+     ],
+     "kind": "launch",
+     "confidence": "low",
+     "start_sec": 469.86
+    },
+    {
+     "id": "ai-7",
+     "headline": "UK's first national survey: three-quarters of researchers already use AI",
+     "source": "Research Professional News",
+     "url": "https://www.researchprofessionalnews.com/rr-news-uk-innovation-2026-12-researchers-happy-to-use-ai-but-against-being-assessed-by-it/",
+     "published": "2026-12-16",
+     "summary": "A RAND Europe report on the UK's first National AI in Research Survey drew 3,545 responses. It found that about three-quarters of respondents use AI in at least one part of their research or role, most often for administration and data analysis. Researchers were comfortable using AI themselves but sceptical of AI being used to assess research. Non-users cited concerns about accuracy, ethics and the environment. The sample is self-selected, so it is not representative of all UK researchers.",
+     "why_it_matters": "This gives the UK its first baseline on AI use in research. Environmental cost appearing among the reasons for not using AI is a signal for anyone tracking AI's sustainability image.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 247.57
+    }
+   ]
+  },
+  {
+   "id": "media",
+   "name": "Media & Creative",
+   "stories": [
+    {
+     "id": "media-1",
+     "headline": "Newsweek files proposed class action against OpenAI for news publishers",
+     "source": "Al Jazeera",
+     "url": "https://www.aljazeera.com/economy/2026/12/17/newsweek-sues-openai-alleging-copyright-violations-in-training-its-models",
+     "published": "2026-12-17",
+     "summary": "Newsweek has filed a proposed class action in Manhattan federal court alleging OpenAI infringed copyright by using publishers' articles to train its models. The proposed class would cover newspaper, magazine and periodical publishers, and reports describe it as the first such suit brought on behalf of the news industry as a whole. Publishers that have licensed content to OpenAI would be excluded. OpenAI has said training on public internet content is fair use; the claims have not been tested in court.",
+     "why_it_matters": "If certified, a single class action could cover hundreds or thousands of publishers that have no licensing deal, raising the stakes on whether AI firms have to pay for news.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 284.42
+    },
+    {
+     "id": "media-2",
+     "headline": "Another 49 local publishers join copyright suit against OpenAI and Microsoft",
+     "source": "Insider NJ (press release)",
+     "url": "https://www.insidernj.com/press-release/more-than-250-publications-join-copyright-fight-against-openai-and-microsoft/",
+     "published": "2026-12-16",
+     "summary": "A press release from the plaintiffs' side says a third group of 49 local, regional and specialty publishers has joined the copyright litigation against OpenAI and Microsoft. They allege the companies took news articles without permission or payment to train commercial AI products. The law firm Platkin LLP says it now represents 109 publishers in these suits. Earlier groups filed in June and September.",
+     "why_it_matters": "Local news is now going after AI companies in large coalitions, in parallel with Newsweek's class action, so AI firms are fighting on more than one front.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 333.16
+    },
+    {
+     "id": "media-3",
+     "headline": "Major music labels seek to overturn OpenAI's court win in India",
+     "source": "The Star (Reuters)",
+     "url": "https://www.thestar.com.my/tech/tech-news/2026/12/17/music-labels-seek-to-overturn-openai039s-landmark-court-win-in-india",
+     "published": "2026-12-17",
+     "summary": "Sony, Universal, Warner and T-Series are reportedly seeking to overturn an interim ruling in India that favoured OpenAI on AI training. They have applied to intervene in news agency ANI's appeal against OpenAI at the Delhi High Court. The ruling treated OpenAI's use of ANI content as permitted use. The labels argue that commercial AI training should not fall under that exception and that free use of songs would damage their licensing business and musicians' income.",
+     "why_it_matters": "India is a big market and a rare jurisdiction where an AI firm won early on training data, so the music industry is moving in before that reading becomes precedent.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 359.79
+    },
+    {
+     "id": "media-4",
+     "headline": "German Christmas market swaps carols for AI music to skip fees",
+     "source": "KSAT (Associated Press)",
+     "url": "https://ksat.com/tech/2026/12/16/one-of-germanys-christmas-markets-is-playing-ai-music-to-skirt-licensing-fees-this-year",
+     "published": "2026-12-16",
+     "summary": "The organiser of the Christkindchenmarkt in Leverkusen paid a one-time fee of about 300 euros for AI-generated tracks this year. In past years he paid about 8,000 euros to the performing-rights body GEMA to play well-known Christmas songs. He said visitors were first generally positive but pushed back somewhat once told the music was AI. The freelance musicians' association Pro Musik criticised the move, saying AI is trained on artists' work without paying them.",
+     "why_it_matters": "A small, concrete case of AI music replacing licensed human music to save money, showing the threat to collecting-society income that GEMA is fighting in court.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 405.34
+    },
+    {
+     "id": "media-5",
+     "headline": "YouTube Music now flags AI-generated songs, but offers no filter",
+     "source": "9to5Google",
+     "url": "https://9to5google.com/2026/12/16/youtube-music-finally-makes-it-possible-to-identify-ai-generated-music-but-we-really-just-want-to-remove-it-entirely/",
+     "published": "2026-12-16",
+     "summary": "AI labels are now appearing in YouTube Music's player for songs made mainly with generative AI. Tapping the label shows how the track was made. The hands-on report found the label is not yet on every song and there is no way to filter AI music out. YouTube says it identifies tracks with its own detection tools and with information from music partners.",
+     "why_it_matters": "Streaming services are starting to label AI music, but without filtering or published accuracy figures listeners still have limited control.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "launch",
+     "confidence": "medium",
+     "start_sec": 449.44
+    },
+    {
+     "id": "media-6",
+     "headline": "Forecast: AI assistants will lean on YouTube creators for buying advice",
+     "source": "Tubefilter",
+     "url": "https://www.tubefilter.com/2026/12/17/precisify-insights-2027-predictions-ai-referral-youtube/",
+     "published": "2026-12-17",
+     "summary": "Ad-tech firm Precisify predicts that in 2027 shoppers will increasingly ask AI chatbots for purchase advice. It expects creators to become prominent sources for those models, and the creator videos they cite to come largely from YouTube. This is a vendor forecast, not measured data.",
+     "why_it_matters": "If AI answers draw on creator video, being cited by AI could become a new route to reach audiences and earn money, both for creators and for the brands that sponsor them.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "opinion",
+     "confidence": "medium",
+     "start_sec": 826.67
+    },
+    {
+     "id": "media-7",
+     "headline": "NZ ad watchdog's new code gives environmental claims their own principle",
+     "source": "Advertising Standards Authority (NZ)",
+     "url": "https://asa.co.nz/2026/12/17/december-2026-newsletter/",
+     "published": "2026-12-17",
+     "summary": "New Zealand's Advertising Standards Authority says its updated Advertising Standards Code takes effect for new ads from 1 February 2027 and for all ads from 1 April 2027. It will publish an updated Guidance Note on Environmental Claims alongside the code, to help advertisers make sure green claims are accurate, clear and supported by evidence. Earlier ASA material says the new code makes environmental responsibility a principle in its own right and tightens substantiation requirements.",
+     "why_it_matters": "Ad regulators are tightening the evidence needed for green claims, which matters to brands and agencies that run sustainability messaging.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 513.68
+    }
+   ]
+  },
+  {
+   "id": "sustainability",
+   "name": "Sustainability",
+   "stories": [
+    {
+     "id": "sustainability-1",
+     "headline": "Hochul seeks to narrow New York's data-centre pause bill",
+     "source": "New York Focus",
+     "url": "https://nysfocus.com/2026/12/17/ny-data-center-bill-ai-hochul-moratorium",
+     "published": "2026-12-17",
+     "summary": "What's new since Tuesday: Governor Kathy Hochul has proposed amendments to the Responsible Data Center Development Act before she signs it, rather than signing it as passed. As first reported by Politico, the changes would reportedly raise the bill's one-year permit pause threshold from 20 to 50 megawatts, which largely lines it up with the moratorium she ordered in July, and cut several other provisions. Environmental groups and sponsor Kristen Gonzalez want the full bill, while business groups argue the bill as passed goes too far. Hochul has until 23 December to act.",
+     "why_it_matters": "This is a statewide data-centre permit pause passed by the New York legislature, and whether it covers 20–50 MW sites decides how much of the AI build-out it actually reaches.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 541.74
+    },
+    {
+     "id": "sustainability-2",
+     "headline": "Study: AI could push 2040 emissions up 11% or down slightly",
+     "source": "Nature Climate Change",
+     "url": "https://www.nature.com/articles/s41558-026-02793-9",
+     "published": "2026-12-16",
+     "summary": "A paper by Hamish Beath, Shivika Mittal, Robin Lamboll and co-authors combines expert elicitation with an integrated assessment model to look at how AI could change emissions drivers to 2040. In a climate-misaligned AI scenario, cumulative global CO2 emissions to 2040 come out about 11% higher than a no-AI baseline. If AI is steered toward climate goals with effective policy, they come out about 1.4% lower. The paper is open access, and Phys.org reports the same figures.",
+     "why_it_matters": "It puts a range on the question of whether AI's climate effect is net positive or negative, and it finds that policy, not the technology itself, decides which way it goes.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 619.05
+    },
+    {
+     "id": "sustainability-3",
+     "headline": "Georgia regulators begin pushing back on the data-centre boom",
+     "source": "Inside Climate News",
+     "url": "https://insideclimatenews.org/news/17122026/georgia-regulators-consider-data-center-moratorium/",
+     "published": "2026-12-17",
+     "summary": "Georgia's Public Service Commission voted to make data centres pay part of their fuel costs. Governor-elect Keisha Lance Bottoms has pledged to pause new data-centre development. A year earlier, in December 2025, the commission approved nearly 10 gigawatts of new capacity for Georgia Power, about 60% of it from natural gas.",
+     "why_it_matters": "Another major data-centre market is moving costs onto large loads after already locking in mostly gas-fired capacity to serve them.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 588.42
+    },
+    {
+     "id": "sustainability-4",
+     "headline": "Trump administration moves to lock in looser oil and gas methane rules",
+     "source": "Inside Climate News",
+     "url": "https://insideclimatenews.org/news/17122026/trump-aims-to-cement-lax-methane-rules-for-oil-and-gas/",
+     "published": "2026-12-17",
+     "summary": "The Trump administration wants to finalise federal methane limits for oil and gas that would end a decade of back-and-forth between administrations, Inside Climate News reports. EPA's broader reconsideration of the 2024 methane standards is still a proposal, with the comment period reportedly running to 18 December. Political turmoil in Texas adds uncertainty.",
+     "why_it_matters": "Methane is the fastest lever on near-term warming, and making weaker federal standards permanent would set the baseline for years.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 654.3
+    },
+    {
+     "id": "sustainability-5",
+     "headline": "Faster nature action could halve time spent above 1.5C, study says",
+     "source": "EurekAlert! (Conservation International / PIK)",
+     "url": "https://www.eurekalert.org/news-releases/1156176",
+     "published": "2026-12-16",
+     "summary": "A Nature Communications modelling study from Conservation International, the Potsdam Institute for Climate Impact Research and Global Optimism finds that faster protection and restoration of nature, plus better management of working lands, could roughly halve the time the world spends above 1.5C. Press coverage reports a drop from about 68 to 32 years, with peak warming 0.06–0.13C lower. The authors say this cannot replace phasing out fossil fuels or engineered carbon removal.",
+     "why_it_matters": "With 1.5C overshoot now treated as all but certain, the debate is shifting to how long the overshoot lasts and how high it peaks, and land use is a large lever on both.",
+     "crossover": [],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 682.95
+    },
+    {
+     "id": "sustainability-6",
+     "headline": "Power plants, not cooling, drive Texas data centres' water use",
+     "source": "Texas Tribune",
+     "url": "https://www.texastribune.org/2026/12/17/texas-data-center-water-use-power-closed-loop-cooling-caldwell/",
+     "published": "2026-12-17",
+     "summary": "An analysis by the Texas Tribune and the Houston Advanced Research Center estimates that four planned data centres in drought-prone Caldwell County could use about 25 million gallons of water a day through power generation. That is roughly 15 times Lockhart's daily use. The facilities' own cooling estimate is far smaller, a combined 135,600 gallons a day. HARC found that sourcing solar, wind or gas-turbine power could cut total water use by 32–50%.",
+     "why_it_matters": "Water footprints that count only on-site cooling miss most of the impact, which matters for disclosure rules and for siting in dry regions.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 760.87
+    },
+    {
+     "id": "sustainability-7",
+     "headline": "EU markets watchdog finds widespread gaps in corporate net-zero disclosures",
+     "source": "ESG Today",
+     "url": "https://www.esgtoday.com/esma-finds-widespread-gaps-in-corporate-net-zero-and-climate-transition-disclosures/",
+     "published": "2026-12-17",
+     "summary": "A new ESMA study, as reported by ESG Today, finds that 85% of issuers examined made long-term net-zero or neutrality commitments. But more than half of those disclosing net-zero targets under the ESRS did not fully align them with the standard's definition. Many companies did not adequately substantiate their science-based emissions reduction targets. The study looked at 86 issuers' 2026 sustainability statements.",
+     "why_it_matters": "Regulators are moving from asking whether firms have net-zero targets to checking whether the claims hold up, which raises greenwashing risk for vague pledges.",
+     "crossover": [],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 845.51
+    },
+    {
+     "id": "sustainability-8",
+     "headline": "US rooftop solar closes out its toughest year of the decade",
+     "source": "Inside Climate News",
+     "url": "https://insideclimatenews.org/news/17122026/inside-clean-energy-rooftop-solar-tough-year/",
+     "published": "2026-12-17",
+     "summary": "Dan Gearino reports that tariffs, higher interest rates and the end of tax credits made 2026 the weakest year of the decade for new residential rooftop solar capacity. Wood Mackenzie expects the segment to bottom out this year and then grow about 6% a year from 2027 to 2031.",
+     "why_it_matters": "Distributed solar is one of the few fast ways to add capacity near demand, and its slump comes just as grids strain under data-centre load.",
+     "crossover": [],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 865.1
+    }
+   ]
+  }
+ ],
+ "transcript": [
+  {
+   "speaker": "Max",
+   "text": "Four states want a judge to hit pause on frontier AI. NPR reports the attorneys general of Rhode Island, Kentucky, New Mexico and New Hampshire have sued OpenAI, Anthropic, Google, Meta, SpaceX and Chinese developers in federal court.",
+   "start_sec": 1.2,
+   "story_id": "ai-1",
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And they're not asking for a cent. They want training and release of high-risk models stopped until independent experts can verify they're safe.",
+   "start_sec": 20.32,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Good morning, it's Friday the eighteenth of December. I'm Max.",
+   "start_sec": 28.97,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And I'm Nova. This is the Sustainable AI Podcast.",
+   "start_sec": 32.89,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Here's the rundown. That multistate lawsuit, and why it leans on old-fashioned liability law.",
+   "start_sec": 36.57,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Newsweek goes after OpenAI on behalf of, potentially, the whole news industry.",
+   "start_sec": 43.48,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "And a Texas analysis finds that data centres' biggest water bill isn't the cooling at all. Let's go.",
+   "start_sec": 48.8,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "So back to the states. Who exactly is suing?",
+   "start_sec": 56.86,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "A bipartisan group, two Republican attorneys general and two Democrats. According to reports, they filed in federal court in Rhode Island, asking for an expedited injunction.",
+   "start_sec": 59.55,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "On what grounds, if not a new AI law?",
+   "start_sec": 72.15,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "That's the clever part. The suit claims public nuisance and negligence, and calls frontier AI development ultrahazardous. It uses existing liability law instead of waiting for new legislation.",
+   "start_sec": 74.57,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "How are the companies responding?",
+   "start_sec": 88.37,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Anthropic said it supports strong oversight but disputes the lawsuit's claims. OpenAI said it supports government oversight and will keep working with state and federal leaders. These are allegations, and no judge has ruled.",
+   "start_sec": 90.15,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Still, it's the most direct legal attempt so far to slow frontier development, and the outcome could shape how labs build and release models.",
+   "start_sec": 106.34,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Staying with safety, Fortune reports Google has agreed to a proposed one billion dollar settlement with the Federal Trade Commission.",
+   "start_sec": 115.3,
+   "story_id": "ai-2",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Over what?",
+   "start_sec": 123.72,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "The F T C alleged Google turned on Gemini by default for children under thirteen without parental consent. Reports call it the largest ever under the Children's Online Privacy Protection Act.",
+   "start_sec": 124.6,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And what does Google have to do?",
+   "start_sec": 138.52,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Under the proposed order, delete children's Gemini data unless parents consent, and give parents and schools an AI-free search option plus Gemini on and off controls.",
+   "start_sec": 140.21,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Caveats, though. Google didn't admit the allegations, a judge still has to approve the deal, and there's no launch date for those controls.",
+   "start_sec": 152.68,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "True. But switching AI on by default just got expensive, and other AI products in schools and homes may now be held to the same opt-out standard.",
+   "start_sec": 161.03,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "On the product side, TechCrunch reports Thinking Machines Lab has opened a limited preview of its real-time model, Inkling Interaction, about seven months after first showing it.",
+   "start_sec": 171.83,
+   "story_id": "ai-3",
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "What's the pitch?",
+   "start_sec": 182.64,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "It listens and talks at the same time, across voice, video and screen sharing. On the company's own benchmarks it scores slightly above Google's Gemini four Live on speech-to-speech quality, but starts speaking more slowly.",
+   "start_sec": 183.8,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "And does it really talk while it listens?",
+   "start_sec": 198.19,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Not always. The company says it often still waits for you to stop talking before starting a task. But it's the first public product from one of the best-funded new labs.",
+   "start_sec": 200.36,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Now, money. Databricks says in a press release it has raised four billion dollars at a two hundred thirty-six billion dollar valuation, in a round led by T P G.",
+   "start_sec": 210.68,
+   "story_id": "ai-4",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And the business underneath?",
+   "start_sec": 222.45,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "The company says it passed an eight billion dollar revenue run-rate, growing more than seventy percent year over year.",
+   "start_sec": 223.94,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Here's my pushback. Reports put the valuation about twenty-four percent above August's, and note it grew faster than revenue.",
+   "start_sec": 231.6,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Fair, that's the bubble debate in one sentence. But investors are clearly still paying up for enterprise AI platforms.",
+   "start_sec": 239.24,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "One more. Research Professional News covers a RAND Europe report on the United Kingdom's first National AI in Research Survey. About three-quarters of respondents use AI in at least one part of their research or role.",
+   "start_sec": 247.57,
+   "story_id": "ai-7",
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Doing what?",
+   "start_sec": 261.71,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Mostly admin and data analysis. They're comfortable using it themselves, but sceptical of AI being used to assess research. And non-users cited accuracy, ethics, and the environment.",
+   "start_sec": 262.79,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "The sample is self-selected, so not representative. But environmental cost as a reason to opt out is a signal.",
+   "start_sec": 274.91,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Over to Media and Creative. Al Jazeera reports Newsweek has filed a proposed class action in Manhattan federal court, alleging OpenAI infringed copyright by training on publishers' articles.",
+   "start_sec": 284.42,
+   "story_id": "media-1",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And the class is huge, at least on paper.",
+   "start_sec": 299.64,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Newspaper, magazine and periodical publishers. Reports describe it as the first such suit on behalf of the news industry as a whole. Publishers that already license content to OpenAI would be excluded.",
+   "start_sec": 302.2,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "OpenAI's line?",
+   "start_sec": 317.33,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "That training on public internet content is fair use. The claims haven't been tested in court. But if a class is certified, one case could cover hundreds or thousands of publishers with no licensing deal.",
+   "start_sec": 318.76,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And it's not the only front. A press release from the plaintiffs' side, published by Insider N J, says forty-nine more local, regional and specialty publishers have joined the copyright litigation against OpenAI and Microsoft.",
+   "start_sec": 333.16,
+   "story_id": "media-2",
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Same basic claim?",
+   "start_sec": 348.69,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "They allege the companies took articles without permission or payment. The law firm Platkin says it now represents one hundred nine publishers in these suits.",
+   "start_sec": 350.08,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Then there's India. The Star, carrying Reuters, reports Sony, Universal, Warner and T-Series are seeking to overturn an interim ruling that favoured OpenAI.",
+   "start_sec": 359.79,
+   "story_id": "media-3",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Why are record labels in this?",
+   "start_sec": 371.63,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "They've reportedly applied to intervene in news agency A N I's appeal against OpenAI at the Delhi High Court. The ruling treated OpenAI's use of A N I content as permitted use. The labels argue commercial AI training shouldn't fall under that exception, and that free use of songs would hurt musicians' income.",
+   "start_sec": 373.38,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "India's a rare place where an AI firm won early on training data, so they want in before that becomes precedent.",
+   "start_sec": 396.21,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "A pre-emptive strike, basically.",
+   "start_sec": 403.04,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Here's that fight at street level. The Associated Press, via K S A T, reports a Christmas market in Leverkusen, Germany, swapped well-known carols for AI-generated music.",
+   "start_sec": 405.34,
+   "story_id": "media-4",
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "No. To save money?",
+   "start_sec": 417.19,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Exactly. The organiser paid a one-time fee of about three hundred euros for AI tracks. In past years he paid about eight thousand euros to GEMA, the performing-rights body.",
+   "start_sec": 418.59,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Did anyone notice?",
+   "start_sec": 429.76,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "He says visitors were generally positive at first, but pushed back somewhat once told it was AI. The musicians' association Pro Musik criticised the move, saying AI is trained on artists' work without paying them.",
+   "start_sec": 431.28,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Small story, big signal for collecting-society income.",
+   "start_sec": 445.12,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Meanwhile, Nine to Five Google reports YouTube Music now shows AI labels on songs made mainly with generative AI.",
+   "start_sec": 449.44,
+   "story_id": "media-5",
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Can I filter them out?",
+   "start_sec": 457.62,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "No, and that's the complaint. The label isn't on every song yet, and there's no filter. YouTube says it uses its own detection tools and information from music partners.",
+   "start_sec": 459.03,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Then there's paying for faces. Digital Trends reports ByteDance says its Seedance AI video platform now offers nearly one hundred licensed entertainment properties, with martial-arts star Jet Li among the first celebrity likenesses.",
+   "start_sec": 469.86,
+   "story_id": "ai-6",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "I'd hedge that one. Some of the details are still thin.",
+   "start_sec": 486.64,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Agreed. Licensing is reportedly priced per second of footage, rights holders can review clips, and what they're paid hasn't been disclosed. Earlier this year, Hollywood groups criticised Seedance two point oh over unauthorised use of likenesses.",
+   "start_sec": 489.76,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "If it works, though, it could set the template, and the prices, for paying actors and studios in AI video.",
+   "start_sec": 506.86,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Last one. New Zealand's Advertising Standards Authority says its updated code takes effect for new ads on the first of February, twenty twenty-seven, with an updated guidance note on environmental claims.",
+   "start_sec": 513.68,
+   "story_id": "media-7",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And earlier material from the authority says environmental responsibility becomes a principle in its own right, with tighter substantiation. Brands making green claims, take note.",
+   "start_sec": 528.8,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Which brings us to Sustainability, and another pause. New York Focus reports Governor Kathy Hochul has proposed amendments to the Responsible Data Center Development Act before she signs it.",
+   "start_sec": 541.74,
+   "story_id": "sustainability-1",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Remind me what the bill does.",
+   "start_sec": 554.76,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "It's a one-year statewide pause on big data-centre permits, passed by the New York legislature. Politico first reported her changes would raise the threshold from twenty to fifty megawatts, largely matching her July moratorium.",
+   "start_sec": 556.45,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Who's on which side?",
+   "start_sec": 572.78,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Environmental groups and sponsor Kristen Gonzalez want the full bill. Business groups argue the bill as passed goes too far. These are proposals, and she has until the twenty-third of December to act.",
+   "start_sec": 573.98,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Georgia is pushing back too. Inside Climate News reports the Public Service Commission voted to make data centres pay part of their fuel costs.",
+   "start_sec": 588.42,
+   "story_id": "sustainability-3",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Sounds like a win for ratepayers.",
+   "start_sec": 597.64,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Partly. A year ago, the same commission approved nearly ten gigawatts of new capacity for Georgia Power, about sixty percent from natural gas. And Governor-elect Keisha Lance Bottoms has pledged to pause new data-centre development.",
+   "start_sec": 599.72,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Now the big question. Is AI good or bad for the climate?",
+   "start_sec": 614.89,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "A paper in Nature Climate Change by Hamish Beath, Shivika Mittal, Robin Lamboll and co-authors puts a range on it, out to twenty forty.",
+   "start_sec": 619.05,
+   "story_id": "sustainability-2",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Numbers, please.",
+   "start_sec": 627.8,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "If AI isn't aligned with climate goals, cumulative global carbon dioxide emissions come out about eleven percent higher than a world without AI. Steered by effective policy, about one point four percent lower.",
+   "start_sec": 629.16,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "That's lopsided. Eleven up, only about one and a half down.",
+   "start_sec": 644,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "It is. And the key finding is that policy, not the technology, decides which way it goes.",
+   "start_sec": 648.3,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "On methane, Inside Climate News reports the Trump administration wants to finalise looser federal limits for oil and gas, ending a decade of back-and-forth between administrations.",
+   "start_sec": 654.3,
+   "story_id": "sustainability-4",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Is that done?",
+   "start_sec": 666.86,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "No. The E P A's broader reconsideration of the twenty twenty-four standards is still a proposal, with comments reportedly running to the eighteenth of December. And methane is the fastest lever on near-term warming.",
+   "start_sec": 667.83,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Some better news. A Nature Communications study from Conservation International, the Potsdam Institute for Climate Impact Research and Global Optimism, described on EurekAlert, finds faster nature protection and restoration could roughly halve the time the world spends above one point five degrees.",
+   "start_sec": 682.95,
+   "story_id": "sustainability-5",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Halve it from what?",
+   "start_sec": 702.33,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Press coverage says from about sixty-eight years to thirty-two. But the authors say it can't replace phasing out fossil fuels or engineered carbon removal.",
+   "start_sec": 703.52,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Time for the Crossover. Today, what actually powers AI, and what it costs in gas and water.",
+   "start_sec": 714.42,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Start in New Mexico. El Paso Matters reports that on Thursday the Federal Energy Regulatory Commission voted five to zero to approve Energy Transfer's Green Chile pipeline.",
+   "start_sec": 721.22,
+   "story_id": "ai-5",
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Feeding what?",
+   "start_sec": 732.91,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Up to four hundred thousand dekatherms of gas a day to power the Project Jupiter campus in Santa Teresa, which is linked to Oracle and OpenAI. The pipeline doesn't run all the way to the campus's power plant, and the project still needs a state air permit.",
+   "start_sec": 734.07,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "And the fight?",
+   "start_sec": 750.24,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Community groups and New Mexico's attorney general argued the review should include emissions from the data center itself. Regulators didn't count them.",
+   "start_sec": 751.28,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Hold that thought. The Texas Tribune and the Houston Advanced Research Center looked at four planned data centres in drought-prone Caldwell County.",
+   "start_sec": 760.87,
+   "story_id": "sustainability-6",
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "This is the one from the rundown.",
+   "start_sec": 770.69,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "They estimate about twenty-five million gallons of water a day through power generation. Roughly fifteen times the daily use of the town of Lockhart.",
+   "start_sec": 772.66,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Wait, and the cooling?",
+   "start_sec": 783.23,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "The facilities' own cooling estimate is a combined one hundred thirty-five thousand six hundred gallons a day. Far smaller.",
+   "start_sec": 784.53,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "So the real water bill is at the power plant.",
+   "start_sec": 792.66,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Exactly. And the research center found that sourcing solar, wind or gas-turbine power could cut total water use by thirty-two to fifty percent.",
+   "start_sec": 795.24,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Put them together and it's the same blind spot. New Mexico's regulators wouldn't count the data center's emissions, and water footprints that count only on-site cooling miss most of the impact.",
+   "start_sec": 805.63,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Which matters for disclosure rules, and for siting in dry regions. The impact lives upstream, in the power.",
+   "start_sec": 817.71,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Three quick hits. One. Tubefilter reports ad-tech firm Precisify predicts that in twenty twenty-seven, shoppers will increasingly ask AI chatbots for buying advice, and those chatbots will lean on creator videos, mostly from YouTube. It's a vendor forecast, not measured data.",
+   "start_sec": 826.67,
+   "story_id": "media-6",
+   "section": "outro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Two. ESG Today reports a study by the E U's markets watchdog, ESMA, found eighty-five percent of issuers examined made long-term net-zero or neutrality commitments, but more than half of those disclosing net-zero targets didn't fully match the official definition.",
+   "start_sec": 845.51,
+   "story_id": "sustainability-7",
+   "section": "outro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Three. Inside Climate News reports tariffs, higher interest rates and the end of tax credits made twenty twenty-six the weakest year of the decade for new residential rooftop solar. Wood Mackenzie expects about six percent annual growth from twenty twenty-seven to twenty thirty-one.",
+   "start_sec": 865.1,
+   "story_id": "sustainability-8",
+   "section": "outro"
+  },
+  {
+   "speaker": "Max",
+   "text": "That's the Sustainable AI Podcast for Friday. Links to every story are in the app.",
+   "start_sec": 883.22,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Keep an eye on New York before the twenty-third. I'm Nova.",
+   "start_sec": 889.23,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Max",
+   "text": "And I'm Max. Have a great weekend.",
+   "start_sec": 892.6,
+   "story_id": null,
+   "section": "outro"
+  }
+ ],
+ "generated_at": "2026-12-18T05:52:18+00:00"
+}

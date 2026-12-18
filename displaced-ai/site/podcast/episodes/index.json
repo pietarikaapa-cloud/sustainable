@@ -1,6 +1,14 @@
 {
  "episodes": [
   {
+   "date": "2026-12-18",
+   "title": "Hitting the Pause Button",
+   "tagline": "Four states sue to pause frontier AI, Newsweek seeks a class action against OpenAI for news publishers, and a Texas analysis finds data centres' real water bill at the power plant.",
+   "duration_sec": 896.52,
+   "path": "2026-12-18/",
+   "has_audio": true
+  },
+  {
    "date": "2026-12-17",
    "title": "Who Gets Unplugged",
    "tagline": "America's biggest grid operator warns it may cut power to data centers first, former OpenAI and Anthropic researchers' sworn statements land in a state lawsuit, and Clark Gable returns as an estate-approved AI star.",
@@ -30,14 +38,6 @@
    "tagline": "OpenAI posts AI-written proofs of famous maths conjectures, Korean publishers set a thirty-times floor for licensing books to AI, and Fiji Water draws fire as drought leaves communities dry.",
    "duration_sec": 888.65,
    "path": "2026-12-14/",
-   "has_audio": true
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Water Versus Watts",
-   "tagline": "Washington reportedly weighs soft nationalization of frontier AI, California drafts a shutoff plan, and Texas data centres trade water for power.",
-   "duration_sec": 877.7,
-   "path": "2026-12-13/",
    "has_audio": true
   }
  ]
