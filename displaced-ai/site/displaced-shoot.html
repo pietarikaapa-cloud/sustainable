@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Displaced Shoot · The Displacement Machine</title>
-<meta name="description" content="The Displaced Shoot: a one-minute film by Pietari Kääpä, made with Claude, ChatGPT, Seedance and Gemini, and the plan for a longer version that compares ways of generating video by picture quality and emissions.">
+<meta name="description" content="The Displaced Shoot: two films by Pietari Kääpä. A one-minute film made with Claude, ChatGPT, Seedance and Gemini, and From Virtual Production to AI, generated with Google Gemini and edited by Anthropic’s Claude, with its full carbon estimate.">
 <style>
 @font-face{font-family:"Antonio";src:url(assets/fonts/antonio/antonio-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Antonio";src:url(assets/fonts/antonio/antonio-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -64,13 +64,8 @@ h2{margin:0 0 6px;font:700 clamp(32px,4vw,50px)/1 var(--disp)}
 .intro{margin:0 0 22px;color:var(--dim);max-width:60ch}
 
 /* ---------- plan ---------- */
-.plan .intro{color:var(--ink);max-width:68ch}
 .avatar .intro{color:var(--ink);max-width:68ch}
 .intro a{color:var(--accent)}
-.factors{list-style:none;margin:6px 0 26px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:1100px}
-.factors li{background:var(--panel);padding:14px 14px 16px}
-.factors b{display:block;font:700 22px/1 var(--disp);color:var(--accent);margin-bottom:8px}
-.factors span{display:block;font-size:15px;line-height:1.45;color:#cfc9bd}
 .wh{margin:4px 0 26px;max-width:860px;padding:16px 18px;background:var(--panel);border:1px solid var(--line)}
 .wh figcaption{font-size:14px;color:var(--dim);margin-bottom:12px}
 .wh ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -102,9 +97,48 @@ h2{margin:0 0 6px;font:700 clamp(32px,4vw,50px)/1 var(--disp)}
 .tk-n dd{margin:0;font:700 20px/1.1 var(--disp);color:var(--ink)}
 .tk-n small{display:block;margin-top:4px;font:400 12.5px/1 var(--tc);color:var(--dim)}
 @media (max-width:640px){.tk-n{grid-template-columns:repeat(2,minmax(0,1fr))}.tk-n div:last-child{grid-column:1/-1}}
-@media (max-width:1000px){ .factors{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media (max-width:560px){ .factors{grid-template-columns:1fr} .wh li{grid-template-columns:1fr 4.5em} .wh .nm{grid-column:1/-1} .wh .ax .nm{display:none} }
+@media (max-width:560px){ .wh li{grid-template-columns:1fr 4.5em} .wh .nm{grid-column:1/-1} .wh .ax .nm{display:none} }
 
+/* ---------- second film ---------- */
+.vp .intro{color:var(--ink);max-width:68ch}
+.h3{margin:44px 0 10px;font:700 clamp(24px,2.6vw,32px)/1.05 var(--disp)}
+.vplayer{margin:6px 0 22px;background:#000;width:min(100%,max(560px,calc((100svh - 440px) * 16 / 9)))}
+.vplayer video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.tools{margin:0 0 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:1100px}
+.tools div{background:var(--panel);padding:14px 16px 16px}
+.tools dt{font:700 22px/1 var(--disp);color:var(--accent);margin-bottom:8px}
+.tools dd{margin:0;font-size:15.5px;line-height:1.45;color:#cfc9bd}
+.tools sup{font-size:.72em;line-height:0}.tools sup a{color:var(--accent);text-decoration:none;padding:0 1px}
+.vp-n{max-width:1100px;margin:0 0 8px}
+.calc{max-width:1100px;overflow-x:auto;border:1px solid var(--line);background:var(--panel);margin:4px 0 18px}
+.calc table{border-collapse:collapse;width:100%;min-width:820px;font-size:14.5px;line-height:1.4}
+.calc caption{text-align:left;padding:12px 14px 4px;color:var(--dim);font-size:14px}
+.calc th,.calc td{padding:9px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.calc thead th{font-weight:700;color:var(--dim);font-size:13px;border-top:0}
+.calc tbody th{font-weight:700;color:var(--ink)}
+.calc td{color:#cfc9bd}
+.calc td:nth-child(4),.calc td:nth-child(5){font:400 13.5px/1.4 var(--tc);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.calc tfoot th,.calc tfoot td{border-top:2px solid var(--accent);font-weight:700;color:var(--ink)}
+.calc sup{font-size:.72em;line-height:0}.calc sup a{color:var(--accent);text-decoration:none;padding:0 1px}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:1100px;margin:0 0 18px}
+.split p{margin:0;background:var(--panel);padding:12px 14px;font-size:15px;color:#cfc9bd}
+.split b{display:block;font:700 26px/1.05 var(--disp);color:var(--ink);margin-bottom:4px}
+.wh li.ref .wbar i{background:#8f8a80}
+@media (max-width:640px){
+  .calc{overflow:visible;background:none;border:0}
+  .calc table{min-width:0;display:block}
+  .calc caption{display:block;padding:0 0 10px}
+  .calc thead{display:none}
+  .calc tbody,.calc tfoot{display:block}
+  .calc tr{display:block;background:var(--panel);border:1px solid var(--line);margin:0 0 8px;padding:10px 12px}
+  .calc tfoot tr{border-color:var(--accent)}
+  .calc th,.calc td{display:block;border:0;padding:3px 0}
+  .calc td:empty{display:none}
+  .calc td::before{content:attr(data-label);display:block;font:400 12.5px/1.3 var(--text);color:var(--dim)}
+  .calc td:nth-child(4),.calc td:nth-child(5){white-space:normal}
+  .calc tfoot th,.calc tfoot td{border:0}
+}
+@media (max-width:760px){ .tools,.split{grid-template-columns:1fr} .vplayer{margin-inline:calc(-1*var(--gut));width:auto} }
 /* ---------- sources ---------- */
 .sources{margin:0;padding-left:1.4em;max-width:860px;font-size:15px;color:#cfc9bd}
 .sources li{margin:0 0 10px}
@@ -156,30 +190,70 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:v
     <p class="intro">Kääpä used his own likeness for this video to avoid issues with copyright and the bias embedded in creating virtual avatars. The use of Kääpä’s likeness as a tutor for students is also an angle this project explores, through affective identification with climate education: a virtual–physical hybrid in the classroom, set against an impersonal caricature of a presenter, will be evaluated as part of the project. The idea of affective identification with presenters connects to scholarship that critiques the use of individuals who position themselves as a funnel into climate knowledge.<sup><a href="#src-4">4</a>–<a href="#src-10">10</a></sup></p>
   </section>
 
-  <section class="plan" aria-labelledby="planH">
-    <h2 id="planH">The longer version, in production</h2>
-    <p class="intro">This one-minute film is a short cut. A longer version, about 10 minutes long, is now in production. It is also a research test, the same one <a href="sustainable-set.html#other-ways">Film 1</a> runs with 3D rendering: how much picture quality does each gram of emissions buy? Where could a production accept a slightly weaker picture and cut its footprint a lot, and where is a better picture worth the extra emissions?</p>
-    <p class="intro">Its scenes will be made with different approaches to AI video generation, from large models in commercial data centres to smaller open models run on a single graphics card. The emissions of each will be estimated from the same factors:</p>
-    <ul class="factors">
-      <li><b>Model</b><span>How it is built and how large it is, and whether its weights are open.</span></li>
-      <li><b>Hardware</b><span>Which GPUs, how many, how much power they draw, and whether they are local or in the cloud.</span></li>
-      <li><b>Generation</b><span>Seconds of video, resolution and frame rate, and how many takes were thrown away.</span></li>
-      <li><b>Place</b><span>The data centre’s overhead for cooling and power, and the carbon intensity of its grid.</span></li>
-      <li><b>Manufacture</b><span>A share of the emissions from making the GPUs and servers.</span></li>
-    </ul>
-    <p class="intro">The results will be charted here, picture quality against emissions, to show which kind of model gives the best picture for its footprint. Published figures already differ widely: the energy for one second of AI video ranges from a few watt-hours to nearly two hundred.</p>
-    <figure class="wh">
-      <figcaption>Energy for one second of AI video, published figures (watt-hours, log scale)</figcaption>
-      <ol>
-        <li><span class="nm">Google Veo 3, low end of an estimate<sup><a href="#src-2">2</a></sup></span><span class="wbar"><i style="width:13.3%"></i></span><span class="v">2.5 Wh</span></li>
-        <li><span class="nm">Seedance 1, estimate<sup><a href="#src-2">2</a></sup></span><span class="wbar"><i style="width:33.3%"></i></span><span class="v">10 Wh</span></li>
-        <li><span class="nm">An open model, measured by MIT Technology Review<sup><a href="#src-1">1</a></sup></span><span class="wbar"><i style="width:75.8%"></i></span><span class="v">188 Wh</span></li>
-        <li class="ax" aria-hidden="true"><span class="nm"></span><span class="ticks"><span>1</span><span>10</span><span>100</span><span>1,000</span></span><span class="v"></span></li>
-      </ol>
-      <p class="fn">The two estimates leave out the data centre’s overhead; the measurement includes it. The emissions then depend on the grid: Britain’s averaged 125 g CO₂ per kWh in 2024<sup><a href="#src-3">3</a></sup>.</p>
+  <section class="vp" aria-labelledby="vpH">
+    <h2 id="vpH">From Virtual Production to AI</h2>
+    <p class="intro">A second film, 1 minute 51 seconds long. It starts on a virtual production stage in Lapland, places a dystopian street on the LED wall, then follows the pictures into GPUs and data centres, out to the power stations and solar farms that feed them, and into a classroom. Two companies’ AI worked together on it: Google’s Gemini generated the video and Anthropic’s Claude edited it, both directed by Kääpä.</p>
+    <figure class="vplayer">
+      <video controls playsinline preload="metadata" poster="assets/displaced-shoot/vp-poster.jpg" aria-label="From Virtual Production to AI, film, 1 minute 51 seconds">
+        <source src="videos/from-virtual-production-to-ai.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English (on-screen text)" src="videos/from-virtual-production-to-ai.vtt" default>
+      </video>
     </figure>
+    <dl class="tools">
+      <div><dt>Video generator</dt><dd>Google Gemini, running Gemini Helium<sup><a href="#src-12">12</a></sup>. In the Gemini app, video is made by Gemini Omni, which has replaced Veo<sup><a href="#src-11">11</a></sup>. Twenty generations of 10 seconds each.</dd></div>
+      <div><dt>Editing machine</dt><dd>Claude, made by Anthropic. It chose and trimmed the shots, set Kääpä’s text cards, corrected a wrong place name on screen (Lakeland to Lapland), removed the presenter’s voice, generated the ambient score in code and rendered the film.</dd></div>
+      <div><dt>Direction</dt><dd>Pietari Kääpä chose the clips, their order and every line of text.</dd></div>
+    </dl>
+    <dl class="tk-n vp-n">
+      <div><dt>Generations</dt><dd>20</dd></div>
+      <div><dt>Seconds generated</dt><dd>200</dd></div>
+      <div><dt>Footage in the film</dt><dd>75 s</dd></div>
+      <div><dt>Electricity</dt><dd>2.0 kWh<small>1.0–6.0</small></dd></div>
+      <div><dt>Making the film</dt><dd>1.1 kg CO₂e<small>0.36–4.3</small></dd></div>
+    </dl>
+
+    <h3 class="h3">What it emitted</h3>
+    <p class="intro">No provider publishes the energy of a generated video, and none has been published for Gemini Omni. The closest figure is a research estimate for Veo 3, Google’s previous video model, on Google’s own chips: 19.8 to 43.4 Wh for an 8-second 720p clip with sound, counting the chips only<sup><a href="#src-2">2</a></sup>. The data centre’s overhead is added as it was for the first film. Claude’s editing is counted the way this site counts Claude’s other work, as agent sessions at a published reference value, and the machine that rendered the film is estimated from its size and running time.</p>
+    <div class="calc" role="region" aria-label="Footprint of From Virtual Production to AI, table" tabindex="0">
+      <table>
+        <caption>Making From Virtual Production to AI. Estimates: low / central / high.</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Coefficient</th><th scope="col">Electricity, kWh</th><th scope="col">kg CO₂e</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Video, Gemini Omni</th><td data-label="Quantity">20 × 10 s = 200 s generated</td><td data-label="Coefficient">2.7 / 4.6 / 8.5 Wh per second: Veo 3 at 19.8 / 30.8 / 43.4 Wh per 8 s, × overhead 1.1 / 1.2 / 1.56; grid 345 / 384 / 473 g per kWh<sup><a href="#src-2">2</a>, <a href="#src-13">13</a>, <a href="#src-14">14</a>, <a href="#src-16">16</a></sup></td><td data-label="Electricity, kWh">0.54 / 0.92 / 1.69</td><td data-label="kg CO₂e">0.19 / 0.35 / 0.80</td></tr>
+          <tr><th scope="row">Share of the video model’s training</th><td data-label="Quantity">0 / 50 / 100% of the video’s emissions</td><td data-label="Coefficient">Training against use for AI video in 2026<sup><a href="#src-15">15</a></sup></td><td data-label="Electricity, kWh">–</td><td data-label="kg CO₂e">0 / 0.18 / 0.80</td></tr>
+          <tr><th scope="row">Prompts to Gemini Helium</th><td data-label="Quantity">20 prompts</td><td data-label="Coefficient">0.24 / 0.34 / 4.7 Wh per prompt<sup><a href="#src-16">16</a>, <a href="#src-17">17</a></sup></td><td data-label="Electricity, kWh">0.005 / 0.007 / 0.094</td><td data-label="kg CO₂e">0.002 / 0.003 / 0.044</td></tr>
+          <tr><th scope="row">Editing, Claude</th><td data-label="Quantity">7 editing sessions</td><td data-label="Coefficient">60 / 150 / 600 Wh per agent session; grid 345 / 384 / 473 g per kWh<sup><a href="#src-17">17</a>, <a href="#src-18">18</a>, <a href="#src-14">14</a></sup></td><td data-label="Electricity, kWh">0.42 / 1.05 / 4.2</td><td data-label="kg CO₂e">0.14 / 0.40 / 1.99</td></tr>
+          <tr><th scope="row">Rendering, Claude’s cloud machine</th><td data-label="Quantity">4 processors, 16 GB, 0.5 / 1 / 2 hours</td><td data-label="Coefficient">9.2 / 14.7 / 20.3 W, × overhead; grid 125 / 384 / 473 g per kWh<sup><a href="#src-19">19</a>, <a href="#src-3">3</a></sup></td><td data-label="Electricity, kWh">0.005 / 0.018 / 0.063</td><td data-label="kg CO₂e">0.001 / 0.007 / 0.030</td></tr>
+          <tr><th scope="row">Making the AI hardware</th><td data-label="Quantity">All the electricity above</td><td data-label="Coefficient">16 / 40 / 70 g per kWh<sup><a href="#src-15">15</a>, <a href="#src-16">16</a></sup></td><td data-label="Electricity, kWh">–</td><td data-label="kg CO₂e">0.016 / 0.080 / 0.42</td></tr>
+          <tr><th scope="row">Kääpä’s laptop, prompting and reviewing</th><td data-label="Quantity">1 / 2 / 4 hours</td><td data-label="Coefficient">Use 1.4 / 2.8 / 8.0 g per hour; manufacture share 7 / 14 / 41 g per hour<sup><a href="#src-20">20</a></sup></td><td data-label="Electricity, kWh">–</td><td data-label="kg CO₂e">0.008 / 0.034 / 0.20</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Making the film</th><td data-label="Quantity"></td><td data-label="Coefficient"></td><td data-label="Electricity, kWh">0.97 / 2.0 / 6.0</td><td data-label="kg CO₂e">0.36 / 1.1 / 4.3</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="split" aria-label="Central estimate by company">
+      <p><b>0.53 kg</b>Google: generating the video, its share of training, and the prompts</p>
+      <p><b>0.41 kg</b>Anthropic: Claude’s editing and rendering</p>
+      <p><b>0.11 kg</b>Hardware manufacture and the laptop</p>
+    </div>
+    <p class="intro">At the central estimate, Claude’s editing used slightly more electricity than generating the video. Editing in this way is not free: each session re-reads the whole edit, including frames of the film, many times over. Nothing here was measured. With the number of generations known, the range is still about twelvefold, because Gemini Omni’s energy, the hardware it runs on and the length of each Claude session are not published.</p>
+
+    <h3 class="h3">Against Seedance 2.0 and other video generators</h3>
+    <figure class="wh">
+      <figcaption>Electricity for 200 seconds of generated video, central estimates with data-centre overhead (kWh, log scale)</figcaption>
+      <ol>
+        <li><span class="nm">Gemini Omni, this film (Veo 3 estimate)<sup><a href="#src-2">2</a></sup></span><span class="wbar"><i style="width:32.2%"></i></span><span class="v">0.92</span></li>
+        <li class="ref"><span class="nm">For scale: Claude’s editing of this film</span><span class="wbar"><i style="width:34.0%"></i></span><span class="v">1.05</span></li>
+        <li><span class="nm">Seedance 2.0, as estimated for the first film<sup><a href="#src-2">2</a></sup></span><span class="wbar"><i style="width:49.5%"></i></span><span class="v">3.1</span></li>
+        <li><span class="nm">Runway Gen-4.5<sup><a href="#src-2">2</a></sup></span><span class="wbar"><i style="width:66.2%"></i></span><span class="v">9.7</span></li>
+        <li><span class="nm">OpenAI Sora 2 Pro, discontinued in 2026<sup><a href="#src-2">2</a></sup></span><span class="wbar"><i style="width:70.0%"></i></span><span class="v">12.6</span></li>
+        <li><span class="nm">An open model, measured by MIT Technology Review<sup><a href="#src-1">1</a></sup></span><span class="wbar"><i style="width:85.8%"></i></span><span class="v">37.6</span></li>
+        <li class="ax" aria-hidden="true"><span class="nm"></span><span class="ticks"><span>0.1</span><span>1</span><span>10</span><span>100</span></span><span class="v"></span></li>
+      </ol>
+      <p class="fn">The estimates for commercial models are from generation times and assumed hardware, for 720p clips; overhead is added at 1.2. The measurement includes overhead already. Google’s video model comes out most efficient in these estimates, at less than a third of Seedance 2.0’s energy per second of video.</p>
+    </figure>
+    <p class="intro">The first film, <cite>The Displaced Shoot</cite>, was made with Seedance 2.0: four 15-second clips, each generated four times, 240 seconds in all. Its video used about 3.7 kWh, and making it emitted about 3.1 kg CO₂e (1.0 to 11 kg). The second film generated 200 seconds for about a quarter of that video electricity and, with Claude’s editing counted, about a third of the first film’s footprint. Its working is on <a href="project-design.html#film-2">Project Design</a> and the <a href="ethics/film-2.html">ethics and footprint page</a>.</p>
     <figure class="takes">
-      <figcaption>How the one-minute cut was generated: four 15-second clips from Seedance 2.0, each generated four times</figcaption>
+      <figcaption>How the first film was generated: four 15-second clips from Seedance 2.0, each generated four times</figcaption>
       <div class="tk-grid" role="img" aria-label="Four clips, each generated four times: 16 generations of 15 seconds, one of each four used in the film"><div class="tk-row"><span class="tk-l">Clip 1</span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c keep"></span></div><div class="tk-row"><span class="tk-l">Clip 2</span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c keep"></span></div><div class="tk-row"><span class="tk-l">Clip 3</span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c keep"></span></div><div class="tk-row"><span class="tk-l">Clip 4</span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c keep"></span></div></div>
       <p class="tk-key" aria-hidden="true"><span><i class="tk-c keep"></i>In the film</span><span><i class="tk-c"></i>Generated, not used</span></p>
       <dl class="tk-n">
@@ -190,14 +264,13 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:v
         <div><dt>Making the film</dt><dd>3.1 kg CO₂e<small>1.0–11</small></dd></div>
       </dl>
     </figure>
-    <p class="intro">No energy figure has been published for Seedance 2.0, so the estimate borrows those for Seedance 1 and 1.5 and adds the data centre’s overhead. The working is on <a href="project-design.html#film-2">Project Design</a> and the <a href="ethics/film-2.html">ethics and footprint page</a>. Every generation for the longer version will be logged the same way, with the model, the hardware and the settings, so that each approach can be compared.</p>
   </section>
 
   <section aria-labelledby="srcH">
     <h2 id="srcH">Sources</h2>
     <ol class="sources">
       <li id="src-1">O’Donnell, J. and Crownhart, C. (2025) “We did the math on AI’s energy footprint. Here’s the story you haven’t heard.” <cite>MIT Technology Review</cite>, 20 May: about 3.4 million joules (0.94 kWh) for a five-second clip from an open video model, cooling and other overhead included, or about 188 Wh a second. <a href="https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/">technologyreview.com</a></li>
-      <li id="src-2">Jegham, N., Gamazaychikov, B. and Luccioni, S. (2026) “Lights, Camera, Carbon: Architectural Scaling Laws for Video Generation Energy Consumption.” arXiv:2607.04553. Estimates of 19.8 Wh (Veo 3, low end) and 80 Wh (Seedance 1) for an eight-second clip, before data-centre overhead. Preprint, not peer reviewed. <a href="https://arxiv.org/abs/2607.04553">arxiv.org</a></li>
+      <li id="src-2">Jegham, N., Gamazaychikov, B. and Luccioni, S. (2026) “Lights, Camera, Carbon: Architectural Scaling Laws for Video Generation Energy Consumption.” arXiv:2607.04553. Section 4.4 estimates, for an eight-second 720p clip, chips only: Veo 3 19.8–43.4 Wh (mean 30.8), Seedance 1 72.1–87.9 Wh (mean 80.0), Runway Gen-4.5 241.6–410.9 Wh (mean 322.0), Sora 2 Pro 315.1–534.4 Wh (mean 418.5). Preprint, not peer reviewed. <a href="https://arxiv.org/abs/2607.04553">arxiv.org</a></li>
       <li id="src-3">National Energy System Operator (2025) <cite>Britain’s Electricity Explained: 2024 Review</cite>: Great Britain’s grid averaged 125 g CO₂ per kWh in 2024. <a href="https://www.neso.energy/news/britains-electricity-explained-2024-review">neso.energy</a></li>
       <li id="src-4">Frentz, T.S. and Rosteck, T. (2009) “Myth and Multiple Readings in Environmental Rhetoric: The Case of <cite>An Inconvenient Truth</cite>.” <cite>Quarterly Journal of Speech</cite> 95(1), pp. 1–19. Reads the film as a mythic journey in which Al Gore’s personal transformation gives him the authority to judge the dangers of global warming.</li>
       <li id="src-5">Boykoff, M.T. and Goodman, M.K. (2009) “Conspicuous Redemption? Reflections on the Promises and Perils of the ‘Celebritization’ of Climate Change.” <cite>Geoforum</cite> 40(3), pp. 395–406. <a href="https://doi.org/10.1016/j.geoforum.2008.04.006">doi.org</a></li>
@@ -206,11 +279,21 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:v
       <li id="src-8">Cappi, V. (2025) “A Life to Look Beyond Pristine Nature: Anthropogenic Climate Change in Attenborough’s Netflix Documentaries.” In <cite>Green Narratives, Ecology and Sustainability in Contemporary Television</cite>. Media Mutations, pp. 164–188. Finds that <cite>Our Planet</cite> and <cite>A Life on Our Planet</cite> rely on Attenborough’s credibility and striking images to engage audiences. <a href="https://publishing.mediamutations.org/mediamutations/catalog/book/5/chapter/57">mediamutations.org</a></li>
       <li id="src-9">Anderson, A. (2011) “Sources, Media, and Modes of Climate Change Communication: The Role of Celebrities.” <cite>WIREs Climate Change</cite> 2(4), pp. 535–546. <a href="https://doi.org/10.1002/wcc.119">doi.org</a></li>
       <li id="src-10">Doyle, J., Farrell, N. and Goodman, M.K. (2017) “Celebrities and Climate Change.” <cite>Oxford Research Encyclopedia of Climate Science</cite>. Oxford University Press. <a href="https://doi.org/10.1093/acrefore/9780190228620.013.596">doi.org</a></li>
+      <li id="src-11">Google, Gemini Omni: video generation in the Gemini app. Says Omni replaces Veo in the Gemini app; videos carry the SynthID watermark. <a href="https://gemini.google/overview/video-generation/">gemini.google</a> (checked via search excerpt)</li>
+      <li id="src-12">Google (2026) “Gemini Helium: fast AI for high-volume workloads”, 18 December. <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">blog.google</a> (checked via search excerpt)</li>
+      <li id="src-13">Uptime Institute (2024) <cite>Global Data Center Survey 2024</cite>: average PUE 1.56. <a href="https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2024.GlobalDataCenterSurvey.Report.pdf">uptimeinstitute.com</a></li>
+      <li id="src-14">Ember (2025) <cite>Global Electricity Review 2025</cite>: world 473, US 384 g CO₂ per kWh in 2024. <a href="https://ember-energy.org/latest-insights/global-electricity-review-2025/major-countries-and-regions/">ember-energy.org</a></li>
+      <li id="src-15">Coignion, T., Bugeau, A., Guennebaud, G. and Ligozat, A.-L. (2026) “Measured from the feed: the unsustainable growth of AI video generation.” arXiv:2611.17938. Preprint, not peer reviewed. <a href="https://arxiv.org/abs/2611.17938">arxiv.org</a></li>
+      <li id="src-16">Elsworth, C. et al. (2025) “Measuring the environmental impact of delivering AI at Google scale.” arXiv:2508.15734. A Google company study: 0.24 Wh for a median text prompt; Google’s fleet grid and hardware figures. <a href="https://arxiv.org/abs/2508.15734">arxiv.org</a></li>
+      <li id="src-17">Bahi, A. (2026) “TokWatt: an open, boundary-annotated database of AI inference energy.” arXiv:2610.39846. Single-author preprint. <a href="https://arxiv.org/abs/2610.39846">arxiv.org</a></li>
+      <li id="src-18">Hausfather, Z. (2026) “The real energy use of agentic AI.” <cite>The Climate Brink</cite>, August; repost on Skeptical Science. <a href="https://skepticalscience.com/print.php?n=6600">skepticalscience.com</a></li>
+      <li id="src-19">Cloud Carbon Footprint, Methodology: 0.74 to 3.5 W per processor (vCPU); memory 0.392 W per GB. <a href="https://www.cloudcarbonfootprint.org/docs/methodology/">cloudcarbonfootprint.org</a></li>
+      <li id="src-20">Apple (2020) 13-inch MacBook Air Product Environmental Report: 161 kg CO₂e over its life; 76% production, 15% use. <a href="https://www.apple.com/environment/pdf/products/notebooks/13-inch_MacBookAir_PER_Nov2020.pdf">apple.com</a></li>
     </ol>
   </section>
 
   <footer>
-    <span>Film: Pietari Kääpä, made with Claude, ChatGPT, Seedance and Gemini</span>
+    <span>Films: Pietari Kääpä. The Displaced Shoot made with Claude, ChatGPT, Seedance and Gemini; From Virtual Production to AI made with Gemini and Claude</span>
     <span>Pictures on this page: frames from the film</span>
     <a href="sustainable-set.html">Also: The Sustainable Set</a>
     <a href="how-made.html">How this site was made</a>

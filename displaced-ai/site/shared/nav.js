@@ -7,7 +7,7 @@
     ['going-green.html', 'Going Green', 'teach-1', 'Going Green', 'Green'],
     ['walkthroughs.html', 'Location emissions walkthrough', 'teach-2', 'Location', 'Walk'],
     ['sustainable-set.html', 'Film: The Sustainable Set', 'film-1', 'Film 1'],
-    ['displaced-shoot.html', 'Film: The Displaced Shoot', 'film-2', 'Film 2'],
+    ['displaced-shoot.html', 'The Displaced Shoot', 'film-2', 'Displaced Shoot', 'Shoot'],
     ['podcast.html', 'Sustainable AI Podcast', 'podcast', 'Podcast'],
     ['policy.html', 'Policy', 'policy', 'Policy'],
     ['project-design.html', 'Project Design', 'design', 'Design'],
