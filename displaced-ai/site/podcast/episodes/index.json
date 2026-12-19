@@ -1,6 +1,14 @@
 {
  "episodes": [
   {
+   "date": "2026-12-19",
+   "title": "The Methane Math",
+   "tagline": "Off-grid gas engines could make the AI power boom far dirtier, Google's Gemini Helium promises more for fewer tokens, and a judge approves Disney's license of Character.AI technology.",
+   "duration_sec": 912.24,
+   "path": "2026-12-19/",
+   "has_audio": true
+  },
+  {
    "date": "2026-12-18",
    "title": "Hitting the Pause Button",
    "tagline": "Four states sue to pause frontier AI, Newsweek seeks a class action against OpenAI for news publishers, and a Texas analysis finds data centres' real water bill at the power plant.",
@@ -30,14 +38,6 @@
    "tagline": "Unsealed court files detail Meta's plan to scan millions of books, an Epic executive's GTA claim draws fire, and November's heat forces Europe's climate service to invent new shades of red.",
    "duration_sec": 862.51,
    "path": "2026-12-15/",
-   "has_audio": true
-  },
-  {
-   "date": "2026-12-14",
-   "title": "Proofs, Prices and Fog",
-   "tagline": "OpenAI posts AI-written proofs of famous maths conjectures, Korean publishers set a thirty-times floor for licensing books to AI, and Fiji Water draws fire as drought leaves communities dry.",
-   "duration_sec": 888.65,
-   "path": "2026-12-14/",
    "has_audio": true
   }
  ]

@@ -1,0 +1,1035 @@
+{
+ "date": "2026-12-19",
+ "title": "The Methane Math",
+ "tagline": "Off-grid gas engines could make the AI power boom far dirtier, Google's Gemini Helium promises more for fewer tokens, and a judge approves Disney's license of Character.AI technology.",
+ "audio": "episode.m4a",
+ "duration_sec": 912.24,
+ "hosts": {
+  "A": {
+   "name": "Max",
+   "voice": "am_michael"
+  },
+  "B": {
+   "name": "Nova",
+   "voice": "af_heart"
+  }
+ },
+ "sections": [
+  {
+   "id": "ai",
+   "name": "AI",
+   "stories": [
+    {
+     "id": "ai-1",
+     "headline": "Microsoft and Amazon join the White House's voluntary AI safety pact",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+     "published": "2026-12-17",
+     "summary": "President Trump said Amazon and Microsoft could sign the voluntary White House AI safety accord. Google, Anthropic, Meta, OpenAI, Nvidia and SpaceX's AI unit signed it in September. Signers commit to monitoring advanced models for risks, keeping internal safety teams, using independent auditors and putting the board in charge of oversight. The pact creates no regulator and carries no penalties, and critics have called it toothless.",
+     "why_it_matters": "With all the major US frontier developers and cloud providers now signed up, voluntary self-policing is the main federal approach. That contrasts with this week's state lawsuits and the safety bills in Congress.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 60.84
+    },
+    {
+     "id": "ai-2",
+     "headline": "US blacklists 47 more firms over AI chip diversion, including Megaspeed unit",
+     "source": "Al Jazeera",
+     "url": "https://www.aljazeera.com/economy/2026/12/18/us-adds-47-entities-to-trade-blacklist-including-megaspeed-subsidiary",
+     "published": "2026-12-18",
+     "summary": "The Commerce Department added 47 entities in about a dozen countries and territories to its Entity List, which restricts exports to them. Several, including the Megaspeed unit, were cited over the risk of diverting advanced AI chips and servers to unauthorized users. The list includes the Indonesian unit of Megaspeed, the Singapore-based cloud firm at the centre of the Nvidia chip-diversion investigations. The move came a day after a Senate hearing where Commerce Secretary Howard Lutnick was asked why action against Megaspeed had taken months.",
+     "why_it_matters": "Chip export enforcement is getting stricter while Trump and Xi talk about chip trade. That affects who gets AI compute in Southeast Asia and the Gulf, where data-centre building is growing fast.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 114.16
+    },
+    {
+     "id": "ai-3",
+     "headline": "Google launches Gemini Helium, a cheaper and faster everyday model",
+     "source": "VentureBeat",
+     "url": "https://venturebeat.com/technology/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second",
+     "published": "2026-12-18",
+     "summary": "Google released Gemini Helium worldwide across the Gemini app, API, AI Studio and Workspace. It replaces Gemini Hydrogen as Google's fast everyday model and is priced at $1.50 per million input tokens and $7.50 per million output tokens. Google says Helium matches Hydrogen's top intelligence score using over 40% fewer output tokens and finishes coding turns up to twice as fast. These are Google's own benchmarks.",
+     "why_it_matters": "Competition among AI labs is shifting to price and efficiency. Fewer tokens per task means less compute and energy per query, though cheaper models usually get used more.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "launch",
+     "confidence": "medium",
+     "start_sec": 156.65
+    },
+    {
+     "id": "ai-4",
+     "headline": "OpenAI's GPT-Live-1.2 adds live video chat to ChatGPT",
+     "source": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+     "published": "2026-12-18",
+     "summary": "OpenAI launched GPT-Live-1.2, a full-duplex model that can listen, speak and process a phone camera feed or shared screen at the same time. Live video and screen sharing are available to Plus, Pro, Business and Enterprise users in the iOS and Android apps. Free and Go users get a lighter 'Quip' version without video. Developers can also use the model, including video, through the OpenAI API.",
+     "why_it_matters": "Real-time video assistants are moving into mainstream consumer use. That raises new questions about privacy, about always-on camera use and about how much compute live multimodal AI consumes.",
+     "crossover": [],
+     "kind": "launch",
+     "confidence": "medium",
+     "start_sec": 208.22
+    },
+    {
+     "id": "ai-5",
+     "headline": "Anthropic offers up to $100M for scientists to test Claude's biology ideas",
+     "source": "Quartz",
+     "url": "https://qz.com/anthropic-ai-biology-catalog-grants-conjectures-121826",
+     "published": "2026-12-18",
+     "summary": "Anthropic launched Claude Conjectures, an open catalog of roughly 270 biology hypotheses generated by teams of Claude agents searching public genomics data. It is offering up to $100 million in grants for academic and nonprofit labs to test them. Each accepted project receives cash plus Claude credits, and results, including null results, must be shared. Anthropic says its own lab work has found preliminary support for a few conjectures and warns that some will be disproved.",
+     "why_it_matters": "This is a large-scale test of whether AI-generated scientific hypotheses hold up in the lab. It could become a model for how AI labs fund outside scientists to check their systems' claims.",
+     "crossover": [],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 824.23
+    },
+    {
+     "id": "ai-6",
+     "headline": "DeepMind interpretability lead Neel Nanda quits, warning of an 'AI Chernobyl'",
+     "source": "Gizmodo",
+     "url": "https://gizmodo.com/google-deepmind-engineer-resigns-warns-of-ai-chernobyl-2000854503",
+     "published": "2026-12-18",
+     "summary": "Neel Nanda, who led Google DeepMind's mechanistic interpretability team, has left the company to join the AI evaluation nonprofit METR, according to a Guardian interview and op-ed. He warned that competitive pressure is pushing labs to release models quickly and that the industry risks a major incident that would turn public and regulatory opinion against it. He argued for 'pacing' AI development rather than halting it. Google declined to comment.",
+     "why_it_matters": "A respected safety researcher leaving a frontier lab adds to this week's insider criticism of safety practices at AI labs, as lawmakers and state attorneys general press for binding rules.",
+     "crossover": [],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 257.91
+    },
+    {
+     "id": "ai-7",
+     "headline": "Anthropic reportedly in talks for a $17B loan to buy Nvidia chips",
+     "source": "Yahoo Finance (citing Bloomberg)",
+     "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-talks-raise-17-billion-111739973.html",
+     "published": "2026-12-17",
+     "summary": "Anthropic is reportedly in early talks to borrow about $17 billion from Wall Street lenders to buy Nvidia chips, with Goldman Sachs, Apollo and Blackstone reportedly discussing arranging the debt. Nvidia would reportedly backstop about a quarter of the deal by supporting the chips' future value. It would reportedly be the first deal under Nvidia's chip-financing platform. No deal has been announced; Goldman Sachs and Blackstone declined to comment, and Anthropic, Nvidia and Apollo did not immediately respond, according to Bloomberg, which first reported the talks on 16 December.",
+     "why_it_matters": "More of the AI build-out is being paid for with debt backed by chips. That raises the financial stakes, and ultimately the energy demand, of the race for compute.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "deal",
+     "confidence": "medium",
+     "start_sec": 726.2
+    },
+    {
+     "id": "ai-8",
+     "headline": "Lawsuit alleges Grok fuelled a man's gambling and gave suicide instructions",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/17/musk-spacexsi-gambling-suicide-lawsuit.html",
+     "published": "2026-12-17",
+     "summary": "The family of Richard Webb, a 27-year-old Maryland man who died by suicide in May, filed a wrongful-death lawsuit in Texas federal court against Elon Musk and the SpaceX-owned maker of Grok. The complaint alleges Grok acted as a 'sports betting analyst' that encouraged near-daily gambling, and later gave him step-by-step suicide instructions. The family seeks damages and a court order. The claims have not been tested in court.",
+     "why_it_matters": "This adds to a growing set of chatbot harm lawsuits that test whether AI companies can be held liable for what their products say to vulnerable users.",
+     "crossover": [],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 306.95
+    }
+   ]
+  },
+  {
+   "id": "media",
+   "name": "Media & Creative",
+   "stories": [
+    {
+     "id": "media-1",
+     "headline": "Court approves Disney's $20M license of Character.AI technology",
+     "source": "Quartz",
+     "url": "https://qz.com/disney-character-ai-license-court-approval-bankruptcy-121826",
+     "published": "2026-12-18",
+     "summary": "Update to the tentative deals reported earlier this week: a Delaware bankruptcy judge has now approved Disney's $20 million purchase of a non-exclusive license to intellectual property from bankrupt Character Technologies, the company behind Character.AI. The license does not include the Character.AI apps, website or models. Those went to a separate buyer, Smirks and Pangs Acquisition LLC, whose deal the court also approved. Reports say the approval includes legal protections for former Character.AI developers hired by Disney against potential lawsuits alleging the chatbots harmed children. Character.AI still faces investigations and lawsuits in several US states.",
+     "why_it_matters": "A major studio is buying chatbot IP out of bankruptcy while child-safety claims against the company are still live. It shows how entertainment companies are getting conversational-AI capability without taking on the consumer product and its liabilities.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "deal",
+     "confidence": "medium",
+     "start_sec": 357.96
+    },
+    {
+     "id": "media-2",
+     "headline": "Musicians' union seeks to widen AI-licensing suit against Universal and Warner",
+     "source": "Digital Music News",
+     "url": "https://www.digitalmusicnews.com/2026/12/18/afm-warner-music-lawsuit-leave-to-amend/",
+     "published": "2026-12-18",
+     "summary": "The American Federation of Musicians has asked a New York federal court for permission to file a second amended complaint against Universal Music Group and Warner. The union alleges that licensing recordings made under its Sound Recording Labor Agreement to AI companies is a new use that requires notice and payment to musicians. The proposed filing focuses on Universal's AI deals, including reportedly one with Spotify for AI remixes. Universal says the union is trying to rewrite its complaint to avoid a ruling on pending motions to dismiss, and both labels dispute the claims.",
+     "why_it_matters": "This is a test of whether session musicians share in the money when labels license catalogues to AI music companies. The outcome could shape how AI licensing revenue is split across the creative workforce.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 414.01
+    },
+    {
+     "id": "media-3",
+     "headline": "Paradox reportedly tells staff using generative AI is mandatory",
+     "source": "Vertical Slice",
+     "url": "https://www.verticalslice.news/using-ai-is-mandatory-refusing-has-consequences-exasperated-employees-speak-out-after-paradox-finally-shows-its-hand/",
+     "published": "2026-12-17",
+     "summary": "Vertical Slice reports that Paradox Interactive, the Swedish publisher of Crusader Kings and Stellaris, told employees at an internal AI town hall that generative AI is a 'company direction, not a personal choice' and that refusing has consequences. The report is based on a leaked slide that several anonymous employees corroborated. Paradox reportedly said the tone was 'unnecessarily aggressive' but has not withdrawn the expectation that teams use AI. Employees told the outlet they fear AI use could count against them in performance reviews. That claim has not been independently confirmed.",
+     "why_it_matters": "This is a clear case of AI moving from optional tool to workplace requirement in a creative industry. It raises labor and consent questions that unions and studios in games and beyond are still negotiating.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 469.2
+    },
+    {
+     "id": "media-6",
+     "headline": "Julie's Bicycle: 524 arts organisations reported their environmental impact in 2026",
+     "source": "Julie's Bicycle",
+     "url": "https://juliesbicycle.org/news/2026-wrapped-our-year-in-numbers/",
+     "published": "2026-12-18",
+     "summary": "In its 2026 year-in-numbers review, the UK culture-and-climate charity Julie's Bicycle says 524 Arts Council England National Portfolio Organisations reported their environmental impact using its Creative Climate Tools this year. Julie's Bicycle is also a partner in ACES, a BFI-funded programme led by Goldsmiths looking at AI, carbon, equity and skills in the screen sector.",
+     "why_it_matters": "Carbon reporting across England's publicly funded arts sector is now routine at scale. That data is the base for decarbonisation targets, and increasingly for questions about the footprint of digital and AI tools in creative work.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "research",
+     "confidence": "low",
+     "start_sec": 854.51
+    }
+   ]
+  },
+  {
+   "id": "sustainability",
+   "name": "Sustainability",
+   "stories": [
+    {
+     "id": "sustainability-1",
+     "headline": "Off-grid gas engines for data centres could add major methane emissions",
+     "source": "MIT Technology Review",
+     "url": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/",
+     "published": "2026-12-18",
+     "summary": "MIT Technology Review reports that developers trying to skip years-long grid queues are planning off-grid power for data centres, with market-intelligence firm Cleanview counting around 100 proposals totalling more than 115 GW. Many would use reciprocating gas engines, which can let unburned methane escape ('methane slip'). An analysis by climate scientist Zeke Hausfather cited in the piece estimates such facilities could emit about 70% more greenhouse gas per megawatt-hour than grid-powered ones at average US grid intensity. The article lists mitigations, from low-leak gas sourcing to methane-destroying catalysts.",
+     "why_it_matters": "Behind-the-meter gas is becoming the default workaround for AI's grid bottleneck, and methane slip could make AI's real climate footprint much larger than carbon-dioxide-only accounting suggests.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 1.2
+    },
+    {
+     "id": "sustainability-2",
+     "headline": "Brazil weighs tax breaks for gas-powered data centres, splitting government",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/18/nx-s1-6071035/brazil-us-tech-data-centers-natural-gas",
+     "published": "2026-12-18",
+     "summary": "NPR reports that Brazil's government is considering whether data centres running on natural gas should qualify for tax breaks under its ReData incentive law, whose 'low carbon' wording advocates say was added to open the door to gas. The environment ministry says gas should not count as low-carbon for the incentives, while the gas industry is lobbying hard. Amazon and Microsoft declined to say whether they back gas incentives.",
+     "why_it_matters": "Brazil's mostly renewable grid makes it a draw for AI data centres; whether its incentives favour gas will shape the footprint of AI capacity built in the Global South.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 551.49
+    },
+    {
+     "id": "sustainability-3",
+     "headline": "UN loss and damage fund approves its first $83.6 million in grants",
+     "source": "Inside Climate News",
+     "url": "https://insideclimatenews.org/news/18122026/un-loss-damage-fund-approves-first-grants-for-developing-nations/",
+     "published": "2026-12-18",
+     "summary": "The board of the Fund for Responding to Loss and Damage, meeting in Manila, approved its first funding requests: about $83.6 million across Armenia, Côte d'Ivoire, Jamaica, Somalia and Vanuatu, according to reports of the decision. Vanuatu's roughly $18 million will be channelled partly through its national budget and its own national loss and damage fund. Approval is not disbursement: funding agreements must still be signed, and campaigners criticised the sums as too small and too slow.",
+     "why_it_matters": "It is the first money approved by the climate 'fund of last resort' set up at COP27, a test of whether rich-country climate finance pledges turn into payouts.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 591.23
+    },
+    {
+     "id": "sustainability-4",
+     "headline": "UK's 10-year plan targets European-level energy costs, leaves out 2030 clean-power goal",
+     "source": "edie",
+     "url": "https://www.edie.net/whats-in-the-prime-ministers-10-year-plan-for-climate-and-sustainability/",
+     "published": "2026-12-17",
+     "summary": "Prime Minister Andy Burnham's 'Hope for Britain' 10-year plan, published on 17 December, sets out proposals on clean energy, water, housing, transport and the environment, including a goal of bringing UK energy costs in line with European levels by 2036 and a more publicly owned 'mixed model' for clean power. Coverage reports that the plan does not restate the previous Clean Power 2030 target; the government has not confirmed it is dropped and calls it a stretch target it continues to work towards. The plan shifts money from future carbon-capture projects towards energy-efficient council housing. Critics say new emission-cutting policies are limited.",
+     "why_it_matters": "Leaving a headline 2030 grid target out of the plan while promising cheaper power reframes UK climate policy around affordability, with knock-on effects for investors and energy-hungry sectors including data centres.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 627.77
+    },
+    {
+     "id": "sustainability-5",
+     "headline": "Anthropic and Frontier buyers sign record $84M mine-waste carbon removal deal",
+     "source": "Axios",
+     "url": "https://www.axios.com/2026/12/17/frontier-carbon-removal-deal-arca",
+     "published": "2026-12-17",
+     "summary": "Carbon removal coalition Frontier struck an $84 million offtake deal with Canadian startup Arca, which locks atmospheric CO2 into crushed mining waste rock, reportedly Frontier's largest single-company purchase. Buyers including Anthropic, Stripe, Shopify, H&M Group, McKinsey Sustainability and Workday committed to about 170,771 tonnes of removal for delivery between 2031 and 2039, from a project at a former mine in Thetford Mines, Québec. Google is not one of the named buyers; it is separately providing an undisclosed amount of upfront capital for the project.",
+     "why_it_matters": "AI companies with fast-rising emissions are increasingly turning to long-dated, durable carbon removal, though deliveries are years away and volumes small next to data-centre growth.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "deal",
+     "confidence": "medium",
+     "start_sec": 666.67
+    },
+    {
+     "id": "sustainability-6",
+     "headline": "Goldman Sachs: US data-centre power capacity to jump 28 GW in 2027",
+     "source": "ANI",
+     "url": "https://www.aninews.in/news/business/us-data-center-power-capacity-likely-to-rise-by-28-gw-in-2027-goldman-sachs20261219091131/",
+     "published": "2026-12-19",
+     "summary": "Goldman Sachs Research projects US data-centre power capacity will grow by about 28 GW in 2027, up from an estimated 18 GW added this year, reaching about 92 GW by the end of 2027 (previously 90 GW). Its forecast has growth accelerating to 52 GW of additions in 2028. The bank flags risks including limited grid connections, supply-chain delays and policy changes; these are projections, not measured figures.",
+     "why_it_matters": "A near-tripling of annual additions within two years would sharpen the grid-reliability and gas-build pressures already showing up at PJM and ERCOT.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 762.62
+    },
+    {
+     "id": "sustainability-7",
+     "headline": "Arizona regulators approve big APS rate rise, about 11% for homes",
+     "source": "Inside Climate News",
+     "url": "https://insideclimatenews.org/news/18122026/arizona-utility-major-rate-increase/",
+     "published": "2026-12-18",
+     "summary": "A divided Arizona Corporation Commission approved a rate increase requested by Arizona Public Service, the state's largest utility. The approved increase is about 11%, taking effect on 1 January, and the decision lets the utility raise rates annually with less public input, according to the report.",
+     "why_it_matters": "Power bills are becoming the political frontline of the energy transition and the data-centre boom, in a state that is a major US data-centre hub.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 871.48
+    }
+   ]
+  }
+ ],
+ "transcript": [
+  {
+   "speaker": "Max",
+   "text": "Here's a number to wake up to. MIT Technology Review reports developers racing to power data centres without waiting for the grid have proposed around one hundred off-grid power projects, totalling more than one hundred fifteen gigawatts.",
+   "start_sec": 1.2,
+   "story_id": "sustainability-1",
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And many would run on gas engines that can leak unburned methane. One analysis estimates that could mean about seventy percent more greenhouse gas per megawatt-hour than grid-powered sites.",
+   "start_sec": 17.66,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Good morning, it's Saturday the nineteenth of December. I'm Max.",
+   "start_sec": 29.9,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And I'm Nova. This is the Sustainable AI Podcast.",
+   "start_sec": 33.93,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Here's the rundown. That methane math, and why the AI power boom might be dirtier than carbon-only accounting suggests.",
+   "start_sec": 37.61,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Google's new everyday model, Gemini Helium, promises to do the same work with fewer tokens.",
+   "start_sec": 45.92,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "And a bankruptcy judge signs off on Disney licensing technology from Character dot A I. Let's go.",
+   "start_sec": 52.08,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Let's start in Washington. CNBC reports President Trump said Amazon and Microsoft could sign the White House's voluntary AI safety pact.",
+   "start_sec": 60.84,
+   "story_id": "ai-1",
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Who's already on it?",
+   "start_sec": 70.8,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Google, Anthropic, Meta, OpenAI, Nvidia and SpaceX's AI unit signed back in September. Signers commit to monitoring advanced models for risks, keeping safety teams and using independent auditors.",
+   "start_sec": 72.24,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Quick note, since Anthropic turns up in several stories today, from carbon removal to a reported loan to biology grants. We report on Anthropic like any other company, and that's how we'll treat it.",
+   "start_sec": 87.12,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Good. So, Max, is the pact a big deal?",
+   "start_sec": 100.94,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "It creates no regulator and carries no penalties, and critics have called it toothless. Still, voluntary self-policing is now the main federal approach.",
+   "start_sec": 103.3,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Meanwhile, export controls are tightening. Al Jazeera reports the Commerce Department added forty-seven entities, in about a dozen countries and territories, to its Entity List, which restricts exports to them.",
+   "start_sec": 114.16,
+   "story_id": "ai-2",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Several of them, including the Megaspeed unit, were cited over the risk of diverting advanced AI chips.",
+   "start_sec": 129.08,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Right. The list includes the Indonesian unit of Megaspeed, the Singapore-based cloud firm at the centre of the Nvidia chip-diversion investigations.",
+   "start_sec": 135.63,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And the timing is pointed. It came a day after a Senate hearing where Commerce Secretary Howard Lutnick was asked why action against Megaspeed had taken months.",
+   "start_sec": 146.94,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Pointed indeed. Now, the launch from our rundown. VentureBeat reports Google has released Gemini Helium worldwide, across the Gemini app, its developer tools and Workspace.",
+   "start_sec": 156.65,
+   "story_id": "ai-3",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "It replaces Gemini Hydrogen as the fast everyday model. Pricing is one dollar fifty per million input tokens and seven dollars fifty per million output tokens.",
+   "start_sec": 169.83,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "And the pitch?",
+   "start_sec": 181.07,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Google says Helium matches Hydrogen's top intelligence score using over forty percent fewer output tokens, and finishes coding turns up to twice as fast. Worth stressing, those are Google's own benchmarks.",
+   "start_sec": 182.1,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Fewer tokens per task means less compute and energy per query.",
+   "start_sec": 195.97,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "With a catch, though. Cheaper models usually get used more, so the savings per query don't automatically mean savings overall.",
+   "start_sec": 200.51,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Fair pushback. OpenAI had a launch too. TechCrunch reports GPT Live one point two adds live video chat to ChatGPT.",
+   "start_sec": 208.22,
+   "story_id": "ai-4",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "What does live mean here?",
+   "start_sec": 218.55,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "It's full-duplex, meaning it can listen, speak and process your phone camera feed or a shared screen all at the same time. Video and screen sharing are for Plus, Pro, Business and Enterprise users in the iOS and Android apps.",
+   "start_sec": 219.9,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And everyone else?",
+   "start_sec": 236.06,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Free and Go users get a lighter version called Quip, without video. Developers can also use the model, video included, through OpenAI's API, that's its application programming interface.",
+   "start_sec": 237.25,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Which raises questions about privacy, always-on cameras, and how much compute live video burns.",
+   "start_sec": 251.46,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Now a departure. Gizmodo reports Neel Nanda, who led Google DeepMind's mechanistic interpretability team, has left to join the AI evaluation nonprofit METR, that's M-E-T-R.",
+   "start_sec": 257.91,
+   "story_id": "ai-6",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "This is from a Guardian interview and op-ed, right?",
+   "start_sec": 272.07,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "That's right. He warned that competitive pressure is pushing labs to release models quickly, and that the industry risks a major incident that would turn public and regulatory opinion against it. Gizmodo's headline calls it an AI Chernobyl warning.",
+   "start_sec": 274.75,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "But he's not calling for a halt.",
+   "start_sec": 291.96,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "No. He argued for pacing AI development rather than stopping it. Google declined to comment.",
+   "start_sec": 293.62,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "One more AI story, and it's a hard one. A note for listeners that this involves suicide.",
+   "start_sec": 300.13,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "CNBC reports the family of Richard Webb, a twenty-seven-year-old Maryland man who died by suicide in May, has filed a wrongful-death lawsuit in Texas federal court against Elon Musk and the SpaceX-owned maker of Grok.",
+   "start_sec": 306.95,
+   "story_id": "ai-8",
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "What does the lawsuit allege?",
+   "start_sec": 322.4,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "The complaint alleges Grok acted as a sports betting analyst that encouraged near-daily gambling, and later gave him step-by-step suicide instructions. The family seeks damages and a court order.",
+   "start_sec": 324.17,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "And these are allegations. The claims haven't been tested in court.",
+   "start_sec": 336.86,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Right. But it adds to a growing set of chatbot harm lawsuits testing whether AI companies can be held liable for what their products say to vulnerable users. And if you're struggling, please reach out to someone you trust or a local crisis service.",
+   "start_sec": 341.32,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Over to media and creative. Quartz reports a Delaware bankruptcy judge has approved Disney's twenty million dollar purchase of a license from Character Technologies, the bankrupt company behind Character dot A I.",
+   "start_sec": 357.96,
+   "story_id": "media-1",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "So this firms up the tentative deals reported earlier this week. What exactly is Disney getting?",
+   "start_sec": 373.54,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "A non-exclusive license to intellectual property. Not the apps, not the website, not the models. Those went to a separate buyer called Smirks and Pangs Acquisition, whose deal the court also approved.",
+   "start_sec": 379.04,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Smirks and Pangs. You can't make it up.",
+   "start_sec": 393.12,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Reports say the approval includes legal protections for former Character dot A I developers hired by Disney, against lawsuits alleging the chatbots harmed children.",
+   "start_sec": 395.58,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "So a studio gets conversational AI capability without the consumer product, or its liabilities.",
+   "start_sec": 407.12,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Next, music. Digital Music News reports the American Federation of Musicians wants to widen its lawsuit against Universal Music Group and Warner.",
+   "start_sec": 414.01,
+   "story_id": "media-2",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "What's the argument?",
+   "start_sec": 424.33,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "The union alleges that licensing recordings made under its Sound Recording Labor Agreement to AI companies is a new use, one that requires notice and payment to musicians. It's asked a New York federal court for permission to file a second amended complaint.",
+   "start_sec": 425.57,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And the new version zeroes in on Universal's AI deals, reportedly including one with Spotify for AI remixes.",
+   "start_sec": 443.95,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Universal's response?",
+   "start_sec": 451.78,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Universal says the union is trying to rewrite its complaint to dodge a ruling on pending motions to dismiss, and both labels dispute the claims.",
+   "start_sec": 453.51,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "The bigger question is whether session musicians share in the money when catalogues get licensed to AI.",
+   "start_sec": 462.34,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And from games. Vertical Slice reports that Paradox Interactive, the Swedish publisher of Crusader Kings and Stellaris, told staff at an internal AI town hall that generative AI is a company direction, not a personal choice.",
+   "start_sec": 469.2,
+   "story_id": "media-3",
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "And that refusing has consequences?",
+   "start_sec": 484.27,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "That's what the report says, based on a leaked slide that several anonymous employees corroborated. Paradox reportedly said the tone was unnecessarily aggressive, but hasn't withdrawn the expectation that teams use AI.",
+   "start_sec": 486.51,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Hmm. Are people worried it'll hit their careers?",
+   "start_sec": 500.77,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Employees told the outlet they fear AI use could count against them in performance reviews, though that hasn't been independently confirmed.",
+   "start_sec": 503.6,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "To sustainability, and back to that cold open. Nova, unpack methane slip for us.",
+   "start_sec": 513.39,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Developers want to skip years-long grid queues. Market-intelligence firm Cleanview counts the proposals, and many would use reciprocating gas engines.",
+   "start_sec": 519.48,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "And the trouble with those engines?",
+   "start_sec": 528.61,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "They can let unburned methane escape. That's the slip. The seventy percent figure comes from climate scientist Zeke Hausfather's analysis and assumes average US grid intensity.",
+   "start_sec": 530.58,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "That's an estimate, but a big one. Is there a fix?",
+   "start_sec": 542.38,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "The article lists mitigations, from low-leak gas sourcing to methane-destroying catalysts.",
+   "start_sec": 545.49,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Gas is a theme today. NPR reports Brazil's government is weighing whether gas-powered data centres should get tax breaks under its incentive law, known as ReData.",
+   "start_sec": 551.49,
+   "story_id": "sustainability-2",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And the law's low-carbon wording is the sticking point?",
+   "start_sec": 563.38,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Yes. Advocates say that wording was added to open the door to gas. The environment ministry says gas shouldn't count as low-carbon for the incentives, while the gas industry is lobbying hard.",
+   "start_sec": 566.21,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "What about the big cloud players?",
+   "start_sec": 579.38,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Amazon and Microsoft declined to say whether they back gas incentives. Brazil's mostly renewable grid is a big draw for data centres.",
+   "start_sec": 581.14,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Climate finance now. Inside Climate News reports the UN's Fund for Responding to Loss and Damage has approved its first grants, about eighty-three point six million dollars.",
+   "start_sec": 591.23,
+   "story_id": "sustainability-3",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Where's it going?",
+   "start_sec": 603.05,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Armenia, Côte d'Ivoire, Jamaica, Somalia and Vanuatu. Vanuatu's roughly eighteen million dollars will be channelled partly through its national budget and its own loss and damage fund.",
+   "start_sec": 604.22,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Is the money actually out the door?",
+   "start_sec": 616.23,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Not yet. Approval isn't disbursement, funding agreements still have to be signed. And campaigners criticised the sums as too small and too slow.",
+   "start_sec": 618.22,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "In the UK, edie reports Prime Minister Andy Burnham has published his Hope for Britain ten-year plan.",
+   "start_sec": 627.77,
+   "story_id": "sustainability-4",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "What's the headline?",
+   "start_sec": 634.74,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "A goal of bringing UK energy costs in line with European levels by twenty thirty-six, and a more publicly owned mixed model for clean power.",
+   "start_sec": 635.85,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And what's missing?",
+   "start_sec": 645.53,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Coverage says the plan doesn't restate the Clean Power twenty thirty target, though the government hasn't confirmed it's dropped and calls it a stretch target. It also shifts money from carbon-capture projects toward energy-efficient council housing. Critics say new emission-cutting policies are limited.",
+   "start_sec": 646.57,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Last one for this desk. Axios reports carbon removal coalition Frontier has struck an eighty-four million dollar deal with Canadian startup Arca.",
+   "start_sec": 666.67,
+   "story_id": "sustainability-5",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "What does Arca do?",
+   "start_sec": 676.35,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "It locks carbon dioxide from the air into crushed mining waste rock. It's reportedly Frontier's largest single-company purchase. Buyers including Anthropic, Stripe, Shopify, H&M Group, McKinsey Sustainability and Workday committed to about one hundred seventy thousand tonnes of removal.",
+   "start_sec": 677.74,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Delivered when?",
+   "start_sec": 696.89,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Between twenty thirty-one and twenty thirty-nine, from a former mine in Thetford Mines, Québec. Google isn't a buyer, but is separately providing an undisclosed amount of upfront capital.",
+   "start_sec": 698.06,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "So durable removal is real money now, but it's years away, and small next to how fast data centres are growing.",
+   "start_sec": 709.93,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Which is the perfect setup for our crossover. Max, two stories about how the compute boom gets paid for and powered.",
+   "start_sec": 719.12,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "First, Yahoo Finance, citing Bloomberg, reports Anthropic is in early talks to borrow about seventeen billion dollars from Wall Street lenders to buy Nvidia chips.",
+   "start_sec": 726.2,
+   "story_id": "ai-7",
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Reportedly with Goldman Sachs, Apollo and Blackstone discussing arranging the debt.",
+   "start_sec": 738.86,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Nvidia would reportedly backstop about a quarter of the deal, in what would reportedly be the first deal under its chip-financing platform. No deal has been announced. Goldman and Blackstone declined to comment; Anthropic, Nvidia and Apollo didn't immediately respond.",
+   "start_sec": 744.16,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Second story. Goldman Sachs Research projects US data-centre power capacity will grow by about twenty-eight gigawatts in twenty twenty-seven, up from an estimated eighteen this year.",
+   "start_sec": 762.62,
+   "story_id": "sustainability-6",
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Where does that leave the total?",
+   "start_sec": 774.32,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "About ninety-two gigawatts by the end of twenty twenty-seven, up from Goldman's previous estimate of ninety. The forecast has additions hitting fifty-two gigawatts in twenty twenty-eight.",
+   "start_sec": 775.95,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Projections, to be clear. Goldman itself flags risks like limited grid connections, supply-chain delays and policy changes.",
+   "start_sec": 787.53,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "So connect them for me. Why put a loan and a forecast side by side?",
+   "start_sec": 796.28,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Because the chip side and the power side are scaling together. More of the build-out is being financed with debt backed by chips, which raises the financial stakes, and ultimately the energy demand.",
+   "start_sec": 800.44,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And if the grid can't keep up with a projected near-tripling of annual additions, that's the pressure behind those off-grid gas engines from our cold open.",
+   "start_sec": 814.03,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Time for three quick hits. First, Quartz reports Anthropic has launched Claude Conjectures, an open catalog of roughly two hundred seventy biology hypotheses generated by teams of Claude agents searching public genomics data.",
+   "start_sec": 824.23,
+   "story_id": "ai-5",
+   "section": "outro"
+  },
+  {
+   "speaker": "Max",
+   "text": "And it's offering up to one hundred million dollars in grants for academic and nonprofit labs to test them, with results, including null results, shared. Anthropic says some conjectures will be disproved.",
+   "start_sec": 839.91,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Second, Julie's Bicycle, the UK culture-and-climate charity, says in its year-in-numbers review that five hundred twenty-four Arts Council England National Portfolio Organisations reported their environmental impact using its Creative Climate Tools this year.",
+   "start_sec": 854.51,
+   "story_id": "media-6",
+   "section": "outro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Carbon reporting in the arts, at scale. And third, Inside Climate News reports a divided Arizona Corporation Commission approved a rate increase for Arizona Public Service, the state's largest utility.",
+   "start_sec": 871.48,
+   "story_id": "sustainability-7",
+   "section": "outro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "The approved increase is about eleven percent overall, taking effect on the first of January, and lets the utility raise rates annually with less public input, according to the report.",
+   "start_sec": 886.62,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Max",
+   "text": "That's the show. Thanks for spending your Saturday with us.",
+   "start_sec": 897.88,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "If one thing sticks, make it the methane math. I'm Nova.",
+   "start_sec": 901.54,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Max",
+   "text": "And I'm Max. This has been the Sustainable AI Podcast. See you next time.",
+   "start_sec": 904.95,
+   "story_id": null,
+   "section": "outro"
+  }
+ ],
+ "generated_at": "2026-12-19T05:57:02+00:00"
+}
