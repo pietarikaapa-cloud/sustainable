@@ -366,7 +366,7 @@ body{font-variant-numeric:tabular-nums}
     <details class="db-how"><summary>How the score works</summary>
       <p>The author judged each option on four things together: transport avoided, energy source, materials, and local impact on the island. They are not scored separately and no formula weights them, so one number hides trade-offs between carbon, water, waste and people. Argue about what it leaves out, and rescore any option you disagree with.</p>
       <p>Locations count in rough proportion to their share of a location shoot's footprint, so transport and power weigh most and the tech cabin least. These weights are the author's, informed by the two industry studies below, which describe big-budget productions rather than this shoot. The order of the options is shuffled each time.</p>
-      <p>With the precautionary rule off, an option that uses AI is scored on its described outcome like any other, and the energy its computing needs is part of that judgement. With the rule on, three AI options move: virtual scouting (28 to 34), the AI kit list (42 to 46) and AI take-flagging in the tech cabin (38 to 58), so that each scores worse than every other change at its location. The other AI options already do.</p>
+      <p>With the precautionary rule off, an option that uses AI is scored on its described outcome like any other, and the energy its computing needs is part of that judgement. With the rule on, two AI options move: virtual scouting (28 to 34) and AI take-flagging in the tech cabin (38 to 58), so that each scores worse than every other change at its location. The other AI options already do.</p>
       <p>The island is fictional; its 360° images were made with ChatGPT. This tool was built with help from Claude, an AI model.</p>
     </details>
     <p class="db-note" style="margin-bottom:6px">Sources for the facts quoted in the tour:</p>
@@ -435,7 +435,7 @@ const NODES = [
     q:"How do you handle equipment and freight?",
     opts:[
       {t:"Ship everything you might need, packed in single-use foam",fp:100,k:"default",r:"The usual over-pack: every kilo you fly out adds emissions."},
-      {t:"AI kit-list optimisation from the shoot schedule",fp:42,wRule:46,k:"ai",ai:true,r:"AI can trim the list against the schedule. Leaving the trimmed kit at home cuts freight weight, about as much as sharing fuller reusable cases does, but without local hire it goes no further."},
+      {t:"AI kit-list optimisation from the shoot schedule",fp:46,k:"ai",ai:true,r:"AI can trim the list against the schedule. It helps cut freight, but the saving comes from leaving kit at home."},
       {t:"Consolidated reusable cases shared between departments",fp:42,k:"physical",r:"Fewer, fuller, reusable cases beats many single-purpose ones."},
       {t:"Tight kit list, hire locally where possible, reusable cases",fp:30,k:"physical",r:"Right-sizing and local hire avoid the freight in the first place."}
     ]},

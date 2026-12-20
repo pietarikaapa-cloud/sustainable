@@ -45,7 +45,7 @@ header::after{content:"";position:absolute;inset:0;background:linear-gradient(tr
     <h1>Counting the shoot that didn't happen</h1>
     <p>An illustrative briefing tool from The Displacement Machine. It models the footprint of an AI version of a shoot and keeps it apart from any conventional shoot it is compared with. Avoided emissions appear only when you cost a conventional alternative and say why it is a fair one, and they are never subtracted from the footprint.</p>
     <div class="figs">
-      <div><b style="color:var(--ai)">1–11 kgCO₂e</b><span>making The Displaced Shoot with AI: about 3 kg central, in illustrative low and high scenarios</span></div>
+      <div><b style="color:var(--ai)">1–13 kgCO₂e</b><span>making The Displaced Shoot with AI: about 4 kg central, with low and high scenarios</span></div>
       <div><b style="color:var(--co)">Not costed</b><span>no conventional version was planned or costed, so no avoided emissions are claimed</span></div>
     </div>
   </div>
@@ -81,10 +81,10 @@ nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 9
 <section id="albert"><div class="w g2">
   <div>
     <h2>1. What albert counts</h2>
-    <p>Since 2023 the BFI has asked features backed by its Filmmaking Fund to seek albert certification, so an AI line would most likely sit here. The calculator follows a physical shoot through travel, accommodation, power, materials and waste, and it can take post-production and bought-in services too. The gap for AI is detail: providers do not publish the energy of a generated clip, so a production has no figure to enter unless it estimates one.</p>
+    <p>Since 2023 the BFI has asked features backed by its Filmmaking Fund to seek albert certification, so an AI line would most likely sit here. The calculator follows a physical shoot through travel, accommodation, power, materials and waste, and it can take post-production and bought-in services too. For AI the missing piece is detail. Providers do not publish the energy of a generated clip, so a production has no figure to enter unless it estimates one.</p>
     <p>How a conventional shoot's footprint might divide between those categories. Enter your own estimate in section 3 to see tonnes.</p>
     <div class="rows" id="albertRows"></div>
-    <p class="note" style="margin-top:12px">The split is illustrative, not taken from albert. Transport is set near half because A Screen New Deal (2020) found transport to be about half of a large-budget feature's footprint. Replace it with an albert prediction for the actual shoot.</p>
+    <p class="note" style="margin-top:12px">The split is an illustration made for this page. Transport is set near half because A Screen New Deal (2020) found transport to be about half of a large-budget feature's footprint. Replace it with an albert prediction for the actual shoot.</p>
   </div>
   <figure style="margin:0">
     <video src="assets/ledger/clips/ss-lapland.mp4" poster="assets/ledger/clips/ss-lapland.jpg" controls muted playsinline preload="none"></video>
@@ -107,7 +107,7 @@ select{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padd
 <section id="compute"><div class="w g2">
   <div>
     <h2>2. The compute</h2>
-    <p>Generated locations use electricity in someone else's data centre, usually in an unknown place. This panel models the AI version's own footprint, with the factors used on the film pages. It is an inventory of modelled activities, not a meter reading.</p>
+    <p>Generated locations use electricity in someone else's data centre, usually in an unknown place. This panel models the AI version's own footprint as an inventory of activities, using the factors from the film pages.</p>
     <div class="ctl">
       <label><span class="lab">Start from a film, as on its page</span>
         <select id="preset">
@@ -126,7 +126,9 @@ select{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padd
         </select></label>
       <label><span class="lab">How energy grows with clip length</span>
         <select id="scale">
-          <option value="lin" selected>Linear, as on the film pages</option>
+          <option value="hi" selected>Higher of linear and the paper’s curve, as on the film pages</option>
+          <option value="lin">Linear (proportional to length)</option>
+          <option value="fit">The paper’s length curve (fixed cost plus a square term)</option>
           <option value="sq">Square of length (sensitivity)</option>
         </select></label>
       <label><span class="lab">Images generated (plates, concepts) <output id="oImg"></output></span><input id="img" type="range" min="0" max="5000" step="10" value="100"></label>
@@ -144,7 +146,7 @@ select{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padd
         </select></label>
       <label><span class="lab">Video model training, as a share of the video's electricity emissions (sensitivity, shown separately)</span>
         <select id="tr">
-          <option value="0">Excluded (not zero emissions)</option>
+          <option value="0">Excluded from the total</option>
           <option value="0.5" selected>50%, as on the film pages</option>
           <option value="1">100%</option>
         </select></label>
@@ -157,9 +159,9 @@ select{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padd
     <p class="note" style="margin-top:10px" id="perKept"></p>
     <p class="note" id="scaleWarn"></p>
     <details class="note" style="margin-top:6px"><summary>How this is worked out</summary>
-    <p style="margin:8px 0">Electricity × grid factor gives operational CO₂. AI hardware manufacture adds 40 gCO₂e per kWh of AI electricity; the laptop adds 2.8 g an hour in use and 14 g an hour as a share of its manufacture (Apple, 2020 MacBook Air), an allocation by time of use. Training is an optional share of the video's electricity emissions (Coignion et al. 2026), not an observation of any model's training, and may overlap with the hardware share. The defaults reproduce the film pages: about 3.1 kg for The Displaced Shoot and 1.1 kg for From Virtual Production to AI (the second leaves out a 7 g render, and this tool uses one grid for all AI work).</p>
-    <p style="margin:8px 0">Video: the per-second figures are modelled from generation times and assumed hardware (Jegham et al. 2026, section 4.4), chip energy only, with 1.2 added for data-centre overhead. They describe older or substitute models, not Seedance 2.0 or Gemini Omni, and are not provider metering, so the list does not rank the current models. Multiplying by generated seconds assumes energy rises in proportion to clip length. The source paper models length with fixed, linear and quadratic parts (section 3.1, Appendix E), so the error could go either way; the square-of-length case shows one side of it, and a fixed cost per generation would push the other way for many short clips. The open-model figure is MIT Technology Review's (2025) measurement of a five-second clip, overhead included. Images ≈2.9 Wh each (Luccioni et al. 2024); prompts ≈0.34 Wh (Bahi 2026, TokWatt); agent sessions 150 Wh each, TokWatt's reference value for one delegated coding-agent task, used here under the assumption that one session is one task. Tokens and sessions are records of activity, not meters.</p>
-    <p style="margin:8px 0">The low and high figures are illustrative scenarios at half and double the central total, not statistical bounds; the true value can lie outside them, and unmeasured work is not in them. The film pages vary each coefficient and get wider ranges. Carbon Trust lifecycle method, US grid, scaled per generated second (the same linear assumption): <span id="ct"></span>.</p>
+    <p style="margin:8px 0">Electricity × grid factor gives operational CO₂. AI hardware manufacture adds 40 gCO₂e per kWh of AI electricity; the laptop adds 2.8 g an hour in use and 14 g an hour as a share of its manufacture (Apple, 2020 MacBook Air), an allocation by time of use. Training is an optional share of the video's electricity emissions, taken from a sector model (Coignion et al. 2026), and may overlap with the hardware share. The defaults reproduce the film pages: about 4 kg for The Displaced Shoot and 1.1 kg for From Virtual Production to AI (the second leaves out a 7 g render, and this tool uses one grid for all AI work).</p>
+    <p style="margin:8px 0">Video: the per-second figures are modelled from generation times and assumed hardware (Jegham et al. 2026, section 4.4), chip energy only, with 1.2 added for data-centre overhead. They describe older or substitute models that stand in for Seedance 2.0 and Gemini Omni, without provider metering, so the list cannot be read as a ranking of the current models. The source paper models length with fixed, linear and quadratic parts (section 3.1, Appendix E). The default takes the higher of two estimates: generated seconds multiplied by the per-second figure, and a curve of a fixed cost plus a square term fitted to the paper’s Figure 5 (Seedance 1.5 at 5, 8 and 10 seconds; Veo 3 at 4, 6 and 8 seconds). For The Displaced Shoot’s 15-second clips the curve is higher; for the second film’s 10-second clips the proportional figure is. The square-of-length option shows a steeper case. The open-model figure is MIT Technology Review's (2025) measurement of a five-second clip, overhead included. Images ≈2.9 Wh each (Luccioni et al. 2024); prompts ≈0.34 Wh (Bahi 2026, TokWatt); agent sessions 150 Wh each, TokWatt's reference value for one delegated coding-agent task, used here under the assumption that one session is one task.</p>
+    <p style="margin:8px 0">The low and high figures are set at half and double the central total. The true value may fall outside them, and they leave out unmeasured work. The film pages vary each coefficient and get wider ranges. Carbon Trust lifecycle method, US grid, scaled in proportion to generated seconds: <span id="ct"></span>.</p>
     </details>
   </div>
   <figure style="margin:0">
@@ -186,7 +188,7 @@ select{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padd
   <h2>3. The avoided shoot</h2>
   <div class="g2">
   <div>
-    <p>Avoided emissions (sometimes called “Scope 4”, an informal term, not a GHG Protocol scope) are the difference between a conventional shoot that did not take place and the AI version that did. WBCSD guidance keeps them beside the footprint, never subtracted from it. They are not an offset and do not prove additionality, and if a studio, a toolmaker and a funder each claim the same avoided shoot it is counted more than once.</p>
+    <p>Avoided emissions (sometimes called “Scope 4”, an informal term outside the GHG Protocol scopes) are the difference between a conventional shoot that did not take place and the AI version that did. WBCSD guidance reports them separately from the footprint. They cannot serve as an offset or as proof of additionality, and if more than one party, say a studio and the funder backing it, claims the same avoided shoot, it is counted more than once.</p>
     <div class="ctl">
       <label><span class="lab">Your estimate of the conventional shoot, tCO₂e <output id="oBase"></output></span><input id="base" class="tx" type="number" min="0" max="5000" step="0.1" value="" placeholder="Not costed" inputmode="decimal"></label>
       <details class="meta" id="metaBox"><summary>Reference scenario details, needed before any avoided figure is shown</summary>
@@ -226,7 +228,7 @@ select{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padd
   </div>
   <div class="g2" style="margin-top:28px">
     <figure style="margin:0"><video src="assets/ledger/clips/ds-ledger.mp4" poster="assets/ledger/clips/ds-ledger.jpg" controls muted playsinline preload="none"></video>
-    <figcaption class="cap">The Displaced Shoot, closing figures. This clip shows an earlier range of 0.2–48 kg; the current estimate is 1–11 kg, about 3 kg central.</figcaption></figure>
+    <figcaption class="cap">The Displaced Shoot, closing figures. This clip shows an earlier range of 0.2–48 kg; the current estimate is 1–13 kg, about 4 kg central.</figcaption></figure>
     <div><h3>The counterfactual is the weakest number</h3><p>An avoided figure needs a costed shoot that was really going to happen and would have made the same thing. A tentpole benchmark, or a sector average, cannot stand in for it. The Displaced Shoot has no such shoot, so this page claims no saving for it. If the location shoot was never likely, say the budget only covered a studio day, the avoided figure shrinks accordingly. Evidence might be a budget, schedule or recce, with the same boundary on both sides and some check on how much extra material cheap generation produced.</p></div>
   </div>
 </div></section>
@@ -239,11 +241,11 @@ select{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padd
 </style>
 <section id="displaced"><div class="w">
   <h2>4. What moves elsewhere</h2>
-  <p>Some of the footprint shifts to grids, water, mines and work off the call sheet, which a carbon figure does not capture well.</p>
+  <p>Part of the footprint shifts onto electricity grids and water supplies, and onto mining and labour away from the call sheet, where a carbon figure captures it poorly.</p>
   <div class="cards">
-    <div class="card"><video src="assets/ledger/clips/ss-crowd.mp4" poster="assets/ledger/clips/ss-crowd.jpg" controls muted playsinline preload="none"></video><div><h3>Crowds and consent</h3><p>Generated walkers in place of extras. Perhaps less travel on the day, against more compute, with open questions about work and likeness.</p></div></div>
-    <div class="card"><video src="assets/ledger/clips/ss-flood.mp4" poster="assets/ledger/clips/ss-flood.jpg" controls muted playsinline preload="none"></video><div><h3>Simulation hours</h3><p>No water tank, though the GPU and render hours need logging to appear anywhere.</p></div></div>
-    <div class="card"><video src="assets/ledger/clips/ss-displaced.mp4" poster="assets/ledger/clips/ss-displaced.jpg" controls muted playsinline preload="none"></video><div><h3>Water, minerals, e-waste</h3><p>Cooling water and the metals in the hardware sit outside a production's carbon boundary.</p></div></div>
+    <div class="card"><video src="assets/ledger/clips/ss-crowd.mp4" poster="assets/ledger/clips/ss-crowd.jpg" controls muted playsinline preload="none"></video><div><h3>Crowds and consent</h3><p>Generated walkers replace extras, which may mean less travel on the day but more compute, and raises open questions about work and likeness.</p></div></div>
+    <div class="card"><video src="assets/ledger/clips/ss-flood.mp4" poster="assets/ledger/clips/ss-flood.jpg" controls muted playsinline preload="none"></video><div><h3>Simulation hours</h3><p>A simulated scene needs no water tank, but its GPU and render hours have to be logged if they are to appear anywhere.</p></div></div>
+    <div class="card"><video src="assets/ledger/clips/ss-displaced.mp4" poster="assets/ledger/clips/ss-displaced.jpg" controls muted playsinline preload="none"></video><div><h3>Water and hardware</h3><p>Cooling water and the metals in the hardware sit outside a production's carbon boundary.</p></div></div>
     <div class="card"><video src="assets/ledger/clips/ds-human.mp4" poster="assets/ledger/clips/ds-human.jpg" controls muted playsinline preload="none"></video><div><h3>The human cost</h3><p>The film ends by asking who loses work when a shoot is avoided.</p></div></div>
   </div>
 </div></section>
@@ -262,7 +264,7 @@ select{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padd
 <section id="levers"><div class="w g2">
   <div>
     <h2>5. Policy options for a funder</h2>
-    <p>Each option adds a line to a funded production's return. Proposals for discussion.</p>
+    <p>Each option, offered as a proposal for discussion, adds a line to a funded production's return.</p>
     <div class="lev" id="levs"></div>
   </div>
   <div>
@@ -282,7 +284,7 @@ textarea{width:100%;min-height:260px;background:var(--bg2);border:1px solid var(
 <section id="brief"><div class="w g2">
   <div>
     <h2>6. Your brief</h2>
-    <p>A note built from the settings above, editable and as reliable as its assumptions.</p>
+    <p>An editable note built from the settings above, which depends on the same assumptions.</p>
     <textarea id="out" aria-label="Generated brief"></textarea>
     <button class="btn" id="copy">Copy brief</button> <small id="copied"></small>
   </div>
@@ -292,7 +294,7 @@ textarea{width:100%;min-height:260px;background:var(--bg2);border:1px solid var(
       <div><b id="mB" style="font-family:Archivo;font-size:30px"></b><br><small>data loaded so far</small></div>
       <div><b id="mG" style="font-family:Archivo;font-size:30px"></b><br><small>this viewing, est.</small></div>
     </div>
-    <p class="note" style="margin-top:10px">Assumes 0.114 kWh/GB for network and data centres (Sustainable Web Design v4, as on Project Design), a 20 W device and 125 gCO₂/kWh (Great Britain 2024). Electricity only: the device's manufacture is not included.</p>
+    <p class="note" style="margin-top:10px">Assumes 0.114 kWh/GB for network and data centres (Sustainable Web Design v4, as on Project Design), a 20 W device and 125 gCO₂/kWh (Great Britain 2024). It counts electricity only and leaves out the device's manufacture.</p>
     <details style="margin-top:22px"><summary>Sources</summary><ul class="note">
       <li>BFI / BAFTA albert (May 2023): BFI Filmmaking Fund features to seek albert certification; albert Accelerate 2025 report.</li>
       <li>A Screen New Deal (BFI, BAFTA albert and Arup, 2020): transport about half the footprint of a large-budget feature.</li>
@@ -305,7 +307,7 @@ textarea{width:100%;min-height:260px;background:var(--bg2);border:1px solid var(
       <li>Task energy and grid factors as used on The Displacement Machine: MIT Technology Review (2025), Luccioni, Jernite and Strubell (2024), Epoch AI (2025), NESO, EPA Ireland, Electricity Maps, Ember.</li>
       <li>Clips: The Displaced Shoot and The Sustainable Set, The Displacement Machine project.</li>
     </ul></details>
-    <p class="note" style="margin-top:14px">Last updated 19 December 2026.</p>
+    <p class="note" style="margin-top:14px">Last updated 20 December 2026.</p>
   </div>
 </div></section>
 
@@ -318,30 +320,32 @@ function cats(base){$('albertRows').innerHTML=CATS.map(([n,v])=>`<div class="row
 const LEV=[
  ['l1','AI compute line in the albert footprint','Seconds and images incl. discarded takes, model, provider.',1],
  ['l2','Lifecycle default where providers don\'t disclose','A published per-clip lifecycle figure, such as Carbon Trust / DIMPACT\'s, with its boundary stated.',1],
- ['l3','Avoided emissions reported separately','Only with a planned conventional shoot, the same output and boundary, never netted off.',1],
+ ['l3','Avoided emissions reported separately','Only against a planned conventional shoot with the same output and boundary, and always reported apart from the footprint.',1],
  ['l4','Disclose data-centre region and grid','Treated as a production choice, like a grid tie-in.',0],
  ['l5','Displacement statement','Crew days replaced, consent, water and hardware where known.',0]];
 $('levs').innerHTML=LEV.map(([id,t,s,on])=>`<label><input type="checkbox" id="${id}" ${on?'checked':''}><div><b>${t}</b><span>${s}</span></div></label>`).join('');
 // Video models: Wh per generated second (with 1.2 overhead where the source is chips only) and the clip length the estimate is for.
-const VM={ds:{whs:102.1/8*1.2,anchor:8,name:'Seedance 1 and 1.5 estimate (proxy for Seedance 2.0)',lim:'a modelled estimate for Seedance 1 and 1.5, used as a proxy for Seedance 2.0, not a measurement'},
- veo:{whs:30.8/8*1.2,anchor:8,name:'Veo 3 estimate (proxy for Gemini Omni)',lim:'a modelled estimate for Veo 3, used as a proxy for Gemini Omni, not a measurement'},
- mit:{whs:188,anchor:5,name:'open model measured by MIT Technology Review',lim:'a measurement of an open model, not of the tool used'}};
-const PRESETS={ds:{vid:240,kept:60,clip:15,vm:'ds',img:100,txt:200,ed:0,lap:10,grid:'473',tr:'0.5'},
- vp:{vid:200,kept:75,clip:10,vm:'veo',img:0,txt:20,ed:7,lap:2,grid:'384',tr:'0.5'}};
+const VM={ds:{whs:102.1/8*1.2,anchor:8,fit:[40.57,0.9613],name:'Seedance 1 and 1.5 estimate (proxy for Seedance 2.0)',lim:'a modelled estimate for Seedance 1 and 1.5, used as a proxy for Seedance 2.0'},
+ veo:{whs:30.8/8*1.2,anchor:8,fit:[21.02,0.1564],name:'Veo 3 estimate (proxy for Gemini Omni)',lim:'a modelled estimate for Veo 3, used as a proxy for Gemini Omni'},
+ mit:{whs:188,anchor:5,name:'open model measured by MIT Technology Review',lim:'a measurement of a different, open model'}};
+const PRESETS={ds:{vid:240,kept:60,clip:15,vm:'ds',img:100,txt:200,ed:0,lap:10,grid:'473',tr:'0.5',scale:'hi'},
+ vp:{vid:200,kept:75,clip:10,vm:'veo',img:0,txt:20,ed:7,lap:2,grid:'384',tr:'0.5',scale:'hi'}};
 const IMG_WH=2.9,TXT_WH=0.34,ED_WH=150,HW_G=40,LAP_USE=2.8,LAP_MAN=14;
 const META=['mSrc','mDate','mWhy','mFu','mBound','mUnc'],META_REQ=['mSrc','mWhy','mFu','mBound'];
 const META_NAME={mSrc:'source',mDate:'date',mWhy:'why it is the plausible alternative',mFu:'equivalent output',mBound:'boundary',mUnc:'uncertainty'};
 const inputs=['vid','kept','clip','vm','scale','img','txt','ed','lap','grid','tr'];
 const ids=[...inputs,'base','ev','p','res','reb',...META,...LEV.map(l=>l[0])];
 function calc(){
- const v=+$('vid').value,kept=Math.min(+$('kept').value,v),clip=+$('clip').value,m=VM[$('vm').value],sq=$('scale').value==='sq';
+ const v=+$('vid').value,kept=Math.min(+$('kept').value,v),clip=+$('clip').value,m=VM[$('vm').value],mode=$('scale').value,sq=mode==='sq';
  const im=+$('img').value,tx=+$('txt').value,ed=+$('ed').value,lap=+$('lap').value,g=+$('grid').value/1000,tr=+$('tr').value;
  const p=+$('p').value/100,res=+$('res').value*1000,reb=+$('reb').value;
  const base=Math.max(0,parseFloat($('base').value)||0)*1000, ev=$('ev').checked;
  const meta=Object.fromEntries(META.map(k=>[k,$(k).value.trim()]));
  const missing=META_REQ.filter(k=>!meta[k]);
- // kWh: seconds x Wh/s / 1000; the square-of-length case scales each clip by (clip/anchor)
- const vidK=v*m.whs/1000*(sq?clip/m.anchor:1);
+ // kWh: seconds x Wh/s / 1000; the square-of-length case scales each clip by (clip/anchor).
+ // The curve is a + c*clip^2 Wh per clip fitted to Jegham et al. Figure 5 (chips), times 1.2 overhead; none for the measured open model.
+ const linK=v*m.whs/1000, fitK=m.fit?v/clip*(m.fit[0]+m.fit[1]*clip*clip)*1.2/1000:linK;
+ const vidK=mode==='sq'?linK*clip/m.anchor:mode==='fit'?fitK:mode==='hi'?Math.max(linK,fitK):linK;
  const k=[vidK,im*IMG_WH/1000,tx*TXT_WH/1000,ed*ED_WH/1000];
  const kwh=k.reduce((a,b)=>a+b,0);
  const op=kwh*g, vidOp=vidK*g;                       // kg CO2 (grid factors are CO2)
@@ -351,7 +355,7 @@ function calc(){
  const ctLo=v/5.4*0.05,ctHi=v/5.4*0.1;
  const ok=base>0&&ev&&missing.length===0;
  const avoided=ok?Math.max(0,(base-res-kg*reb)*p):0;
- return {v,kept,clip,m,sq,im,tx,ed,lap,g,tr,p,res,reb,k,kwh,op,hw,lapUse,lapMan,train,kg,vidK,ctLo,ctHi,avoided,base,ev,ok,meta,missing,on:Object.fromEntries(LEV.map(l=>[l[0],$(l[0]).checked]))};
+ return {v,kept,clip,m,sq,mode,linK,fitK,im,tx,ed,lap,g,tr,p,res,reb,k,kwh,op,hw,lapUse,lapMan,train,kg,vidK,ctLo,ctHi,avoided,base,ev,ok,meta,missing,on:Object.fromEntries(LEV.map(l=>[l[0],$(l[0]).checked]))};
 }
 let metaOpened=false;
 const kgf=x=>x>=1000?f(x/1000,2)+' t':x>=1?f(x,2)+' kg':f(x*1000,0)+' g';
@@ -363,25 +367,25 @@ function render(){
  cats(c.base);$('oBase').textContent=c.base>0?f(c.base/1000,2)+' t':'not costed';
  $('oP').textContent=Math.round(c.p*100)+'%';$('oRes').textContent=f(c.res/1000)+' t';$('oReb').textContent='×'+c.reb;
  $('kwh').textContent=f(c.kwh);$('kg').textContent=f(c.kg,2)+' kg';
- $('kgRange').textContent=`kgCO₂e in all; illustrative low and high scenarios ${f(c.kg/2,2)}–${f(c.kg*2,2)}`;
+ $('kgRange').textContent=`kgCO₂e in all; low and high scenarios ${f(c.kg/2,2)}–${f(c.kg*2,2)}`;
  const parts=[['Electricity (operational)',c.op+c.lapUse,'CO₂'],['Hardware and laptop manufacture (embodied)',c.hw+c.lapMan,'CO₂e'],['Training share (sensitivity)',c.train,c.tr?'CO₂e':'excluded']];
  const mx=Math.max(...parts.map(x=>x[1]),0.001);
  $('aiRows').innerHTML=parts.map(([n,x,u])=>`<div class="row ai"><span>${n}</span><div class="t"><i style="width:${x/mx*100}%"></i></div><output>${u==='excluded'?'excluded':kgf(x)}</output></div>`).join('');
  $('perKept').textContent=c.kept>0?`Video: ${f(c.vidK,2)} kWh from the ${c.m.name}, or ${f(c.vidK*1000/c.kept,1)} Wh per second kept (${f(c.v/c.kept,1)} generated for each second kept). Energy per kept second depends on discarded takes as much as on the model.`:`Video: ${f(c.vidK,2)} kWh from the ${c.m.name}.`;
- $('scaleWarn').textContent=c.sq?`Square-of-length case: each ${c.clip}-second clip costs (${c.clip}/${c.m.anchor})² times the ${c.m.anchor}-second estimate, so video energy is ${f(c.clip/c.m.anchor,2)} times the linear case. A sensitivity case, not a corrected figure.`:'Video energy assumes it rises in proportion to clip length, which the source paper does not assume.';
+ $('scaleWarn').textContent=c.sq?`Square-of-length case: each ${c.clip}-second clip costs (${c.clip}/${c.m.anchor})² times the ${c.m.anchor}-second estimate, so video energy is ${f(c.clip/c.m.anchor,2)} times the linear case. It is shown as a sensitivity case.`:!c.m.fit&&c.mode!=='lin'?'The measured open model has no length curve, so its energy is taken as proportional to clip length.':c.mode==='lin'?'Video energy here rises in proportion to clip length; the source paper models length non-linearly.':`For ${c.clip}-second clips the paper’s curve gives ${f(c.fitK,2)} kWh and the linear case ${f(c.linK,2)} kWh${c.mode==='hi'?'; the higher is used':''}. The curve is carried beyond the clip lengths the paper tested.`;
  $('ct').textContent=`${f(c.ctLo,2)}–${f(c.ctHi,2)} kgCO₂e`;
  const A=c.base,B=c.kg+c.res,FULL=Math.max(A,B,1);
  $('lA').textContent=A>0?f(A/1000,2)+' t':'not costed';$('bA').style.width=(A/FULL*100)+'%';
- $('aNote').textContent=A>0?(c.missing.length?`Still needed: ${c.missing.map(k=>META_NAME[k]).join(', ')}.`:`Source: ${c.meta.mSrc}${c.meta.mDate?', '+c.meta.mDate:''}. Same output: ${c.meta.mFu}.`)+(c.meta.mUnc?'':' No uncertainty given.'):'A hypothetical shoot, not part of the inventory.';
+ $('aNote').textContent=A>0?(c.missing.length?`Still needed: ${c.missing.map(k=>META_NAME[k]).join(', ')}.`:`Source: ${c.meta.mSrc}${c.meta.mDate?', '+c.meta.mDate:''}. Same output: ${c.meta.mFu}.`)+(c.meta.mUnc?'':' No uncertainty given.'):'A hypothetical shoot, kept outside the inventory.';
  $('lB').textContent=kgf(B);$('bB').style.width=Math.min(100,B/FULL*100)+'%';$('hB').style.left=Math.min(99.5,B/FULL*100)+'%';
  $('scaleNote').textContent=`Residual physical production ${f(c.res/1000,1)} t plus AI work ${kgf(c.kg)}, the training share included. Nothing in the comparison below is taken off this figure.`;
  $('lC').textContent=c.ok?f(c.avoided/1000,2)+' t':'not calculated';$('bC').style.width=(c.avoided/FULL*100)+'%';
- $('cNote').textContent=c.ok?`(reference − residual − AI work${c.reb>1?` × ${c.reb} rebound`:''}) × ${Math.round(c.p*100)}% likelihood the shoot would have happened. An estimate of what could be avoided, not a realised saving, an offset or proof of additionality.`:(A>0?'No avoided figure until the reference details are filled in and the box is ticked.':'Needs a costed conventional shoot. Without one there is nothing to compare.');
+ $('cNote').textContent=c.ok?`(reference − residual − AI work${c.reb>1?` × ${c.reb} rebound`:''}) × ${Math.round(c.p*100)}% likelihood the shoot would have happened. This estimates what could be avoided; it cannot be claimed as a realised saving or an offset, or as proof of additionality.`:(A>0?'An avoided figure appears once the reference details are filled in and the box is ticked.':'Needs a costed conventional shoot to compare against.');
  $('fullW').textContent=`Full width = ${kgf(FULL)}. The bars share a scale for comparison only.`;
  const rows=[['Travel, accommodation, energy, materials, waste','albert today','',1],
   ['AI compute: seconds generated and kept, images, region, kWh',c.on.l1?kgf(c.kg):'not asked','new',c.on.l1],
   ['Lifecycle default for undisclosed models',c.on.l2?`${f(c.ctLo,2)}–${f(c.ctHi,2)} kg`:'not asked','new',c.on.l2],
-  ['Avoided emissions, separate ledger + reasoned baseline',c.on.l3?(c.ok?f(c.avoided/1000,2)+' t, not netted':'no reasoned baseline'):'not asked','sep',c.on.l3],
+  ['Avoided emissions, separate ledger + reasoned baseline',c.on.l3?(c.ok?f(c.avoided/1000,2)+' t, reported separately':'no reasoned baseline'):'not asked','sep',c.on.l3],
   ['Data-centre region and grid',c.on.l4?f(c.g*1000)+' g/kWh':'not asked','new',c.on.l4],
   ['Displacement statement (work, consent, water, hardware)',c.on.l5?'narrative':'not asked','new',c.on.l5]];
  $('formRows').innerHTML=rows.map(([a,b,cl,on])=>`<div class="r ${on?cl:''}" style="${on?'':'opacity:.45'}"><span>${a}</span><b>${b}</b></div>`).join('');
@@ -389,15 +393,15 @@ function render(){
  $('cov').textContent=`${n+1} of 6`;$('covT').textContent=' return lines filled.';
  const lines=[
  `Briefing note: AI displacement and production carbon reporting`,``,
- `AI version (inventory). About ${f(c.kwh,1)} kWh of AI electricity: ${f(c.v)} s of video generated (${f(c.kept)} s kept) on the ${c.m.name}, ${f(c.im)} images, ${f(c.tx)} prompts, ${f(c.ed)} agent editing sessions. At ${f(c.g*1000)} gCO₂/kWh, an annual-average grid scenario, that is ${kgf(c.op)} CO₂; with hardware manufacture and ${f(c.lap)} laptop hours, ${kgf(c.kg-c.train)} CO₂e, plus ${c.tr?kgf(c.train)+' for a '+c.tr*100+'% training share (a sensitivity)':'no training share (excluded, not zero)'}. Total ${kgf(c.kg)}, illustrative scenarios ${f(c.kg/2,2)}–${f(c.kg*2,2)} kg. Residual physical production: ${f(c.res/1000,1)} t.`,
- `Method limits. Video energy is ${c.m.lim}, and ${c.sq?'here assumes energy rises with the square of clip length (a sensitivity case)':'assumes energy rises in proportion to clip length, which the source paper does not'}. Agent sessions use a reference value for one coding-agent task. A lifecycle cross-check (Carbon Trust/DIMPACT, US grid) gives ${f(c.ctLo,2)}–${f(c.ctHi,2)} kgCO₂e for the same seconds.`,
+ `AI version (inventory). About ${f(c.kwh,1)} kWh of AI electricity: ${f(c.v)} s of video generated (${f(c.kept)} s kept) on the ${c.m.name}, ${f(c.im)} images, ${f(c.tx)} prompts, ${f(c.ed)} agent editing sessions. At ${f(c.g*1000)} gCO₂/kWh, an annual-average grid scenario, that is ${kgf(c.op)} CO₂; with hardware manufacture and ${f(c.lap)} laptop hours, ${kgf(c.kg-c.train)} CO₂e, plus ${c.tr?kgf(c.train)+' for a '+c.tr*100+'% training share (a sensitivity)':'no training share (left out of the total)'}. Total ${kgf(c.kg)}, low and high scenarios ${f(c.kg/2,2)}–${f(c.kg*2,2)} kg. Residual physical production: ${f(c.res/1000,1)} t.`,
+ `Method limits. Video energy is ${c.m.lim}, and ${c.sq?'here assumes energy rises with the square of clip length (a sensitivity case)':c.mode==='lin'||!c.m.fit?'assumes energy rises in proportion to clip length, where the source paper uses a non-linear curve':c.mode==='fit'?'follows the source paper’s length curve, carried beyond the clip lengths it tested':'takes the higher of a proportional estimate and the source paper’s length curve'}. Agent sessions use a reference value for one coding-agent task. A lifecycle cross-check (Carbon Trust/DIMPACT, US grid) gives ${f(c.ctLo,2)}–${f(c.ctHi,2)} kgCO₂e for the same seconds.`,
  c.base>0?`Reference scenario. A conventional shoot estimated at ${f(c.base/1000,2)} tCO₂e${c.meta.mSrc?', from '+c.meta.mSrc:''}${c.meta.mDate?' ('+c.meta.mDate+')':''}. ${c.meta.mWhy?'Why plausible: '+c.meta.mWhy+'. ':''}${c.meta.mFu?'Equivalent output: '+c.meta.mFu+'. ':''}${c.meta.mBound?'Boundary: '+c.meta.mBound+'. ':''}${c.meta.mUnc?'Uncertainty: '+c.meta.mUnc+'.':'No uncertainty stated.'}${c.ev?'':' Not yet confirmed as a planned shoot with the same output.'}`:`Reference scenario. No conventional shoot has been costed, so no saving is claimed.`,
- c.ok?`Avoided emissions (sometimes called Scope 4, an informal term, not a GHG Protocol scope). Could avoid ${f(c.avoided/1000,2)} t, assuming a ${Math.round(c.p*100)}% likelihood that the conventional shoot would have gone ahead${c.reb>1?` and a ×${c.reb} rebound in generated material`:''}. Reported separately, never subtracted from the footprint; not an offset and not proof of additionality.`:`Avoided emissions. Not claimed: there is no reasoned baseline. Any future figure would be reported separately and never subtracted from the footprint.`,``,
+ c.ok?`Avoided emissions (sometimes called Scope 4, an informal term outside the GHG Protocol scopes). Could avoid ${f(c.avoided/1000,2)} t, assuming a ${Math.round(c.p*100)}% likelihood that the conventional shoot would have gone ahead${c.reb>1?` and a ×${c.reb} rebound in generated material`:''}. Reported separately from the footprint; it cannot serve as an offset or as proof of additionality.`:`Avoided emissions. None are claimed, because there is no reasoned baseline. Any future figure would be reported separately from the footprint.`,``,
  `Options proposed:`,...LEV.filter(l=>c.on[l[0]]).map(l=>`- ${l[1]}.`),``,
  `Caveat. Per-task energy factors are dated, modelled estimates with wide ranges, and the counterfactual is less certain still. Labour, consent, water and hardware impacts move outside the carbon boundary and need their own reporting.`];
  $('out').value=lines.join('\n');
 }
-function applyPreset(){const pr=PRESETS[$('preset').value];if(!pr)return;for(const[k,val]of Object.entries(pr))$(k).value=val;$('scale').value='lin';}
+function applyPreset(){const pr=PRESETS[$('preset').value];if(!pr)return;for(const[k,val]of Object.entries(pr))$(k).value=val;}
 $('preset').addEventListener('input',()=>{applyPreset();render();});
 inputs.forEach(i=>$(i).addEventListener('input',()=>{$('preset').value='own';}));
 ids.forEach(i=>$(i).addEventListener('input',render));
