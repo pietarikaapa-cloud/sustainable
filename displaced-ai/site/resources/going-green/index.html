@@ -554,7 +554,7 @@ const GOOGLE_ENDPOINT = ""; // e.g. "https://script.google.com/macros/s/AKfy.../
 const SOURCES = {
   snd:{ s:"A Screen New Deal (BFI, Arup, albert 2020)", t:"BFI, Arup and BAFTA albert (2020) A Screen New Deal: a route map to sustainable film production. Average big-budget (tentpole) film: about 2,840 tCO₂e; transport about half of it.", u:"https://www.bfi.org.uk/news/screen-new-deal-sustainability-report" },
   spa:{ s:"Sustainable Production Alliance (2021)", t:"Sustainable Production Alliance (2021) Close Up: Carbon Emissions of Film and Television Production. Fuel, mainly for production vehicles and generators: 47–56% of feature-film emissions.", u:"https://greenproductionguide.com/wp-content/uploads/2021/04/SPA-Carbon-Emissions-Report.pdf" },
-  doe:{ s:"US Department of Energy", t:"US Department of Energy, Guide to Energy-Efficient Lighting. LED lamps use at least 75% less energy than incandescent lamps (a comparison of household lamps, not film fixtures).", u:"https://www.energy.gov/sites/prod/files/guide_to_energy_efficient_lighting.pdf" },
+  doe:{ s:"US Department of Energy", t:"US Department of Energy, Guide to Energy-Efficient Lighting. LED lamps use at least 75% less energy than incandescent lamps (the comparison covers household lamps only).", u:"https://www.energy.gov/sites/prod/files/guide_to_energy_efficient_lighting.pdf" },
   poore:{ s:"Poore and Nemecek (2018)", t:"Poore, J. and Nemecek, T. (2018) Reducing food's environmental impacts through producers and consumers. Science 360(6392): 987–992. Greenhouse gas emissions per kilogram or per gram of protein are far higher for beef, lamb, cheese and other animal foods than for plant foods.", u:"https://doi.org/10.1126/science.aaq0216" },
   iea:{ s:"IEA, Key Questions on Energy and AI (2026)", t:"IEA (2026) Key Questions on Energy and AI. Data centres used about 485 TWh in 2025; the IEA projects about 950 TWh by 2030, around 3% of global electricity.", u:"https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary" },
   li:{ s:"Li et al. (2025)", t:"Li, Yang, Islam and Ren (2025) Making AI Less “Thirsty”. Communications of the ACM 68(7), 54–61 (preprint arXiv:2304.03271, 2023).", u:"https://doi.org/10.1145/3724499" }
@@ -564,60 +564,60 @@ const STATIONS = [
     id:1, code:"Station 1", name:"Lighting and power draw", src:["doe"],
     tag:"Tungsten and HMI lamps heat the room as well as drawing power.",
     what:"Tungsten lamps are incandescent and run hot, so a big tungsten set-up can add air-conditioning load on top of its own draw. For household lamps, the US Department of Energy puts the LED saving at 75% or more.",
-    lever:"LED fixtures draw much less power for similar light and run cooler. AI here is a planning tool, not a generator of images: scheduling software can group scenes by lighting set-up to cut re-lights, and metering shows fixtures left on between takes.",
+    lever:"LED fixtures draw much less power for similar light and run cooler. At this station AI serves as a planning tool. Scheduling software can group scenes by lighting set-up to cut re-lights, and metering shows fixtures left on between takes.",
     q1:{ t:"What is the main sustainability impact at the lighting station?", opts:[
-      {l:"Electricity use, plus the cooling needed to remove the heat", w:100, note:"Yes: the power draw, and the air-conditioning the heat can cause."},
-      {l:"Plastic gel waste", w:35, note:"Real, but small next to power and cooling."},
-      {l:"Noise", w:10, note:"Not a carbon impact."} ]},
+      {l:"Electricity use, plus the cooling needed to remove the heat", w:100, note:"Yes. The lamps draw power, and the heat they give off can add air-conditioning load."},
+      {l:"Plastic gel waste", w:35, note:"Gel waste is a real impact, but it is small next to power and cooling."},
+      {l:"Noise", w:10, note:"Noise matters on set but has no carbon cost, so it scores low."} ]},
     q2:{ t:"Pick the strongest intervention.", opts:[
-      {l:"Switch to LED fixtures and meter usage between takes", w:100, k:"physical", note:"The biggest cut, with little downside."},
-      {l:"Switch to LED and use AI scheduling so each set-up is lit once", w:100, wRule:80, k:"ai", note:"LED plus fewer re-lights: a cut of the same kind as LED plus metering, so it scores the same. Its computing is small, but it counts."},
-      {l:"Keep tungsten but buy carbon offsets", w:25, k:"non-fix", note:"Offsets do not reduce what the lamps draw."} ]},
+      {l:"Switch to LED fixtures and meter usage between takes", w:100, k:"physical", note:"This makes the biggest cut with little downside, because LED fixtures draw far less power and metering shows any left on between takes."},
+      {l:"Switch to LED and use AI scheduling so each set-up is lit once", w:100, wRule:80, k:"ai", note:"LED fixtures with fewer re-lights make a cut of the same kind as LED with metering, so the two score the same. The scheduling software uses a small amount of computing, which still counts."},
+      {l:"Keep tungsten but buy carbon offsets", w:25, k:"non-fix", note:"Buying offsets leaves the lamps drawing as much power as before, so it scores low."} ]},
     est:{ label:"Your estimate: how much energy would moving this set-up from tungsten to LED save?", from:"0%", to:"100%", default:55 }
   },
   {
     id:2, code:"Station 2", name:"Virtual production and green screen", src:["snd"],
     tag:"An LED volume compared with flying a crew to a location.",
-    what:"An LED volume or green-screen stage can replace location travel and built sets. The volume itself uses a lot of power, so any saving depends on what it replaces: flights, freight, hotels and set builds.",
-    lever:"Game-engine and generative tools build the environment digitally instead of constructing and trucking a physical one. That only pays off when it really replaces travel and materials. Running a volume for a shot you could film in an ordinary room adds energy use.",
+    what:"An LED volume or green-screen stage can replace location travel and built sets. The volume itself uses a lot of power, so any saving depends on how much flying, freight, hotel use and set building it replaces.",
+    lever:"Game-engine and generative tools can build the environment digitally, which saves constructing a physical one and trucking it to set. This pays off only when it really replaces travel and materials, and running a volume for a shot you could film in an ordinary room adds energy use.",
     q1:{ t:"Where does virtual production actually save carbon?", opts:[
-      {l:"By replacing location travel, freight and physical set builds", w:100, note:"Yes: the saving is in what it replaces."},
-      {l:"By using less electricity than any other method", w:20, note:"No. A volume uses a lot of power on its own."},
-      {l:"By removing the need for a crew", w:10, note:"A crew is still needed."} ]},
+      {l:"By replacing location travel, freight and physical set builds", w:100, note:"Yes. The saving comes from the travel, freight and set building that the volume replaces."},
+      {l:"By using less electricity than any other method", w:20, note:"An LED volume draws a lot of power itself, so its saving has to come from what it replaces."},
+      {l:"By removing the need for a crew", w:10, note:"A virtual-production shoot still needs a crew on the stage."} ]},
     q2:{ t:"When is virtual production the more sustainable choice?", opts:[
-      {l:"When it removes long-haul travel and a set that would be built and struck", w:100, k:"physical", note:"That replacement is the test."},
-      {l:"When the studio is nearer than the location", w:60, k:"physical", note:"Distance matters, but the test is what the volume replaces: flights, freight and set builds."},
-      {l:"Whenever the budget stretches to a volume", w:25, k:"non-fix", note:"Budget is not the test. A volume used for a scene you could shoot in an ordinary room adds energy use."} ]},
+      {l:"When it removes long-haul travel and a set that would be built and struck", w:100, k:"physical", note:"Removing long-haul travel and a built set is what makes a volume worth its power use."},
+      {l:"When the studio is nearer than the location", w:60, k:"physical", note:"Distance makes some difference, though most of the saving depends on whether the volume removes travel and a set build."},
+      {l:"Whenever the budget stretches to a volume", w:25, k:"non-fix", note:"A volume pays off in carbon terms only when it replaces travel and building, and one used for a scene you could shoot in an ordinary room adds energy use."} ]},
     est:{ label:"Your estimate: what share of this production's travel and freight could the volume replace?", from:"0%", to:"100%", default:45 }
   },
   {
     id:3, code:"Station 3", name:"Set build and materials", src:[],
-    tag:"Built, dressed, filmed for a day, thrown away.",
+    tag:"Sets are often built and dressed, filmed for a day and then thrown away.",
     what:"Sets use timber, paint, polystyrene and steel. Much of it is used once and goes to landfill when the set is struck.",
-    lever:"Previs and 3D models let the team test a set before cutting any material, so only what is needed gets built. Hire-back stores, reuse and modular flats deal with much of the rest.",
+    lever:"Previs and 3D models let the team test a set before cutting any material, so only what is needed gets built. Hire-back stores and modular flats that can be used again deal with much of the rest.",
     q1:{ t:"What drives the art department's footprint?", opts:[
-      {l:"Single-use materials built, then sent to landfill at strike", w:100, note:"Waste at strike is the core problem."},
-      {l:"The cost of paint", w:30, note:"Cost is not carbon; reuse matters more."},
-      {l:"Designers' travel", w:20, note:"Small compared with material waste."} ]},
+      {l:"Single-use materials built, then sent to landfill at strike", w:100, note:"Yes. Most of the footprint comes from materials used once and thrown away when the set is struck."},
+      {l:"The cost of paint", w:30, note:"Paint costs money, but the carbon footprint comes mainly from single-use materials, so reuse matters more."},
+      {l:"Designers' travel", w:20, note:"Designers' travel adds a little, but it is small compared with material waste."} ]},
     q2:{ t:"Best way to cut material waste?", opts:[
-      {l:"Use previs to build only what is confirmed, then hire back or reuse flats", w:100, k:"physical", note:"Avoids speculative builds and landfill."},
-      {l:"Build everything but recycle the timber", w:55, k:"physical", note:"Better than nothing, but avoiding the build beats recycling it."},
-      {l:"Use AI to design more elaborate sets", w:15, k:"ai", note:"More building means more impact."} ]},
+      {l:"Use previs to build only what is confirmed, then hire back or reuse flats", w:100, k:"physical", note:"Previs avoids speculative builds, and hiring back or reusing flats keeps material out of landfill."},
+      {l:"Build everything but recycle the timber", w:55, k:"physical", note:"Recycling the timber helps, but a set that is never built saves more than one that is recycled afterwards."},
+      {l:"Use AI to design more elaborate sets", w:15, k:"ai", note:"More elaborate sets need more material, which adds to the footprint."} ]},
     est:{ label:"Your estimate: how much speculative building could previs and reuse avoid?", from:"0%", to:"100%", default:40 }
   },
   {
     id:4, code:"Station 4", name:"Transport and call sheets", src:["snd","spa"],
-    tag:"Crew, kit and cast moving across the map.",
+    tag:"People and kit moving across the map.",
     what:"A Screen New Deal (2020) found that transport made up about half of an average big-budget film's emissions. The Sustainable Production Alliance (2021) found that fuel, mainly for production vehicles and generators, made up 47–56% of feature-film emissions.",
-    lever:"Combined call sheets, shared travel and grouping nearby locations mean fewer, fuller journeys. Route and load planning software, AI included, can help, but the cut comes from the trips you no longer make.",
+    lever:"Shared travel on combined call sheets, with nearby locations grouped together, means fewer and fuller journeys. Route and load planning software, AI included, can help plan this, and the saving comes from the trips that are no longer made.",
     q1:{ t:"In the industry studies cited here, what is usually the largest source of a shoot's emissions?", opts:[
       {l:"Transport and fuel: unit moves, commutes, freight and flights", w:100, note:"Yes. Both studies put transport and fuel at around half the total."},
-      {l:"On-set catering", w:30, note:"It counts, but it is not the largest."},
-      {l:"Office electricity", w:15, note:"Small in these feature-film studies. On studio-based television, studio and office energy is a much bigger share."} ]},
+      {l:"On-set catering", w:30, note:"Catering adds to the total, but in these studies it is smaller than transport and fuel."},
+      {l:"Office electricity", w:15, note:"Office electricity is a small share in these feature-film studies, though on studio-based television, studio and office energy makes up a much bigger share."} ]},
     q2:{ t:"Best way to cut journeys?", opts:[
-      {l:"Combine call sheets, share vehicles and group nearby locations", w:100, k:"physical", note:"Fewer, fuller trips: a direct cut. Route-planning software, AI included, can help on top, at a small computing cost."},
-      {l:"Swap the diesel vans for hired electric ones, same schedule", w:60, k:"physical", note:"Cleaner trips, but just as many of them."},
-      {l:"Generate AI images of locations instead of scouting", w:45, k:"ai", note:"Helps scouting, but does not change the shoot days, and the images cost computing." } ]},
+      {l:"Combine call sheets, share vehicles and group nearby locations", w:100, k:"physical", note:"Fewer and fuller trips cut emissions directly. Route-planning software, AI included, can add to this at a small computing cost."},
+      {l:"Swap the diesel vans for hired electric ones, same schedule", w:60, k:"physical", note:"Electric vans make each trip cleaner, but the schedule keeps the same number of trips."},
+      {l:"Scout with AI-generated images of locations", w:45, k:"ai", note:"AI images can help with scouting, but the shoot days stay the same and generating the images uses computing." } ]},
     est:{ label:"Your estimate: how many vehicle trips could combined call sheets, shared vehicles and grouped locations remove?", from:"0%", to:"100%", default:35 }
   },
   {
@@ -626,59 +626,59 @@ const STATIONS = [
     what:"Off-grid shoots rely on diesel generators. A generator sized for the biggest set-up can spend much of the day lightly loaded, burning fuel and adding local air pollution. In the Sustainable Production Alliance study, fuel for generators and vehicles was the largest source of emissions.",
     lever:"Grid connections, battery hybrids and renewable diesel (HVO) can reduce or replace diesel. Monitoring the load helps match the generator to what is actually plugged in.",
     q1:{ t:"What is wrong with the default generator approach?", opts:[
-      {l:"Diesel burns all day, and a unit sized for the peak wastes fuel at low load", w:100, note:"Yes: shrink it, replace it, or both."},
-      {l:"Generators are too quiet to notice", w:10, note:"Not the issue."},
-      {l:"They take up parking", w:15, note:"A logistics problem, not the carbon one."} ]},
+      {l:"Diesel burns all day, and a unit sized for the peak wastes fuel at low load", w:100, note:"Yes. The generator can be right-sized, replaced with another power source, or both."},
+      {l:"Generators are too quiet to notice", w:10, note:"How a generator sounds has no bearing on its fuel use or emissions."},
+      {l:"They take up parking", w:15, note:"Parking space is a logistics question, separate from the generator's emissions."} ]},
     q2:{ t:"Strongest power strategy?", opts:[
-      {l:"Grid connection or battery hybrid, with load monitoring to right-size", w:100, k:"physical", note:"Replace or shrink the burn, then optimise it."},
-      {l:"Keep diesel but monitor it with AI", w:60, k:"ai", note:"Monitoring trims idle running, but the diesel stays and the computing adds a little. Changing the power source helps more."},
-      {l:"Keep diesel generators, switch the fuel to HVO", w:65, k:"physical", note:"A cleaner fuel, but still burned on site, and its benefit depends on how it was made."} ]},
+      {l:"Grid connection or battery hybrid, with load monitoring to right-size", w:100, k:"physical", note:"A grid or battery supply replaces or shrinks the diesel burn, and load monitoring then makes the most of what is left."},
+      {l:"Keep diesel but monitor it with AI", w:60, k:"ai", note:"Monitoring trims idle running, but the diesel stays and the computing adds a little, so changing the power source would help more."},
+      {l:"Keep diesel generators, switch the fuel to HVO", w:65, k:"physical", note:"HVO is a cleaner fuel, but it is still burned on site, and its benefit depends on how it was made."} ]},
     est:{ label:"Your estimate: how much diesel could a hybrid, grid power and monitoring replace?", from:"0%", to:"100%", default:50 }
   },
   {
     id:6, code:"Station 6", name:"Catering and set waste", src:["poore"],
-    tag:"Feeding the unit without feeding landfill.",
-    what:"In carbon terms what is on the menu matters most: beef, lamb and dairy carry far more emissions per meal than plant foods. Over-ordering then adds food waste, and a shoot day also produces single-use packaging, plastic bottles and coffee cups.",
+    tag:"Feeding the unit and dealing with the waste it leaves.",
+    what:"In carbon terms the menu matters most, because beef, lamb and dairy carry far more emissions per meal than plant foods. Over-ordering then adds food waste, and a shoot day also leaves single-use packaging such as plastic bottles and coffee cups.",
     lever:"A plant-forward menu cuts the biggest part. Ordering to the numbers on the call sheet reduces over-catering, and refill stations and reusable serviceware deal with most of the rest.",
     q1:{ t:"What is the main impact of catering?", opts:[
-      {l:"The menu, especially meat and dairy", w:100, note:"Yes: in carbon terms the food itself matters most, and animal foods carry far more emissions than plant foods."},
-      {l:"Food waste and single-use packaging", w:55, note:"Real and visible, but smaller in carbon terms than what is served."},
-      {l:"The kitchen's electricity", w:30, note:"Smaller than the food and the waste."},
-      {l:"Reusable plates", w:10, note:"Reusables are part of the solution."} ]},
+      {l:"The menu, especially meat and dairy", w:100, note:"Yes. In carbon terms the food itself matters most, and animal foods carry far more emissions than plant foods."},
+      {l:"Food waste and single-use packaging", w:55, note:"Waste and packaging are real and visible, but in carbon terms they are smaller than the food that is served."},
+      {l:"The kitchen's electricity", w:30, note:"The kitchen's electricity is smaller than both the food and the waste."},
+      {l:"Reusable plates", w:10, note:"Reusable plates reduce waste, so they belong with the solutions."} ]},
     q2:{ t:"Best combined intervention?", opts:[
-      {l:"Go plant-forward, order to the call sheet, add refill stations", w:100, k:"physical", note:"Cuts the menu's footprint, the waste and the packaging."},
-      {l:"Order extra so there's always plenty", w:10, k:"non-fix", note:"Maximises waste."},
-      {l:"Switch only the cups to compostable", w:45, k:"physical", note:"Helps, but ignores the menu and the food waste." } ]},
+      {l:"Go plant-forward, order to the call sheet, add refill stations", w:100, k:"physical", note:"This tackles the footprint of the menu as well as the waste and packaging."},
+      {l:"Order extra so there's always plenty", w:10, k:"non-fix", note:"Over-ordering produces the most food waste of any option."},
+      {l:"Switch only the cups to compostable", w:45, k:"physical", note:"Compostable cups help a little, but the menu and the food waste stay as they were." } ]},
     est:{ label:"Your estimate: how much of catering's footprint could a plant-forward menu, ordering to the call sheet and refills avoid?", from:"0%", to:"100%", default:40 }
   },
   {
     id:7, code:"Station 7", name:"Post-production and storage", src:["iea"],
     tag:"The footprint that sits in render farms and servers.",
-    what:"Editing, VFX, rendering and storage run on electricity, much of it in data centres. Duplicate rushes, extra backups and idle render nodes keep using energy after the wrap. The IEA estimates data centres used about 485 TWh in 2025 and projects about 950 TWh by 2030, around 3% of the world's electricity.",
-    lever:"Once the backups the insurer requires are verified, smaller proxies, smarter transcoding and retiring true duplicates (AI can help flag them) reduce render and storage load, but that computing has a footprint too. Choose a cloud region with low-carbon power and delete what you do not need.",
+    what:"Editing, VFX, rendering and storage run on electricity, much of it in data centres. Duplicated rushes and extra backups keep using energy after the wrap, as do idle render nodes. The IEA estimates data centres used about 485 TWh in 2025 and projects about 950 TWh by 2030, around 3% of the world's electricity.",
+    lever:"Once the backups the insurer requires are verified, smaller proxies and smarter transcoding reduce render and storage load, as does retiring true duplicates. AI can help flag the duplicates, though that computing has a footprint too. Choosing a cloud region with low-carbon power and deleting files that are no longer needed reduce the load further.",
     q1:{ t:"Where is post-production's footprint?", opts:[
-      {l:"Render-farm energy and duplicated long-term storage", w:100, note:"Computing and duplicate storage are the cost people miss."},
-      {l:"The editor's desk lamp", w:10, note:"Negligible."},
-      {l:"Printing call sheets", w:20, note:"Tiny by comparison."} ]},
+      {l:"Render-farm energy and duplicated long-term storage", w:100, note:"Yes. Computing and duplicated storage are the parts of the footprint that people tend to miss."},
+      {l:"The editor's desk lamp", w:10, note:"A desk lamp's power use is negligible beside render farms and storage."},
+      {l:"Printing call sheets", w:20, note:"Printing call sheets is tiny compared with computing and storage."} ]},
     q2:{ t:"Best way to cut render and storage load?", opts:[
-      {l:"Render at the quality you need, delete duplicates, store in a low-carbon region", w:100, k:"physical", note:"Cuts the load at source and moves what is left to cleaner power."},
-      {l:"Move the whole archive to a low-carbon cloud region and keep everything", w:60, k:"physical", note:"Cleaner power, but the duplicates are still stored and cooled."},
-      {l:"Run AI culling over every version to suggest what to delete", w:50, k:"ai", note:"Can help find duplicates, but its own computing counts. Use it on top of the first answer, not instead of it."} ]},
+      {l:"Render at the quality you need, delete duplicates, store in a low-carbon region", w:100, k:"physical", note:"This cuts the load at source and moves what is left onto cleaner power."},
+      {l:"Move the whole archive to a low-carbon cloud region and keep everything", w:60, k:"physical", note:"The power is cleaner, but the duplicates are still stored and cooled."},
+      {l:"Run AI culling over every version to suggest what to delete", w:50, k:"ai", note:"AI culling can help find duplicates, but its own computing counts, so it works best as an extra step added to the first answer."} ]},
     est:{ label:"Your estimate: how much render and storage load could rendering to need and deleting duplicates cut?", from:"0%", to:"100%", default:30 }
   },
   {
     id:8, code:"Station 8", name:"Generative AI, with caveats", src:["iea","li"],
-    tag:"Generating shots instead of filming them.",
-    what:"Generative AI can produce b-roll, backgrounds, voices or concept art instead of filming them, which may remove travel, builds and crew days. The models need electricity and water to train and run, and they raise questions about rights and authenticity.",
-    lever:"Use it where it replaces the highest-footprint shots, such as a flown-in aerial or a large built environment, and count and disclose the computing it uses. Generating everything by default can cost more than it saves.",
+    tag:"Generating shots that would otherwise be filmed.",
+    what:"Generative AI can produce b-roll, backgrounds, voices or concept art that would otherwise need filming, which may cut travel and set building and reduce the number of crew days. The models need electricity and water to train and run, and they raise questions about rights and authenticity.",
+    lever:"Use it where it replaces the highest-footprint shots, such as a flown-in aerial or a large built environment, and count and disclose the computing it uses, since generating everything by default can cost more than it saves.",
     q1:{ t:"What is the honest sustainability case for generative AI?", opts:[
-      {l:"It can replace high-footprint shoots, but its own computing has to be counted", w:100, note:"It is a net saving only when what it replaces outweighs the computing."},
-      {l:"It has no environmental cost because it's software", w:10, note:"Models use energy and water."},
-      {l:"It always beats filming on every measure", w:25, note:"Only for genuinely high-footprint shots."} ]},
+      {l:"It can replace high-footprint shoots, but its own computing has to be counted", w:100, note:"Yes. It gives a net saving only when the shoot it replaces outweighs its own computing."},
+      {l:"It has no environmental cost because it's software", w:10, note:"The models use energy and water to train and run, so software still has an environmental cost."},
+      {l:"It always beats filming on every measure", w:25, note:"It comes out ahead only when it replaces a genuinely high-footprint shot."} ]},
     q2:{ t:"Most defensible way to use it?", opts:[
-      {l:"Target the highest-footprint shots, count the computing, disclose the use", w:100, k:"ai", note:"Targeted, counted and disclosed."},
-      {l:"Generate every asset to avoid all filming", w:30, k:"ai", note:"Using it for everything can wipe out the saving."},
-      {l:"Use it to make more content, faster", w:20, k:"ai", note:"More output is not a sustainability goal." } ]},
+      {l:"Target the highest-footprint shots, count the computing, disclose the use", w:100, k:"ai", note:"This uses generative AI where the saving is largest, and counting and disclosing the computing lets others check the trade-off."},
+      {l:"Generate every asset to avoid all filming", w:30, k:"ai", note:"Using it for everything can wipe out the saving, because the computing grows with every asset generated."},
+      {l:"Use it to make more content, faster", w:20, k:"ai", note:"Producing more content faster adds to the computing load and leaves the shoot's footprint as it was." } ]},
     est:{ label:"Your estimate: how much of the shoot's footprint could targeted generation replace?", from:"0%", to:"100%", default:35 }
   }
 ];
@@ -694,13 +694,13 @@ const STATIONS = [
 const VP_BASELINE = 22; // indicative units — the LED-volume equivalent
 const LOCATION_GAME = {
   title:"The Desert Island Film Shoot",
-  premise:"A reality format wants to film on a remote tropical island for three weeks. Walk the production from green light to broadcast. At each of the ten stops, choose how you would do it. Lower-impact choices score more; the best choice at every stop gives 50 out of 50. Many of the top answers move the show onto a stage, so at the end ask whether it is still the same show. A bar compares your location footprint with the same show made in a virtual-production studio. The footprint is in teaching points, not measured tonnes of CO₂.",
+  premise:"A reality format wants to film on a remote tropical island for three weeks. Walk the production from green light to broadcast. At each of the ten stops, choose how you would do it. Lower-impact choices score more; the best choice at every stop gives 50 out of 50. Many of the top answers move the show onto a stage, so at the end ask whether it is still the same show. A bar compares your location footprint with the same show made in a virtual-production studio. The footprint is counted in teaching points, which are not measured tonnes of CO₂.",
   markers:[
     { code:"Stop 1", title:"Location & recce", q:"How do you find and lock the island?",
       opts:[
         {l:"Fly several scouting trips to shortlisted islands", p:1, impact:8,  why:"Every recce flight adds emissions before anything is filmed."},
-        {l:"One scout trip, then confirm remotely", p:3, impact:3,  why:"Cuts most recce travel without going fully virtual."},
-        {l:"Virtual recce from existing footage and 3D survey", p:5, impact:1,  why:"Very little travel: the virtual-production habit starts at planning."} ]},
+        {l:"One scout trip, then confirm remotely", p:3, impact:3,  why:"One trip cuts most recce travel while keeping a visit in person."},
+        {l:"Virtual recce from existing footage and 3D survey", p:5, impact:1,  why:"A virtual recce needs very little travel and brings virtual-production methods into the planning stage."} ]},
     { code:"Stop 2", title:"Cast & crew travel", q:"How do people get to set?",
       opts:[
         {l:"Long-haul flights for a full 120-person unit", p:1, impact:40, why:"Screen New Deal (2020) puts transport at about half of a big film’s footprint."},
@@ -709,18 +709,18 @@ const LOCATION_GAME = {
     { code:"Stop 3", title:"Kit transport", q:"How does the camera, sound and rigging gear arrive?",
       opts:[
         {l:"Air-freight everything to hit the schedule", p:1, impact:20, why:"Flying the kit in adds freight emissions on top of the people."},
-        {l:"Sea-freight non-urgent kit, hire the rest locally", p:3, impact:8,  why:"Needs earlier planning, and less flying."},
+        {l:"Sea-freight non-urgent kit, hire the rest locally", p:3, impact:8,  why:"Sea freight needs earlier planning, and it means less flying."},
         {l:"Use the stage's own kit, so almost nothing ships", p:5, impact:2,  why:"Using kit that is already there removes most of the freight."} ]},
     { code:"Stop 4", title:"Power", q:"Where do the watts come from on a remote island?",
       opts:[
         {l:"Diesel generators running 24/7", p:1, impact:25, why:"Generators running all day burn fuel and pollute the air even when little is plugged in."},
-        {l:"Battery hybrid + HVO biofuel, load-managed", p:3, impact:10, why:"Burns less and cleaner fuel, but is still off-grid."},
+        {l:"Battery hybrid + HVO biofuel, load-managed", p:3, impact:10, why:"A hybrid burns less fuel, and cleaner fuel, but the shoot is still off-grid."},
         {l:"Grid tie-in / stage mains", p:5, impact:3,  why:"Mains power avoids burning fuel on site. How clean it is depends on the grid behind the stage."} ]},
     { code:"Stop 5", title:"The villa / set", q:"How do you create the iconic villa?",
       opts:[
-        {l:"Build a full villa structure on the island", p:1, impact:15, why:"A new build means materials, freight and waste at strike."},
+        {l:"Build a full villa structure on the island", p:1, impact:15, why:"A new build needs materials and freight, and it leaves waste at strike."},
         {l:"Dress an existing building, minimal new build", p:3, impact:6,  why:"Reuse avoids most of the material footprint."},
-        {l:"Recreate the villa as a virtual set on the LED volume", p:5, impact:2,  why:"The look without the build. But a fixed-rig reality format lives in a real house for weeks, and an LED volume suits short scripted scenes: is it still the same show?"} ]},
+        {l:"Recreate the villa as a virtual set on the LED volume", p:5, impact:2,  why:"A virtual set gives the villa its look with no build. A fixed-rig reality format, though, lives in a real house for weeks, and an LED volume suits short scripted scenes, so it is worth asking whether this is still the same show."} ]},
     { code:"Stop 6", title:"Accommodation", q:"Where do cast and crew stay for three weeks?",
       opts:[
         {l:"Sprawling resort, full occupancy for the run", p:1, impact:12, why:"Weeks of resort energy and water use add up."},
@@ -730,22 +730,22 @@ const LOCATION_GAME = {
       opts:[
         {l:"Fly in caterers and over-order to be safe", p:1, impact:8, why:"Imported food and over-ordering both add waste."},
         {l:"Local, plant-forward menu, with AI forecasting headcounts", p:3, impact:4, why:"Forecasting right-sizes orders and cuts waste."},
-        {l:"Use the base canteen, with little extra catering", p:5, impact:1, why:"Using existing facilities is hard to beat."} ]},
+        {l:"Use the base canteen, with little extra catering", p:5, impact:1, why:"Using a canteen that already exists keeps the extra footprint very small."} ]},
     { code:"Stop 8", title:"Water & ecosystem", q:"What's your footprint on the island itself?",
       opts:[
-        {l:"Heavy water use, build into a sensitive shoreline", p:1, impact:6, why:"Damage to the local ecosystem is not in a carbon count, but it is real."},
-        {l:"Managed water + leave-no-trace site rules", p:3, impact:3, why:"Limits the on-site damage you do cause."},
-        {l:"No location footprint: it's a stage", p:5, impact:1, why:"You can't disturb an ecosystem you never visit. The footprint moves to the stage's power and the hardware instead."} ]},
+        {l:"Heavy water use, build into a sensitive shoreline", p:1, impact:6, why:"A carbon count leaves out damage to the local ecosystem, which is real harm all the same."},
+        {l:"Managed water + leave-no-trace site rules", p:3, impact:3, why:"Water management and leave-no-trace rules limit the damage the shoot does cause on site."},
+        {l:"No location footprint: it's a stage", p:5, impact:1, why:"Filming on a stage leaves the island's ecosystem undisturbed, and the footprint moves to the stage's power and hardware."} ]},
     { code:"Stop 9", title:"Lighting the 'sun'", q:"How do you light for that golden-hour look?",
       opts:[
         {l:"Big HMI rigs to fake sun, plus AC to fight the heat", p:1, impact:10, why:"Hot lamps add cooling load on top of their own power draw."},
         {l:"LED fixtures topped up with natural light", p:3, impact:4, why:"Cool, efficient lighting cuts power and cooling."},
-        {l:"Controlled LED-volume lighting", p:5, impact:2, why:"Repeatable light. The wall and its computers still draw tens of kilowatts and turn it into heat the stage has to cool."} ]},
+        {l:"Controlled LED-volume lighting", p:5, impact:2, why:"The volume gives repeatable light, though the wall and its computers still draw tens of kilowatts and turn it into heat that the stage has to cool."} ]},
     { code:"Stop 10", title:"Post & transmission", q:"How do rushes become a broadcast episode?",
       opts:[
-        {l:"Ship duplicate drives, edit on the island, archive everything", p:1, impact:6, why:"Shipping, duplicating and storing everything all use energy."},
+        {l:"Ship duplicate drives, edit on the island, archive everything", p:1, impact:6, why:"Shipping duplicate drives uses energy, and so does archiving everything."},
         {l:"Upload to a low-carbon cloud region, cull duplicates", p:3, impact:3, why:"A low-carbon region and deleting duplicates shrink the data footprint."},
-        {l:"Edit at base from the stage feed, with little data moved", p:5, impact:1, why:"Keeping post close to source avoids most of it."} ]}
+        {l:"Edit at base from the stage feed, with little data moved", p:5, impact:1, why:"Editing close to the source avoids most of the shipping and data movement."} ]}
   ]
 };
 const LOC_MAX = LOCATION_GAME.markers.reduce((a,m)=>a+Math.max(...m.opts.map(o=>o.impact)),0);
@@ -790,7 +790,7 @@ function completedCount(){ return STATIONS.filter(s=>done(s.id)).length; }
    wRule (the score with the rule on). Only Station 1 needs one: elsewhere the AI answers
    already sit below the non-AI fixes on their own described outcomes. */
 function optW(o){ return (S.rule && o.wRule!=null) ? o.wRule : o.w; }
-const RULE_TEXT="When on, an answer that uses AI always scores below the non-AI fixes at the same station, because its computing has a cost too. Station 8, on generative AI itself, is exempt. Off by default, so the same outcome scores the same with or without AI.";
+const RULE_TEXT="When on, an answer that uses AI always scores below the non-AI fixes at the same station, because its computing has a cost too. Station 8, on generative AI itself, is exempt. The rule is off by default, and then the same outcome scores the same with or without AI.";
 function ruleBlock(){
   return `<div class="rulebox"><label for="ruleT"><input type="checkbox" id="ruleT" ${S.rule?"checked":""}> Precautionary rule (class setting)</label><p class="small">${RULE_TEXT}</p></div>`;
 }
@@ -798,7 +798,7 @@ function bindRule(rerender){
   const t=$("#ruleT"); if(!t) return;
   t.onchange=()=>{ S.rule=t.checked; save(); rerender(); const n=$("#ruleT"); if(n) n.focus(); toast("Precautionary rule "+(S.rule?"on":"off")); };
 }
-const HOW_SCORE=`<details class="how"><summary>How this score works</summary><p>Each answer carries one score from 0 to 100, set by the author as a judgement of how far it cuts transport, fuel and power, materials and waste, and local impact. These are not scored separately and no formula weights them. Water, labour and consent are not scored at all: take them to the debrief. Station score = 40% Task 1 (naming the impact) + 60% Task 2 (the intervention); the Task 3 estimate is not scored. The scores are illustrative and normative, not measured emissions. A class can argue for different ones.</p></details>`;
+const HOW_SCORE=`<details class="how"><summary>How this score works</summary><p>Each answer carries one score from 0 to 100, set by the author as a judgement of how far it cuts transport, fuel and power, materials and waste, and local impact. The author judges these together, with no separate scores and no weighting formula. Water, labour and consent are left out of the score and belong in the debrief. Station score = 40% Task 1 (naming the impact) + 60% Task 2 (the intervention); the Task 3 estimate is unscored. The scores are illustrative and normative judgements made without measuring emissions, and a class can argue for different ones.</p></details>`;
 
 /* station score 0..100 from the two choices (the slider is not scored) */
 function stationScore(id){
@@ -853,7 +853,7 @@ function renderOnboard(){
       <div class="scontent">
         <span class="eyebrow">Studio sustainability field tool</span>
         <h1>Going&nbsp;Green</h1>
-        <p class="tagline">Find where the energy, carbon and waste of a film shoot come from, on location and in the studio, and decide what to do about them, including where AI helps and where it doesn't.</p>
+        <p class="tagline">Find out where the carbon and waste of a film shoot come from, on location and in the studio, and decide what to do about them, including the places where AI can help.</p>
         <div><button type="button" class="signchip ${signedIn?'':'out'}" id="signChip"><span class="dot" aria-hidden="true"></span>${signedIn? esc(st.name)+(st.group?' · '+esc(st.group):'')+' (change)' : 'Sign in to begin'}</button></div>
         <div class="choices2">
           <button class="choiceCard loc" id="goLoc">
@@ -869,7 +869,7 @@ function renderOnboard(){
           <button class="choiceCard ar" id="goAR">
             <span class="tag">Part 2 · eight stations</span>
             <h3>Studio stations</h3>
-            <p>Work through eight production departments, from lighting to generative AI: name the impact, choose a fix, estimate the saving and note what stands in the way.</p>
+            <p>Work through eight production departments, from lighting to generative AI. At each one you name the impact, choose a fix, estimate the saving and note what stands in the way.</p>
             <span class="go">Open the stations →</span>
           </button>
         </div>
@@ -880,7 +880,7 @@ function renderOnboard(){
     <div class="signWrap hide" id="signWrap">
       <div class="signCard">
         <h3>Sign in</h3>
-        <p class="sub">Your name goes on your results file. Student ID and group are optional, for your tutor's records. What you type is kept only in this browser (its local storage, with no expiry) until you remove it on the results page or clear the site's data. Nothing is sent to the researcher or anyone else; a results file leaves this device only if you download it and hand it in. This is a teaching activity, not a research study.</p>
+        <p class="sub">Your name goes on your results file. Student ID and group are optional, for your tutor's records. What you type is kept only in this browser (its local storage, with no expiry) until you remove it on the results page or clear the site's data. Nothing is sent to the researcher or anyone else; a results file leaves this device only if you download it and hand it in. This is a teaching activity and is separate from any research study.</p>
         <div class="field"><label class="lab" for="nm">Your name</label><input id="nm" type="text" autocomplete="name" value="${esc(st.name||'')}"></div>
         <div class="row2">
           <div class="field" style="margin:0"><label class="lab" for="sid">Student ID (optional)</label><input id="sid" type="text" value="${esc(st.id||'')}"></div>
@@ -936,7 +936,7 @@ function renderHub(){
     <button class="back" id="hubBack">← Back to the start</button>
     <div class="small" style="margin-bottom:2px">Signed in as <b style="color:var(--tungsten)">${esc(S.student.name)}</b>${S.student.group?` · ${esc(S.student.group)}`:""}</div>
     <h2 style="margin:6px 0 4px">Choose a station</h2>
-    <p class="small" style="margin:0 0 12px">Eight production areas. Open each one to identify its main impact and choose how to reduce it.</p>
+    <p class="small" style="margin:0 0 12px">There are eight production areas. Open each one to identify its main impact and choose how to reduce it.</p>
     ${ruleBlock()}
     <button class="btn key block" id="hubWalk" style="margin:0 0 14px">Optional: walk the 3D island game (10 stops, scored out of 50)</button>
     <div class="toolbar">
@@ -1005,7 +1005,7 @@ function renderStation(id){
       <div class="meter" aria-live="polite">
         <div class="scale"><div class="needle" id="needle" style="left:0%"></div></div>
         <div class="ends"><span>Weaker reasoning</span><span>Stronger reasoning</span></div>
-        <div class="read"><span>Your score for this station: an illustrative judgement, not measured emissions (answer both tasks and say why)</span><b id="readout">– / 100</b></div>
+        <div class="read"><span>Your score for this station, an illustrative judgement (answer both tasks and say why)</span><b id="readout">– / 100</b></div>
       </div>
     </div>
 
@@ -1013,13 +1013,13 @@ function renderStation(id){
       <div class="qn">Task 3: your estimate</div>
       <label class="qt" for="est" style="display:block">${esc(s.est.label)}</label>
       <input type="range" id="est" min="0" max="100" value="${a.est}" aria-describedby="estv">
-      <div class="small" id="estv">Your estimate: <b>${a.est}%</b>. This is not scored: compare it with others in the debrief.</div>
+      <div class="small" id="estv">Your estimate: <b>${a.est}%</b>. It is unscored, so compare it with others in the debrief.</div>
     </div>
 
     <div class="q">
       <div class="qn">Task 4: reflect</div>
-      <label class="qt" for="reflect" style="display:block">In one or two lines: what would stop a real production doing this?</label>
-      <textarea id="reflect" placeholder="For example: hire budget, what the client expects, what the crew is used to">${esc(a.reflect)}</textarea>
+      <label class="qt" for="reflect" style="display:block">In one or two lines, say what would stop a real production doing this.</label>
+      <textarea id="reflect" placeholder="For example, the hire budget or what the crew is used to">${esc(a.reflect)}</textarea>
     </div>
   `;
 
@@ -1090,7 +1090,7 @@ function compareBars(){
       <div class="track"><div class="barfill" style="width:${vpPct}%"></div></div>
     </div>
   </div>
-  <p class="small">Teaching points, not measured tonnes of CO₂. The dark line marks the studio baseline; bring your location bar down to it by choosing the lowest-impact option at each stop.</p>`;
+  <p class="small">Both bars are in teaching points, which are not measured tonnes of CO₂. The dark line marks the studio baseline, and choosing the lowest-impact option at each stop brings your location bar down to it.</p>`;
 }
 
 /* avatars the player can take up (production roles) */
@@ -1133,9 +1133,9 @@ function renderGame(){
     stopWorld();
     const score=gameScore(); S.game.score=Math.max(S.game.score||0,score); S.game.done=true; save();
     const loc=locFootprint(), beatVP=loc<=VP_BASELINE;
-    const verdict = score>=46 ? "Very low impact: you chose the lowest-impact option almost everywhere."
+    const verdict = score>=46 ? "Very low impact. You chose the lowest-impact option almost everywhere."
                   : score>=36 ? "Good. A few decisions still cost more than they needed to."
-                  : score>=26 ? "Mixed. Most points went on the big items: travel, freight and power."
+                  : score>=26 ? "Mixed. Most of your footprint points went on the big items of travel, freight and power."
                   : "High impact. Walk it again and start with travel, freight and power.";
     dock.classList.remove("hide");
     dock.innerHTML=`<button class="btn" id="gBack">Stations</button><span class="grow"></span><button class="btn primary" id="gReplay">Walk it again</button>`;
@@ -1146,8 +1146,8 @@ function renderGame(){
       <p class="verdict">${verdict}</p>
       ${compareBars()}
       <div class="kicker"><b>For discussion:</b> ${beatVP
-        ? "your location footprint reached the studio baseline. Look at how: most of the top-scoring choices were studio-style decisions (a stage set, crew living near base, mains power). In this game, cutting a location shoot to the minimum ends up looking like a studio shoot. Is that true of real productions? What would the studio's own footprint include?"
-        : "your location shoot is still above the studio baseline. In this game a studio version of a fixed-set format starts low without every decision having to go right. What does the studio's own footprint leave out, and where does that energy go?"}</div>
+        ? "your location footprint reached the studio baseline, mostly through studio-style decisions such as a stage set, crew living near base and mains power. In this game, cutting a location shoot to the minimum ends up looking like a studio shoot. Discuss whether that holds for real productions, and what the studio's own footprint would include."
+        : "your location shoot is still above the studio baseline. In this game a studio version of a fixed-set format starts low even if some decisions go wrong. Consider what the studio's own footprint leaves out, and where that energy goes."}</div>
       <div class="ledger">${G.markers.map((m,i)=>{ const c=S.game.choices[i]; const o=c==null?null:m.opts[c];
         return `<div class="lr"><span class="nm">${esc(m.code)} · ${esc(m.title)}</span><span class="vv ${o?'':'miss'}">${o?o.p+' of 5':'not chosen'}</span></div>`; }).join("")}</div>
       <p class="small">Your game score is included in the results file you download from the Results screen.</p>
@@ -2202,7 +2202,7 @@ function renderSummary(){
     <span class="eyebrow">${esc(S.student.name)}: results</span>
     <h2 style="margin-top:8px">Your station scores</h2>
     <div class="bigscore"><span class="n">${overall}</span><span class="d">average out of 100, from ${done.length} of ${STATIONS.length} stations</span></div>
-    <p class="small">The score reflects your reasoning, not a measurement: a higher score means you picked out the main impact and chose fixes that reduce it, using AI where it helps and not where it doesn't. These are illustrative teaching scores set by the author, not measured emissions. Scored with the precautionary rule <b>${S.rule?"on":"off"}</b>.</p>
+    <p class="small">The score reflects your reasoning. A higher score means you picked out the main impact and chose fixes that reduce it, using AI only where it helps. The scores are illustrative teaching judgements set by the author. Scored with the precautionary rule <b>${S.rule?"on":"off"}</b>.</p>
     ${ruleBlock()}
     ${HOW_SCORE}
     <div class="ledger">${rows}</div>
@@ -2235,7 +2235,7 @@ function forgetMe(){
 function setupBlock(){
   return `<details class="setup">
     <summary>For tutors: collecting results</summary>
-    <p>As published here the tool sends nothing: <code>GOOGLE_ENDPOINT</code> is empty, results stay in each student's browser (localStorage, with no expiry until the student removes them or clears the site's data), and students download a CSV or JSON file to hand in. To collect results centrally instead, a tutor can put their own Google Apps Script web app URL in <code>GOOGLE_ENDPOINT</code> near the top of this file's source; results would then go to that tutor's sheet, so tell students before they sign in. Going Green is a teaching activity, not a research study.</p>
+    <p>As published here the tool sends nothing, because <code>GOOGLE_ENDPOINT</code> is empty. Results stay in each student's browser (localStorage, with no expiry until the student removes them or clears the site's data), and students download a CSV or JSON file to hand in. To collect results centrally, a tutor can put their own Google Apps Script web app URL in <code>GOOGLE_ENDPOINT</code> near the top of this file's source; results would then go to that tutor's sheet, so tell students before they sign in. Going Green is a teaching activity and is separate from any research study.</p>
     <p>The precautionary rule is off by default. To set it for a class, share the link with <code>?rule=on</code> (or <code>?rule=off</code>) on the end.</p>
   </details>`;
 }
@@ -2248,7 +2248,7 @@ function buildRecord(){
     durationSec: S.started? Math.floor((Date.now()-S.started)/1000):0,
     completed: completedCount(), totalStations: STATIONS.length,
     precautionaryRule: S.rule ? "on" : "off",
-    scoreNote: "Illustrative hand-set teaching scores, not measured emissions",
+    scoreNote: "Illustrative hand-set teaching scores; no emissions were measured",
     device: navigator.userAgent
   };
   let sum=0,n=0;

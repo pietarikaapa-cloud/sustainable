@@ -284,12 +284,12 @@ body{font-variant-numeric:tabular-nums}
   <h1 class="intro-title">The Desert Island<br>Film Shoot</h1>
   <div class="intro-subtitle">A 360° location tour</div>
   <div class="intro-divider"></div>
-  <p class="intro-brief">You are the sustainability consultant on a three-week shoot on a remote island. The director worries you will slow things down, the crew worries you will take their generator away, and the client has asked for a net-zero shoot. The island council wants its water, fuel and reef left as it found them.<br><br>At each of ten locations, look around, then choose how the production should work there. Your choices add up to a footprint score: illustrative points set by the author for teaching, not measured emissions.</p>
+  <p class="intro-brief">You are the sustainability consultant on a three-week shoot on a remote island. The director worries you will slow things down and the crew worries you will take their generator away. The client has asked for a net-zero shoot, and the island council wants its reef left as it found it and its water and fuel supplies left intact.<br><br>At each of ten locations, look around and then choose how the production should work there. Your choices add up to a footprint score in points, which the author set by hand as teaching values.</p>
   <div class="intro-stats">
     <div class="intro-stat"><span class="st-val">10</span><span class="st-lbl">locations</span></div>
     <div class="intro-stat"><span class="st-val">4</span><span class="st-lbl">options at each</span></div>
   </div>
-  <div class="rulebox"><label for="rule-intro"><input type="checkbox" id="rule-intro" class="rule-toggle"> Precautionary rule (class setting)</label><p class="rule-text">When on, an option that uses AI always scores worse than the other changes at the same location, because its computing has a cost too. Off by default, so the same outcome scores the same with or without AI.</p></div>
+  <div class="rulebox"><label for="rule-intro"><input type="checkbox" id="rule-intro" class="rule-toggle"> Precautionary rule (class setting)</label><p class="rule-text">When the rule is on, an option that uses AI always scores worse than the other changes at the same location, because its computing also has a cost. The rule is off by default, and an outcome then scores the same whether or not AI is used to reach it.</p></div>
   <button id="startBtn">Start the tour <span class="arr" aria-hidden="true">→</span></button>
   <div class="intro-foot">For media production and screen-industries courses · The island is fictional; its 360° images were made with ChatGPT · <a href="../../how-made.html" style="color:inherit">How this site was made</a></div>
   <a class="intro-back" href="../../going-green.html">← Back to Going Green</a>
@@ -359,14 +359,14 @@ body{font-variant-numeric:tabular-nums}
     </div>
     <div class="db-verdict" id="db-verdict">—</div>
     <div class="db-ai-row"><span id="db-ai-text">—</span></div>
-    <p class="db-note db-who"><strong>Who carried the cost?</strong> The island council, the fishing co-op and the people who live here share the water, fuel and reef with your shoot, and they stay after the wrap.</p>
+    <p class="db-note db-who"><strong>The cost to the island.</strong> Your shoot shares its water and fuel with the people who live here, including the fishing co-op, and works beside the reef they depend on. The island council and the islanders it represents will still be here after the wrap.</p>
     <div class="db-rows" id="db-rows"></div>
-    <div class="rulebox"><label for="rule-db"><input type="checkbox" id="rule-db" class="rule-toggle"> Precautionary rule (class setting)</label><p class="rule-text">When on, an option that uses AI always scores worse than the other changes at the same location, because its computing has a cost too. Off by default, so the same outcome scores the same with or without AI. Switch it here to rescore your choices.</p></div>
-    <p class="db-note">The points are illustrative values set by hand for teaching, not measured emissions. No real shoot was measured: at each location a hypothetical high-impact plan scores 100, so a lower score shows what a choice could avoid against that assumed plan, not a saving anyone has made.</p>
+    <div class="rulebox"><label for="rule-db"><input type="checkbox" id="rule-db" class="rule-toggle"> Precautionary rule (class setting)</label><p class="rule-text">When the rule is on, an option that uses AI always scores worse than the other changes at the same location, because its computing also has a cost. The rule is off by default, and an outcome then scores the same whether or not AI is used to reach it. Switch it here to rescore your choices.</p></div>
+    <p class="db-note">The points are illustrative values set by hand for teaching, and no real shoot was measured. At each location a hypothetical high-impact plan scores 100, and a lower score shows what a choice could avoid compared with that assumed plan.</p>
     <details class="db-how"><summary>How the score works</summary>
-      <p>The author judged each option on four things together: transport avoided, energy source, materials, and local impact on the island. They are not scored separately and no formula weights them, so one number hides trade-offs between carbon, water, waste and people. Argue about what it leaves out, and rescore any option you disagree with.</p>
-      <p>Locations count in rough proportion to their share of a location shoot's footprint, so transport and power weigh most and the tech cabin least. These weights are the author's, informed by the two industry studies below, which describe big-budget productions rather than this shoot. The order of the options is shuffled each time.</p>
-      <p>With the precautionary rule off, an option that uses AI is scored on its described outcome like any other, and the energy its computing needs is part of that judgement. With the rule on, two AI options move: virtual scouting (28 to 34) and AI take-flagging in the tech cabin (38 to 58), so that each scores worse than every other change at its location. The other AI options already do.</p>
+      <p>The author judged each option on four things at once: transport avoided, energy source, materials, and local impact on the island. The four are combined in a single judgement without any weighting formula, so one number hides the trade-offs between carbon, water, waste and people. Argue about what it leaves out, and rescore any option you disagree with.</p>
+      <p>Locations count in rough proportion to their share of a location shoot's footprint, so transport and power weigh most and the tech cabin least. These weights are the author's own, informed by the two industry studies listed below. Both studies describe big-budget productions, so they bear on this shoot only indirectly. The order of the options is shuffled each time.</p>
+      <p>With the precautionary rule off, an option that uses AI is scored on its described outcome like any other, and the energy its computing needs is part of that judgement. With the rule on, the scores of two AI options rise so that each is worse than every other change at its location. Virtual scouting goes from 28 to 34, and AI take-flagging in the tech cabin goes from 38 to 58. The remaining AI options already score worse than the other changes at their locations.</p>
       <p>The island is fictional; its 360° images were made with ChatGPT. This tool was built with help from Claude, an AI model.</p>
     </details>
     <p class="db-note" style="margin-bottom:6px">Sources for the facts quoted in the tour:</p>
@@ -398,91 +398,91 @@ const NODES = [
     impact:"Moving people and kit is one of the biggest parts of a shoot's footprint. A Screen New Deal (2020) found transport made up about half of an average big-budget film's emissions.", src:"snd",
     q:"How do you move cast, crew and kit to the island?",
     opts:[
-      {t:"Daily speedboat runs, each department separately",fp:100,k:"default",r:"Convenient, but many half-empty trips burn a lot of fuel, and the boats crowd the harbour the fishing co-op works from."},
-      {t:"AI-planned manifests and schedules for the same boats",fp:46,k:"ai",ai:true,r:"AI can plan fuller loads and better routes, but on its own it changes little: any reduction comes from actually combining trips, and the boats still run on fossil fuel."},
-      {t:"Scheduled shared shuttle boat on certified HVO, consolidated loads",fp:40,k:"physical",r:"Shared, planned crossings cut trips, and renewable diesel (HVO) cuts the fuel's carbon if it is certified as made from waste oils, not palm oil. There is no grid on the island to charge an electric boat."},
-      {t:"Smaller unit on island; the rest collaborating remotely",fp:28,k:"physical",r:"The lowest-impact move is simply moving fewer people and less kit."}
+      {t:"Daily speedboat runs, each department separately",fp:100,k:"default",r:"Separate runs are convenient, but many half-empty trips burn a lot of fuel and the boats crowd the harbour that the fishing co-op works from."},
+      {t:"AI-planned manifests and schedules for the same boats",fp:46,k:"ai",ai:true,r:"AI can plan fuller loads and better routes, though on its own it changes little. Any reduction depends on the trips actually being combined, and the boats still run on fossil fuel."},
+      {t:"Scheduled shared shuttle boat on certified HVO, consolidated loads",fp:40,k:"physical",r:"Shared, planned crossings cut the number of trips. Renewable diesel (HVO) cuts the fuel's carbon if certification shows it was made from waste oils and contains no palm oil, and an electric boat is ruled out because the island has no grid to charge it."},
+      {t:"Smaller unit on island; the rest collaborating remotely",fp:28,k:"physical",r:"Sending a smaller unit and less kit is the lowest-impact choice here, because it removes trips altogether."}
     ]},
   { slug:"lookout", name:"Lookout: recce and survey", code:"Recce and scouting",
-    impact:"Recces mean extra travel, drone flights and foot traffic through fragile habitat, all before the shoot starts.",
+    impact:"Recces add travel before the shoot starts, and the drone flights and walking surveys disturb fragile habitat.",
     q:"How do you scout the location?",
     opts:[
-      {t:"Fly the whole team out repeatedly to walk every option",fp:100,k:"default",r:"Lots of long-haul trips for a job that rarely needs the full team."},
-      {t:"AI-assisted virtual scouting from maps and existing footage",fp:28,wRule:34,k:"ai",ai:true,r:"Virtual scouting cuts speculative travel. Used with one real recce, not instead of judgement on the ground, it does the same job as a desktop recce and a single trip, and scores the same."},
+      {t:"Fly the whole team out repeatedly to walk every option",fp:100,k:"default",r:"This means many long-haul trips for a job that rarely needs the full team."},
+      {t:"AI-assisted virtual scouting from maps and existing footage",fp:28,wRule:34,k:"ai",ai:true,r:"Virtual scouting cuts speculative travel. Combined with one real recce and judgement on the ground, it does the same job as a desktop recce followed by a single trip, so it gets the same score."},
       {t:"One small recce with paid local crew and the island council's guidance",fp:24,k:"physical",r:"A lean recce led by people who know the island gets the same answers for far less, and pays them for that knowledge."},
-      {t:"Desktop recce, then a single combined scout trip",fp:28,k:"physical",r:"Do the homework remotely, then make one trip count."}
+      {t:"Desktop recce, then a single combined scout trip",fp:28,k:"physical",r:"Most of the research is done remotely, so only one trip is needed."}
     ]},
   { slug:"shoreline", name:"Shoreline: habitat", code:"Ecology and care of the site",
-    impact:"Sensitive shorelines, tide-pools and nesting areas are easily damaged by kit, foot traffic and lighting at the wrong time.",
+    impact:"Sensitive shorelines with tide-pools and nesting areas are easily damaged by kit and foot traffic, and by lighting at the wrong time.",
     q:"How do you protect the location while you shoot?",
     opts:[
-      {t:"Shoot wherever gives the best frame and deal with it later",fp:100,k:"default",r:"The most damaging option: fragile habitat does not recover to a schedule."},
-      {t:"Recreate the sensitive area digitally instead of entering it",fp:34,k:"digital",r:"Keep the cast out of the dunes and composite them in later."},
-      {t:"Agree access and timing with landowners and the fishing co-op",fp:26,k:"physical",r:"The people who use this shore know the tides, the nesting season and the fishing days. Asking first protects the site and their work."},
-      {t:"Marked paths, off-limits zones, an ecologist on call",fp:24,k:"physical",r:"Planned in advance: get the shot without leaving a trace."}
+      {t:"Shoot wherever gives the best frame and deal with it later",fp:100,k:"default",r:"This is the most damaging option, because fragile habitat that is harmed during the shoot may take a long time to recover."},
+      {t:"Recreate the sensitive area digitally and keep the unit out of it",fp:34,k:"digital",r:"Keeping the cast out of the dunes and compositing them in later protects the sensitive area."},
+      {t:"Agree access and timing with landowners and the fishing co-op",fp:26,k:"physical",r:"The people who use this shore know its tides, and they know when the birds nest and when the boats go out. Asking them first protects the site and their work."},
+      {t:"Marked paths, off-limits zones, an ecologist on call",fp:24,k:"physical",r:"Planning access in advance, with an ecologist to call on, lets the unit get the shot without leaving a trace."}
     ]},
   { slug:"power", name:"Power compound", code:"Power on site",
     impact:"With no grid, everything runs on generators. In the Sustainable Production Alliance's 2021 study, fuel for generators and vehicles was the largest source of film production emissions.", src:"spa",
     q:"How do you power the shoot?",
     opts:[
-      {t:"Bank of diesel generators, always on",fp:100,k:"default",r:"Reliable, and the worst case: a generator left running burns fuel even when little is plugged in, and its noise and fumes reach the houses nearby."},
-      {t:"AI load forecasting on the existing diesel bank",fp:56,k:"ai",ai:true,r:"Forecasting the load trims idle running, but the diesel stays. The fix is a cleaner power source."},
-      {t:"Battery-hybrid generator sized to the load, on certified HVO",fp:22,k:"physical",r:"Standard good practice on location: batteries carry the steady load and the peaks, the generator runs mainly to recharge them, and certified renewable diesel cuts the fuel's carbon. Fuel is logged by department."},
-      {t:"Solar array and batteries, generator as backup",fp:40,k:"physical",r:"Good for small, steady loads such as the camp and the tech cabin. Three weeks of film lighting would need a large array and space on a fragile shore, so the generator ends up doing most of the work."}
+      {t:"Bank of diesel generators, always on",fp:100,k:"default",r:"This is reliable but scores worst, because a generator left running burns fuel even when little is plugged in, and its noise and fumes reach the houses nearby."},
+      {t:"AI load forecasting on the existing diesel bank",fp:56,k:"ai",ai:true,r:"Forecasting the load trims idle running, but the shoot still runs on diesel. A larger cut needs a cleaner power source."},
+      {t:"Battery-hybrid generator sized to the load, on certified HVO",fp:22,k:"physical",r:"This is standard good practice on location. Batteries carry the steady load and the peaks, and the generator runs mainly to recharge them on certified renewable diesel, which cuts the fuel's carbon. Fuel use is also logged by department."},
+      {t:"Solar array and batteries, generator as backup",fp:40,k:"physical",r:"Solar suits small, steady loads such as the camp and the tech cabin. Three weeks of film lighting would need a large array taking up space on a fragile shore, so in practice the generator does most of the work."}
     ]},
   { slug:"cargo", name:"Cargo: kit staging", code:"Equipment and freight",
-    impact:"Shipping kit 'just in case' means heavier freight, more flight cases and single-use packing, before anything is filmed.",
+    impact:"Shipping kit 'just in case' adds to the freight before anything is filmed, since it means more flight cases and more single-use packing.",
     q:"How do you handle equipment and freight?",
     opts:[
-      {t:"Ship everything you might need, packed in single-use foam",fp:100,k:"default",r:"The usual over-pack: every kilo you fly out adds emissions."},
-      {t:"AI kit-list optimisation from the shoot schedule",fp:46,k:"ai",ai:true,r:"AI can trim the list against the schedule. It helps cut freight, but the saving comes from leaving kit at home."},
-      {t:"Consolidated reusable cases shared between departments",fp:42,k:"physical",r:"Fewer, fuller, reusable cases beats many single-purpose ones."},
+      {t:"Ship everything you might need, packed in single-use foam",fp:100,k:"default",r:"This is the usual over-pack, and every kilo flown out adds emissions."},
+      {t:"AI kit-list optimisation from the shoot schedule",fp:46,k:"ai",ai:true,r:"AI can trim the kit list against the schedule, which helps cut freight, although the saving only comes when the kit is actually left at home."},
+      {t:"Consolidated reusable cases shared between departments",fp:42,k:"physical",r:"Sharing a smaller number of fuller, reusable cases between departments uses less freight and packing than many single-purpose cases."},
       {t:"Tight kit list, hire locally where possible, reusable cases",fp:30,k:"physical",r:"Right-sizing and local hire avoid the freight in the first place."}
     ]},
   { slug:"villa", name:"Villa set: the build", code:"Set construction",
     impact:"Set builds use a lot of material, and much of it ends up in a skip after the strike.",
     q:"How do you build and strike the villa set?",
     opts:[
-      {t:"Build new from virgin materials, strike straight to landfill",fp:100,k:"default",r:"Common practice and wasteful: used once and thrown away."},
-      {t:"Extend the set digitally instead of building it all",fp:40,k:"digital",r:"Digital set extension avoids building, but rendering and LED screens use power too, so weigh that cost."},
-      {t:"Rent and redress an existing structure",fp:34,k:"physical",r:"The greenest build is often the one you don't do."},
-      {t:"Modular reclaimed timber, designed to dismantle and reuse",fp:28,k:"physical",r:"Design-for-reuse keeps materials in play across productions."}
+      {t:"Build new from virgin materials, strike straight to landfill",fp:100,k:"default",r:"This is common practice and wasteful, because the materials are used once and thrown away."},
+      {t:"Build part of the set and extend it digitally",fp:40,k:"digital",r:"Digital set extension avoids building, but rendering and LED screens also use power, and that cost has to be weighed against the saving."},
+      {t:"Rent and redress an existing structure",fp:34,k:"physical",r:"Renting an existing structure and redressing it avoids a new build, and that is often the greenest option."},
+      {t:"Modular reclaimed timber, designed to dismantle and reuse",fp:28,k:"physical",r:"Designing the set to be dismantled lets the reclaimed timber be used again on other productions."}
     ]},
   { slug:"lighting", name:"On-set lighting", code:"Lighting",
     impact:"Lighting is a large power and heat load. Big tungsten lamps run hot, and here they would run on diesel generators.",
     q:"How do you light the scene?",
     opts:[
-      {t:"Tungsten units fed by oversized diesel generators",fp:100,k:"default",r:"Hot, power-hungry and fed by diesel: the high-footprint default."},
-      {t:"AI-assisted relighting in post to reduce on-set rigs",fp:42,k:"ai",ai:true,r:"Fixing light in post can shrink the rig but moves the energy use to computers. Use it to reduce kit, not to excuse it."},
-      {t:"Daylight LED fixtures, battery carts and reflectors",fp:26,k:"physical",r:"LED uses much less power than tungsten; batteries and reflectors do the rest."},
-      {t:"Shoot to available daylight wherever the schedule allows",fp:20,k:"physical",r:"Daylight costs nothing to run: plan scenes around the sun."}
+      {t:"Tungsten units fed by oversized diesel generators",fp:100,k:"default",r:"Tungsten lamps run hot and need a lot of power, which here comes from diesel, so this is the high-footprint default."},
+      {t:"AI-assisted relighting in post to reduce on-set rigs",fp:42,k:"ai",ai:true,r:"Fixing light in post can shrink the rig, but it moves energy use to computers. It helps only if it actually reduces the kit on set."},
+      {t:"Daylight LED fixtures, battery carts and reflectors",fp:26,k:"physical",r:"LED fixtures use much less power than tungsten, and battery carts and reflectors provide the rest of the light."},
+      {t:"Shoot to available daylight wherever the schedule allows",fp:20,k:"physical",r:"Daylight costs nothing to run, so scheduling scenes around the sun gives the lowest score here."}
     ]},
   { slug:"tech", name:"Tech cabin: data and DIT", code:"Data and communications",
-    impact:"Monitors, edit stations, servers, storage and the satellite link draw power all day. Storing and moving data uses energy too: the IEA estimates data centres used about 485 TWh of electricity in 2025, heading for about 950 TWh by 2030.", src:"iea",
+    impact:"Monitors, edit stations, servers, storage and the satellite link draw power all day. Storing and moving data also uses energy, and the IEA estimates that data centres used about 485 TWh of electricity in 2025, heading for about 950 TWh by 2030.", src:"iea",
     q:"How do you run data, DIT and comms?",
     opts:[
-      {t:"Always-on full edit suite and big local servers",fp:100,k:"default",r:"Convenient and power-hungry around the clock."},
-      {t:"AI to flag near-duplicate takes and make smaller proxies for the edit",fp:38,wRule:58,k:"ai",ai:true,r:"Camera originals are never deleted before the backups the insurer and completion guarantor require are verified. After that, smaller proxies and fewer transfers could use less energy, and the AI uses some computing itself."},
-      {t:"Cloud workflow for edit and storage",fp:54,k:"digital",r:"Moves the footprint off-site rather than removing it: the data centre still uses power."},
-      {t:"Smaller DIT set-up on solar and batteries, idle kit switched off",fp:28,k:"physical",r:"Match the kit to the job, power it cleanly and switch it off when idle."}
+      {t:"Always-on full edit suite and big local servers",fp:100,k:"default",r:"This is convenient, but the suite and servers draw a lot of power around the clock."},
+      {t:"AI to flag near-duplicate takes and make smaller proxies for the edit",fp:38,wRule:58,k:"ai",ai:true,r:"Camera originals stay in place until the backups required by the insurer and completion guarantor have been verified. After that, smaller proxies and fewer transfers could use less energy, and the AI uses some computing itself."},
+      {t:"Cloud workflow for edit and storage",fp:54,k:"digital",r:"This moves the footprint off-site, where the data centre still uses power to run the edit and storage."},
+      {t:"Smaller DIT set-up on solar and batteries, idle kit switched off",fp:28,k:"physical",r:"A smaller set-up on clean power uses less energy, especially when idle kit is switched off."}
     ]},
   { slug:"catering", name:"Field kitchen: catering", code:"Food and waste",
-    impact:"Catering's footprint comes from where food comes from, how much meat is served, single-use serviceware and food waste, multiplied by every meal.",
+    impact:"Catering's footprint depends on where the food comes from and how much meat is served, along with single-use serviceware and food waste, and it is repeated at every meal.",
     q:"How do you feed the unit?",
     opts:[
       {t:"Flown-in, meat-heavy menu on disposables",fp:100,k:"default",r:"Flown-in meat and single-use plates are the high-footprint default, and the waste stays on the island after you leave."},
-      {t:"AI ordering to the daily call sheet to cut over-catering",fp:56,k:"ai",ai:true,r:"Meal numbers already come from the call sheet; software can help order to them and cut waste. The bigger cut is the menu itself."},
-      {t:"Mostly local with some imported favourites",fp:52,k:"physical",r:"A middle path: the imports and the meat are what keep the footprint up."},
-      {t:"Local, plant-forward menu, reusables, compost",fp:24,k:"physical",r:"In carbon terms the menu matters most: meat and dairy dominate, then flown-in food and waste. Local, plant-forward food with reusables is the lowest-footprint option, and buying from island growers and fishers keeps the money on the island."}
+      {t:"AI ordering to the daily call sheet to cut over-catering",fp:56,k:"ai",ai:true,r:"Meal numbers already come from the call sheet, and software can help order to them and cut waste. A change of menu would make a bigger cut."},
+      {t:"Mostly local with some imported favourites",fp:52,k:"physical",r:"This is a middle path, and the imported food and meat keep its footprint up."},
+      {t:"Local, plant-forward menu, reusables, compost",fp:24,k:"physical",r:"In carbon terms the menu matters most. Meat and dairy account for the largest share, followed by flown-in food and waste, so local, plant-forward food served on reusables is the lowest-footprint option. Buying from island growers and fishers also keeps the money on the island."}
     ]},
   { slug:"crew", name:"Crew camp", code:"Accommodation",
-    impact:"Living on site means energy, water and waste for dozens of people around the clock, here on diesel and bottled water.",
+    impact:"Dozens of people living on site use energy and water around the clock and produce waste, here with diesel power and bottled water.",
     q:"How do you house and support the crew?",
     opts:[
-      {t:"Diesel-powered cabins, bottled water, mixed waste to landfill",fp:100,k:"default",r:"Comfortable but high-footprint: bottled water and landfill waste pile up."},
-      {t:"Smart metering to cut standby and right-size supply",fp:44,k:"digital",r:"Monitoring trims standby waste. Useful, but not a replacement for clean power."},
-      {t:"House off-island and commute crew in daily",fp:62,k:"physical",r:"A cleaner camp, but the daily boat runs can cancel out the gain."},
-      {t:"Hired cabins on solar and batteries, refill stations, recycling and compost",fp:30,k:"physical",r:"Crew need proper rest under union terms and insurance, so the cut comes from clean power, no bottled water and less waste, not from roughing it."}
+      {t:"Diesel-powered cabins, bottled water, mixed waste to landfill",fp:100,k:"default",r:"The cabins are comfortable but high-footprint, because bottled water and landfill waste pile up."},
+      {t:"Smart metering to cut standby and right-size supply",fp:44,k:"digital",r:"Monitoring trims standby waste, which helps, but the camp still needs clean power to cut much further."},
+      {t:"House off-island and commute crew in daily",fp:62,k:"physical",r:"The camp itself is cleaner, but the daily boat runs can cancel out the gain."},
+      {t:"Hired cabins on solar and batteries, refill stations, recycling and compost",fp:30,k:"physical",r:"Crew need proper rest under union terms and insurance, so the cabins stay comfortable and the cut comes from clean power, with refill stations and recycling to reduce waste."}
     ]}
 ];
 // Each location's weight is a rough share of a location shoot's footprint (weights sum to 10, so the
@@ -506,16 +506,16 @@ const chFP=slug=>{ const ch=choices[slug]; return ch?optFP(NODES.find(n=>n.slug=
 // NARRATIVE BRIEFS — shown as captions on the panorama
 // ================================================================
 const BRIEFS = {
-  jetty:    "Everyone and everything arrives here by boat. Getting the unit here was the first big part of the footprint; now you decide how the daily runs work.",
-  lookout:  "Before any kit goes up, someone needs to know this island. The usual approach is several scouting trips. How few can you manage with?",
-  shoreline:"Nesting seabirds and a protected marine zone. The permit officer knows; your assistant director does not yet.",
-  power:    "There is no grid here. Everything on this shoot runs on power made on the island. The usual answer is diesel.",
-  cargo:    "The kit staging area. Some of these flight cases will never be opened before the wrap.",
-  villa:    "The villa set: built from scratch, filmed, then struck. Where do the materials go afterwards?",
+  jetty:    "Everyone and everything arrives here by boat. Bringing the unit to the island was the first big part of the footprint, and now you decide how the daily runs work.",
+  lookout:  "Before any kit goes up, someone needs to know this island. The usual approach is several scouting trips, and your task is to manage with as few as possible.",
+  shoreline:"This shore has nesting seabirds and a protected marine zone. The permit officer knows about them, and your assistant director has yet to be told.",
+  power:    "There is no grid here, so everything on this shoot runs on power made on the island, usually by diesel generators.",
+  cargo:    "This is the kit staging area, and some of these flight cases will never be opened before the wrap.",
+  villa:    "The villa set is built from scratch and struck after filming, and you decide what happens to its materials afterwards.",
   lighting: "The director of photography wants a natural look. The current plan is a large tungsten rig running on a diesel generator.",
-  tech:     "Rushes, servers and a satellite link, all running day and night. Data has a footprint that productions rarely measure.",
-  catering: "Three meals a day for the whole unit for three weeks. The first plan: imported food, single-use plates and food waste to landfill.",
-  crew:     "Dozens of people living on site around the clock, on diesel power and bottled water."
+  tech:     "The servers and satellite link here run day and night to handle the rushes, and productions rarely measure the footprint of their data.",
+  catering: "The kitchen serves three meals a day to the whole unit for three weeks. The first plan relies on imported food served on single-use plates, with food waste going to landfill.",
+  crew:     "Dozens of people live on site around the clock, relying on diesel power and bottled water."
 };
 
 // ================================================================
@@ -726,7 +726,7 @@ function renderFeedback(n, optIdx){
   let aiNote='';
   if(o.ai){
     aiNote='This option uses AI, and its computing has an energy cost of its own, which is part of this score. ';
-    if(o.wRule!=null) aiNote+=RULE?`Precautionary rule on: scored ${o.wRule} instead of ${o.fp}, worse than the other changes here. `:`With the precautionary rule on it would score ${o.wRule}. `;
+    if(o.wRule!=null) aiNote+=RULE?`With the precautionary rule on, this option scores ${o.wRule} where it would otherwise score ${o.fp}, which makes it worse than the other changes here. `:`With the precautionary rule on it would score ${o.wRule}. `;
     else aiNote+='It scores worse than the other changes here on its own described outcome, with or without the precautionary rule. ';
     aiNote='<br><br><em style="color:#c9b8ff;font-size:13px">'+aiNote+'See the footprint ledger in <a href="../sustainable-set/index.html?stage=6" style="color:inherit">stage six of the walkthrough</a>.</em>';
   }
@@ -801,10 +801,10 @@ function showDebrief(){
     verdict='You mostly chose lower-footprint options and focused on the big items. Be ready to defend the compromises you made.';
   } else if(totalFP<=530){
     grade='B'; gradeLabel='Better than the default';
-    verdict='More low-footprint choices than high ones, but some big items (transport, power, catering) could have gone further. Most of the difference comes from planning before the shoot.';
+    verdict='You made more low-footprint choices than high ones, but some of the big items could have gone further, especially transport, power and catering. Most of the difference comes from planning before the shoot.';
   } else if(totalFP<=660){
     grade='C'; gradeLabel='Mixed';
-    verdict='Some good choices, some defaults. Look at where you chose the default and ask what stopped you choosing otherwise.';
+    verdict='You made some good choices and kept some defaults. Look at where you chose the default and ask what stopped you choosing otherwise.';
   } else if(totalFP<=820){
     grade='D'; gradeLabel='Close to the default';
     verdict='Most of your choices were the usual high-impact defaults. Take the tour again and start with transport and power.';
@@ -821,8 +821,8 @@ function showDebrief(){
   $('db-verdict').textContent=verdict;
 
   $('db-ai-text').innerHTML=aiCount===0?
-    `You chose <strong>no options that use AI</strong>. Was that a reasoned choice at each location?`:
-    `You chose <strong>${aiCount} option${aiCount>1?'s':''} that use${aiCount>1?'':'s'} AI</strong> out of 10. For each one, could you say what the AI replaced and what computing it needs?`;
+    `You chose <strong>no options that use AI</strong>. Consider whether that was a reasoned choice at each location.`:
+    `You chose <strong>${aiCount} option${aiCount>1?'s':''} that use${aiCount>1?'':'s'} AI</strong> out of 10. For each one, try to say what the AI replaced and what computing it needs.`;
 
   const rows=$('db-rows'); rows.innerHTML='';
   NODES.forEach(n=>{

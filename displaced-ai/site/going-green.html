@@ -487,21 +487,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   /* the same Task 2 questions, options and scores as in the tool (stations 1, 2, 5 and 8) */
   const ST = [
     { tab:'Lighting', code:'Station 1 · Lighting and power draw', q:'Pick the strongest intervention.', opts:[
-      ['Switch to LED and use AI scheduling so each set-up is lit once', 100, 'LED plus fewer re-lights: a cut of the same kind as LED plus metering, so it scores the same. Its computing is small, but it counts.', 80],
-      ['Keep tungsten but buy carbon offsets', 25, 'Offsets do not reduce what the lamps draw.'],
-      ['Switch to LED fixtures and meter usage between takes', 100, 'The biggest cut, with little downside.'] ]},
+      ['Switch to LED and use AI scheduling so each set-up is lit once', 100, 'LED fixtures with fewer re-lights make a cut of the same kind as LED with metering, so the two score the same. The scheduling software uses a small amount of computing, which still counts.', 80],
+      ['Keep tungsten but buy carbon offsets', 25, 'Buying offsets leaves the lamps drawing as much power as before, so it scores low.'],
+      ['Switch to LED fixtures and meter usage between takes', 100, 'This makes the biggest cut with little downside, because LED fixtures draw far less power and metering shows any left on between takes.'] ]},
     { tab:'Virtual production', code:'Station 2 · Virtual production and green screen', q:'When is virtual production the more sustainable choice?', opts:[
-      ['When the studio is nearer than the location', 60, 'Distance matters, but the test is what the volume replaces: flights, freight and set builds.'],
-      ['When it removes long-haul travel and a set that would be built and struck', 100, 'That replacement is the test.'],
-      ['Whenever the budget stretches to a volume', 25, 'Budget is not the test. A volume used for a scene you could shoot in an ordinary room adds energy use.'] ]},
+      ['When the studio is nearer than the location', 60, 'Distance makes some difference, though most of the saving depends on whether the volume removes travel and a set build.'],
+      ['When it removes long-haul travel and a set that would be built and struck', 100, 'Removing long-haul travel and a built set is what makes a volume worth its power use.'],
+      ['Whenever the budget stretches to a volume', 25, 'A volume pays off in carbon terms only when it replaces travel and building, and one used for a scene you could shoot in an ordinary room adds energy use.'] ]},
     { tab:'Power', code:'Station 5 · Generators, grid and batteries', q:'Strongest power strategy?', opts:[
-      ['Keep diesel but monitor it with AI', 60, 'Monitoring trims idle running, but the diesel stays and the computing adds a little. Changing the power source helps more.'],
-      ['Keep diesel generators, switch the fuel to HVO', 65, 'A cleaner fuel, but still burned on site, and its benefit depends on how it was made.'],
-      ['Grid connection or battery hybrid, with load monitoring to right-size', 100, 'Replace or shrink the burn, then optimise it.'] ]},
+      ['Keep diesel but monitor it with AI', 60, 'Monitoring trims idle running, but the diesel stays and the computing adds a little, so changing the power source would help more.'],
+      ['Keep diesel generators, switch the fuel to HVO', 65, 'HVO is a cleaner fuel, but it is still burned on site, and its benefit depends on how it was made.'],
+      ['Grid connection or battery hybrid, with load monitoring to right-size', 100, 'A grid or battery supply replaces or shrinks the diesel burn, and load monitoring then makes the most of what is left.'] ]},
     { tab:'Generative AI', code:'Station 8 · Generative AI, with caveats', q:'Most defensible way to use it?', opts:[
-      ['Generate every asset to avoid all filming', 30, 'Using it for everything can wipe out the saving.'],
-      ['Target the highest-footprint shots, count the computing, disclose the use', 100, 'Targeted, counted and disclosed.'],
-      ['Use it to make more content, faster', 20, 'More output is not a sustainability goal.'] ]},
+      ['Generate every asset to avoid all filming', 30, 'Using it for everything can wipe out the saving, because the computing grows with every asset generated.'],
+      ['Target the highest-footprint shots, count the computing, disclose the use', 100, 'This uses generative AI where the saving is largest, and counting and disclosing the computing lets others check the trade-off.'],
+      ['Use it to make more content, faster', 20, 'Producing more content faster adds to the computing load and leaves the shoot\'s footprint as it was.'] ]},
   ];
   const tabs = document.getElementById('tabs'), opts = document.getElementById('opts');
   const score = document.getElementById('score'), verdict = document.getElementById('verdict');
