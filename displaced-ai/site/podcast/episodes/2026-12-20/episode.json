@@ -1,0 +1,835 @@
+{
+ "date": "2026-12-20",
+ "title": "Records on Every Front",
+ "tagline": "Avengers: Doomsday sets a projected opening-day record, the FAA reportedly weighs AI for air traffic control, and a super El Niño drives an unprecedented surge of CO2.",
+ "audio": "episode.m4a",
+ "duration_sec": 856.49,
+ "hosts": {
+  "A": {
+   "name": "Max",
+   "voice": "am_michael"
+  },
+  "B": {
+   "name": "Nova",
+   "voice": "af_heart"
+  }
+ },
+ "sections": [
+  {
+   "id": "ai",
+   "name": "AI",
+   "stories": [
+    {
+     "id": "ai-1",
+     "headline": "Meta releases Muse Glimmer 1.5, an open 30B model for local agents",
+     "source": "Meta AI (research blog)",
+     "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+     "published": "2026-12-18",
+     "summary": "Meta has released Muse Glimmer 1.5, a dense 30-billion-parameter open-weights model under the Apache 2.0 licence, aimed at local coding and multi-step agent workflows. Meta says it runs on local hardware such as a single 24GB GPU or a 32GB Mac, and it has also released muse-inference, its own engine for running the model locally. Independent benchmarker Artificial Analysis scores it as the highest-ranked open-weights model under 40B parameters. Meta's model card warns that because the weights are open, safeguards such as refusal behaviour can be weakened or removed through fine-tuning.",
+     "why_it_matters": "A capable model that runs on one consumer GPU makes local, offline AI more practical for small studios and newsrooms. Running locally also avoids data-centre round trips, but it puts safety decisions in users' hands.",
+     "crossover": [
+      "media"
+     ],
+     "kind": "launch",
+     "confidence": "medium",
+     "start_sec": 119.1
+    },
+    {
+     "id": "ai-2",
+     "headline": "FAA reportedly weighs letting AI direct high-altitude air traffic",
+     "source": "France 24 (AFP)",
+     "url": "https://www.france24.com/en/live-news/20261219-us-mulls-ai-role-in-air-traffic-control-nyt",
+     "published": "2026-12-19",
+     "summary": "AFP, citing a New York Times report, says the US Federal Aviation Administration under Administrator Bryan Bedford is pushing for AI to take over some air traffic control duties. Under the reported plan, AI would direct aircraft at high altitudes and human supervisors would step in during emergencies or other unforeseen situations, though implementation could take years. The FAA told AFP that any suggestion it plans to replace controllers with AI is 'categorically false'.",
+     "why_it_matters": "This is one of the highest-stakes proposals yet for putting AI in safety-critical public infrastructure, and the FAA is publicly disputing how it has been described.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 64.68
+    },
+    {
+     "id": "ai-3",
+     "headline": "Gas pipeline for OpenAI–Oracle 'Project Jupiter' campus slips to May 2027",
+     "source": "Bloomberg (via Yahoo Finance)",
+     "url": "https://finance.yahoo.com/energy/articles/oracle-openai-data-center-gas-230553463.html",
+     "published": "2026-12-18",
+     "summary": "New development: a day after federal regulators approved the Green Chile gas pipeline for the Oracle–OpenAI Project Jupiter data-centre campus in New Mexico, Bloomberg reports that the line's in-service target has slipped about three months to 17 May. The new date comes from an Energy Transfer filing with the Federal Energy Regulatory Commission. Energy Transfer and Oracle had both urged regulators to speed up approval, warning that delays could hold up the data centre's launch.",
+     "why_it_matters": "This shows how gas supply and permitting are becoming the bottleneck for AI build-outs. The flagship Stargate-linked campus depends on new fossil-fuel infrastructure.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 635.09
+    },
+    {
+     "id": "ai-4",
+     "headline": "Floating, wind-powered data centre heads to Norway for two-year trial",
+     "source": "AP (via Seattle Times)",
+     "url": "https://www.seattletimes.com/business/floating-data-center-will-operate-off-norway-to-show-how-offshore-wind-could-power-ai/",
+     "published": "2026-12-18",
+     "summary": "AP reports that California startup Aikido Technologies is sending a prototype floating data centre from Louisiana to Norway, where it will be installed early next year and run on offshore wind for about two years. The platform resembles a floating wind platform, with a central column that carries a turbine. Norway is backing the demonstration because much of its offshore territory is too deep for conventional turbines. Some environmental groups say putting data centres in the ocean is risky.",
+     "why_it_matters": "This is a test of whether AI compute can be co-located with clean offshore power and natural sea cooling, rather than adding load to strained onshore grids.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 597.79
+    },
+    {
+     "id": "ai-5",
+     "headline": "Wall Street bets on Anthropic's acceleration as it argues for pacing AI",
+     "source": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+     "published": "2026-12-18",
+     "summary": "TechCrunch looks at the gap between Wall Street analysts projecting trillion-dollar annual revenues for Anthropic and calls from the company, safety researchers and lawmakers to restrict the pace of frontier AI development. Analyst initiations from banks including JPMorgan have reportedly projected that Anthropic could exceed $1 trillion in annual revenue by 2031.",
+     "why_it_matters": "Investor expectations are a structural force against any slowdown in AI development, and that matters for policymakers weighing pauses or safety testing.",
+     "crossover": [],
+     "kind": "opinion",
+     "confidence": "medium",
+     "start_sec": 183.94
+    },
+    {
+     "id": "ai-6",
+     "headline": "Bipartisan bill would make AI data centres report power and water use",
+     "source": "Office of Sen. Ruben Gallego",
+     "url": "https://www.gallego.senate.gov/news/press-releases/gallego-langworthy-introduce-bill-to-bring-transparency-to-ai-data-center-energy-and-water-usage/",
+     "published": "2026-12-18",
+     "summary": "Sen. Ruben Gallego (D-AZ) and Rep. Nick Langworthy (R-NY) have introduced the AI Data Center Energy and Water Transparency Act. It would require AI data-centre operators to report their annual electricity and water use to the US Energy Information Administration. According to summaries of the bill, electricity reporting would be split between AI training, inference and general facility operations, and the EIA would publish aggregated or anonymised data. The sponsors argue that without standard reporting, utilities and communities cannot judge the impact on power bills, grid reliability and water supplies.",
+     "why_it_matters": "Reliable, standardised data on AI's energy and water footprint is still missing. A federal reporting rule backed by both parties would change how the industry's environmental impact is measured.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 676.91
+    }
+   ]
+  },
+  {
+   "id": "media",
+   "name": "Media & Creative",
+   "stories": [
+    {
+     "id": "media-1",
+     "headline": "'Avengers: Doomsday' sets $180M opening-day record, eyes biggest debut ever",
+     "source": "Variety",
+     "url": "https://variety.com/2026/film/box-office/box-office-avengers-doomsday-breaks-opening-day-record-1236979886/",
+     "published": "2026-12-19",
+     "summary": "Variety reports that Disney's 'Avengers: Doomsday' took an estimated $180 million on Friday from 4,020 North American locations, including $75 million in Thursday previews, beating the opening-day record of $168 million set by 'Spider-Man: Brand New Day'. Weekend projections cited across the trades range from roughly $360 million to $388 million, which would be the biggest domestic opening ever. These are estimates, not final grosses. Warner Bros.' 'Dune: Part Three' opened alongside it with about $40 million on Friday, and trade reports put its weekend at roughly $80 million.",
+     "why_it_matters": "If the projections hold, this would be the strongest theatrical weekend on record, a test of whether big human-made tentpoles still pull audiences as AI-generated films start reaching cinemas.",
+     "crossover": [],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 1.2
+    },
+    {
+     "id": "media-2",
+     "headline": "Fully AI feature 'Gods Don't Give Gifts' readies January theatrical release",
+     "source": "Deadline",
+     "url": "https://deadline.com/2026/12/gossip-goblin-ai-film-gods-dont-give-gifts-screenings-1237254240/",
+     "published": "2026-12-18",
+     "summary": "Deadline reports that Gossip Goblin's fully AI-generated feature 'Gods Don't Give Gifts' is preparing a fan website, foreign pre-sales and early screenings ahead of a January theatrical debut, which Deadline calls the first moderate release of a fully AI feature. Other coverage gives the release date as January 22, 2027. Deadline notes that the Academy declined to treat the film as eligible for Best Animated Feature, though it is technically eligible in other categories. No pre-sale territories or deal values were reported.",
+     "why_it_matters": "This is the first real test of whether exhibitors and audiences will accept a fully AI-made film at scale. It will shape how studios, guilds and awards bodies respond.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 258.39
+    },
+    {
+     "id": "media-3",
+     "headline": "Andrew Garfield: making 'Artificial' without AI renewed his 'passion for life'",
+     "source": "Deadline",
+     "url": "https://deadline.com/2026/12/andrew-garfield-making-artificial-without-ai-passion-life-1237254755/",
+     "published": "2026-12-18",
+     "summary": "Speaking on Late Night with Seth Meyers, Andrew Garfield said Luca Guadagnino's 'Artificial', in which he plays Sam Altman, was made 'with no AI', and that the slow, hard process 're-upped' his passion for life, Deadline reports. Garfield had recently said AI filmmaking 'takes the joy out of what it is to be a human being', but he called the technology inevitable and argued for safeguarding people rather than fighting it. Neon opens the film in select US theaters on December 25.",
+     "why_it_matters": "An awards-season film about OpenAI is marketing itself as AI-free, which shows that 'human-made' is turning into a selling point in film, alongside recent statements that no AI was used on 'Avengers: Doomsday' and HBO's 'Harry Potter'.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "opinion",
+     "confidence": "medium",
+     "start_sec": 303.04
+    },
+    {
+     "id": "media-4",
+     "headline": "Epic Games COO doubles down: AI could build a GTA 6-scale game in months",
+     "source": "Beebom",
+     "url": "https://beebom.com/epic-games-coo-doubles-down-on-ai-making-gta-6-in-months/",
+     "published": "2026-12-18",
+     "summary": "Epic Games COO Daniel Vogel posted a roughly 2,000-word thread on X on December 18 arguing that a small team of world-class developers, starting in March 2027 with a clear design, working infrastructure and playtesters, could ship a large single-player open-world game in three to four months with AI. Reports say he expects bots to handle much of the playtesting, with humans needed mainly for the 'validation of fun'. The post follows backlash to his earlier remarks around December 12–13, and critics say it disrespects Rockstar's developers. Take-Two has said GTA 6 contains no generative AI, and Epic has announced no such project.",
+     "why_it_matters": "A senior executive at a major engine maker is publicly betting on AI-made games as player backlash grows, the same tension that tops the industry's 2026 year-in-review lists.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "opinion",
+     "confidence": "medium",
+     "start_sec": 757.54
+    },
+    {
+     "id": "media-5",
+     "headline": "Meta will let Muse AI chats shape Facebook and Instagram ads",
+     "source": "Ad Age",
+     "url": "https://adage.com/technology/meta/aa-muse-data-advertising-policy",
+     "published": "2026-12-18",
+     "summary": "Ad Age reports that Meta is adding an optional 'Interests' setting that lets its Muse AI agent share summaries of users' interests from conversations with Facebook and Instagram for ad personalization. Until now, users had been told their chats would stay outside the ad system. Engadget and others report that ad personalization from the connector will begin no earlier than March 31, and some outlets say it is on by default for new users. Meta executive Vishal Shah reportedly told Axios there are no current plans for ads inside Muse, though he did not rule them out.",
+     "why_it_matters": "Turning conversations with an AI assistant into an ad-targeting signal is a new data source for advertisers, and it raises fresh privacy questions for the ad industry.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 354.99
+    },
+    {
+     "id": "media-6",
+     "headline": "Film London report calls for a power manager on every film and TV set",
+     "source": "The Hollywood Reporter",
+     "url": "https://www.hollywoodreporter.com/news/general-news/power-manager-on-every-film-tv-set-film-london-fuel-project-1236775801/",
+     "published": "2026-12-14",
+     "summary": "Film London and Creative Zero's Fuel Project published its third report on December 14, recommending that every film and TV production name a power manager to run a power budget line, track energy use and collect industry data. The work was co-written by Neptune Sustainability and funded by Amazon MGM Studios, ITV Studios and Netflix. It argues that centralizing responsibility for fuel and power could cut costs and support greener choices before a project is greenlit. Creative Zero projects that London suppliers could cut transport emissions by 93% by 2033 and generator emissions by 91% by 2036.",
+     "why_it_matters": "Fuel and generators are among the largest sources of production emissions. Making power a budgeted, staffed department is a practical step that streamers are paying to test.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 399.24
+    }
+   ]
+  },
+  {
+   "id": "sustainability",
+   "name": "Sustainability",
+   "stories": [
+    {
+     "id": "sus-1",
+     "headline": "Super El Niño drives 'unprecedented' surge of CO2 into the atmosphere",
+     "source": "Nature",
+     "url": "https://www.nature.com/articles/d41586-026-04094-9",
+     "published": "2026-12-18",
+     "summary": "Nature reports that satellite data show carbon dioxide has been building up in the atmosphere since August at close to twice the past decade's average rate. Researchers quoted attribute the surge to the record-breaking El Niño, combined with climate change, weakening land carbon sinks rather than a jump in fossil-fuel emissions; Indonesian fires also released stored carbon. NASA JPL's Sudhanshu Pandey called the rate unprecedented for any past El Niño. Scientists expect the effect to persist into 2027, with the land sink recovering around 2028.",
+     "why_it_matters": "A weakened natural carbon sink means the same human emissions push concentrations up faster, tightening the remaining carbon budget. Expect record CO2 headlines through 2027.",
+     "crossover": [],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 444.33
+    },
+    {
+     "id": "sus-2",
+     "headline": "IEA: Hormuz gas shock pushes global coal use to a record in 2026",
+     "source": "IEA",
+     "url": "https://www.iea.org/reports/coal-2026/executive-summary",
+     "published": "2026-12-17",
+     "summary": "The IEA's Coal 2026 report puts global coal demand at a record of about 8.9 billion tonnes this year, up roughly 65 million tonnes on 2025. The agency attributes about 80 million tonnes to the Middle East conflict, saying higher LNG prices after disruptions in the Strait of Hormuz led gas importers to run coal plants harder; without the conflict, it says, demand would have dipped slightly. India's use rose about 7% after a weak monsoon cut hydropower, China was flat and US demand fell about 8%. The IEA expects demand to drift back down towards 2031.",
+     "why_it_matters": "It shows how fast a gas-price shock can reverse coal's decline, and why energy security and decarbonisation arguments are increasingly the same argument.",
+     "crossover": [],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 493.34
+    },
+    {
+     "id": "sus-4",
+     "headline": "US farm bill clears Congress, reversing USDA's block on farm solar grants",
+     "source": "Renewable Energy Magazine",
+     "url": "https://www.renewableenergymagazine.com/panorama/us-congress-passes-farm-bill-with-yearround-20261218",
+     "published": "2026-12-18",
+     "summary": "The Senate passed the five-year farm bill 88-9, after the House approved it 376-43 on 11 December, sending it to President Trump, who is expected to sign it. Coverage reports that it declares void USDA's October rules barring Rural Energy for America Program (REAP) funding for solar on farmland and for projects with foreign-adversary components, and gives USDA 60 days to restore a programme substantially like REAP circa 2024. It also raises the REAP loan-guarantee cap from $25 million to $50 million and permanently authorises year-round E15 ethanol fuel sales. It is the first full farm bill since 2018.",
+     "why_it_matters": "It is a rare bipartisan reversal of an administration move against solar, and it puts federal money back behind rural clean energy. The year-round E15 provision cuts the other way for climate.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 540.69
+    },
+    {
+     "id": "sus-5",
+     "headline": "Ørsted's 920 MW Taiwan wind farms, built to power TSMC, start commercial operation",
+     "source": "offshoreWIND.biz",
+     "url": "https://www.offshorewind.biz/2026/12/18/920-mw-taiwanese-offshore-wind-project-enters-commercial-operation",
+     "published": "2026-12-18",
+     "summary": "Ørsted said on 18 December that its 920 MW Greater Changhua 2b and 4 offshore wind farms in Taiwan have entered commercial operation, completing its 1.82 GW Greater Changhua cluster. The 66 Siemens Gamesa 14 MW turbines supply chipmaker TSMC under a corporate power purchase agreement signed in 2020. Damage to an export cable had delayed the project.",
+     "why_it_matters": "It is one of the largest corporate clean-power deals behind the AI chip supply chain going live, a reminder that AI's footprint includes fabs as well as data centres.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 719.94
+    },
+    {
+     "id": "sus-6",
+     "headline": "US moves first commercial deep-sea mining bid into environmental review",
+     "source": "Inside Climate News",
+     "url": "https://insideclimatenews.org/news/18122026/noaa-approves-commercial-deep-sea-mining-plan/",
+     "published": "2026-12-18",
+     "summary": "Inside Climate News reports that NOAA has certified The Metals Company USA's consolidated application for an exploration licence and a commercial recovery permit to mine polymetallic nodules in the Pacific's Clarion-Clipperton Zone. Other coverage says certification took place on 14-15 December. It is not an approval to mine: NOAA must now prepare a draft environmental impact statement for public comment. A Pacific Islands advocate quoted by ICN called it an irresponsible step towards an unproven industry.",
+     "why_it_matters": "Battery and electronics demand for nickel, cobalt and copper is pushing seabed mining forward under US law rather than through the International Seabed Authority, setting up an international clash.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 787.37
+    },
+    {
+     "id": "sus-7",
+     "headline": "NBCUniversal promotes sustainability chief ahead of its spin-off",
+     "source": "ESG Today",
+     "url": "https://www.esgtoday.com/nbcuniversal-promotes-audrey-vinant-tang-to-svp-sustainability/",
+     "published": "2026-12-18",
+     "summary": "ESG Today reports that NBCUniversal has promoted Audrey Vinant-Tang to SVP Sustainability as the company prepares to become a standalone public company. Her remit expands to unite the NBCUniversal and Universal Destinations & Experiences sustainability teams, and she joins the Operations & Technology executive leadership team. Trellis notes she joined NBCU almost six years ago after energy and sustainability roles at Paramount.",
+     "why_it_matters": "At a time when many companies are scaling back sustainability roles, a major studio and theme-park group is raising its sustainability lead's seniority as it heads for independence.",
+     "crossover": [
+      "media"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 817.04
+    }
+   ]
+  }
+ ],
+ "transcript": [
+  {
+   "speaker": "Max",
+   "text": "A hundred and eighty million dollars. That is what Variety estimates Avengers: Doomsday took at the North American box office on Friday alone. A single day.",
+   "start_sec": 1.2,
+   "story_id": "media-1",
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Which would beat the opening-day record of a hundred and sixty-eight million set by Spider-Man: Brand New Day. And the weekend projections point to the biggest domestic debut ever.",
+   "start_sec": 12.59,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Projections, mind you. But if they hold, it would be the biggest opening weekend ever, right as the first fully AI feature heads for theaters.",
+   "start_sec": 23.98,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Good morning, it's Sunday the twentieth of December. I'm Max.",
+   "start_sec": 33.73,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And I'm Nova. This is the Sustainable AI Podcast. Coming up: a reported plan to let AI direct air traffic, which the regulator flatly denies.",
+   "start_sec": 37.54,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "A super El Niño pushing carbon dioxide into the air at a pace scientists call unprecedented.",
+   "start_sec": 47.81,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And in our crossover, AI's energy story, from a floating data centre off Norway to a gas pipeline in New Mexico that's running late.",
+   "start_sec": 54.9,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Let's start in the sky. France twenty-four, carrying an Agence France-Presse report that cites the New York Times, says the Federal Aviation Administration, the FAA, is pushing for AI to take over some air traffic control duties.",
+   "start_sec": 64.68,
+   "story_id": "ai-2",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Under the reported plan, AI would direct aircraft at high altitudes, and human supervisors would step in during emergencies or other unforeseen situations. Implementation could take years.",
+   "start_sec": 80.69,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "And the FAA's response?",
+   "start_sec": 93.42,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "It told Agence France-Presse that any suggestion it plans to replace controllers with AI is, in its words, categorically false. So, a reported plan, and a firm denial.",
+   "start_sec": 95.21,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "My read: the denial targets the word replace. But humans only stepping in for emergencies is still a big shift.",
+   "start_sec": 106.42,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Fair. Either way, it's about as safety-critical as infrastructure gets.",
+   "start_sec": 114.61,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Next, something you can run at home. Meta, on its research blog, has released Muse Glimmer one point five, a dense thirty-billion-parameter open-weights model under the Apache two point oh licence.",
+   "start_sec": 119.1,
+   "story_id": "ai-1",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Built for local coding and multi-step agent workflows. Meta says it runs on a single twenty-four gigabyte graphics card or a thirty-two gigabyte Mac, and it's shipped its own engine for running it locally, called muse-inference.",
+   "start_sec": 133.5,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Is it any good, though?",
+   "start_sec": 148.04,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "The independent benchmarker Artificial Analysis ranks it the highest-scoring open-weights model under forty billion parameters. For a small studio or a newsroom that wants AI offline, that's a real option.",
+   "start_sec": 149.43,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "With a catch Meta flags itself. Its model card warns that because the weights are open, safeguards like refusal behaviour can be weakened or removed through fine-tuning.",
+   "start_sec": 163.54,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "So the safety decisions move into users' hands. Keep that name Muse in your head, by the way. It comes back in the media segment.",
+   "start_sec": 175.68,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "One more. TechCrunch looks at a widening gap around Anthropic. The company, safety researchers and lawmakers have all called for limits on the pace of frontier AI development.",
+   "start_sec": 183.94,
+   "story_id": "ai-5",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Meanwhile Wall Street is pricing in speed. Analyst initiations from banks including JPMorgan have reportedly projected Anthropic could top a trillion dollars in annual revenue by twenty thirty-one.",
+   "start_sec": 196.29,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "A trillion. It's hard to argue for a slower road when your investors are modelling the fast one.",
+   "start_sec": 210.07,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "That's TechCrunch's point. Investor expectations are a structural force against any slowdown.",
+   "start_sec": 216.47,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "To Media and Creative, and back to that box office. Variety says the hundred and eighty million estimate came from four thousand and twenty locations, including seventy-five million dollars in Thursday previews.",
+   "start_sec": 223.63,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Weekend projections across the trades run from roughly three hundred and sixty to three hundred and eighty-eight million dollars. Again, estimates, not final grosses.",
+   "start_sec": 237.23,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And Warner Brothers' Dune: Part Three opened alongside it, with about forty million on Friday and a weekend that trade reports put around eighty million.",
+   "start_sec": 248.85,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Now the other side of the screen. Deadline reports that Gossip Goblin's fully AI-generated feature, Gods Don't Give Gifts, is preparing a fan website, foreign pre-sales and early screenings ahead of a January theatrical debut.",
+   "start_sec": 258.39,
+   "story_id": "media-2",
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Deadline calls it the first moderate release of a fully AI feature. Other coverage puts the date at January twenty-second, twenty twenty-seven.",
+   "start_sec": 273.76,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "The Academy declined to treat it as eligible for Best Animated Feature, though Deadline says it's technically eligible in other categories. No pre-sale territories or deal values were reported.",
+   "start_sec": 283.99,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "So this is the real test of whether exhibitors and audiences will accept one of these at scale.",
+   "start_sec": 296.46,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And while that film leans into AI, others are leaning hard away. Deadline also reports that Andrew Garfield, on Late Night with Seth Meyers, said Luca Guadagnino's Artificial, where he plays Sam Altman, was made with no AI.",
+   "start_sec": 303.04,
+   "story_id": "media-3",
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "He said the slow, hard process re-upped his passion for life. He's also said AI filmmaking takes the joy out of being human, but he called the technology inevitable and argued for safeguarding people rather than fighting it.",
+   "start_sec": 318.4,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "There's a nice irony there. A film about the head of OpenAI, marketed as AI-free. Neon opens it in select US theaters on Christmas Day.",
+   "start_sec": 334.17,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Human-made is becoming a selling point, alongside recent statements that no AI was used on Avengers: Doomsday or HBO's Harry Potter.",
+   "start_sec": 344.16,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Now, Muse, as promised. Ad Age reports Meta is adding an optional Interests setting that lets its Muse AI agent share summaries of users' interests from conversations with Facebook and Instagram, for ad personalization.",
+   "start_sec": 354.99,
+   "story_id": "media-5",
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Hang on. Weren't users told their chats would stay out of the ad system?",
+   "start_sec": 369.9,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Until now, yes. Engadget and others report ad personalization from the connector begins no earlier than March thirty-first, and some outlets say it's on by default for new users.",
+   "start_sec": 374.28,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "And ads inside Muse itself?",
+   "start_sec": 385.94,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Meta executive Vishal Shah reportedly told Axios there are no current plans, though he didn't rule it out. For advertisers, a new signal. For privacy, a new question.",
+   "start_sec": 388.12,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Last one on this desk, from The Hollywood Reporter. Film London and Creative Zero's Fuel Project published its third report on December fourteenth, recommending that every film and TV production name a power manager.",
+   "start_sec": 399.24,
+   "story_id": "media-6",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Someone to run a power budget line, track energy use and collect industry data. It was co-written by Neptune Sustainability and funded by Amazon MGM Studios, ITV Studios and Netflix.",
+   "start_sec": 414.87,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "And the ambition is big. Creative Zero projects London suppliers could cut transport emissions by ninety-three percent by twenty thirty-three, and generator emissions by ninety-one percent by twenty thirty-six.",
+   "start_sec": 428.26,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Sustainability now, and the story from our rundown. Nature reports that satellite data show carbon dioxide has been building up in the atmosphere since August at close to twice the past decade's average rate.",
+   "start_sec": 444.33,
+   "story_id": "sus-1",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And researchers quoted say it's not a jump in fossil-fuel emissions. The record-breaking El Niño, combined with climate change, has weakened land carbon sinks. Fires in Indonesia released stored carbon too.",
+   "start_sec": 458.96,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "So the forests and soils that usually soak up our emissions are soaking up less.",
+   "start_sec": 472.99,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Exactly. Sudhanshu Pandey at NASA's Jet Propulsion Laboratory called the rate unprecedented for any past El Niño. Scientists expect it to persist into twenty twenty-seven, with the land sink recovering around twenty twenty-eight.",
+   "start_sec": 478.5,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Another record, this time from the International Energy Agency, the IEA. Its Coal twenty twenty-six report puts global coal demand at about eight point nine billion tonnes this year, up roughly sixty-five million tonnes on last year.",
+   "start_sec": 493.34,
+   "story_id": "sus-2",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "And the IEA pins about eighty million tonnes on the Middle East conflict. Disruptions in the Strait of Hormuz pushed up liquefied natural gas prices, so gas importers ran coal plants harder.",
+   "start_sec": 508.73,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Without the conflict, it says, demand would have dipped slightly. India's use rose about seven percent after a weak monsoon cut hydropower, China was flat, and US demand fell about eight percent.",
+   "start_sec": 523.02,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "The agency expects demand to drift back down towards twenty thirty-one.",
+   "start_sec": 535.79,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Over to Washington. Renewable Energy Magazine reports the five-year farm bill has cleared Congress. The Senate passed it eighty-eight to nine, after the House approved it three hundred and seventy-six to forty-three on December eleventh.",
+   "start_sec": 540.69,
+   "story_id": "sus-4",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "It now goes to President Trump, who is expected to sign it. What's in it for clean energy?",
+   "start_sec": 555.8,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Coverage reports it voids the Department of Agriculture's October rules barring Rural Energy for America Program funding for solar on farmland, and gives the department sixty days to restore something substantially like the program as it stood in twenty twenty-four.",
+   "start_sec": 562.09,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "It also doubles the loan-guarantee cap from twenty-five to fifty million dollars. But it permanently authorises year-round sales of E fifteen ethanol fuel, which cuts the other way for climate.",
+   "start_sec": 579.2,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "A mixed bag. It's the first full farm bill since twenty eighteen.",
+   "start_sec": 592.61,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Time for the crossover, and today it's AI's energy story. AP reports California startup Aikido Technologies is sending a prototype floating data centre from Louisiana to Norway.",
+   "start_sec": 597.79,
+   "story_id": "ai-4",
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "It'll be installed early next year and run on offshore wind for about two years. The platform looks like a floating wind platform, with a central column carrying a turbine.",
+   "start_sec": 612.01,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Why Norway?",
+   "start_sec": 622.34,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Much of its offshore territory is too deep for conventional turbines, so it's backing the demonstration. Though some environmental groups say putting data centres in the ocean is risky.",
+   "start_sec": 623.39,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Now contrast that with New Mexico. Bloomberg reports that a day after federal regulators approved the Green Chile gas pipeline for the Oracle and OpenAI Project Jupiter data centre campus, its in-service target slipped about three months, to May seventeenth next year.",
+   "start_sec": 635.09,
+   "story_id": "ai-3",
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "That date comes from an Energy Transfer filing with the Federal Energy Regulatory Commission. And Energy Transfer and Oracle had both urged regulators to speed things up, warning delays could hold up the data centre's launch.",
+   "start_sec": 653.98,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "So one model plugs into wind at sea, the other waits on a gas line.",
+   "start_sec": 667.83,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And comparing them is hard without standard data. Enter a new bill.",
+   "start_sec": 672.7,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "From the office of Senator Ruben Gallego, a Democrat from Arizona, with Representative Nick Langworthy, a Republican from New York. It's the AI Data Center Energy and Water Transparency Act.",
+   "start_sec": 676.91,
+   "story_id": "ai-6",
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Operators would report annual electricity and water use to the Energy Information Administration. According to summaries, electricity would be split between AI training, inference and general facility operations, and the agency would publish aggregated or anonymised data.",
+   "start_sec": 691.51,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "The sponsors argue that without it, utilities and communities can't judge the impact on power bills, grid reliability or water supplies.",
+   "start_sec": 709.65,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And one more piece of the picture: chips. The trade site offshoreWIND reports Orsted's nine hundred and twenty megawatt Greater Changhua two b and four wind farms in Taiwan have entered commercial operation.",
+   "start_sec": 719.94,
+   "story_id": "sus-5",
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Sixty-six Siemens Gamesa fourteen megawatt turbines, supplying chipmaker TSMC under a power deal signed in twenty twenty. That completes Orsted's one point eight two gigawatt cluster, after an export cable problem delayed it.",
+   "start_sec": 733.77,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "So AI's footprint isn't just data centres. It's the fabs that make the chips, too.",
+   "start_sec": 751.14,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Quick hits. Beebom reports Epic Games' chief operating officer, Daniel Vogel, posted a roughly two-thousand-word thread arguing a small world-class team, starting in March twenty twenty-seven, could ship a big open-world game in three to four months with AI.",
+   "start_sec": 757.54,
+   "story_id": "media-4",
+   "section": "outro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Critics say it disrespects Rockstar's developers. Take-Two says Grand Theft Auto Six contains no generative AI, and Epic has announced no such project.",
+   "start_sec": 776.96,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Inside Climate News reports the National Oceanic and Atmospheric Administration, NOAA, has certified The Metals Company USA's application to mine nodules in the Pacific's Clarion-Clipperton Zone.",
+   "start_sec": 787.37,
+   "story_id": "sus-6",
+   "section": "outro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Important: that is not approval to mine. It moves into environmental review, with a draft impact statement for public comment. A Pacific Islands advocate called it an irresponsible step towards an unproven industry.",
+   "start_sec": 802.36,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Max",
+   "text": "And ESG Today reports NBCUniversal has promoted Audrey Vinant-Tang to senior vice president of sustainability, uniting its studio and theme-park sustainability teams as it prepares to become a standalone company.",
+   "start_sec": 817.04,
+   "story_id": "sus-7",
+   "section": "outro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "A promotion, while plenty of companies are scaling those roles back.",
+   "start_sec": 833.88,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Max",
+   "text": "That's the Sustainable AI Podcast for Sunday. Records everywhere: an estimated one at the box office, a record for coal, and an unprecedented carbon surge in the atmosphere.",
+   "start_sec": 837.93,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Not all of them the good kind. Thanks for listening, and see you tomorrow.",
+   "start_sec": 850.86,
+   "story_id": null,
+   "section": "outro"
+  }
+ ],
+ "generated_at": "2026-12-20T05:56:02+00:00"
+}
