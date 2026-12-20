@@ -138,6 +138,9 @@ dialog.lb .close{font:900 1.2rem/1 var(--display);text-transform:uppercase;backg
 .whyin:focus{outline:3px solid var(--hivis);outline-offset:1px}
 .verdict{min-height:2.6em;margin:8px 0 0;text-align:center;font:600 1.05rem/1.35 var(--text);color:var(--ink);max-width:34ch}
 .meternote{margin:10px 0 0;font-size:.86rem;color:var(--ink-2);text-align:center;max-width:40ch}
+.rulet{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;max-width:40ch;font:400 .86rem/1.4 var(--text);color:var(--ink-2);cursor:pointer}
+.rulet input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--ink)}
+.rulet b{color:var(--ink)}
 .clip .qside{padding:30px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
 .tabs button{font:700 1.15rem/1 var(--display);text-transform:uppercase;background:transparent;border:2px solid var(--ink);color:var(--ink);padding:9px 12px 8px;cursor:pointer}
@@ -171,6 +174,8 @@ dialog.lb .close{font:900 1.2rem/1 var(--display);text-transform:uppercase;backg
 .sheet tbody tr:hover{background:#fbffe9}
 .order .note{margin-top:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .order .note .tape{transform:rotate(-1deg)}
+.order .datanote{max-width:72ch;margin:22px 0 0;color:var(--chalk-2);font-size:.95rem;line-height:1.5}
+.order .datanote b{color:var(--chalk)}
 
 /* ---------- outcomes ---------- */
 .outcomes{padding:90px 0 100px;border-top:1px dashed var(--line-d)}
@@ -340,7 +345,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         </svg>
         <div class="readout" aria-live="polite"><b id="score">–</b><span>out of 100</span></div>
         <p class="verdict" id="verdict">Choose an option</p>
-        <p class="meternote">Scored on transport avoided, energy source, materials and local impact. An answer that uses AI never scores above a non-AI fix at the same station, because its computing has a cost too; Station 8, on generative AI itself, is the exception.</p>
+        <p class="meternote">Each answer has one hand-set score, a judgement of how far it cuts transport, fuel and power, materials and waste, and local impact. It is illustrative, not measured emissions; water, labour and consent are not scored. Station score is 40% Task 1 and 60% Task 2.</p>
+        <label class="rulet" for="rule"><input type="checkbox" id="rule"><span><b>Precautionary rule.</b> Off by default, so the same outcome scores the same with or without AI. When on, an AI answer always scores below the non-AI fixes at its station, because its computing has a cost too (Station 8 is exempt).</span></label>
       </div>
       <div class="qside">
         <div class="tabs" role="tablist" aria-label="Station" id="tabs"></div>
@@ -372,6 +378,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       </table>
     </div>
     <div class="note"><span class="tape black">Tip: compare students' estimates; they are not scored</span><span class="tape">Optional extra: the 3D island game</span></div>
+    <p class="datanote"><b>What happens to students' names and answers.</b> They are kept only in the student's own browser (local storage, with no expiry) until the student removes them on the results page or clears the site's data. A results file is made only when the student downloads it. Nothing is sent to the researcher or anyone else. Going Green is a teaching activity, not a research study, and collects no research data. To switch the precautionary rule on for a class, add <code>?rule=on</code> to the tool's link.</p>
   </div>
 </section>
 
@@ -396,10 +403,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <ol>
       <li><b>BFI, Arup and BAFTA albert (2020)</b> <i>A Screen New Deal: a route map to sustainable film production</i>. An average big-budget (tentpole) film produced about 2,840 tCO₂e; transport made up about half. <a href="https://www.bfi.org.uk/news/screen-new-deal-sustainability-report">bfi.org.uk</a></li>
       <li><b>Sustainable Production Alliance (2021)</b> <i>Close Up: Carbon Emissions of Film and Television Production</i>. Fuel, mainly for production vehicles and generators, made up 47–56% of feature-film emissions. <a href="https://greenproductionguide.com/wp-content/uploads/2021/04/SPA-Carbon-Emissions-Report.pdf">greenproductionguide.com (PDF)</a></li>
-      <li><b>US Department of Energy</b>, <i>Guide to Energy-Efficient Lighting</i>. LED lamps use at least 75% less energy than incandescent lamps. <a href="https://www.energy.gov/sites/prod/files/guide_to_energy_efficient_lighting.pdf">energy.gov (PDF)</a></li>
+      <li><b>US Department of Energy</b>, <i>Guide to Energy-Efficient Lighting</i>. LED lamps use at least 75% less energy than incandescent lamps; this compares household lamps, not film fixtures. <a href="https://www.energy.gov/sites/prod/files/guide_to_energy_efficient_lighting.pdf">energy.gov (PDF)</a></li>
       <li><b>IEA (2026)</b> <i>Key Questions on Energy and AI</i>. Data centres used about 485 TWh in 2025; the IEA projects about 950 TWh by 2030, around 3% of global electricity. <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">iea.org</a></li>
       <li><b>Li, Yang, Islam and Ren (2025)</b> <i>Making AI Less “Thirsty”</i>, <cite>Communications of the ACM</cite> 68(7), 54–61 (preprint 2023). AI models use water for cooling and for generating their electricity; the paper estimates that training GPT-3 in Microsoft's US data centres could use 5.4 million litres of water in total. <a href="https://doi.org/10.1145/3724499">doi:10.1145/3724499</a></li>
-      <li><b>de Vries-Gao (2026)</b> <i>The carbon and water footprints of data centers and what this could mean for artificial intelligence</i>, <cite>Patterns</cite> 7(1), 101430. A more recent, system-wide estimate: AI systems may have emitted 32.6–79.7 million tonnes of CO₂ in 2025 and used 312.5–764.6 billion litres of water, with wide uncertainty because companies disclose little. <a href="https://doi.org/10.1016/j.patter.2025.101430">doi:10.1016/j.patter.2025.101430</a></li>
+      <li><b>de Vries-Gao (2026)</b> <i>The carbon and water footprints of data centers and what this could mean for artificial intelligence</i>, <cite>Patterns</cite> 7(1), 101430. A more recent, modelled system-wide estimate: AI systems may have emitted 32.6–79.7 million tonnes of CO₂ in 2025 and used 312.5–764.6 billion litres of water, with wide uncertainty because companies disclose little. <a href="https://doi.org/10.1016/j.patter.2025.101430">doi:10.1016/j.patter.2025.101430</a></li>
     </ol>
     <h3 class="rd-h">Further reading</h3>
     <ul class="reading-list">
@@ -411,7 +418,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <li>Cubitt, S. (2017) <i>Finite Media: Environmental Implications of Digital Technologies</i>. Duke University Press.</li>
       <li>Crawford, K. (2021) <i>Atlas of AI: Power, Politics, and the Planetary Costs of Artificial Intelligence</i>. Yale University Press.</li>
     </ul>
-    <p class="fine">The scores in the tool and the tour are a teaching scale for comparing choices, not measured emissions. The island is a fictional shoot.</p>
+    <p class="fine">The scores in the tool and the tour are hand-set teaching judgements for comparing choices, not measured emissions. The island is a fictional shoot.</p>
   </div>
 </section>
 
@@ -480,7 +487,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   /* the same Task 2 questions, options and scores as in the tool (stations 1, 2, 5 and 8) */
   const ST = [
     { tab:'Lighting', code:'Station 1 · Lighting and power draw', q:'Pick the strongest intervention.', opts:[
-      ['Use AI scheduling to group the shoot so each set-up is lit once', 80, 'A good planning use of AI on top of LED, not instead of it. Its computing is small, but it counts.'],
+      ['Switch to LED and use AI scheduling so each set-up is lit once', 100, 'LED plus fewer re-lights: a cut of the same kind as LED plus metering, so it scores the same. Its computing is small, but it counts.', 80],
       ['Keep tungsten but buy carbon offsets', 25, 'Offsets do not reduce what the lamps draw.'],
       ['Switch to LED fixtures and meter usage between takes', 100, 'The biggest cut, with little downside.'] ]},
     { tab:'Virtual production', code:'Station 2 · Virtual production and green screen', q:'When is virtual production the more sustainable choice?', opts:[
@@ -511,22 +518,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     document.getElementById('qcode').textContent = s.code;
     document.getElementById('qtext').textContent = s.q;
     opts.innerHTML = '';
-    s.opts.forEach(([l, w, note]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+    s.opts.forEach(([l, w, note, wr]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
       b.setAttribute('aria-pressed', 'false'); b.innerHTML = '<span class="box" aria-hidden="true"></span><span></span>';
       b.lastChild.textContent = l;
       b.addEventListener('click', () => { [...opts.children].forEach(x => x.setAttribute('aria-pressed', x === b));
-        pick = [w, note]; paint(); });
+        pick = [w, note, wr]; paint(); });
       opts.appendChild(b); });
     pick = null; why.value = ''; paint();
   }
   let pick = null;
-  const why = document.getElementById('why');
+  const why = document.getElementById('why'), rule = document.getElementById('rule');
   why.addEventListener('input', paint);
+  rule.addEventListener('change', paint);
   function paint(){
     const ok = pick && why.value.trim();
-    idle = !ok; if (ok) setNeedle(pick[0]);
-    score.textContent = ok ? pick[0] : '–';
-    verdict.textContent = ok ? pick[1] : pick ? 'Say why in one line to see the score' : 'Choose an option';
+    const capped = ok && rule.checked && pick[2] != null;
+    const v = ok ? (capped ? pick[2] : pick[0]) : null;
+    idle = !ok; if (ok) setNeedle(v);
+    score.textContent = ok ? v : '–';
+    verdict.textContent = ok ? pick[1] + (pick[2] != null ? (capped ? ' Precautionary rule on: scored ' + pick[2] + ', below the non-AI fix.' : ' With the precautionary rule on it would score ' + pick[2] + '.') : '')
+      : pick ? 'Say why in one line to see the score' : 'Choose an option';
   }
   show(0);
 

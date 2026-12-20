@@ -81,7 +81,7 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:v
         <p>three.js, CC0 models and textures (Poly Haven, ambientCG), MakeHuman characters with Mixamo animations. Where it labels something “made with AI”, that is what it would be on a real stage; here code draws it like everything else.</p></li>
       <li><img src="assets/displaced-shoot/poster.jpg" alt="Frame from The Displaced Shoot" width="1280" height="720" loading="lazy">
         <span class="t">The Displaced Shoot (film 2)</span>
-        <p>Made by Pietari Kääpä with Claude, ChatGPT, Seedance and Gemini.</p></li>
+        <p>Made by Pietari Kääpä with Claude, ChatGPT, Seedance and Gemini. The same page holds a second film, From Virtual Production to AI, generated with Google Gemini and edited by Claude.</p></li>
     </ul>
   </section>
 
@@ -91,11 +91,11 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:v
       <caption>Measured values. Where nothing was measured, the table says so. Estimates follow below the table.</caption>
       <tr><th scope="row">Rendering film 1</th><td class="n">42 min</td><td>
         <p>42 minutes 9 seconds of wall-clock time on 10 December 2026 for the first, 4 min 44 s cut: 6,828 frames at 1280×720 and 24 frames a second, encode included. The machine: 4 virtual CPUs (Intel Xeon), 15 GB of memory and no graphics card, so WebGL ran in software (SwiftShader) in a headless browser with two render workers. The current 3 min 57 s cut is 5,688 frames, rendered on the same kind of machine with three workers in about 27 minutes.</p>
-        <p>Time and hardware only: the render ran on a shared cloud machine with no power meter and an unknown grid, so no energy was measured. <a href="project-design.html#film-1">Project Design</a> estimates the render, re-renders and a comparison of other ways to render it included, at about 80 g CO₂e (18 to 300 g).</p></td></tr>
+        <p>Time and hardware only: the render ran on a shared cloud machine with no power meter and an unknown grid, so no energy was measured. <a href="project-design.html#film-1">Project Design</a> estimates the render, re-renders and a comparison of other ways to render it included, at about 150 g CO₂e (40 to 360 g). The render logs show at least seven full renders and five partial runs between 7 and 15 December, about 3.6 hours of machine time; an earlier Blender test of the street, about 110 minutes on four CPUs, is now counted with them. The <a href="ethics/film-1.html">Film 1 footprint page</a> lists every logged run.</p></td></tr>
       <tr><th scope="row">Building the site with AI agents</th><td class="n">–</td><td>
-        <p>Not measured. <a href="project-design.html#site">Project Design</a> gives an estimate of about 19 kg CO₂e (5 to 95 kg).</p></td></tr>
-      <tr><th scope="row">Sending it to you</th><td class="n">4.7 MB</td><td>
-        <p>One visit to every page, measured in a desktop browser with an empty cache, before any compression by the web server. Pictures further down a page that load only when the reader scrolls to them are not counted. The 3D studio walkthrough, 41.8 MB on its own, was withdrawn in December 2026.</p>
+        <p>Not measured. <a href="project-design.html#site">Project Design</a> gives an estimate of about 19 kg CO₂e (4.8 to 95 kg).</p></td></tr>
+      <tr><th scope="row">Sending it to you: selected cold page loads</th><td class="n">4.7 MB</td><td>
+        <p>The ten pages listed below, each loaded once in a desktop browser with an empty cache. The sizes are decoded file sizes, before any compression by the web server, not the bytes actually sent over the network, which were not recorded separately. Pictures that load only when the reader scrolls to them are not counted, nor is streaming a film or podcast (see the rows below), and repeat visits served from the browser’s cache would send less. Project Design, Policy, the Ledger and the five ethics pages were not measured, and pages edited since may have changed size. The 3D studio walkthrough, 41.8 MB on its own, was withdrawn in December 2026.</p>
         <ul class="pages"><li>Landing <b>282 KB</b></li><li>Home <b>604 KB</b></li><li>Going Green <b>509 KB</b></li><li>Location emissions walkthrough <b>652 KB</b></li><li>Film 1 page <b>566 KB</b></li><li>Film 2 page <b>474 KB</b></li><li>Podcast page <b>139 KB</b></li><li>This page <b>348 KB</b></li><li>Going Green tool <b>338 KB</b></li><li>Island tour <b>744 KB</b></li></ul></td></tr>
       <tr><th scope="row">Playing a film once</th><td class="n">65 MB</td><td>
         <p>The Sustainable Set: 65 MB at 720p, or 13 MB at 480p, which narrow screens get by default. The Displaced Shoot: 30 MB.</p></td></tr>
@@ -103,14 +103,18 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:v
         <p>Each Sustainable AI Podcast episode is 12 to 15 minutes of speech, stored at 40 kbit/s: 3.9 to 4.9 MB.</p></td></tr>
     </table>
     <h3 id="h-est">Estimates*</h3>
+    <p class="fn" style="margin:0 0 12px">Each figure is a central estimate with illustrative low and high scenarios in brackets. The scenarios are not statistical limits: the real value can lie outside them, and activities that were not measured are not in them.</p>
     <ul class="est">
-      <li>Building the site with AI agents: about 19 kg CO₂e (5 to 95 kg).</li>
-      <li>Rendering film 1, re-renders and the render comparison included: about 80 g (18 to 300 g).</li>
-      <li>Making film 2: about 6 kg (0.2 to 48 kg).</li>
-      <li>Making the first 35 podcast episodes: about 2 kg (0.8 to 12 kg).</li>
-      <li>One visit to the site: about 1 g.</li>
+      <li>Building the site with AI agents: about 19 kg CO₂e (4.8 to 95 kg).</li>
+      <li>Rendering film 1, every logged render, the Blender test and the render comparison included: about 150 g (40 to 360 g).</li>
+      <li>Making The Displaced Shoot (Seedance): about 3.1 kg (1.0 to 11 kg).</li>
+      <li>Making From Virtual Production to AI (Gemini, edited by Claude): about 1.1 kg (0.36 to 4.3 kg).</li>
+      <li>Making the first 35 podcast episodes: about 2.3 kg (0.76 to 12 kg).</li>
+      <li>Together: about 25 kg (6.9 to 123 kg).</li>
+      <li>Delivering one visit to the site: about 1.2 g (0.3 to 9.9 g).</li>
     </ul>
-    <p class="fn">* This is a live site, and these estimates are updated as it changes. The working is on the <a href="project-design.html">Project Design</a> page.</p>
+    <p class="fn">The 25 kg covers the modelled production activities up to 19 December 2026, worked out from the activity records available and borrowed energy figures. It is not a metered or complete footprint. The author’s research chats with AI assistants, some earlier development work, any renders missing from the logs and the training of text and image models are not counted. Both films’ figures include a rough share of the video model’s training.</p>
+    <p class="fn">* Last updated 19 December 2026. This is a live site, and these estimates change as it does. The working is on the <a href="project-design.html#summary">Project Design</a> page, and for the second film on <a href="displaced-shoot.html#vpH">The Displaced Shoot</a> page.</p>
   </section>
 
   <footer>

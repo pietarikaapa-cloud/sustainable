@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Displacement Machine</title>
-<meta name="description" content="The Displacement Machine: a virtual-production set looks clean, while the footprint of its computing moves to data centres, power grids, water supplies, mines and e-waste sites elsewhere.">
+<meta name="description" content="The Displacement Machine: a virtual-production set looks clean, while part of the footprint of its computing moves to the data centres, power grids, water supplies, mines and e-waste systems it depends on.">
 <meta name="color-scheme" content="dark">
 <link rel="preload" href="assets/fonts/anybody/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -98,6 +98,7 @@ img{display:block;max-width:100%}
 .chap .stat span{font-size:14px;line-height:1.3;color:var(--paper);max-width:26ch}
 .chap .src{margin-top:12px;font-size:13px;line-height:1.35;color:var(--faint)}
 .chap .src a{color:var(--dim)}
+.chap .src b{font-weight:600;color:var(--dim)}
 .chap .stat .sn{font-size:12px;color:var(--dim);vertical-align:super;line-height:0}
 .coda{position:absolute;left:0;right:0;bottom:clamp(110px,15vh,150px);z-index:5;text-align:center;opacity:0;transition:opacity .7s;pointer-events:none;padding:0 var(--g)}
 .coda.on{opacity:1}
@@ -195,7 +196,7 @@ footer p{margin:0 0 10px}
 <a class="skip" href="#routes">Skip to the five sections</a>
 
 <main>
-<section id="journey" aria-label="The Displacement Machine: where the footprint goes">
+<section id="journey" aria-label="The Displacement Machine: examples of places affected by the systems digital production depends on">
   <div class="stage" id="stage">
     <canvas id="world" aria-hidden="true"></canvas>
     <div class="grain" aria-hidden="true"></div>
@@ -214,14 +215,14 @@ footer p{margin:0 0 10px}
     <div class="hero" id="hero">
       <h1 aria-label="The Displacement Machine"><span class="grp" aria-hidden="true"><span class="the">The</span><span class="w">Displacement</span></span> <span class="w out" aria-hidden="true">Machine</span></h1>
       <p class="lede">Digital production technologies make the film set look clean. However, many parts of the footprint are displaced elsewhere.<span class="made">This site’s code and text were made with AI coding agents under the author’s direction. <a href="how-made.html">How this site was made</a></span></p>
-      <div class="cue" aria-hidden="true"><span></span>Scroll to see where the footprint goes</div>
+      <div class="cue" aria-hidden="true"><span></span>Scroll for examples of where these costs can fall</div>
     </div>
 
     <ol class="chapnav" id="chapnav" aria-label="Chapters"></ol>
 
     <div id="chapters"></div>
 
-    <div class="coda" id="coda"><p>The set looks clean because some of its costs are paid elsewhere.</p><small>Five ways in, below</small></div>
+    <div class="coda" id="coda"><p>The set looks clean because some of its costs are paid elsewhere.</p><small>The places are examples from the wider systems digital production depends on, not traced to this project. Five ways in, below</small></div>
   </div>
 </section>
 
@@ -255,7 +256,7 @@ footer p{margin:0 0 10px}
       <span class="lane"><span class="clip" style="--s:24%;--l:62%">
         <span class="thumbs"><img src="assets/home/thumbs/ss-1.jpg" alt="" loading="lazy"><img src="assets/home/thumbs/ss-2.jpg" alt="" loading="lazy"><img src="assets/home/thumbs/ss-3.jpg" alt="" loading="lazy"><img src="assets/home/thumbs/ss-4.jpg" alt="" loading="lazy"><img src="assets/home/thumbs/ss-1.jpg" alt="" loading="lazy"><img src="assets/home/thumbs/ss-2.jpg" alt="" loading="lazy"></span>
         <span class="bar"></span><span class="arrow" aria-hidden="true">Watch →</span>
-        <span class="ct"><strong>The Sustainable Set</strong><em>Five virtual stages that cut travel, waste and power, and a sixth on what they cost.</em></span>
+        <span class="ct"><strong>The Sustainable Set</strong><em>Five virtual stages that could avoid travel, waste and power, and a sixth on what they cost.</em></span>
       </span></span>
     </a>
     <a class="track" href="displaced-shoot.html" style="--col:var(--c-ground)">
@@ -282,24 +283,25 @@ footer p{margin:0 0 10px}
   <div>
     <h3>Sources</h3>
     <ol id="sources">
-      <li id="src-1">International Energy Agency (2026). <i>Key Questions on Energy and AI</i>, 16 April. <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">iea.org</a>. Data centres used about 485 TWh in 2025, 17% more than in 2024, and the IEA projects about 950 TWh by 2030, around 3% of the world's electricity.</li>
-      <li id="src-2">Loudoun County, Virginia. <i>Data Centers: The Loudoun Story</i>. <a href="https://www.loudoun.gov/6408">loudoun.gov</a>. The county has the highest concentration of data centres in the world.</li>
-      <li id="src-3">EirGrid (2026). <i>Data Centre Constrained Area Overview</i>, May 2026. <a href="https://cms.eirgrid.ie/sites/default/files/publications/Data-Centre-Constrained-Area-Overview-May-2026.pdf">eirgrid.ie (PDF)</a>. About 2 GW of contracted data centres, mostly in the greater Dublin area.</li>
-      <li id="src-4">Central Statistics Office Ireland (2026). <i>Data Centres Metered Electricity Consumption 2025</i>. <a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/">cso.ie</a>. Data centres 23% of metered electricity in 2025; urban households 18%.</li>
-      <li id="src-5">Oregon Public Broadcasting (15 January 2026). <i>As Google's water demands grow, The Dalles aims to pull more from Mount Hood forest</i>. <a href="https://www.opb.org/article/2026/01/15/as-googles-water-demands-grow-the-dalles-aims-to-pull-more-from-mount-hood-forest/">opb.org</a>. By 2024 a third of the city's water went to Google's data centres. The city disputes the report; OPB stands by it.</li>
-      <li id="src-6">Context, Thomson Reuters Foundation (2024). <i>Thirsty data centres spring up in water-poor Mexican town</i>. <a href="https://www.context.news/ai/thirsty-data-centres-spring-up-in-water-poor-mexican-town">context.news</a>. Microsoft, Google and Amazon data centres in drought-hit Colón, Querétaro.</li>
-      <li id="src-7">Albemarle. <i>Salar de Atacama</i>. <a href="https://www.albemarle.com/cl/en/what-we-offer/reliable-supply/salar-de-atacama">albemarle.com</a>. Company description: lithium brine pumped from the salt flat into evaporation ponds.</li>
+      <li id="src-1">International Energy Agency (2026). <i>Key Questions on Energy and AI</i>, 16 April. <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">iea.org</a>. All data centres, not only AI, used about 485 TWh in 2025, 17% more than in 2024. The 950 TWh for 2030, close to 3% of the world’s electricity, is an IEA projection, not a measurement.</li>
+      <li id="src-2">Loudoun County, Virginia. <i>Data Centers: The Loudoun Story</i>. <a href="https://www.loudoun.gov/6408">loudoun.gov</a>. The county describes itself as having the highest concentration of data centres in the world; we have not checked an independent ranking.</li>
+      <li id="src-3">EirGrid (2026). <i>Data Centre Constrained Area Overview</i>, May 2026. <a href="https://cms.eirgrid.ie/sites/default/files/publications/Data-Centre-Constrained-Area-Overview-May-2026.pdf">eirgrid.ie (PDF)</a>. About 2 GW of contracted data-centre demand, mostly in the greater Dublin area. This is grid connection capacity, not electricity used.</li>
+      <li id="src-4">Central Statistics Office Ireland (2026). <i>Data Centres Metered Electricity Consumption 2025</i>. <a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/">cso.ie</a>. Data centres used 7,663 GWh, 23% of metered electricity in 2025; urban households 18%. The figure covers all data centres, not an AI share.</li>
+      <li id="src-5">Oregon Public Broadcasting (15 January 2026). <i>As Google's water demands grow, The Dalles aims to pull more from Mount Hood forest</i>. <a href="https://www.opb.org/article/2026/01/15/as-googles-water-demands-grow-the-dalles-aims-to-pull-more-from-mount-hood-forest/">opb.org</a>. OPB reports that by 2024 about a third of the city’s water went to Google’s data centres, up from 12% in 2012. The mayor and city officials called the story inaccurate; OPB corrected one detail and stands by the rest: <a href="https://www.opb.org/article/2026/01/23/the-dalles-mayor-data-center-google/">OPB’s response (23 January 2026)</a>.</li>
+      <li id="src-6">Context, Thomson Reuters Foundation (2024). <i>Thirsty data centres spring up in water-poor Mexican town</i>. <a href="https://www.context.news/ai/thirsty-data-centres-spring-up-in-water-poor-mexican-town">context.news</a>. Reports a Microsoft data centre with a water concession in drought-hit Colón, Querétaro, with Google and Amazon also named in the region. The report links the drought to poor rains and deforestation, not to the data centres, which add to demand on an aquifer already in deficit.</li>
+      <li id="src-7">Albemarle. <i>Salar de Atacama</i>. <a href="https://www.albemarle.com/cl/en/what-we-offer/reliable-supply/salar-de-atacama">albemarle.com</a>. Company description: lithium brine pumped from the salt flat into evaporation ponds. No link to this project’s hardware is known.</li>
       <li id="src-8">NASA Earth Observatory (2024). <i>Copper Mining at Chuquicamata</i>. <a href="https://science.nasa.gov/earth/earth-observatory/copper-mining-at-chuquicamata-152368/">science.nasa.gov</a>. One of the deepest open-pit mines in the world, which has moved underground; underground mining began in 2019.</li>
-      <li id="src-9">Amnesty International and IBGDH (2023). <i>DRC: Powering Change or Business as Usual?</i> AFR 62/7009/2023. <a href="https://www.amnesty.org/en/documents/AFR62/7009/2023/en/">amnesty.org</a>. People forced from their homes and farmland to make way for industrial copper and cobalt mines in and around Kolwezi.</li>
-      <li id="src-10">TSMC. <i>TSMC Fabs</i>. <a href="https://www.tsmc.com/english/aboutTSMC/TSMC_Fabs">tsmc.com</a>. Headquarters and several fabs in Hsinchu Science Park.</li>
-      <li id="src-11">Huo, X. et al. (2007). Elevated blood lead levels of children in Guiyu, an electronic waste recycling town in China. <i>Environmental Health Perspectives</i> 115(7). <a href="https://doi.org/10.1289/ehp.9697">doi:10.1289/ehp.9697</a>. For the current picture, see source 12.</li>
-      <li id="src-12">Baldé, C. P. et al. (2024). <i>Global E-waste Monitor 2024</i>. ITU and UNITAR. <a href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-waste-Monitor-2024.aspx">itu.int</a>. 62 million tonnes of e-waste in 2022; 22.3% documented as formally collected and recycled.</li>
-      <li id="src-13">Supreme Court of Norway (2021). Judgment HR-2021-1975-S (the Fosen case), 11 October 2021. <a href="https://www.domstol.no/en/supremecourt/rulings/2021/supreme-court-civil-cases/hr-2021-1975-s/">domstol.no</a>. The licences for the Storheia and Roan wind farms on the Fosen peninsula were ruled invalid because the farms breached the rights of Sámi reindeer herders under Article 27 of the UN Covenant on Civil and Political Rights.</li>
+      <li id="src-9">Amnesty International and IBGDH (2023). <i>DRC: Powering Change or Business as Usual?</i> AFR 62/7009/2023. <a href="https://www.amnesty.org/en/documents/AFR62/7009/2023/en/">amnesty.org</a>. People forced from their homes and farmland to make way for industrial copper and cobalt mines in and around Kolwezi. No link to this project’s hardware is known.</li>
+      <li id="src-10">TSMC. <i>TSMC Fabs</i>. <a href="https://www.tsmc.com/english/aboutTSMC/TSMC_Fabs">tsmc.com</a>. Headquarters and several fabs in Hsinchu Science Park. We do not know where the chips that ran this project’s work were made.</li>
+      <li id="src-11">Huo, X. et al. (2007). Elevated blood lead levels of children in Guiyu, an electronic waste recycling town in China. <i>Environmental Health Perspectives</i> 115(7). <a href="https://doi.org/10.1289/ehp.9697">doi:10.1289/ehp.9697</a>. A 2007 health study, not evidence of where e-waste goes today; for the current picture, see source 12.</li>
+      <li id="src-12">Baldé, C. P. et al. (2024). <i>Global E-waste Monitor 2024</i>. ITU and UNITAR. <a href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-waste-Monitor-2024.aspx">itu.int</a>. 62 million tonnes of e-waste in 2022; 22.3% documented as formally collected and recycled (p. 28). The other 77.7% is undocumented, not necessarily dumped illegally, and the figures cover all e-waste, not AI hardware.</li>
+      <li id="src-13">Supreme Court of Norway (2021). Judgment HR-2021-1975-S (the Fosen case), 11 October 2021. <a href="https://www.domstol.no/en/supremecourt/rulings/2021/supreme-court-civil-cases/hr-2021-1975-s/">domstol.no</a>. The licences for the Storheia and Roan wind farms on the Fosen peninsula were ruled invalid because the farms breached the rights of Sámi reindeer herders under Article 27 of the UN Covenant on Civil and Political Rights. A case about renewable-energy justice, with no link to this project’s electricity.</li>
     </ol>
   </div>
   <div>
     <h3>About this page</h3>
-    <p>The places on the globe are real and each is sourced. The lines link the film set to the places where part of its footprint lands. They show the connection, not an amount: a line’s length, brightness or number of strands does not measure how much electricity, water or material travels along it.</p>
+    <p>The places on the globe are real and each is sourced, but none is traced to this project. We do not know which data centres ran our AI requests, which grids and water supplies served them, or which mines, fabs and recyclers handle the hardware. The globe mixes two kinds of evidence. Each line stands for an inferred sectoral dependency: digital production relies on data centres, grids, water, mined metals, chip fabs and e-waste handling. Each place is an illustrative case of documented harm in one of those sectors, shown for context. There are no traced connections, meaning a documented supplier or workload, on the map. The national and global figures cover whole sectors, not AI or this project.</p>
+    <p>The lines show a dependency, not a physical flow or an amount: a line’s length, brightness or number of strands does not measure how much electricity, water or material is involved. Showing these places does not mean their communities were consulted or are represented here.</p>
     <p>The frame is a still from an early render of stage one of our film <i>The Sustainable Set</i>, made in the project's 3D virtual studio. Land outlines: Natural Earth (public domain).</p>
     <p><a href="assets/CREDITS.md">Full credits</a> · <a href="how-made.html">How this site was made</a></p>
     <h3 style="margin-top:22px">Further reading</h3>
@@ -320,25 +322,25 @@ footer p{margin:0 0 10px}
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 let reduce = RM.matches;
 
-/* ── chapters: where the footprint goes. Every site and figure is in the footer sources. ── */
+/* ── chapters: example places in the systems digital production depends on (none traced to this project). Every site and figure is in the footer sources. ── */
 const CH = [
   { id:'compute', name:'Compute', title:'Data centres', col:'#bfe9ff', kind:'bits', center:[-42,42],
     line:'Rendering, cloud storage and AI image or video generation run on servers in data centres, usually far from the studio.',
-    sites:[{n:'Loudoun County, Virginia', d:'Largest cluster of data centres', s:2, ll:[-77.49,39.04], dy:10},{n:'Greater Dublin, Ireland', d:'Most of Ireland’s data centres', s:3, ll:[-6.26,53.35], side:1, dy:-12}],
-    stat:{b:'485 TWh', s:'used by data centres worldwide in 2025, heading for about 950 TWh by 2030', src:1} },
+    sites:[{n:'Loudoun County, Virginia', d:'Largest data-centre cluster (county’s claim)', s:2, ll:[-77.49,39.04], dy:10},{n:'Greater Dublin, Ireland', d:'Most of Ireland’s contracted capacity', s:3, ll:[-6.26,53.35], side:1, dy:-12}],
+    stat:{b:'485 TWh', s:'used by all data centres worldwide in 2025, not AI alone; the IEA projects about 950 TWh by 2030', src:1} },
   { id:'power', name:'Power', title:'Grids', col:'#ffb547', kind:'streak', center:[-30,47],
     line:'Data centres draw on the same grids as homes. In Ireland in 2025 they used more metered electricity than all urban households. Clean power has costs too: in 2021 Norway’s Supreme Court ruled that wind farms at Fosen breached Sámi reindeer herders’ rights.',
     sites:[{n:'Ireland', d:'National grid', s:4, ll:[-8.0,53.2], side:1, dy:-20},{n:'Fosen, Norway (Sápmi)', d:'Wind farms on Sámi reindeer pasture', s:13, ll:[10.1,63.9], side:1, dy:-14}],
-    stat:{b:'23%', s:'of Ireland’s metered electricity went to data centres in 2025', src:4} },
+    stat:{b:'23%', s:'of Ireland’s metered electricity went to data centres of all kinds in 2025', src:4} },
   { id:'water', name:'Water', title:'Water supplies', col:'#5cc8ff', kind:'drops', center:[-104,32],
     line:'Servers turn electricity into heat, and many data centres use water to remove it. In some towns that water has become a local dispute.',
-    sites:[{n:'The Dalles, Oregon', d:'Google data centres', s:5, ll:[-121.18,45.6]},{n:'Colón, Querétaro, Mexico', d:'Data centres in a drought-hit area', s:6, ll:[-100.05,20.78], side:1}],
-    stat:{b:'1/3', s:'of the water used in The Dalles went to Google’s data centres in 2024', src:5} },
+    sites:[{n:'The Dalles, Oregon', d:'Google data centres', s:5, ll:[-121.18,45.6]},{n:'Colón, Querétaro, Mexico', d:'Microsoft data centre amid drought', s:6, ll:[-100.05,20.78], side:1}],
+    stat:{b:'1/3', s:'of The Dalles’ water went to Google’s data centres in 2024, OPB reports; the city disputes OPB’s coverage', src:5} },
   { id:'ground', name:'Ground', title:'Mines', col:'#ee8a5c', kind:'grit', center:[-24,-14],
     line:'Batteries, chips and cables are made with mined metals such as lithium, copper and cobalt.',
     sites:[{n:'Salar de Atacama, Chile', d:'Lithium from brine (company description)', s:7, ll:[-68.25,-23.5], side:1, dy:14},{n:'Chuquicamata, Chile', d:'Copper mine (open pit, now mainly underground)', s:8, ll:[-68.9,-22.29], side:-1, dy:-10},{n:'Kolwezi, DR Congo', d:'Forced evictions for copper and cobalt mines', s:9, ll:[25.47,-10.72], side:-1}] },
   { id:'after', name:'Afterlife', title:'Chips & e‑waste', col:'#c8ea6c', kind:'shards', center:[58,14],
-    line:'Chips are made in fabs such as TSMC’s in Hsinchu, Taiwan. When hardware is thrown away, most of it is never documented as properly recycled.',
+    line:'Chips are made in fabs such as TSMC’s in Hsinchu, Taiwan. When hardware is thrown away, most of it is not documented as formally recycled, though not all of that is dumped.',
     sites:[{n:'Hsinchu, Taiwan', d:'TSMC chip fabs', s:10, ll:[120.97,24.8], side:-1, dy:-28},{n:'Guiyu, China', d:'Informal e-waste recycling in the 2000s', s:11, ll:[116.35,23.33], side:-1, dy:24}],
     stat:{b:'22.3%', s:'of the world’s e-waste in 2022 was documented as formally collected and recycled', src:12} },
 ];
@@ -351,9 +353,9 @@ chapWrap.innerHTML = CH.map((c,i)=>`
     <div class="k">${c.name}</div>
     <h2 id="ch-${c.id}">${c.title}</h2>
     <p>${c.line}</p>
-    <p class="sr">Places: ${c.sites.map(s=>s.n+' ('+s.d+')').join('; ')}.</p>
+    <p class="sr">Example places, none traced to this project: ${c.sites.map(s=>s.n+' ('+s.d+')').join('; ')}.</p>
     ${c.stat?`<div class="stat"><b>${c.stat.b}</b><span>${c.stat.s} <a class="sn" href="#src-${c.stat.src}" aria-label="Source ${c.stat.src}">${c.stat.src}</a></span></div>`:''}
-    <p class="src">Places: ${c.sites.map(s=>`${s.n.split(',')[0]} <a href="#src-${s.s}" aria-label="Source ${s.s}">${s.s}</a>`).join(' · ')}</p>
+    <p class="src"><b>Examples, not traced to this project:</b> ${c.sites.map(s=>`${s.n.split(',')[0]} <a href="#src-${s.s}" aria-label="Source ${s.s}">${s.s}</a>`).join(' · ')}</p>
   </article>`).join('');
 const chapEls=[...chapWrap.children];
 const navItems=[['The set',0.0],...CH.map((c,i)=>[c.name,P_DOCK+i*P_CH+0.04]),['Elsewhere',P_CODA+0.05]];

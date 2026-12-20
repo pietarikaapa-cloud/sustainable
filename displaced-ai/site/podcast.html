@@ -141,8 +141,8 @@ footer h2{margin:0 0 10px;font:600 20px/1 var(--display);color:var(--ink)}
 
 <div class="method" aria-label="How each episode is made">
   <div><b><span>1</span> Brief</b><p>Pietari Kääpä designed the briefing: its three subject areas, its format and its daily schedule.</p></div>
-  <div><b><span>2</span> Research and script</b><p>Each morning Claude gathers recent reporting, picks the stories and writes a two-host script with summaries and sources.</p></div>
-  <div><b><span>3</span> Voices</b><p>The script is read by two synthetic voices, "Max" and "Nova", made with Kokoro, a small open text-to-speech model that runs without a graphics card. From 17 December each voice's pace and the pauses between lines vary, so the reading sounds less mechanical. No one is recorded.</p></div>
+  <div><b><span>2</span> Research and script</b><p>Each morning Claude gathers recent reporting, picks the stories and writes a two-host script with summaries and sources. This step and the ones after it run automatically; no one checks an episode before it goes out.</p></div>
+  <div><b><span>3</span> Voices</b><p>The script is read by "Max" and "Nova", two stock voices of Kokoro-82M, a small open-weight text-to-speech model that can run without a graphics card. From 17 December each voice's pace and the pauses between lines vary, so the reading sounds less mechanical. No one is recorded.</p></div>
   <div><b><span>4</span> Latest five</b><p>The page holds the five most recent episodes. Each day it takes in the new episode and deletes the oldest.</p></div>
 </div>
 
@@ -159,12 +159,14 @@ footer h2{margin:0 0 10px;font:600 20px/1 var(--display);color:var(--ink)}
   <div>
     <h2>Reading the briefings</h2>
     <p>Each story is a summary of the report it links to. The project has not checked these stories one by one: the summaries say what a newspaper, agency or company reported, and some describe claims that were still unconfirmed on the day. Follow the links for the full reporting and any later corrections.</p>
-    <p>Episodes are copied from the daily briefing each day, and older ones are not kept. Audio is re-encoded at a lower bitrate to keep the site small.</p>
+    <p>An automated task copies the newest episodes from the daily briefing each day, and older ones are not kept. Audio is re-encoded at a lower bitrate to keep the site small.</p>
   </div>
   <div>
     <h2>Why it is here</h2>
     <p>The podcast is a news aggregator, and so a potentially constructive use of AI. It gathers what newspapers, agencies and researchers have already published, saves a reader from searching dozens of sites each morning, and sends listeners back to the original reporting instead of producing content to replace it.</p>
     <p>It is also one way the project tests what AI can and cannot do in research: it is fast and broad, but it needs a human brief, human judgement about what matters, and a reader who checks the sources. It has costs too. Each episode uses data-centre electricity, and it depends on the work of journalists it summarises but does not pay.</p>
+    <p>The footprint was estimated, not measured, for the first 35 episodes, made by 11 December 2026; that dated count is part of the project's making total. Every episode since adds to it as ongoing production outside that total, and deleting old episodes from this page does not undo their emissions. <a href="ethics/podcast.html">Ethics and footprint</a> shows how the count was made.</p>
+    <p>Page text last updated 19 December 2026. The episode list changes daily.</p>
   </div>
 </footer>
 </div>

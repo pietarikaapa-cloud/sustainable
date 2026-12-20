@@ -269,6 +269,14 @@
   details.setup summary{cursor:pointer;padding:13px 0;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--dim)}
   details.setup code{background:#0c0a08;padding:1px 6px;border-radius:5px;font-size:12px;color:var(--green)}
   details.setup p{font-size:13px;color:var(--dim);line-height:1.6}
+  .rulebox{border:1px solid var(--line);border-left:3px solid var(--key);border-radius:11px;padding:11px 13px;margin:14px 0;background:var(--stage-2)}
+  .rulebox label{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--tungsten);font-size:15px;cursor:pointer}
+  .rulebox input{width:20px;height:20px;accent-color:var(--key);flex:none;margin:0}
+  .rulebox p{margin:6px 0 0}
+  details.how{margin:12px 0 0}
+  details.how summary{cursor:pointer;font-size:13px;color:var(--tungsten);font-weight:600}
+  details.how p{font-size:13px;color:var(--dim);line-height:1.55;margin:6px 0 0}
+  .privacy{font-size:13px;color:var(--dim);line-height:1.5}
 
   /* ---------- Location Shoot game ---------- */
   .gamehero{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:
@@ -546,7 +554,7 @@ const GOOGLE_ENDPOINT = ""; // e.g. "https://script.google.com/macros/s/AKfy.../
 const SOURCES = {
   snd:{ s:"A Screen New Deal (BFI, Arup, albert 2020)", t:"BFI, Arup and BAFTA albert (2020) A Screen New Deal: a route map to sustainable film production. Average big-budget (tentpole) film: about 2,840 tCO₂e; transport about half of it.", u:"https://www.bfi.org.uk/news/screen-new-deal-sustainability-report" },
   spa:{ s:"Sustainable Production Alliance (2021)", t:"Sustainable Production Alliance (2021) Close Up: Carbon Emissions of Film and Television Production. Fuel, mainly for production vehicles and generators: 47–56% of feature-film emissions.", u:"https://greenproductionguide.com/wp-content/uploads/2021/04/SPA-Carbon-Emissions-Report.pdf" },
-  doe:{ s:"US Department of Energy", t:"US Department of Energy, Guide to Energy-Efficient Lighting. LED lamps use at least 75% less energy than incandescent lamps.", u:"https://www.energy.gov/sites/prod/files/guide_to_energy_efficient_lighting.pdf" },
+  doe:{ s:"US Department of Energy", t:"US Department of Energy, Guide to Energy-Efficient Lighting. LED lamps use at least 75% less energy than incandescent lamps (a comparison of household lamps, not film fixtures).", u:"https://www.energy.gov/sites/prod/files/guide_to_energy_efficient_lighting.pdf" },
   poore:{ s:"Poore and Nemecek (2018)", t:"Poore, J. and Nemecek, T. (2018) Reducing food's environmental impacts through producers and consumers. Science 360(6392): 987–992. Greenhouse gas emissions per kilogram or per gram of protein are far higher for beef, lamb, cheese and other animal foods than for plant foods.", u:"https://doi.org/10.1126/science.aaq0216" },
   iea:{ s:"IEA, Key Questions on Energy and AI (2026)", t:"IEA (2026) Key Questions on Energy and AI. Data centres used about 485 TWh in 2025; the IEA projects about 950 TWh by 2030, around 3% of global electricity.", u:"https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary" },
   li:{ s:"Li et al. (2025)", t:"Li, Yang, Islam and Ren (2025) Making AI Less “Thirsty”. Communications of the ACM 68(7), 54–61 (preprint arXiv:2304.03271, 2023).", u:"https://doi.org/10.1145/3724499" }
@@ -563,7 +571,7 @@ const STATIONS = [
       {l:"Noise", w:10, note:"Not a carbon impact."} ]},
     q2:{ t:"Pick the strongest intervention.", opts:[
       {l:"Switch to LED fixtures and meter usage between takes", w:100, k:"physical", note:"The biggest cut, with little downside."},
-      {l:"Use AI scheduling to group the shoot so each set-up is lit once", w:80, k:"ai", note:"A good planning use of AI on top of LED, not instead of it. Its computing is small, but it counts."},
+      {l:"Switch to LED and use AI scheduling so each set-up is lit once", w:100, wRule:80, k:"ai", note:"LED plus fewer re-lights: a cut of the same kind as LED plus metering, so it scores the same. Its computing is small, but it counts."},
       {l:"Keep tungsten but buy carbon offsets", w:25, k:"non-fix", note:"Offsets do not reduce what the lamps draw."} ]},
     est:{ label:"Your estimate: how much energy would moving this set-up from tungsten to LED save?", from:"0%", to:"100%", default:55 }
   },
@@ -773,11 +781,30 @@ function toast(msg,err){ const t=$("#toast"); t.textContent=msg; t.className="to
 function done(id){ const a=S.answers[id]; return a && a.q1!=null && a.q2!=null; }
 function completedCount(){ return STATIONS.filter(s=>done(s.id)).length; }
 
-/* station sustainability score 0..100 from the two choices + slider */
+/* ---- PRECAUTIONARY RULE (a class setting, off by default) -------------
+   Every score here is a hand-set teaching judgement (0-100), not a measured emission.
+   Off: each answer is scored on its outcome, whether or not it uses AI, so the same
+   outcome scores the same either way. On: an answer that uses AI (k:"ai") scores below
+   every non-AI fix at the same station, because its computing has a cost too; Station 8,
+   on generative AI itself, is exempt. Where the rule changes a score the option carries
+   wRule (the score with the rule on). Only Station 1 needs one: elsewhere the AI answers
+   already sit below the non-AI fixes on their own described outcomes. */
+function optW(o){ return (S.rule && o.wRule!=null) ? o.wRule : o.w; }
+const RULE_TEXT="When on, an answer that uses AI always scores below the non-AI fixes at the same station, because its computing has a cost too. Station 8, on generative AI itself, is exempt. Off by default, so the same outcome scores the same with or without AI.";
+function ruleBlock(){
+  return `<div class="rulebox"><label for="ruleT"><input type="checkbox" id="ruleT" ${S.rule?"checked":""}> Precautionary rule (class setting)</label><p class="small">${RULE_TEXT}</p></div>`;
+}
+function bindRule(rerender){
+  const t=$("#ruleT"); if(!t) return;
+  t.onchange=()=>{ S.rule=t.checked; save(); rerender(); const n=$("#ruleT"); if(n) n.focus(); toast("Precautionary rule "+(S.rule?"on":"off")); };
+}
+const HOW_SCORE=`<details class="how"><summary>How this score works</summary><p>Each answer carries one score from 0 to 100, set by the author as a judgement of how far it cuts transport, fuel and power, materials and waste, and local impact. These are not scored separately and no formula weights them. Water, labour and consent are not scored at all: take them to the debrief. Station score = 40% Task 1 (naming the impact) + 60% Task 2 (the intervention); the Task 3 estimate is not scored. The scores are illustrative and normative, not measured emissions. A class can argue for different ones.</p></details>`;
+
+/* station score 0..100 from the two choices (the slider is not scored) */
 function stationScore(id){
   const a=S.answers[id]; if(!a||a.q1==null||a.q2==null||!(a.why&&a.why.trim())) return null; // no score until a reason is given
   const st=STATIONS.find(s=>s.id===id);
-  const w1=st.q1.opts[a.q1].w, w2=st.q2.opts[a.q2].w;
+  const w1=optW(st.q1.opts[a.q1]), w2=optW(st.q2.opts[a.q2]);
   return Math.round(w1*0.4 + w2*0.6); // the intervention choice weighs most
 }
 
@@ -853,7 +880,7 @@ function renderOnboard(){
     <div class="signWrap hide" id="signWrap">
       <div class="signCard">
         <h3>Sign in</h3>
-        <p class="sub">Your name goes on your results file. Student ID and group are optional, for your tutor's records. Nothing is sent anywhere: it stays in this browser.</p>
+        <p class="sub">Your name goes on your results file. Student ID and group are optional, for your tutor's records. What you type is kept only in this browser (its local storage, with no expiry) until you remove it on the results page or clear the site's data. Nothing is sent to the researcher or anyone else; a results file leaves this device only if you download it and hand it in. This is a teaching activity, not a research study.</p>
         <div class="field"><label class="lab" for="nm">Your name</label><input id="nm" type="text" autocomplete="name" value="${esc(st.name||'')}"></div>
         <div class="row2">
           <div class="field" style="margin:0"><label class="lab" for="sid">Student ID (optional)</label><input id="sid" type="text" value="${esc(st.id||'')}"></div>
@@ -910,6 +937,7 @@ function renderHub(){
     <div class="small" style="margin-bottom:2px">Signed in as <b style="color:var(--tungsten)">${esc(S.student.name)}</b>${S.student.group?` · ${esc(S.student.group)}`:""}</div>
     <h2 style="margin:6px 0 4px">Choose a station</h2>
     <p class="small" style="margin:0 0 12px">Eight production areas. Open each one to identify its main impact and choose how to reduce it.</p>
+    ${ruleBlock()}
     <button class="btn key block" id="hubWalk" style="margin:0 0 14px">Optional: walk the 3D island game (10 stops, scored out of 50)</button>
     <div class="toolbar">
       <div class="codejump">
@@ -922,6 +950,7 @@ function renderHub(){
     <div class="grid">${cards}</div>
   `;
   $("#hubBack").onclick=()=>{ S.route="onboard"; save(); render(); };
+  bindRule(renderHub);
   $("#hubWalk").onclick=()=>{ S.game={ choices:Array(LOCATION_GAME.markers.length).fill(null), finished:false, done:false, score:(S.game&&S.game.done?S.game.score:0), avatar:(S.game&&S.game.avatar)||null }; S.route="game"; save(); render(); };
   screen.querySelectorAll(".slate").forEach(b=> b.onclick=()=>{ S.route="station"; S.current=+b.dataset.st; save(); render(); });
   const jump=()=>{ const n=+$("#codeIn").value; const s=STATIONS.find(x=>x.id===n); if(s){ S.route="station"; S.current=n; save(); render(); } else toast("No station with that number. Try 1 to 8.",true); };
@@ -939,7 +968,7 @@ function renderStation(id){
   const optBtns=(q,key)=> q.opts.map((o,i)=>`
     <button class="opt" data-key="${key}" data-i="${i}" aria-pressed="${a[key]===i}">
       <span class="mk"></span>
-      <span><span class="ot">${esc(o.l)}</span>${a[key]===i&&o.note?`<span class="note${key==="q2"?" after-why":""}">${esc(o.note)}</span>`:""}</span>
+      <span><span class="ot">${esc(o.l)}</span>${a[key]===i&&o.note?`<span class="note${key==="q2"?" after-why":""}">${esc(o.note)}${o.wRule!=null?(S.rule?` Precautionary rule on: scored ${o.wRule}, below the non-AI fix.`:` With the precautionary rule on it would score ${o.wRule}.`):""}</span>`:""}</span>
     </button>`).join("");
 
   screen.innerHTML=`
@@ -971,12 +1000,13 @@ function renderStation(id){
       <div data-group="q2">${optBtns(s.q2,"q2")}</div>
       <label class="qt why-l" for="why" style="display:block;margin-top:14px">Why this one? One line, then you see the score.</label>
       <input type="text" id="why" class="why" maxlength="200" value="${esc(a.why||"")}" autocomplete="off">
+      ${HOW_SCORE}
+      ${ruleBlock()}
       <div class="meter" aria-live="polite">
         <div class="scale"><div class="needle" id="needle" style="left:0%"></div></div>
         <div class="ends"><span>Weaker reasoning</span><span>Stronger reasoning</span></div>
-        <div class="read"><span>Your score for this station (answer both tasks and say why)</span><b id="readout">– / 100</b></div>
+        <div class="read"><span>Your score for this station: an illustrative judgement, not measured emissions (answer both tasks and say why)</span><b id="readout">– / 100</b></div>
       </div>
-      <p class="small basis">Scored on transport avoided, energy source, materials and local impact. An answer that uses AI never scores above a non-AI fix at the same station, because its computing has a cost too; Station 8, on generative AI itself, is the exception.</p>
     </div>
 
     <div class="q">
@@ -994,6 +1024,7 @@ function renderStation(id){
   `;
 
   $("#back").onclick=()=>{ S.route="hub"; save(); render(); };
+  bindRule(()=>renderStation(id));
   const pg=$("#playGame"); if(pg) pg.onclick=()=>{ S.game={ choices:Array(LOCATION_GAME.markers.length).fill(null), finished:false, done:false, score:(S.game&&S.game.done?S.game.score:0), avatar:(S.game&&S.game.avatar)||null }; S.route="game"; save(); render(); };
 
   function paintMeter(){
@@ -2171,7 +2202,9 @@ function renderSummary(){
     <span class="eyebrow">${esc(S.student.name)}: results</span>
     <h2 style="margin-top:8px">Your station scores</h2>
     <div class="bigscore"><span class="n">${overall}</span><span class="d">average out of 100, from ${done.length} of ${STATIONS.length} stations</span></div>
-    <p class="small">The score reflects your reasoning, not a measurement: a higher score means you picked out the main impact and chose fixes that reduce it, using AI where it helps and not where it doesn't.</p>
+    <p class="small">The score reflects your reasoning, not a measurement: a higher score means you picked out the main impact and chose fixes that reduce it, using AI where it helps and not where it doesn't. These are illustrative teaching scores set by the author, not measured emissions. Scored with the precautionary rule <b>${S.rule?"on":"off"}</b>.</p>
+    ${ruleBlock()}
+    ${HOW_SCORE}
     <div class="ledger">${rows}</div>
     <button class="btn primary block" id="submit">${GOOGLE_ENDPOINT?"Submit to class sheet":"Download results (JSON)"}</button>
     <div class="row2" style="margin-top:11px">
@@ -2179,6 +2212,8 @@ function renderSummary(){
       <button class="btn" id="json">Download JSON</button>
     </div>
     <p class="small" style="margin-top:12px">${done.length<STATIONS.length?"You can still go back and finish the other stations before you download.":"All eight stations done."}</p>
+    <p class="privacy">The file holds your name, any student ID and group, your answers and scores, the time taken, the rule setting and your browser type. It is saved to your device only when you press a download button; nothing is sent to the researcher or anyone else. Your answers stay in this browser until you remove them.</p>
+    <button class="btn block" id="forget" style="margin-top:8px">Remove my name and answers from this browser</button>
     <h3 style="font-size:16px;margin:22px 0 4px">Sources used in the stations</h3>
     <ol class="srcs">${Object.values(SOURCES).map(x=>`<li>${esc(x.t)} <a href="${x.u}" target="_blank" rel="noopener">Link</a></li>`).join("")}</ol>
     ${setupBlock()}
@@ -2187,12 +2222,21 @@ function renderSummary(){
   $("#submit").onclick=submitResults;
   $("#csv").onclick=()=>downloadFile(toCSV(),"going-green-results.csv","text/csv");
   $("#json").onclick=()=>downloadFile(JSON.stringify(buildRecord(),null,2),"going-green-results.json","application/json");
+  bindRule(renderSummary);
+  $("#forget").onclick=forgetMe;
+}
+function forgetMe(){
+  if(!confirm("Remove your name, answers and scores from this browser? Download your results first if you need them.")) return;
+  try{ localStorage.removeItem(KEY); localStorage.removeItem("goinggreen.order"); }catch(e){}
+  mem={}; S={ student:null, started:null, answers:{}, view:"list", route:"onboard", current:null, game:null, rule:false };
+  render(); toast("Removed from this browser");
 }
 
 function setupBlock(){
   return `<details class="setup">
     <summary>For tutors: collecting results</summary>
-    <p>As set up here, results stay in each student's browser and students download a CSV or JSON file to hand in. To collect them centrally instead, a Google Apps Script web app URL can be put in <code>GOOGLE_ENDPOINT</code> near the top of this file's source.</p>
+    <p>As published here the tool sends nothing: <code>GOOGLE_ENDPOINT</code> is empty, results stay in each student's browser (localStorage, with no expiry until the student removes them or clears the site's data), and students download a CSV or JSON file to hand in. To collect results centrally instead, a tutor can put their own Google Apps Script web app URL in <code>GOOGLE_ENDPOINT</code> near the top of this file's source; results would then go to that tutor's sheet, so tell students before they sign in. Going Green is a teaching activity, not a research study.</p>
+    <p>The precautionary rule is off by default. To set it for a class, share the link with <code>?rule=on</code> (or <code>?rule=off</code>) on the end.</p>
   </details>`;
 }
 
@@ -2203,6 +2247,8 @@ function buildRecord(){
     name:S.student?.name||"", studentId:S.student?.id||"", group:S.student?.group||"",
     durationSec: S.started? Math.floor((Date.now()-S.started)/1000):0,
     completed: completedCount(), totalStations: STATIONS.length,
+    precautionaryRule: S.rule ? "on" : "off",
+    scoreNote: "Illustrative hand-set teaching scores, not measured emissions",
     device: navigator.userAgent
   };
   let sum=0,n=0;
@@ -2257,6 +2303,7 @@ async function submitResults(){
 (function boot(){
   const p=new URLSearchParams(location.search);
   const st=+p.get("station");
+  const rp=p.get("rule"); if(rp==="on"||rp==="off"){ S.rule=(rp==="on"); save(); }
   S.view="list";
   if(S.student && st && STATIONS.find(x=>x.id===st)){ S.route="station"; S.current=st; }
   render();

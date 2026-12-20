@@ -256,6 +256,16 @@ body{font-variant-numeric:tabular-nums}
 .db-row .rc{font-size:13px}
 .db-src{width:100%;font-size:13px;line-height:1.55;color:rgba(239,244,240,.7);margin:0 0 24px;padding-left:18px}
 .db-src li{margin:4px 0}.db-src a{color:rgba(239,244,240,.9)}
+#intro{justify-content:flex-start}
+#intro>:first-child{margin-top:auto}
+#intro>:last-child{margin-bottom:auto}
+.rulebox{max-width:480px;width:100%;text-align:left;margin:0 0 24px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03)}
+.rulebox label{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--white);cursor:pointer}
+.rulebox input{width:20px;height:20px;flex:0 0 auto;accent-color:var(--ai);margin:0}
+.rulebox p{margin:6px 0 0;font-size:13.5px;line-height:1.55;color:rgba(239,244,240,.75)}
+.db-how{width:100%;margin:0 0 18px;font-size:13.5px;line-height:1.6;color:rgba(239,244,240,.72)}
+.db-how summary{cursor:pointer;font-weight:700;color:rgba(239,244,240,.9)}
+.db-how p{margin:8px 0 0}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
@@ -274,13 +284,14 @@ body{font-variant-numeric:tabular-nums}
   <h1 class="intro-title">The Desert Island<br>Film Shoot</h1>
   <div class="intro-subtitle">A 360° location tour</div>
   <div class="intro-divider"></div>
-  <p class="intro-brief">You are the sustainability consultant on a three-week shoot on a remote island. The director worries you will slow things down, the crew worries you will take their generator away, and the client has asked for a net-zero shoot. The island council wants its water, fuel and reef left as it found them.<br><br>At each of ten locations, look around, then choose how the production should work there. Your choices add up to a footprint score.</p>
+  <p class="intro-brief">You are the sustainability consultant on a three-week shoot on a remote island. The director worries you will slow things down, the crew worries you will take their generator away, and the client has asked for a net-zero shoot. The island council wants its water, fuel and reef left as it found them.<br><br>At each of ten locations, look around, then choose how the production should work there. Your choices add up to a footprint score: illustrative points set by the author for teaching, not measured emissions.</p>
   <div class="intro-stats">
     <div class="intro-stat"><span class="st-val">10</span><span class="st-lbl">locations</span></div>
     <div class="intro-stat"><span class="st-val">4</span><span class="st-lbl">options at each</span></div>
   </div>
+  <div class="rulebox"><label for="rule-intro"><input type="checkbox" id="rule-intro" class="rule-toggle"> Precautionary rule (class setting)</label><p class="rule-text">When on, an option that uses AI always scores worse than the other changes at the same location, because its computing has a cost too. Off by default, so the same outcome scores the same with or without AI.</p></div>
   <button id="startBtn">Start the tour <span class="arr" aria-hidden="true">→</span></button>
-  <div class="intro-foot">For media production and screen-industries courses · <a href="../../how-made.html" style="color:inherit">How this site was made</a></div>
+  <div class="intro-foot">For media production and screen-industries courses · The island is fictional; its 360° images were made with ChatGPT · <a href="../../how-made.html" style="color:inherit">How this site was made</a></div>
   <a class="intro-back" href="../../going-green.html">← Back to Going Green</a>
 </div>
 
@@ -296,7 +307,7 @@ body{font-variant-numeric:tabular-nums}
     </div>
     <div id="strip"></div>
     <div id="meter-row">
-      <span id="meter-label">Footprint so far</span>
+      <span id="meter-label">Footprint points so far</span>
       <div id="meter-bar"><div id="meter-fill" style="width:0%"></div></div>
       <span id="meter-val">—</span>
     </div>
@@ -344,13 +355,20 @@ body{font-variant-numeric:tabular-nums}
     <div class="db-grade-label" id="db-grade-label">—</div>
     <div class="db-score-block">
       <div class="db-score-num" id="db-score-num">—</div>
-      <div class="db-score-sub">footprint points out of 1,000 (lower is better)</div>
+      <div class="db-score-sub">illustrative footprint points out of 1,000 (lower is better) · precautionary rule <span id="db-rule-state">off</span></div>
     </div>
     <div class="db-verdict" id="db-verdict">—</div>
     <div class="db-ai-row"><span id="db-ai-text">—</span></div>
     <p class="db-note db-who"><strong>Who carried the cost?</strong> The island council, the fishing co-op and the people who live here share the water, fuel and reef with your shoot, and they stay after the wrap.</p>
     <div class="db-rows" id="db-rows"></div>
-    <p class="db-note">How the score works: at each location the usual high-impact default scores 100 and lower is better. Locations count in proportion to their rough share of a location shoot's footprint, so transport and power weigh most and the tech cabin least. The order of the options is shuffled each time. Options are scored on transport avoided, energy source, materials and local impact. An option that uses AI never scores better than a non-AI fix at the same location, because its computing has a cost too. The numbers are a teaching scale for comparing choices, not measured emissions. This tool was built with help from Claude, an AI model.</p>
+    <div class="rulebox"><label for="rule-db"><input type="checkbox" id="rule-db" class="rule-toggle"> Precautionary rule (class setting)</label><p class="rule-text">When on, an option that uses AI always scores worse than the other changes at the same location, because its computing has a cost too. Off by default, so the same outcome scores the same with or without AI. Switch it here to rescore your choices.</p></div>
+    <p class="db-note">The points are illustrative values set by hand for teaching, not measured emissions. No real shoot was measured: at each location a hypothetical high-impact plan scores 100, so a lower score shows what a choice could avoid against that assumed plan, not a saving anyone has made.</p>
+    <details class="db-how"><summary>How the score works</summary>
+      <p>The author judged each option on four things together: transport avoided, energy source, materials, and local impact on the island. They are not scored separately and no formula weights them, so one number hides trade-offs between carbon, water, waste and people. Argue about what it leaves out, and rescore any option you disagree with.</p>
+      <p>Locations count in rough proportion to their share of a location shoot's footprint, so transport and power weigh most and the tech cabin least. These weights are the author's, informed by the two industry studies below, which describe big-budget productions rather than this shoot. The order of the options is shuffled each time.</p>
+      <p>With the precautionary rule off, an option that uses AI is scored on its described outcome like any other, and the energy its computing needs is part of that judgement. With the rule on, three AI options move: virtual scouting (28 to 34), the AI kit list (42 to 46) and AI take-flagging in the tech cabin (38 to 58), so that each scores worse than every other change at its location. The other AI options already do.</p>
+      <p>The island is fictional; its 360° images were made with ChatGPT. This tool was built with help from Claude, an AI model.</p>
+    </details>
     <p class="db-note" style="margin-bottom:6px">Sources for the facts quoted in the tour:</p>
     <ol class="db-src">
       <li>BFI, Arup and BAFTA albert (2020) <i>A Screen New Deal: a route map to sustainable film production</i>. An average big-budget film produced about 2,840 tCO₂e; transport was about half. <a href="https://www.bfi.org.uk/news/screen-new-deal-sustainability-report" target="_blank" rel="noopener">BFI summary</a></li>
@@ -373,7 +391,7 @@ const PANO_FILE=slug=>"p_"+slug+".jpg";
 const SRC = {
   snd:{ s:"A Screen New Deal (BFI, Arup, BAFTA albert 2020)", u:"https://www.bfi.org.uk/news/screen-new-deal-sustainability-report" },
   spa:{ s:"Sustainable Production Alliance (2021)", u:"https://greenproductionguide.com/wp-content/uploads/2021/04/SPA-Carbon-Emissions-Report.pdf" },
-  iea:{ s:"IEA, Energy and AI (2025)", u:"https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai" }
+  iea:{ s:"IEA, Key Questions on Energy and AI (2026)", u:"https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary" }
 };
 const NODES = [
   { slug:"jetty", name:"Jetty: arrivals", code:"Access and transport",
@@ -381,7 +399,7 @@ const NODES = [
     q:"How do you move cast, crew and kit to the island?",
     opts:[
       {t:"Daily speedboat runs, each department separately",fp:100,k:"default",r:"Convenient, but many half-empty trips burn a lot of fuel, and the boats crowd the harbour the fishing co-op works from."},
-      {t:"AI-planned manifests and schedules for the same boats",fp:46,k:"ai",ai:true,r:"AI can plan fuller loads and better routes, but on its own it changes little: the saving comes from combining trips."},
+      {t:"AI-planned manifests and schedules for the same boats",fp:46,k:"ai",ai:true,r:"AI can plan fuller loads and better routes, but on its own it changes little: any reduction comes from actually combining trips, and the boats still run on fossil fuel."},
       {t:"Scheduled shared shuttle boat on certified HVO, consolidated loads",fp:40,k:"physical",r:"Shared, planned crossings cut trips, and renewable diesel (HVO) cuts the fuel's carbon if it is certified as made from waste oils, not palm oil. There is no grid on the island to charge an electric boat."},
       {t:"Smaller unit on island; the rest collaborating remotely",fp:28,k:"physical",r:"The lowest-impact move is simply moving fewer people and less kit."}
     ]},
@@ -390,7 +408,7 @@ const NODES = [
     q:"How do you scout the location?",
     opts:[
       {t:"Fly the whole team out repeatedly to walk every option",fp:100,k:"default",r:"Lots of long-haul trips for a job that rarely needs the full team."},
-      {t:"AI-assisted virtual scouting from maps and existing footage",fp:34,k:"ai",ai:true,r:"Virtual scouting cuts speculative travel. It works best alongside one real recce, not instead of judgement on the ground."},
+      {t:"AI-assisted virtual scouting from maps and existing footage",fp:28,wRule:34,k:"ai",ai:true,r:"Virtual scouting cuts speculative travel. Used with one real recce, not instead of judgement on the ground, it does the same job as a desktop recce and a single trip, and scores the same."},
       {t:"One small recce with paid local crew and the island council's guidance",fp:24,k:"physical",r:"A lean recce led by people who know the island gets the same answers for far less, and pays them for that knowledge."},
       {t:"Desktop recce, then a single combined scout trip",fp:28,k:"physical",r:"Do the homework remotely, then make one trip count."}
     ]},
@@ -417,7 +435,7 @@ const NODES = [
     q:"How do you handle equipment and freight?",
     opts:[
       {t:"Ship everything you might need, packed in single-use foam",fp:100,k:"default",r:"The usual over-pack: every kilo you fly out adds emissions."},
-      {t:"AI kit-list optimisation from the shoot schedule",fp:46,k:"ai",ai:true,r:"AI can trim the list against the schedule. It helps cut freight, but the saving comes from leaving kit at home."},
+      {t:"AI kit-list optimisation from the shoot schedule",fp:42,wRule:46,k:"ai",ai:true,r:"AI can trim the list against the schedule. Leaving the trimmed kit at home cuts freight weight, about as much as sharing fuller reusable cases does, but without local hire it goes no further."},
       {t:"Consolidated reusable cases shared between departments",fp:42,k:"physical",r:"Fewer, fuller, reusable cases beats many single-purpose ones."},
       {t:"Tight kit list, hire locally where possible, reusable cases",fp:30,k:"physical",r:"Right-sizing and local hire avoid the freight in the first place."}
     ]},
@@ -444,7 +462,7 @@ const NODES = [
     q:"How do you run data, DIT and comms?",
     opts:[
       {t:"Always-on full edit suite and big local servers",fp:100,k:"default",r:"Convenient and power-hungry around the clock."},
-      {t:"AI to flag near-duplicate takes and make smaller proxies for the edit",fp:38,k:"ai",ai:true,r:"Camera originals are never deleted before the backups the insurer and completion guarantor require are verified. After that, smaller proxies and fewer transfers save energy, and the AI uses some computing itself."},
+      {t:"AI to flag near-duplicate takes and make smaller proxies for the edit",fp:38,wRule:58,k:"ai",ai:true,r:"Camera originals are never deleted before the backups the insurer and completion guarantor require are verified. After that, smaller proxies and fewer transfers could use less energy, and the AI uses some computing itself."},
       {t:"Cloud workflow for edit and storage",fp:54,k:"digital",r:"Moves the footprint off-site rather than removing it: the data centre still uses power."},
       {t:"Smaller DIT set-up on solar and batteries, idle kit switched off",fp:28,k:"physical",r:"Match the kit to the job, power it cleanly and switch it off when idle."}
     ]},
@@ -463,7 +481,7 @@ const NODES = [
     opts:[
       {t:"Diesel-powered cabins, bottled water, mixed waste to landfill",fp:100,k:"default",r:"Comfortable but high-footprint: bottled water and landfill waste pile up."},
       {t:"Smart metering to cut standby and right-size supply",fp:44,k:"digital",r:"Monitoring trims standby waste. Useful, but not a replacement for clean power."},
-      {t:"House off-island and commute crew in daily",fp:62,k:"physical",r:"A cleaner camp, but the daily boat runs can undo the saving."},
+      {t:"House off-island and commute crew in daily",fp:62,k:"physical",r:"A cleaner camp, but the daily boat runs can cancel out the gain."},
       {t:"Hired cabins on solar and batteries, refill stations, recycling and compost",fp:30,k:"physical",r:"Crew need proper rest under union terms and insurance, so the cut comes from clean power, no bottled water and less waste, not from roughing it."}
     ]}
 ];
@@ -473,6 +491,16 @@ const WEIGHT={jetty:2.5,cargo:1.0,power:2.0,crew:1.2,catering:1.0,villa:0.8,ligh
 // Shuffle the options so the best answer is not always in the same place.
 NODES.forEach(n=>{ for(let i=n.opts.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [n.opts[i],n.opts[j]]=[n.opts[j],n.opts[i]]; } });
 const weighted=(fp,slug)=>fp*WEIGHT[slug];
+
+// PRECAUTIONARY RULE (class setting, off by default). Every score is a hand-set teaching value
+// (0-100), not a measured emission. Off: each option is scored on its described outcome, so the
+// same outcome scores the same with or without AI. On: an AI option scores worse than every other
+// change at its location; where that alters a score the option carries wRule (its score with the
+// rule on). A class can set it with ?rule=on in the link.
+let RULE=false;
+try{ RULE=new URLSearchParams(location.search).get('rule')==='on'; }catch(e){}
+const optFP=o=>(RULE&&o.wRule!=null)?o.wRule:o.fp;
+const chFP=slug=>{ const ch=choices[slug]; return ch?optFP(NODES.find(n=>n.slug===slug).opts[ch.optIdx]):100; };
 
 // ================================================================
 // NARRATIVE BRIEFS — shown as captions on the panorama
@@ -493,7 +521,7 @@ const BRIEFS = {
 // ================================================================
 // STATE
 // ================================================================
-const choices = {}; // slug -> {fp, r, optIdx}
+const choices = {}; // slug -> {optIdx}
 let cur = 0;
 let tourActive = false;
 
@@ -616,7 +644,7 @@ function updateHUD(){
   $('loc-name').textContent=n.name;
   const ch=choices[n.slug];
   const ar=$('assessed-row'), at=$('assessed-txt'), cb=$('call-btn'), cl=$('call-label');
-  if(ch){ ar.className='done-state'; at.textContent='Chosen: '+ch.fp+' footprint points'; cb.className='revisit'; cl.textContent='See your choice'; }
+  if(ch){ ar.className='done-state'; at.textContent='Chosen: '+chFP(n.slug)+' footprint points'; cb.className='revisit'; cl.textContent='See your choice'; }
   else { ar.className=''; at.textContent='Not chosen yet'; cb.className=''; cl.textContent='Make your choice'; }
   $('btn-prev').style.opacity=cur>0?'1':'.2';
   $('btn-prev').style.pointerEvents=cur>0?'auto':'none';
@@ -628,7 +656,7 @@ function updateHUD(){
 function updateMeter(){
   const keys=Object.keys(choices);
   if(!keys.length){ $('meter-fill').style.width='0%'; $('meter-val').textContent='—'; $('meter-val').style.color='rgba(239,244,240,.3)'; return; }
-  const totalFP=Math.round(keys.reduce((s,k)=>s+weighted(choices[k].fp,k),0));
+  const totalFP=Math.round(keys.reduce((s,k)=>s+weighted(chFP(k),k),0));
   const pct=Math.round(totalFP/1000*100);
   const color=pct<40?'#00e676':pct<65?'#ffab00':'#ff3d00';
   $('meter-fill').style.width=pct+'%';
@@ -654,12 +682,13 @@ function openSheet(){
 
   const existing=choices[n.slug];
   n.opts.forEach((o,idx)=>{
+    const fp=optFP(o);
     const btn=document.createElement('button');
     btn.className='opt'+(existing&&existing.optIdx===idx?
-      (o.fp>=70?' sel-bad':o.fp>=50?' sel-mid':' sel'):'');
+      (fp>=70?' sel-bad':fp>=50?' sel-mid':' sel'):'');
     btn.innerHTML=(o.ai?'<span class="ai-tag">Uses AI</span>':'')+
       `<span class="ot">${o.t}</span>`+
-      `<span class="pts">Footprint: ${o.fp===100?'100 (the usual default)':o.fp+' out of 100'}</span>`;
+      `<span class="pts">Footprint points: ${fp===100?'100 (the assumed default plan)':fp+' out of 100'}</span>`;
     if(!existing) btn.addEventListener('click',()=>selectOpt(idx));
     else if(existing.optIdx!==idx) btn.style.opacity='.35';
     container.appendChild(btn);
@@ -677,10 +706,11 @@ function openSheet(){
 
 function selectOpt(optIdx){
   const n=NODES[cur]; const o=n.opts[optIdx];
-  choices[n.slug]={fp:o.fp, r:o.r, optIdx};
+  choices[n.slug]={optIdx};
+  const fp=optFP(o);
   document.querySelectorAll('.sh-opts .opt').forEach((b,i)=>{
     b.style.pointerEvents='none';
-    if(i===optIdx){ b.className='opt'+(o.fp>=70?' sel-bad':o.fp>=50?' sel-mid':' sel'); }
+    if(i===optIdx){ b.className='opt'+(fp>=70?' sel-bad':fp>=50?' sel-mid':' sel'); }
     else { b.style.opacity='.35'; }
   });
   renderFeedback(n, optIdx);
@@ -690,13 +720,20 @@ function selectOpt(optIdx){
 
 function renderFeedback(n, optIdx){
   document.querySelectorAll('.fb-wrap').forEach(e=>e.remove());
-  const o=n.opts[optIdx];
-  const color=o.fp<40?'#00e676':o.fp<65?'#ffab00':'#ff3d00';
-  const label=o.fp<40?'Low footprint':o.fp<65?'Moderate footprint':o.fp<80?'High footprint':'The usual high-impact default';
+  const o=n.opts[optIdx]; const fp=optFP(o);
+  const color=fp<40?'#00e676':fp<65?'#ffab00':'#ff3d00';
+  const label=fp<40?'Low footprint':fp<65?'Moderate footprint':fp<80?'High footprint':'The assumed high-impact plan';
+  let aiNote='';
+  if(o.ai){
+    aiNote='This option uses AI, and its computing has an energy cost of its own, which is part of this score. ';
+    if(o.wRule!=null) aiNote+=RULE?`Precautionary rule on: scored ${o.wRule} instead of ${o.fp}, worse than the other changes here. `:`With the precautionary rule on it would score ${o.wRule}. `;
+    else aiNote+='It scores worse than the other changes here on its own described outcome, with or without the precautionary rule. ';
+    aiNote='<br><br><em style="color:#c9b8ff;font-size:13px">'+aiNote+'See the footprint ledger in <a href="../sustainable-set/index.html?stage=6" style="color:inherit">stage six of the walkthrough</a>.</em>';
+  }
   const wrap=document.createElement('div'); wrap.className='fb-wrap';
-  wrap.innerHTML=`<div class="fb-label"><span>${label}</span><span>${o.fp} / 100</span></div>`+
-    `<div class="fb-bar"><div class="fb-fill" style="width:${o.fp}%;background:${color}"></div></div>`+
-    `<div class="fb-text">${o.r}${o.ai?'<br><br><em style="color:#c9b8ff;font-size:13px">This option uses AI, and its computing has an energy cost of its own, so it scores below the non-AI fixes here. See the footprint ledger in <a href="../sustainable-set/index.html?stage=6" style="color:inherit">stage six of the walkthrough</a>.</em>':''}</div>`;
+  wrap.innerHTML=`<div class="fb-label"><span>${label}</span><span>${fp} / 100 (illustrative)</span></div>`+
+    `<div class="fb-bar"><div class="fb-fill" style="width:${fp}%;background:${color}"></div></div>`+
+    `<div class="fb-text">${o.r}${aiNote}</div>`;
   const foot=$('sh-foot');
   if(foot) foot.insertAdjacentElement('beforebegin', wrap);
   else $('sheet').appendChild(wrap);
@@ -748,7 +785,7 @@ function attachHUDEvents(){
 // ================================================================
 function showDebrief(){
   const slugs=NODES.map(n=>n.slug);
-  const totalFP=Math.round(slugs.reduce((s,k)=>s+weighted(choices[k]?choices[k].fp:100,k),0));
+  const totalFP=Math.round(slugs.reduce((s,k)=>s+weighted(chFP(k),k),0));
   const aiCount=slugs.filter(k=>{
     const ch=choices[k]; if(!ch) return false;
     return NODES.find(n=>n.slug===k).opts[ch.optIdx].ai;
@@ -776,6 +813,7 @@ function showDebrief(){
     verdict='You chose the high-impact default each time. Take the tour again and compare the options at each location.';
   }
 
+  $('db-rule-state').textContent=RULE?'on':'off';
   $('db-title').textContent=grade;
   $('db-grade-label').textContent=gradeLabel;
   $('db-score-num').textContent=totalFP;
@@ -788,7 +826,7 @@ function showDebrief(){
 
   const rows=$('db-rows'); rows.innerHTML='';
   NODES.forEach(n=>{
-    const ch=choices[n.slug]; const fp=ch?ch.fp:100;
+    const fp=chFP(n.slug);
     const cls=fp<45?'g':fp<70?'a':'r';
     const row=document.createElement('div'); row.className='db-row';
     row.innerHTML=`<span class="ri">${NODES.indexOf(n)+1}</span><span class="rn">${n.name}</span>`+
@@ -806,6 +844,12 @@ function showDebrief(){
 // GLOBAL LISTENERS
 // ================================================================
 $('startBtn').addEventListener('click', startTour);
+function syncRule(){ document.querySelectorAll('.rule-toggle').forEach(t=>{ t.checked=RULE; }); }
+document.querySelectorAll('.rule-toggle').forEach(t=>t.addEventListener('change',()=>{
+  RULE=t.checked; syncRule();
+  if(!$('debrief').classList.contains('hidden')){ const y=$('debrief').scrollTop; showDebrief(); $('debrief').scrollTop=y; }
+}));
+syncRule();
 $('db-replay').addEventListener('click',()=>{
   Object.keys(choices).forEach(k=>delete choices[k]);
   $('debrief').classList.add('hidden');

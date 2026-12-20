@@ -505,13 +505,13 @@ footer a{color:var(--dim)}
    ],
    "ai": [],
    "saves": "Hot tungsten lamps, an HMI and a diesel generator on location.",
-   "moves": "The wall, its computers and cooling draw far more than the lamps. On a world-average grid the stage day emits about three times more than the diesel location. Stage six follows the power."
+   "moves": "The wall, its computers and cooling draw far more than the lamps. In this film's own lighting model (assumed loads, not metered), a stage day on a world-average grid would emit about three times more than the diesel location. Stage six follows the power."
   },
   {
    "id": "impacts",
    "no": "06",
    "title": "The displaced shoot",
-   "tag": "Where the power, water and minerals go: data hall, cooling plant, grids and mines.",
+   "tag": "The wider systems the power, water and minerals come from: data hall, cooling plant, grids and mines, as examples rather than traced sites.",
    "start": 165,
    "stills": [
     [
@@ -540,8 +540,8 @@ footer a{color:var(--dim)}
    "ai": [
     "Generated desert backdrop"
    ],
-   "saves": "Nothing new: this stage shows where the savings of stages one to five went.",
-   "moves": "Data centres worldwide used about 485 TWh of electricity in 2025 (IEA, source 1 below), plus cooling water, mined metals and e-waste."
+   "saves": "Nothing new: this stage shows where the costs avoided in stages one to five could reappear.",
+   "moves": "All data centres worldwide, not only AI, used about 485 TWh of electricity in 2025 (IEA, source 1 below), plus cooling water, mined metals and e-waste."
   },
   {
    "id": "outro",
@@ -579,11 +579,11 @@ footer a{color:var(--dim)}
 <main class="wrap">
   <header class="slate">
     <h1>The Sustainable <span>Set</span></h1>
-    <p class="logline"><b>A 3:57 film</b> that walks through a virtual-production studio. Five stages cut travel, waste and power; a sixth follows the electricity into the data centre. Watch what is real, what is on the LED wall and what would be made with AI on a real stage.</p>
+    <p class="logline"><b>A 3:57 film</b> that walks through a virtual-production studio. Five stages show travel, waste and power a virtual set could avoid; a sixth follows the electricity into the data centre. Watch what is real, what is on the LED wall and what would be made with AI on a real stage.</p>
   </header>
 
   <section class="screen" aria-label="Film player">
-    <p class="disclose">Everything in this film was rendered in a 3D engine built with Claude. It shows what a virtual-production set can do and where it could cut energy use, and asks what virtual production and AI tools emit in their own right.</p>
+    <p class="disclose">Everything in this film was rendered in a 3D engine built with Claude. It shows what a virtual-production set can do and where it could avoid some on-set energy use, and asks what virtual production and AI tools emit in their own right. Nothing here measures a real production.</p>
     <div class="player" id="player">
       <div class="viewport" id="viewport">
         <video id="video" preload="metadata" playsinline poster="assets/sustainable-set/poster.jpg">
@@ -642,10 +642,10 @@ footer a{color:var(--dim)}
         </div>
         <p class="sr" id="bd-live" aria-live="polite"></p>
         <div class="ledger">
-          <div class="saves"><h3>Saved on set</h3><p id="bd-saves"></p></div>
+          <div class="saves"><h3>Could be avoided on set</h3><p id="bd-saves"></p></div>
           <div class="moves"><h3>Where the cost goes</h3><p id="bd-moves"></p></div>
         </div>
-        <p class="small chk">The labels listed here were checked against the film, stage by stage.</p>
+        <p class="small chk">The labels listed here were checked against the film, stage by stage. What could be avoided depends on the production it replaces: the film compares no matched real shoot.</p>
       </div>
     </div>
   </section>
@@ -654,7 +654,7 @@ footer a{color:var(--dim)}
     <div class="sect-h"><h2 id="h-qa">After the film</h2><span class="small">Questions for class discussion</span></div>
     <ol class="qa">
       <li><p>Pause on any stage. <b>On a real stage, what would be physical, on the LED wall, or made with AI?</b> Everything here was rendered: what would you need to know to tell?</p></li>
-      <li><p>Each stage saves travel, water or materials. <b>Where does that cost go instead</b>, and who carries it?</p></li>
+      <li><p>Each stage could avoid travel, water or materials. <b>Where does that cost go instead</b>, and who carries it?</p></li>
       <li><p>Stage three stands in for a crowd made with AI. <b>What would the production gain, and what would extras, crew and audiences lose?</b> And whose past work trains the models that make such crowds?</p></li>
       <li><p>Is a virtual Lapland still a saving if the wall and the data centre run on fossil-fuel power? <b>What would you need to know to decide?</b></p></li>
       <li><p>Stage six gives rough energy figures for single AI tasks. <b>Which production choices change the footprint most</b>, and which are out of the production's hands?</p></li>
@@ -663,14 +663,15 @@ footer a{color:var(--dim)}
   </section>
 
   <section class="sect" id="other-ways" aria-labelledby="h-alt">
-    <div class="sect-h"><h2 id="h-alt">Other ways to make this film</h2><span class="small">Research: picture quality against the energy it takes to render</span></div>
+    <div class="sect-h"><h2 id="h-alt">Other ways to make this film</h2><span class="small">An exploratory, CPU-only test on one scene: picture quality against computing time</span></div>
     <p class="alt-lede"><b>Why compare?</b> A more realistic picture usually takes more computing, and more computing means more electricity and more emissions. This research asks how much better the film could look with other free tools, and what each would cost to render.</p>
-    <p class="alt-lede"><b>Film 1 and Film 2:</b> the two films explore the same question from two sides. Where could a production accept a slightly weaker picture and cut its emissions a lot, and where is a better picture worth the extra emissions? Film 1 tests it with 3D rendering. <a href="displaced-shoot.html#vpH">The Displaced Shoot</a> tests it with AI video generation, setting Google’s video model against Seedance and others.</p>
-    <p class="alt-lede"><b>How:</b> the same two seconds of the rainy street (1:32 to 1:34) were rendered seven ways on the same kind of cloud computer, with four CPUs and no graphics card, and the computing time of each was measured. Drag across the picture to compare an option with the film above. The list ranks the options by the emissions of rendering the whole film that way.</p>
+    <p class="alt-lede"><b>Film 1 and Film 2:</b> the two films explore the same question from two sides. Where might a slightly weaker picture need much less computing, and where is a better picture worth the extra emissions? Film 1 explores it with 3D rendering. <a href="displaced-shoot.html#vpH">The Displaced Shoot</a> explores it with AI video generation, through modelled estimates: Veo 3 as a proxy for Google’s Gemini Omni, Seedance 1 as a proxy for Seedance 2.0, and others. Neither test ranks the tools in general.</p>
+    <p class="alt-lede"><b>How:</b> the same two seconds of the rainy street (1:32 to 1:34) were set up for seven renderers on one kind of cloud computer, with four virtual CPUs and software graphics, no graphics card, and the CPU time of each was measured. Some made the two-second clip, two made stills only, and one was stopped after three frames. Drag across the picture to compare an option with the film above. The list orders the options by an estimate for the whole film, scaled up from this one scene.</p>
+    <p class="alt-lede"><b>Read it as:</b> an exploratory test of one scene on one CPU-only machine, not a ranking of renderers. The graphics-card renderers ran outside the hardware they are built for; the outputs are not matched in content or quality; CPU time was measured but its energy is estimated, not metered; and the whole-film figures assume this street stands for the rest of the film.</p>
     <div class="alt-figs">
-      <div><b>243×</b><span>the CPU time of the film above for Blender Cycles, which fixes the light but not the boxy buildings</span></div>
+      <div><b>243×</b><span>the CPU time of the film above for Blender Cycles on this scene and machine; it fixes the light but not the boxy buildings</span></div>
       <div><b>+13%</b><span>CPU time on this street for better free 3D models, which the film above now uses</span></div>
-      <div><b>33 g</b><span>CO₂e for this study itself, about seven times the 4.5 g of rendering the film once</span></div>
+      <div><b>32 g</b><span>CO₂ from the electricity of this test itself (central scenario), about seven times the 4.5 g of rendering the film once; about 48 g with a share of server manufacture</span></div>
     </div>
     <div class="alt">
       <div>
@@ -696,26 +697,27 @@ footer a{color:var(--dim)}
           <dl>
             <div><dt>CPU-seconds a frame</dt><dd id="alt-cpu"></dd></div>
             <div><dt>Against the film above</dt><dd id="alt-x"></dd></div>
-            <div><dt>Whole film on this machine</dt><dd id="alt-h"></dd></div>
-            <div><dt>CO₂e, whole film</dt><dd id="alt-g"></dd></div>
+            <div><dt>Whole film, scaled up (hours)</dt><dd id="alt-h"></dd></div>
+            <div><dt>CO₂, whole film, scaled up</dt><dd id="alt-g"></dd></div>
           </dl>
         </div>
       </div>
       <div>
         <div class="alt-axis" aria-hidden="true"><span style="left:0;transform:none">1 g</span><span style="left:25%">10 g</span><span style="left:50%">100 g</span><span style="left:75%">1 kg</span><span style="left:100%;transform:translateX(-100%)">10 kg</span></div>
-        <ul class="alt-list" id="alt-list" aria-label="Ways to render the film, ranked by CO₂e for the whole film"></ul>
-        <p class="alt-key"><i></i>central estimate<s></s>low to high, log scale</p>
+        <ul class="alt-list" id="alt-list" aria-label="Ways to render the film, ordered by an estimate of CO₂ for the whole film, scaled up from one scene on a CPU-only machine"></ul>
+        <p class="alt-key"><i></i>central scenario<s></s>illustrative low to high scenarios, log scale</p>
+        <p class="alt-key">Low, central and high are illustrative scenarios, not statistical intervals: the true value can lie outside them.</p>
       </div>
     </div>
     <div class="alt-notes">
       <div>
-        <h3>What it shows</h3>
-        <p>On this machine, better free models improved the picture more per gram than a heavier renderer. Blender's path tracer gives true reflections and soft light, but the street is still made of boxes, and it costs one hundred to several hundred times the CPU time. Replacing the boxes with seven free Poly Haven models<sup><a href="#alt-s-5">5</a></sup> and drawing the shop windows as rooms costs 13% more on this street and about the same over the whole film, so the film above now uses that version.</p>
-        <p>The Blender options show only the street seen through the LED wall, without the film's captions and labels. On a machine with a graphics card the ranking would change: EEVEE in particular is built for one.</p>
+        <h3>What this test shows</h3>
+        <p>On this CPU-only machine and this scene, better free models changed the picture more, for far less computing, than a heavier renderer did. Blender's path tracer gives true reflections and soft light, but the street is still made of boxes, and it costs one hundred to several hundred times the CPU time. Replacing the boxes with seven free Poly Haven models<sup><a href="#alt-s-5">5</a></sup> and drawing the shop windows as rooms costs 13% more on this street and about the same over the whole film, so the film above now uses that version.</p>
+        <p>The Blender options show only the street seen through the LED wall, without the film's captions and labels, so the outputs are not matched like for like. EEVEE in particular is built for a graphics card and ran here without one; with a graphics card the order could change. A fair comparison would need several representative scenes, matched outputs, repeated runs and metered energy.</p>
       </div>
       <div>
         <h3>How it was measured</h3>
-        <p>CPU time is the machine's busy time while only that job ran. Energy is CPU-seconds × 0.74, 2.12 or 3.5 W per virtual CPU<sup><a href="#alt-s-1">1</a></sup> × a data-centre overhead of 1.1, 1.2 or 1.56<sup><a href="#alt-s-2">2</a></sup>; emissions use 125 g CO₂/kWh (Britain, 2024)<sup><a href="#alt-s-3">3</a></sup>, 473 g (world) and 560 g (China)<sup><a href="#alt-s-4">4</a></sup> for the low, central and high figures. Whole-film figures multiply the cost of these street frames, about twice the film's average, by its 5,688 frames, so they overstate every option by the same factor. Rendered in full, the first version and the film above each took about 27 minutes and 4.5 g CO₂e, counting the whole machine. The 720p file grew by 1.4 MB, which adds about 0.04 g CO₂e to each viewing.</p>
+        <p>CPU time is the machine's busy time while only that job ran. Energy is CPU-seconds × 0.74, 2.12 or 3.5 W per virtual CPU<sup><a href="#alt-s-1">1</a></sup> × a data-centre overhead of 1.1, 1.2 or 1.56<sup><a href="#alt-s-2">2</a></sup>; emissions use annual average grids, 125 g CO₂/kWh (Britain, 2024)<sup><a href="#alt-s-3">3</a></sup>, 473 g (world) and 560 g (China)<sup><a href="#alt-s-4">4</a></sup>, for the low, central and high scenarios, because the data centre's real supply is unknown. These factors count CO₂ only. Whole-film figures multiply the cost of these street frames by the film's 5,688 frames. For the two three.js versions, which were rendered in full, the street frames cost about twice the film's average, so their scaled-up figures run high; whether the other renderers would scale the same way was not tested. Rendered in full, the first version and the film above each took about 27 minutes and 4.5 g CO₂, counting the whole machine. The 720p file grew by 1.4 MB, which adds about 0.04 g CO₂e to each viewing.</p>
         <ol>
           <li id="alt-s-1">Cloud Carbon Footprint, Methodology: 0.74 to 3.5 W per vCPU. <a href="https://www.cloudcarbonfootprint.org/docs/methodology/">cloudcarbonfootprint.org</a></li>
           <li id="alt-s-2">Uptime Institute (2024) Global Data Center Survey 2024: average PUE 1.56. <a href="https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2024.GlobalDataCenterSurvey.Report.pdf">uptimeinstitute.com (PDF)</a></li>
@@ -730,14 +732,14 @@ footer a{color:var(--dim)}
   <section class="sect" aria-labelledby="h-src">
     <div class="sect-h"><h2 id="h-src">Sources</h2><span class="small">For the figures the film quotes. Select a time to see it.</span></div>
     <ol class="srcs" id="srcs">
-      <li><button class="at" type="button" data-t="32.4">0:32</button><div><q>A real stage would still send a small team north to film or scan the place, but the full unit stays at home.</q><p>Sustainable Production Alliance (2021) <cite>Close Up: Carbon Emissions of Film and Television Production</cite>. For the average tentpole film, fuel was 48% of emissions and air travel about 24%. <a href="https://greenproductionguide.com/wp-content/uploads/2021/04/SPA-Carbon-Emissions-Report.pdf">greenproductionguide.com (PDF)</a></p></div></li>
-      <li><button class="at" type="button" data-t="152">2:32</button><div><q>On the stage the wall does much of the lighting, but with its computers and cooling it draws about 47 kW.</q><p>From the walkthrough's own lighting model (stage five), not a measurement. Swapping tungsten for LED panels cuts the lighting energy by about 85%, but on a stage the wall, its render computers and the cooling they need become the main load: 30 kW and 4 kW are this model's assumptions, as in stage six. On Britain's 2024 grid (125 g CO₂/kWh, NESO) the stage day emits less than a location day on diesel; on the 2024 world average (473 g, Ember) it emits about three times more. In the Filmakademie Baden-Württemberg's 2022 study of an LED-wall production, the wall itself used about a fifth of the energy and pre- and post-production about two-thirds. An earlier cut of this film said lighting emissions "fall by over 90%"; that left out the wall and mixed the lamp saving with the fuel saving.</p></div></li>
+      <li><button class="at" type="button" data-t="32.4">0:32</button><div><q>A real stage would still send a small team north to film or scan the place, but the full unit stays at home.</q><p>Sustainable Production Alliance (2021) <cite>Close Up: Carbon Emissions of Film and Television Production</cite>. For the average tentpole film, fuel was 48% of emissions and air travel about 24%. Industry context, not a measured baseline for this film. <a href="https://greenproductionguide.com/wp-content/uploads/2021/04/SPA-Carbon-Emissions-Report.pdf">greenproductionguide.com (PDF)</a></p></div></li>
+      <li><button class="at" type="button" data-t="152">2:32</button><div><q>On the stage the wall does much of the lighting, but with its computers and cooling it draws about 47 kW.</q><p>From the walkthrough's own lighting model (stage five): the 47 kW is an assumed load, not a metered stage. In that model, swapping tungsten for LED panels cuts the lighting energy by about 85%, but on a stage the wall, its render computers and the cooling they need become the main load: 30 kW and 4 kW are this model's assumptions, as in stage six. Under the model, on Britain's 2024 annual average grid (125 g CO₂/kWh, NESO) the stage day would emit less than a location day on diesel; on the 2024 world average (473 g, Ember) about three times more. The result turns on the assumed loads, hours and grid, so it shows how a saving could reverse, not what any real stage emits. The Filmakademie Baden-Württemberg's 2022 report on its own LED-wall short gives the wall about a fifth of the energy and pre- and post-production about two-thirds (checked via a search excerpt; one production, not a general figure). An earlier cut of this film said lighting emissions "fall by over 90%"; that left out the wall and mixed the lamp saving with the fuel saving.</p></div></li>
       <li id="src-1"><button class="at" type="button" data-t="175.8">2:55</button><div><q>Data centres used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030.</q><p>International Energy Agency (2026) <cite>Key Questions on Energy and AI</cite>, executive summary, 16 April. Paris: IEA. <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">iea.org</a></p></div></li>
       <li><button class="at" type="button" data-t="181.8">3:01</button><div><q>about 0.24–0.3 Wh for a chatbot answer</q><p>Elsworth, C. et al. (2025) “Measuring the environmental impact of delivering AI at Google scale.” arXiv:2508.15734. A median Gemini text prompt used 0.24 Wh, data-centre overhead included. A company self-report. <a href="https://arxiv.org/abs/2508.15734">arxiv.org/abs/2508.15734</a></p></div></li>
       <li id="src-2"><button class="at" type="button" data-t="181.8">3:01</button><div><q>about 0.24–0.3 Wh for a chatbot answer</q><p>You, J. (2025) “How much energy does ChatGPT use?” <cite>Gradient Updates</cite>, Epoch AI, 7 February. Estimates about 0.3 Wh for a typical GPT-4o query. <a href="https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use">epoch.ai</a></p></div></li>
       <li><button class="at" type="button" data-t="181.8">3:01</button><div><q>3 Wh for an image</q><p>Luccioni, A.S., Jernite, Y. and Strubell, E. (2024) “Power Hungry Processing: Watts Driving the Cost of AI Deployment?” <cite>ACM FAccT ’24</cite>. Image generation was the most energy-intensive task measured, about 2.9 kWh per 1,000 images (about 2.9 Wh each). <a href="https://arxiv.org/abs/2311.16863">arxiv.org/abs/2311.16863</a></p></div></li>
       <li><button class="at" type="button" data-t="181.8">3:01</button><div><q>around 1 kWh for five seconds of AI video</q><p>O’Donnell, J. and Crownhart, C. (2025) “We did the math on AI’s energy footprint. Here’s the story you haven’t heard.” <cite>MIT Technology Review</cite>, 20 May. A five-second video from an open model took about 3.4 million joules (about 0.94 kWh), cooling and other overhead included. <a href="https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/">technologyreview.com</a></p></div></li>
-      <li class="caveat"><span></span><div><p>These per-task figures are from 2024–25 for specific models. They leave out training, the energy embodied in chips and buildings, and newer reasoning and video models. Treat them as a lower bound.</p></div></li>
+      <li class="caveat"><span></span><div><p>These are dated (2024–25), task- and model-specific inference estimates with stated exclusions: they leave out training and the energy embodied in chips and buildings, and they do not cover newer reasoning and video models. The text figures are a median or typical prompt, not total use; the image and video figures come from particular open models and settings. None is a minimum for other models, settings or dates.</p></div></li>
       <li><button class="at" type="button" data-t="187.8">3:07</button><div><q>An estimated 700,000 litres on site to train GPT-3</q><p>Li, P., Yang, J., Islam, M.A. and Ren, S. (2023) “Making AI Less ‘Thirsty’: Uncovering and Addressing the Secret Water Footprint of AI Models.” arXiv:2304.03271, accepted by <cite>Communications of the ACM</cite>. The paper estimates 5.4 million litres of water in total, including 700,000 litres evaporated on site. <a href="https://arxiv.org/abs/2304.03271">arxiv.org/abs/2304.03271</a></p></div></li>
       <li><button class="at" type="button" data-t="194">3:14</button><div><q>on Poland's coal-heavy grid it emits about 20 times more CO₂ than in Norway</q><p>Ember (2024) <cite>European Electricity Review 2024</cite>: Poland 662 g CO₂/kWh in 2023. Electricity Maps, <cite>Grid in Review 2025: Norway</cite>: about 30 g CO₂/kWh in 2024. 662 ÷ 30 ≈ 22. <a href="https://ember-energy.org/latest-insights/european-electricity-review-2024/eu-electricity-trends/">ember-energy.org</a>, <a href="https://www.electricitymaps.com/grid-in-review-2025/norway">electricitymaps.com</a></p></div></li>
       <li><button class="at" type="button" data-t="199.6">3:19</button><div><q>Data centres used 23% of Ireland's metered electricity in 2025</q><p>Central Statistics Office, Ireland (2026) <cite>Data Centres Metered Electricity Consumption 2025</cite>, 7 July. <a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/">cso.ie</a></p></div></li>
@@ -956,9 +958,9 @@ footer a{color:var(--dim)}
     {id:'cycles-16spp', name:'Blender Cycles, 16 samples', eng:'Path tracing on the CPU, with a denoiser', st:'Clip rendered', cpu:'194', x:'87×', h:'78 h', g:[31.3,370,939], clip:1, t100:1,
      note:'At this size it is hard to tell from 48 samples, because the denoiser does most of the work. A third of the cost, and still nearly a hundred times the film above.'},
     {id:'eevee-16spp-rt', name:'Blender EEVEE, ray traced', eng:'EEVEE, 16 samples, with its graphics work done on the CPU', st:'Stills only', cpu:'849', x:'379×', h:'813 h', g:[136,1610,4100], t100:1,
-     note:'Close to Cycles on reflections and mist. EEVEE is made for a graphics card; without one it is the slowest option here. A two-second clip would have taken about seven hours, so only stills were made.'},
+     note:'Close to Cycles on reflections and mist. EEVEE is made for a graphics card, so this test ran it outside its intended hardware; without one it was the slowest option here. A two-second clip would have taken about seven hours, so only stills were made.'},
     {id:'eevee-4spp', name:'Blender EEVEE, 4 samples', eng:'EEVEE without ray tracing, graphics work on the CPU', st:'Stills only', cpu:'268', x:'120×', h:'247 h', g:[43.1,509,1290], t100:1,
-     note:'Faster settings without ray tracing. The mist is softer than in the first version, but the wet road loses its reflections.'},
+     note:'Faster settings without ray tracing, again without the graphics card EEVEE is built for. The mist is softer than in the first version, but the wet road loses its reflections.'},
     {id:'workbench', name:'Blender Workbench', eng:'Blender\u2019s preview renderer, on the CPU', st:'3 frames, stopped', cpu:'about 98', x:'about 44×', h:'about 91 h', g:[15.7,186,472],
      note:'It cannot show the street through the LED wall, which renders as a blank grey screen, so the run was stopped after three frames.'},
     {id:'godot', name:'Godot 4', eng:'Open-source game engine', st:'Not tried', none:1,
@@ -977,7 +979,7 @@ footer a{color:var(--dim)}
     b.type = 'button'; b.className = 'alt-opt' + (o.id === 'threejs-cc0kit' ? ' base' : ''); b.dataset.id = o.id;
     b.innerHTML = '<span class="row"><b></b><span class="st"></span></span>' +
       (o.none ? '<span class="val">No measurement</span>' :
-       '<span class="meter" aria-hidden="true"><span class="rng"></span><span class="ctr"></span></span><span class="val"><em></em> CO₂e, range <span class="lo"></span> to <span class="hi"></span></span>');
+       '<span class="meter" aria-hidden="true"><span class="rng"></span><span class="ctr"></span></span><span class="val"><em></em> CO₂, scenarios <span class="lo"></span> to <span class="hi"></span></span>');
     b.querySelector('b').textContent = o.name; b.querySelector('.st').textContent = o.st;
     if (!o.none) {
       const l = pos(o.g[0]), h = pos(o.g[2]), c = pos(o.g[1]);
