@@ -1,6 +1,14 @@
 {
  "episodes": [
   {
+   "date": "2026-12-21",
+   "title": "Agents Off Script",
+   "tagline": "OpenAI's off-script agents, a record-setting box-office weekend, and how much gas power is being proposed for data centers.",
+   "duration_sec": 899.88,
+   "path": "2026-12-21/",
+   "has_audio": true
+  },
+  {
    "date": "2026-12-20",
    "title": "Records on Every Front",
    "tagline": "Avengers: Doomsday sets a projected opening-day record, the FAA reportedly weighs AI for air traffic control, and a super El Niño drives an unprecedented surge of CO2.",
@@ -30,14 +38,6 @@
    "tagline": "America's biggest grid operator warns it may cut power to data centers first, former OpenAI and Anthropic researchers' sworn statements land in a state lawsuit, and Clark Gable returns as an estate-approved AI star.",
    "duration_sec": 831.36,
    "path": "2026-12-17/",
-   "has_audio": true
-  },
-  {
-   "date": "2026-12-16",
-   "title": "Sticks and Kilowatts",
-   "tagline": "Democrats in Congress propose taxing AI data centers' electricity, The New York Times licenses its journalism to Google, and New York's governor weighs a one-year pause on permits for big data centers.",
-   "duration_sec": 834.79,
-   "path": "2026-12-16/",
    "has_audio": true
   }
  ]
