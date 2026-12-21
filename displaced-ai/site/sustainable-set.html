@@ -587,7 +587,7 @@ footer a{color:var(--dim)}
     <div class="player" id="player">
       <div class="viewport" id="viewport">
         <video id="video" preload="metadata" playsinline poster="assets/sustainable-set/poster.jpg">
-          <track id="track" kind="subtitles" srclang="en" label="English" src="videos/the-sustainable-set.vtt">
+          <track id="track" kind="subtitles" srclang="en" label="English" src="videos/the-sustainable-set.vtt?v=20261220">
         </video>
         <button class="bigplay" id="bigplay" type="button" aria-label="Play the film">
           <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg>
@@ -750,9 +750,9 @@ footer a{color:var(--dim)}
 
   <footer>
     <span>The Sustainable Set: rendered virtual-production film, English subtitles</span>
-    <a href="videos/the-sustainable-set.mp4" download>Download MP4 (720p)</a>
-    <a href="videos/the-sustainable-set-480p.mp4" download>Download MP4 (480p)</a>
-    <a href="videos/the-sustainable-set.vtt">Subtitles (.vtt)</a>
+    <a href="videos/the-sustainable-set.mp4?v=20261220" download>Download MP4 (720p)</a>
+    <a href="videos/the-sustainable-set-480p.mp4?v=20261220" download>Download MP4 (480p)</a>
+    <a href="videos/the-sustainable-set.vtt?v=20261220">Subtitles (.vtt)</a>
     <a href="how-made.html">How this site was made</a>
   </footer>
 </main>
@@ -762,7 +762,7 @@ footer a{color:var(--dim)}
   const DATA = JSON.parse(document.getElementById('chapter-data').textContent);
   // a lighter 480p encode on narrow screens; the 720p file is the download
   const vid = document.getElementById('video');
-  vid.src = matchMedia('(max-width: 700px)').matches ? 'videos/the-sustainable-set-480p.mp4' : 'videos/the-sustainable-set.mp4';
+  vid.src = matchMedia('(max-width: 700px)').matches ? 'videos/the-sustainable-set-480p.mp4?v=20261220' : 'videos/the-sustainable-set.mp4?v=20261220';
   const CH = DATA.chapters.map(c => ({ ...c }));
   const $ = id => document.getElementById(id);
   const video = $('video'), player = $('player'), seek = $('seek');
