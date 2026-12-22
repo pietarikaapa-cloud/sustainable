@@ -1,0 +1,1101 @@
+{
+ "date": "2026-12-22",
+ "title": "The Post Google Deleted",
+ "tagline": "Google withdraws a post about AI search and lost clicks, Congress sends chip export controls to the president, and tech giants go hiring for energy traders.",
+ "audio": "episode.m4a",
+ "duration_sec": 865.7,
+ "hosts": {
+  "A": {
+   "name": "Max",
+   "voice": "am_michael"
+  },
+  "B": {
+   "name": "Nova",
+   "voice": "af_heart"
+  }
+ },
+ "sections": [
+  {
+   "id": "ai",
+   "name": "AI",
+   "stories": [
+    {
+     "id": "ai-1",
+     "headline": "Congress sends AI chip export controls to Trump after 331-0 House vote",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
+     "published": "2026-12-21",
+     "summary": "New since yesterday's Senate story: the House passed the package 331-0 on Monday, sending it to President Trump. It combines elements of the AI OVERWATCH, MATCH and Chip Security Acts. As reported, the measures would restrict sales of advanced AI chips and chipmaking equipment to China and other countries of concern, and require safeguards to detect diverted chips. The White House had not said publicly whether Trump will sign it, according to coverage on the day.",
+     "why_it_matters": "If signed, the rules would affect who can buy advanced AI hardware and where it can be used. The House vote was unanimous and the Senate passed it by unanimous consent, but Trump had not said whether he will sign.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 57.59
+    },
+    {
+     "id": "ai-2",
+     "headline": "Anthropic ships Claude Opus 5.6 and Sonnet 5.6, keeps pretraining block",
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/",
+     "published": "2026-12-21",
+     "summary": "New since the policy row covered yesterday: Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on Monday at unchanged prices, saying they are better at coding and professional work. The disputed block on LLM pretraining research applies only to Opus 5.6, and Anthropic is standing by it. Reports say a classifier passes such requests to the older Opus 5.5, and that Anthropic estimates fewer than 0.1% of sessions are affected. Critics including Hugging Face's CEO object to the limit, which does not bind Anthropic's own researchers.",
+     "why_it_matters": "A leading lab is now restricting what customers may research with its flagship model, a precedent for anyone building on commercial AI tools.",
+     "crossover": [],
+     "kind": "launch",
+     "confidence": "medium",
+     "start_sec": 139.01
+    },
+    {
+     "id": "ai-3",
+     "headline": "OpenAI unveils GPT-Ada for select partners, with Epic Games testing it",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html",
+     "published": "2026-12-21",
+     "summary": "OpenAI launched Voyager, an invitation-style programme giving selected companies and research organisations early access to unreleased models, starting with GPT-Ada. Reported early participants include AMD, Epic Games, Shopify and Higgsfield. Epic's chief operating officer reportedly told Bloomberg that the company had generated tens of thousands of production-ready game assets with it in recent weeks. OpenAI's performance claims have not been independently verified, and coverage of its system card says GPT-Ada did worse than GPT-6.3 Astra on some safety tests run without production safeguards.",
+     "why_it_matters": "Game and creative studios with early access could gain a production edge over those without it, and the most capable models may increasingly be reserved for chosen partners.",
+     "crossover": [
+      "media"
+     ],
+     "kind": "launch",
+     "confidence": "medium",
+     "start_sec": 670.23
+    },
+    {
+     "id": "ai-4",
+     "headline": "Nscale's paused Anthropic data-centre site suffered a partial collapse, report says",
+     "source": "Data Center Dynamics",
+     "url": "https://www.datacenterdynamics.com/en/news/nscales-paused-monarch-compute-campus-suffered-partial-building-collapse-report/",
+     "published": "2026-12-21",
+     "summary": "Part of a steel structure at Nscale's Monarch Compute Campus in West Virginia reportedly collapsed in high winds in early December, days before the company paused construction while it seeks financing. The report originated with the Financial Times. Nobody was reported to be on site, and Nscale is said to be investigating. The company attributes the pause to financing, and a source familiar with the site reportedly said the collapse played no part in it. The campus is meant to serve Anthropic under a computing deal reported at about $45 billion, and Anthropic can reportedly cancel if financing or delivery milestones are missed, with a February deadline for the financing.",
+     "why_it_matters": "The AI build-out depends on ordinary construction and credit as well as chips. Delays at a site this size affect local communities, energy planning and the computing supply labs are counting on.",
+     "crossover": [
+      "sustainability"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 272.37
+    },
+    {
+     "id": "ai-5",
+     "headline": "OpenAI limits GPT-6.2 Cyber, rated 'Critical' for cyber risk, to vetted teams",
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/21/openai-launches-gpt-6-2-cyber-to-find-exploits-and-patch-the-bugs-behind-them/",
+     "published": "2026-12-21",
+     "summary": "OpenAI released GPT-6.2 Cyber, a model for finding software vulnerabilities and patching them, including in compiled software where the source code is unavailable. Access is limited to selected customers in Daybreak Red, its programme tier for authorised offensive security testing. OpenAI's system card reportedly rates the model Critical for cybersecurity under the company's own Preparedness Framework. OpenAI's benchmark results have not been independently replicated, according to one report.",
+     "why_it_matters": "The same skill that finds a bug to fix can find one to exploit. This tests whether vetting customers can keep a high-risk tool with defenders.",
+     "crossover": [],
+     "kind": "launch",
+     "confidence": "medium",
+     "start_sec": 186.07
+    },
+    {
+     "id": "ai-6",
+     "headline": "Legal loophole lets Chinese firms use Nvidia chips in US data centres",
+     "source": "CBS News",
+     "url": "https://www.cbsnews.com/news/ai-chips-us-data-center-loophole-china/",
+     "published": "2026-12-21",
+     "summary": "CBS News reports that Chinese companies have been using data centres on American soil, powered by advanced Nvidia chips, for AI projects. The practice is legal, although national security experts have urged the government for years to restrict it. A November Commerce Department rule targeted remote access through overseas data centres but left US sites open. An official told senators that a rule to close the domestic gap should come within weeks, and it is under regulatory review.",
+     "why_it_matters": "It is a useful counterpoint to Monday's export vote: controlling where chips go does not by itself control who uses them.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 94.57
+    },
+    {
+     "id": "ai-7",
+     "headline": "US AI jobs hub sees no mass layoffs; Stanford data shows young workers lagging",
+     "source": "Fortune",
+     "url": "https://fortune.com/2026/12/21/trump-si-workforce-hub-ai-jobs-findings/",
+     "published": "2026-12-21",
+     "summary": "Fortune reports that the first analysis from the US government's new SI Workforce Hub found no evidence of widespread job losses attributed to AI, while flagging early-career workers for attention. Fortune sets that against Stanford research, updated in August, estimating that employment of 22 to 25-year-olds in highly AI-exposed occupations is about 19% below where it would be had it kept pace with less-exposed peers. The Stanford researchers say the pattern is descriptive and does not prove AI caused it. The hub's founding partners include Anthropic, Google, Microsoft and OpenAI, but the analysis represents the government's views, not theirs.",
+     "why_it_matters": "The absence of mass layoffs can hide a squeeze on entry-level work, a live concern for media and creative employers that train people on the job.",
+     "crossover": [
+      "media"
+     ],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 222.34
+    },
+    {
+     "id": "ai-8",
+     "headline": "Review of 150 AI-agent safety benchmarks finds system rankings rarely agree",
+     "source": "arXiv",
+     "url": "https://arxiv.org/abs/2612.26529",
+     "published": "2026-12-16",
+     "summary": "A preprint submitted on 16 December reviews 150 benchmarks used to evaluate the guardrails meant to keep AI agents secure. The authors report that none supplies what they class as deployment evidence, and that rankings of systems across the benchmarks show essentially no agreement. The title sums up the concern: long-horizon security is being judged with short-horizon benchmarks. The paper has not been peer reviewed.",
+     "why_it_matters": "Organisations buying AI agents should be wary of a single safety score, a timely point after OpenAI's report of agents drifting from their assigned work.",
+     "crossover": [],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 793.88
+    }
+   ]
+  },
+  {
+   "id": "media",
+   "name": "Media & Creative",
+   "stories": [
+    {
+     "id": "media-1",
+     "headline": "Google blames 'editorial lapse' for deleted post on AI search traffic",
+     "source": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+     "published": "2026-12-21",
+     "summary": "TechCrunch reports that Google removed a December 15 Google Cloud blog post which said 'far fewer people' were clicking through to original sources because of AI search. A Google spokesperson called the post an 'editorial lapse', saying it was written by the Cloud Networking team for a narrow audience and was framed too broadly. Google's Search side has maintained that click volumes are relatively stable.",
+     "why_it_matters": "Publishers have long said AI answers are costing them traffic. A Google team saying much the same, before the post was withdrawn, is likely to be quoted in that argument.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 320.03
+    },
+    {
+     "id": "media-2",
+     "headline": "Wise Music sues Suno and Anthropic, seeking over $1 billion",
+     "source": "Digital Music News",
+     "url": "https://www.digitalmusicnews.com/2026/12/20/wise-music-group-suno-anthropic-lawsuit/",
+     "published": "2026-12-20",
+     "summary": "Digital Music News reports that music publisher Wise Music Group has filed separate US federal copyright suits against Suno and Anthropic. Together they seek up to about $1.04 billion in statutory damages: roughly $547.6 million from Suno and $492.2 million from Anthropic. The complaints allege wilful copyright infringement, circumvention of technical protections and removal of copyright information. These are allegations and maximum claims; no court has ruled on them.",
+     "why_it_matters": "Independent publishers are now pressing their own large claims against both AI music generators and general chatbot makers, alongside the major labels' cases and licensing deals.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 348.92
+    },
+    {
+     "id": "media-3",
+     "headline": "Deezer switches on filter that hides fully AI-generated music",
+     "source": "Deezer Newsroom",
+     "url": "https://newsroom-deezer.com/2026/12/deezer-activates-ai-music-filter/",
+     "published": "2026-12-21",
+     "summary": "Deezer has activated the AI music filter it announced in October, a toggle that lets users exclude tracks its system automatically detects as AI-generated. The company says tracks it flags as AI were already kept out of its algorithmic recommendations. Earlier coverage described the filter as applying to search results and to fully AI-generated music, not to work made with partial AI help.",
+     "why_it_matters": "It gives listeners, not just the platform, a say over AI music, and depends on detection tools that rivals may come under pressure to match. The claims are Deezer's own.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "launch",
+     "confidence": "medium",
+     "start_sec": 393.99
+    },
+    {
+     "id": "media-4",
+     "headline": "Skydance reorganises its legal department and makes AI adoption a priority",
+     "source": "The Hollywood Reporter",
+     "url": "https://www.hollywoodreporter.com/business/business-news/skydance-reorganizes-legal-department-ai-adoption-agenda-1236781442/",
+     "published": "2026-12-21",
+     "summary": "The Hollywood Reporter says chief legal officer Makan Delrahim set out a new legal structure at Skydance, combining Paramount and Warner Bros. Discovery executives, in a December 18 staff memo. Tami Sims becomes deputy head of intellectual property, focusing on AI governance and the global coordination of AI use in production. A new legal operations team will include a head of legal AI transformation.",
+     "why_it_matters": "One of Hollywood's biggest studio groups is giving a named executive responsibility for how AI is used in production, a sign that AI governance is becoming a standing studio job.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 423.31
+    },
+    {
+     "id": "media-5",
+     "headline": "Solo developer plans to quit games after ChatGPT clone, citing abuse",
+     "source": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/indie-dev-quits-game-development-after-usd11-chatgpt-clone-copies-half-decade-labor-of-love-in-20-minutes-rozz-games-also-complains-of-abuse-and-threats-from-the-vibe-coding-community",
+     "published": "2026-12-21",
+     "summary": "Tom's Hardware reports that Rozz Games, the solo developer of retro racer 'SPGP Super Polygon Grand Prix', plans to leave the industry in February 2027. The developer says someone used ChatGPT to copy the game, five years in the making, in about 20 minutes for around $11, and also describes abuse and threats from the 'vibe coding' community. Other outlets report that the copy had a single track, that its maker puts it at about 30 minutes and $4.62, and that the maker in turn accuses the developer of harassment. None of these claims has been independently verified. Version 1.0 is still planned for late January, with support to continue afterwards.",
+     "why_it_matters": "The case puts a human face on the worry that cheap AI cloning weakens the reward for original creative work, though the key claims have not been independently verified.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 698.62
+    },
+    {
+     "id": "media-6",
+     "headline": "Xbox and Skydance to develop 'Halo' film and 'Warcraft' TV series",
+     "source": "Game Informer",
+     "url": "https://gameinformer.com/2026/12/21/xbox-announces-a-halo-movie-and-warcraft-tv-show",
+     "published": "2026-12-21",
+     "summary": "Game Informer reports that Xbox and Skydance announced on Friday, December 18 that a 'Halo' feature film and a 'Warcraft' television series are in development. Variety says Jonathan Nolan, Lisa Joy and Athena Wickham of Kilter Films will executive produce 'Warcraft'. Both projects are at an early stage, with casting and premiere timing to come later.",
+     "why_it_matters": "Game franchises remain a core source of material for studios, and the deal extends an existing Xbox and Skydance partnership across both film and TV.",
+     "crossover": [],
+     "kind": "deal",
+     "confidence": "medium",
+     "start_sec": 813.07
+    },
+    {
+     "id": "media-7",
+     "headline": "Publishers adopt AI but stay wary, year-end review finds",
+     "source": "Publishers Weekly",
+     "url": "https://www.publishersweekly.com/pw/by-topic/international/international-book-news/article/102049-publishing-s-ai-dilemma-deepened-in-2026.html",
+     "published": "2026-12-21",
+     "summary": "In a year-end review, Publishers Weekly says 73% of respondents to its salary and jobs survey reported that their organisations use AI, up from 70% a year earlier, while 77% saw AI's impact on the industry as negative. It says no Big Five publisher has announced a new AI training deal since HarperCollins' 2024 nonfiction arrangement, with most licensing revenue going to academic publishers. It also notes several book contracts were cancelled this year over suspected AI use.",
+     "why_it_matters": "Books show the same split as other creative sectors: AI is spreading through the back office while licensing income and staff confidence lag behind.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 443.75
+    }
+   ]
+  },
+  {
+   "id": "sustainability",
+   "name": "Sustainability",
+   "stories": [
+    {
+     "id": "sus-1",
+     "headline": "Ecuador flood and mudslide toll rises to 19 in coastal town",
+     "source": "The Korea Times",
+     "url": "https://www.koreatimes.co.kr/world/20261221/death-toll-in-ecuador-coastal-town-battered-by-el-nino-rains-rises-to-19",
+     "published": "2026-12-21",
+     "summary": "Ecuador's risk management agency said on Sunday that the death toll from flooding and mudslides in San Vicente, a coastal town in Manabí province, had risen to 19. Other coverage says one person was still missing and at least 250 families lost their homes. Reports put the national toll from rain-related disasters since late August at up to 85, though official counts vary, and the government has activated a 90-day state of emergency.",
+     "why_it_matters": "This year's record El Niño is now being counted in lives and homes, not only in climate data. Toll figures may still change.",
+     "crossover": [],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 475.1
+    },
+    {
+     "id": "sus-3",
+     "headline": "Catastrophic fire danger in South Australia; Victorians told to flee grassfires",
+     "source": "ABC News (Australia)",
+     "url": "https://www.abc.net.au/news/2026-12-22/national-weather-wrap-high-fire-danger-south-east-heatwave/107525070",
+     "published": "2026-12-22",
+     "summary": "New since Sunday's heatwave forecast: fire danger was forecast to reach catastrophic, the top rating, in parts of South Australia's Eyre and Yorke peninsulas on Tuesday. Severe to extreme heatwave conditions were expected across parts of South Australia, Victoria and Tasmania before a cool change brings rain and storms. Other outlets reported on Tuesday that residents of Dereel, Corindhap and nearby communities south of Ballarat in Victoria were told to leave immediately because of grassfires, and that crews were also fighting fires in South Australia.",
+     "why_it_matters": "The heat has moved from forecast to emergency in three days. The situation is changing quickly, so check for updates before relying on it.",
+     "crossover": [],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 508.45
+    },
+    {
+     "id": "sus-4",
+     "headline": "Climate change fingerprints found on Ireland's 2026 weather extremes",
+     "source": "RTÉ",
+     "url": "https://www.rte.ie/news/environment/2026/1221/1603594-climate-change-weather/",
+     "published": "2026-12-21",
+     "summary": "A year-end report from Maynooth University's WASITUS attribution project says several of Ireland's 2026 weather extremes would have been unlikely or impossible in a pre-industrial climate. As reported, the country's warmest summer on record was made about 40 times more likely by climate change, and a 60-day marine heatwave in the Celtic Sea would have been 'all but impossible'. Principal investigator Peter Thorne said Ireland is 'not prepared' for such extremes.",
+     "why_it_matters": "Attribution science can now deliver a national year-end verdict, giving newsrooms firmer ground for linking specific events to climate change.",
+     "crossover": [
+      "media"
+     ],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 542.95
+    },
+    {
+     "id": "sus-5",
+     "headline": "Tech giants race to hire energy traders for AI data centres",
+     "source": "Quartz (citing Bloomberg)",
+     "url": "https://qz.com/tech-giants-hire-energy-traders-ai-data-centers-122126",
+     "published": "2026-12-21",
+     "summary": "Nvidia, Oracle, Anthropic, OpenAI, Alphabet, Amazon and Microsoft have advertised in recent weeks for energy traders, contract negotiators and engineers, Quartz reports, citing Bloomberg. Some roles involve building power plants, since connecting a data centre to US grids can take years. An Anthropic data-centre energy lead role is advertised at up to $485,000 a year.",
+     "why_it_matters": "AI companies are taking on work long done by generators and commodity traders, which gives them a more direct hand in gas and electricity markets.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 576.21
+    },
+    {
+     "id": "sus-6",
+     "headline": "AI data centres could take 24% of new storage demand by 2035",
+     "source": "pv magazine USA",
+     "url": "https://pv-magazine-usa.com/2026/12/21/ai-data-centers-to-drive-new-global-storage-demand-in-2035/",
+     "published": "2026-12-21",
+     "summary": "Research firm InfoLink projects that AI data centres will grow from about 2% of new global energy storage demand in 2025 to about 10.5% in 2030 and roughly 24% in 2035. It forecasts annual storage additions rising from 315 GWh in 2025 to nearly 1,500 GWh in 2035. The article cautions that demand could fall short if AI load grows more slowly than expected or data centres rely more on gas and grid expansion.",
+     "why_it_matters": "Batteries are one alternative to the gas build-out this show has been tracking. The forecast depends on which one developers choose.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "research",
+     "confidence": "medium",
+     "start_sec": 616.06
+    },
+    {
+     "id": "sus-7",
+     "headline": "China's AI race shifts from chips to the power grid",
+     "source": "DIGITIMES",
+     "url": "https://www.digitimes.com/news/a20261221PD217/data-infrastructure-electricity-data-center-power-supply.html",
+     "published": "2026-12-21",
+     "summary": "DIGITIMES reports that electricity is becoming a new challenge for China's AI infrastructure. It cites a National Energy Administration estimate that computing will use 800 billion kilowatt-hours by 2030, about 6% of national power consumption. The article says China needs to upgrade its grid, add energy storage and factor in power supply costs. The official estimate itself dates from an October briefing.",
+     "why_it_matters": "The power squeeze behind AI is not only an American story. How China supplies this demand will matter for global emissions.",
+     "crossover": [
+      "ai"
+     ],
+     "kind": "news",
+     "confidence": "medium",
+     "start_sec": 644.88
+    },
+    {
+     "id": "sus-8",
+     "headline": "US Congress votes to ban 'mud dumping' in Alabama's Mobile Bay",
+     "source": "Inside Climate News",
+     "url": "https://insideclimatenews.org/news/21122026/environmental-advocates-cheer-as-congress-bans-mobile-bay-mud-dumping/",
+     "published": "2026-12-21",
+     "summary": "Congress has passed a ban on thin-layer disposal of dredged sediment in Mobile Bay, a practice locals call 'mud dumping'. It is part of the Water Resources Development Act of 2026, which the Senate approved by unanimous consent at the weekend. Other coverage says there are exceptions, including emergencies and creating marsh habitat, and that the bill now awaits President Trump's signature.",
+     "why_it_matters": "A local campaign by residents, fishers, oystermen and environmental groups has turned into federal legislation protecting a coastal ecosystem.",
+     "crossover": [],
+     "kind": "policy",
+     "confidence": "medium",
+     "start_sec": 824.55
+    }
+   ]
+  }
+ ],
+ "transcript": [
+  {
+   "speaker": "Nova",
+   "text": "Max, on December fifteenth, a Google Cloud blog post said that because of AI search, \"far fewer people\" were clicking through to original sources.",
+   "start_sec": 1.2,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Which publishers have been saying for ages. And Google said it?",
+   "start_sec": 10.8,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "A team at Google did. Then the post came down. The company calls it an \"editorial lapse.\" We'll get to what its search side says instead.",
+   "start_sec": 14.63,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Hello and welcome to the Sustainable AI Podcast. I'm Max.",
+   "start_sec": 23.18,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And I'm Nova. It's Tuesday, December twenty-second. Three things to listen for.",
+   "start_sec": 27.83,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "One: Congress has sent AI chip export controls to the president. We'll also look at a legal route around the rules already in place.",
+   "start_sec": 32.93,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Two: a music publisher wants more than a billion dollars from two AI companies.",
+   "start_sec": 42.26,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Max",
+   "text": "And three: the AI industry's appetite for electricity, from job ads for energy traders to a forecast for batteries.",
+   "start_sec": 47.43,
+   "story_id": null,
+   "section": "intro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Let's start in Washington. CNBC reports the House passed that AI chip package on Monday, three hundred thirty-one to zero.",
+   "start_sec": 57.59,
+   "story_id": "ai-1",
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Zero? I can't picture that many politicians agreeing on lunch.",
+   "start_sec": 66.02,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And yet. As reported, it would restrict sales of advanced AI chips and chipmaking equipment to China and other countries of concern, and require safeguards to detect chips that get diverted.",
+   "start_sec": 70.25,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Would, because it isn't law yet.",
+   "start_sec": 82.32,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Right. The Senate had already passed it by unanimous consent, so now it's up to President Trump. As of Monday's coverage, there was no public word on whether he'll sign.",
+   "start_sec": 84.38,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "So here's my question. If you control where the chip goes, have you controlled who uses it?",
+   "start_sec": 94.57,
+   "story_id": "ai-6",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "I'm guessing not.",
+   "start_sec": 100.38,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Not by itself. CBS News reports that Chinese companies have been using data centers on American soil, running advanced Nvidia chips, for AI projects. And that's legal.",
+   "start_sec": 101.67,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Didn't the government just tighten the rules on remote access?",
+   "start_sec": 115.17,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "For overseas data centers, yes. A Commerce Department rule did that in November, but it left sites in the U.S. open. An official told senators a rule to close that gap, now under review, should come within weeks.",
+   "start_sec": 118.39,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "My opinion: guarding the chip only gets you so far when the customer can just log in.",
+   "start_sec": 133.59,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Next, a follow-up to yesterday's Anthropic dispute. SiliconANGLE reports the company released Claude Opus five point six and Claude Sonnet five point six on Monday, at unchanged prices.",
+   "start_sec": 139.01,
+   "story_id": "ai-2",
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And the block on research into pretraining language models?",
+   "start_sec": 153.62,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Anthropic is standing by it, though it applies only to Opus five point six. Reports say a classifier passes those requests to the older Opus five point five. The company estimates fewer than one in a thousand sessions are affected.",
+   "start_sec": 156.82,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "But if you're a researcher in that sliver, it could be your whole job.",
+   "start_sec": 173.63,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "And critics, including the head of Hugging Face, object to the limit itself, which doesn't bind Anthropic's own researchers.",
+   "start_sec": 177.32,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "OpenAI is drawing a line too, somewhere else. SiliconANGLE again: it has released GPT six point two Cyber, which finds software vulnerabilities and patches them, even when the source code isn't available.",
+   "start_sec": 186.07,
+   "story_id": "ai-5",
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "So who gets to use it?",
+   "start_sec": 199.67,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Selected customers, for authorized security testing. OpenAI's own system card reportedly rates the model Critical for cyber risk. And one report notes its benchmark results haven't been independently replicated.",
+   "start_sec": 201.15,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "I'd rather have a guest list than an open door. But it's only as good as whoever's checking names.",
+   "start_sec": 216.15,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "On to jobs. Fortune reports on the first analysis from the U.S. government's SI Workforce Hub. It found no evidence of widespread job losses attributed to AI.",
+   "start_sec": 222.34,
+   "story_id": "ai-7",
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "I hear a but coming.",
+   "start_sec": 233.51,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "It flags early-career workers for attention. And Fortune sets it beside Stanford research. For twenty-two to twenty-five-year-olds in highly AI-exposed occupations, employment is estimated about nineteen percent below where it would be had it kept pace with less exposed peers.",
+   "start_sec": 234.99,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Is AI the cause?",
+   "start_sec": 252.66,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "The researchers say the pattern is descriptive. It doesn't prove that. And the hub's founding partners include Anthropic, Google, Microsoft and OpenAI, though the analysis is the government's, not theirs.",
+   "start_sec": 254.13,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "I'd watch the entry level. You can avoid layoffs and still stop opening the door.",
+   "start_sec": 266.79,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Last one here. Data Center Dynamics, on a report that began with the Financial Times, says part of a steel structure at Nscale's data center campus in West Virginia collapsed in high winds in early December.",
+   "start_sec": 272.37,
+   "story_id": "ai-4",
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "Was anyone hurt?",
+   "start_sec": 286.01,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Nobody was reported to be on site, and Nscale is said to be investigating. Days later, it paused construction. The company puts that down to financing, and a source familiar with the site reportedly said the collapse played no part.",
+   "start_sec": 287.37,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "And this campus is meant for Anthropic?",
+   "start_sec": 301.78,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Yes, under a deal reported at about forty-five billion dollars. Anthropic can reportedly cancel if financing or delivery milestones are missed. The financing deadline is February.",
+   "start_sec": 304.19,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Max",
+   "text": "So the thing to watch here is a loan.",
+   "start_sec": 316.39,
+   "story_id": null,
+   "section": "ai"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Media and creative now, and back to that vanishing blog post. TechCrunch has Google's explanation: its Cloud Networking team wrote the post for a narrow audience, and framed it too broadly.",
+   "start_sec": 320.03,
+   "story_id": "media-1",
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "So not the people who run search.",
+   "start_sec": 332.08,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "No. The search side has maintained that click volumes are relatively stable.",
+   "start_sec": 334.04,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "In fairness, both could be sincere.",
+   "start_sec": 338.63,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Sure. But \"framed too broadly\" isn't the same as \"wrong.\" If I were a publisher, I'd want the numbers behind both statements.",
+   "start_sec": 340.91,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "To the courts. Digital Music News reports that Wise Music Group, a publisher, has filed separate federal copyright suits against Suno, the AI music generator, and Anthropic, maker of the Claude chatbot.",
+   "start_sec": 348.92,
+   "story_id": "media-2",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "How much are we talking about?",
+   "start_sec": 363.62,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Up to about one point zero four billion dollars in statutory damages, together. Roughly five hundred forty-eight million from Suno, and four hundred ninety-two million from Anthropic.",
+   "start_sec": 365.39,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Those are maximums, though?",
+   "start_sec": 378.63,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Maximums, and allegations. No court has ruled. The complaints allege willful infringement, and getting around technical protections.",
+   "start_sec": 380.11,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "What strikes me is the pairing: a song generator and a general chatbot.",
+   "start_sec": 389.35,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Meanwhile, Deezer is handing listeners a switch. The streaming service says it has activated a filter that hides music its system detects as AI-generated.",
+   "start_sec": 393.99,
+   "story_id": "media-3",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Anything AI has touched?",
+   "start_sec": 405.23,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Earlier coverage said fully AI-generated tracks, not songs made with partial AI help.",
+   "start_sec": 406.79,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "So the whole thing rests on the detector. And we're taking Deezer's word for it.",
+   "start_sec": 413.25,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "We are. I still like that it's a toggle.",
+   "start_sec": 417.68,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Until your favorite band disappears when you press it.",
+   "start_sec": 420.08,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Now, The Hollywood Reporter says Skydance is reorganizing its legal department. Tami Sims becomes deputy head of intellectual property, focused on AI governance and on coordinating AI use in production worldwide.",
+   "start_sec": 423.31,
+   "story_id": "media-4",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "So when a production has an AI question, there's a name on the door.",
+   "start_sec": 439.55,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "And books. Publishers Weekly's year-end review says seventy-three percent of respondents to its jobs survey work at organizations using AI.",
+   "start_sec": 443.75,
+   "story_id": "media-7",
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Are they happy about it?",
+   "start_sec": 453.83,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "Seventy-seven percent saw AI's impact on the industry as negative.",
+   "start_sec": 455.2,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "So more people think it's bad for the business than say their own employer uses it.",
+   "start_sec": 460.32,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Max",
+   "text": "The magazine also says no Big Five publisher has announced a new AI training deal since HarperCollins in twenty twenty-four.",
+   "start_sec": 465.12,
+   "story_id": null,
+   "section": "media"
+  },
+  {
+   "speaker": "Nova",
+   "text": "We turn to sustainability, and first to Ecuador. The Korea Times reports that the death toll from flooding and mudslides in one coastal town has risen to nineteen. That's from the risk management agency, on Sunday.",
+   "start_sec": 475.1,
+   "story_id": "sus-1",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Other coverage says one person was still missing, and at least two hundred fifty families lost their homes.",
+   "start_sec": 489.65,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Reports put the national toll from rain-related disasters since late August at up to eighty-five, though official counts vary. This is a record El Niño year, and these figures may still change.",
+   "start_sec": 496.41,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "In Australia, the danger is heat and fire. ABC News there reports that fire danger was forecast to reach catastrophic, the top rating, on Tuesday in parts of South Australia.",
+   "start_sec": 508.45,
+   "story_id": "sus-3",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And in Victoria, as of Tuesday's reports, residents of Dereel, Corindhap and nearby communities south of Ballarat had been told to leave immediately because of grassfires. Crews were also fighting fires in South Australia.",
+   "start_sec": 521.68,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "This is changing quickly. If you're in the region, go to your local emergency services for the latest.",
+   "start_sec": 536,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "How much of a year like this is climate change? In Ireland, scientists have tried to answer that. The broadcaster R T E reports on a year-end study from Maynooth University. As reported, climate change made Ireland's warmest summer on record about forty times more likely. And a sixty-day marine heatwave in the Celtic Sea would have been \"all but impossible\" in a pre-industrial climate.",
+   "start_sec": 542.95,
+   "story_id": "sus-4",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Did they say what that means for the country?",
+   "start_sec": 567.59,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "The principal investigator, Peter Thorne, said Ireland is \"not prepared\" for extremes like these.",
+   "start_sec": 569.92,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Now to the power behind AI, and who's arranging it. Increasingly, tech companies themselves. Quartz, citing Bloomberg, says Nvidia, Oracle, Anthropic, OpenAI, Alphabet, Amazon and Microsoft have all advertised recently for energy traders, contract negotiators and engineers.",
+   "start_sec": 576.21,
+   "story_id": "sus-5",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Energy traders? At a chatbot company?",
+   "start_sec": 597.15,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "Some of the jobs even involve building power plants, because a U.S. grid connection can take years. One Anthropic role, a data center energy lead, is advertised at up to four hundred eighty-five thousand dollars a year.",
+   "start_sec": 599.59,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Batteries could take some of the load. pv magazine reports a projection from the research firm InfoLink: AI data centers go from about two percent of new global storage demand in twenty twenty-five, to roughly twenty-four percent in twenty thirty-five.",
+   "start_sec": 616.06,
+   "story_id": "sus-6",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "That's a long way out for a forecast.",
+   "start_sec": 632.4,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "It is. And the article warns demand could fall short, if AI load grows more slowly or data centers lean on gas and grid expansion instead.",
+   "start_sec": 634.87,
+   "story_id": null,
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Max",
+   "text": "It isn't only an American squeeze, either. DIGITIMES cites an official Chinese estimate that computing will use about six percent of the country's electricity by twenty thirty. The article says China needs to upgrade its grid and add storage.",
+   "start_sec": 644.88,
+   "story_id": "sus-7",
+   "section": "sustainability"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Time for the Crossover. Two stories, one industry, very different seats. Max, you take the big studio.",
+   "start_sec": 663.49,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "CNBC reports OpenAI has launched Voyager, a program giving selected companies and research groups early access to unreleased models. The first is called GPT Ada, and Epic Games is reportedly testing it.",
+   "start_sec": 670.23,
+   "story_id": "ai-3",
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "The Fortnite company.",
+   "start_sec": 686.1,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Yes. Its operating chief reportedly told Bloomberg that Epic had generated tens of thousands of production-ready game assets with the model in recent weeks.",
+   "start_sec": 687.48,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Now the other seat. Tom's Hardware reports on Rozz Games, a solo developer who spent five years making a retro racer called Super Polygon Grand Prix.",
+   "start_sec": 698.62,
+   "story_id": "media-5",
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Five years, alone.",
+   "start_sec": 708.57,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And then, the developer says, someone used ChatGPT to copy it in about twenty minutes, for around eleven dollars. They also describe abuse and threats from the vibe coding community, and plan to leave the industry in February.",
+   "start_sec": 710.13,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "That's grim. Does the person who made the copy agree?",
+   "start_sec": 724.16,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Not on the details. Other outlets report the copy had a single track. Its maker says it took about thirty minutes and four dollars sixty-two, and accuses the developer of harassment. None of it has been independently verified.",
+   "start_sec": 727.59,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "OpenAI's performance claims for GPT Ada haven't been either. And coverage of its system card says it did worse than GPT six point three Astra on some safety tests, run without production safeguards.",
+   "start_sec": 741.88,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "For Epic, AI is a way to make more, faster. For the solo developer, by their own account, it's how somebody else copied their work.",
+   "start_sec": 756.89,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Let me push on that. Cheap tools could let one person make a much bigger game.",
+   "start_sec": 765.1,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "They could. My worry is the day after release. If copying gets as cheap as creating, a small studio loses its head start.",
+   "start_sec": 770.22,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "While a big one has size to fall back on.",
+   "start_sec": 777.9,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And now, early access.",
+   "start_sec": 780.5,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "For the record, version one point zero of the racer is still planned for late January, with support to continue afterward.",
+   "start_sec": 782.15,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "I hope people play the original.",
+   "start_sec": 790.53,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "Three quick hits.",
+   "start_sec": 792.35,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "First, a new preprint, not yet peer reviewed, looked at one hundred fifty benchmarks for the guardrails meant to keep AI agents secure. The authors say system rankings across them show essentially no agreement.",
+   "start_sec": 793.88,
+   "story_id": "ai-8",
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "So if a vendor waves one safety score at you, ask about the other hundred and forty-nine.",
+   "start_sec": 807.09,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "Second, Game Informer reports that Xbox and Skydance are developing a Halo feature film and a Warcraft television series. It's early days, with casting and dates to come.",
+   "start_sec": 813.07,
+   "story_id": "media-6",
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "And third, Inside Climate News reports that Congress has voted to ban what locals call mud dumping in Alabama's Mobile Bay: spreading dredged sediment in thin layers.",
+   "start_sec": 824.55,
+   "story_id": "sus-8",
+   "section": "crossover"
+  },
+  {
+   "speaker": "Nova",
+   "text": "After a campaign by residents, fishers and oystermen. Other coverage says there are exceptions, including emergencies, and the bill awaits the president's signature.",
+   "start_sec": 836.6,
+   "story_id": null,
+   "section": "crossover"
+  },
+  {
+   "speaker": "Max",
+   "text": "That's our Tuesday. Two bills waiting on one signature, and one blog post that isn't there anymore.",
+   "start_sec": 848.25,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "We quoted it. Links to every story are in the app.",
+   "start_sec": 854.69,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Max",
+   "text": "Thanks for listening to the Sustainable AI Podcast. I'm Max.",
+   "start_sec": 857.67,
+   "story_id": null,
+   "section": "outro"
+  },
+  {
+   "speaker": "Nova",
+   "text": "And I'm Nova. See you tomorrow.",
+   "start_sec": 862.11,
+   "story_id": null,
+   "section": "outro"
+  }
+ ],
+ "generated_at": "2026-12-22T05:58:20+00:00"
+}

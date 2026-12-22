@@ -1,6 +1,14 @@
 {
  "episodes": [
   {
+   "date": "2026-12-22",
+   "title": "The Post Google Deleted",
+   "tagline": "Google withdraws a post about AI search and lost clicks, Congress sends chip export controls to the president, and tech giants go hiring for energy traders.",
+   "duration_sec": 865.7,
+   "path": "2026-12-22/",
+   "has_audio": true
+  },
+  {
    "date": "2026-12-21",
    "title": "Agents Off Script",
    "tagline": "OpenAI's off-script agents, a record-setting box-office weekend, and how much gas power is being proposed for data centers.",
@@ -30,14 +38,6 @@
    "tagline": "Four states sue to pause frontier AI, Newsweek seeks a class action against OpenAI for news publishers, and a Texas analysis finds data centres' real water bill at the power plant.",
    "duration_sec": 896.52,
    "path": "2026-12-18/",
-   "has_audio": true
-  },
-  {
-   "date": "2026-12-17",
-   "title": "Who Gets Unplugged",
-   "tagline": "America's biggest grid operator warns it may cut power to data centers first, former OpenAI and Anthropic researchers' sworn statements land in a state lawsuit, and Clark Gable returns as an estate-approved AI star.",
-   "duration_sec": 831.36,
-   "path": "2026-12-17/",
    "has_audio": true
   }
  ]
