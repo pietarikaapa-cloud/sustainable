@@ -14,6 +14,16 @@ centres, grids, water and mines, two teaching resources (Going Green, Virtual se
 | `tools/unlock-src.mjs` | Restores `src/` from the encrypted backup. |
 | `src/` | The plain source. Not committed (it would make the lock pointless in a public repository). |
 
+## Added directly to `site/` (copy into `src/` before rebuilding)
+
+`lock.mjs` deletes `site/` and rebuilds it from `src/`. These were added straight to `site/` on 22 December 2026
+and are not in the encrypted source yet, so copy them into `src/` first or a rebuild will remove them:
+
+- `site/eco-noir.html`: page about the Eco Noir game.
+- `site/eco-noir/`: the game (`play.html`), its fonts and its 16 clips in `eco-noir/videos/` (about 188 MB; the folder is named `videos` so `--backup` leaves it out, as it does the other videos).
+- `site/assets/eco-noir/poster.jpg`.
+- In `site/films.html`: the Eco Noir reel card, the sentence about it in the opening and the `#eco-noir` section before the sources.
+
 ## Putting it online (GitHub Pages)
 
 1. On GitHub open the repository → **Settings → Pages**.

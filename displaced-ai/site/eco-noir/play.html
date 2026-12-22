@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Play Eco Noir: The Carbon Ledger · The Displacement Machine</title>
+<meta name="robots" content="noindex">
+<style>
+  @font-face{font-family:"Antonio";src:url(fonts/antonio-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Antonio";src:url(fonts/antonio-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+  @font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:"Spline Sans Mono";src:url(fonts/spline-sans-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Spline Sans Mono";src:url(fonts/spline-sans-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+  :root{
+    /* warm near-black, paper, sodium-lamp amber; one red for the record light and carbon */
+    --bg:#0b0b0a; --panel:#141412; --panel2:#1b1b18; --line:#2e2d29; --text:#ece6da; --muted:#a39d90; --faint:#6f6a61;
+    --paper:#ece6da; --tape:#e3d6b0; --amber:#e8a23a; --red:#ff5a45; --green:#a7c76e; --cool:#9fb7bf;
+    --disp:"Antonio","Arial Narrow","Roboto Condensed",sans-serif;
+    --sans:"Atkinson Hyperlegible",system-ui,sans-serif;
+    --mono:"Spline Sans Mono",ui-monospace,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--text);font:15px/1.5 var(--sans);overflow-x:hidden}
+  a{color:var(--amber)}
+  button{font:500 12px/1.2 var(--mono);letter-spacing:.04em;color:inherit;background:transparent;border:1px solid var(--line);border-radius:2px;padding:8px 12px;cursor:pointer}
+  button:hover:not(:disabled){border-color:var(--paper)}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  .hidden{display:none!important}
+  code{font:13px var(--mono)}
+
+  /* ---------- top bar ---------- */
+  header{display:flex;align-items:stretch;gap:22px;padding:12px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .brand{font:700 24px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;align-self:center}
+  .brand small{display:block;font:400 10.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .meters{display:flex;flex:1;flex-wrap:wrap;gap:0}
+  .meter{min-width:140px;flex:1;border-left:1px solid var(--line);padding:0 14px}
+  .meter .lbl{display:flex;justify-content:space-between;align-items:baseline;font:400 10.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+  .meter .lbl b{color:var(--text);font:700 22px/1 var(--disp);letter-spacing:.01em}
+  .track{height:3px;background:var(--line);margin-top:7px}
+  .fill{height:100%;width:0;transition:width .3s}
+  #fCO2{background:var(--red)} #fBud{background:var(--paper)} #fTen{background:var(--amber)} #fCir{background:var(--green)}
+  .hdr-btns{display:flex;gap:6px;align-items:center}
+  .flash{animation:flash .6s}
+  @keyframes flash{0%{background:rgba(232,162,58,.22)}100%{background:transparent}}
+
+  /* ---------- layout ---------- */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;padding:16px 20px;max-width:1500px;margin:0 auto}
+  @media(max-width:1050px){.layout{grid-template-columns:1fr}}
+
+  /* ---------- stage ---------- */
+  .stage{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);overflow:hidden;user-select:none}
+  .graded{position:absolute;inset:0;transition:filter 1.2s ease}
+  .graded video{width:100%;height:100%;object-fit:cover;display:block}
+  #smog{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+  .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.5) 100%)}
+  #dressLayer{position:absolute;inset:0}
+  #dressLayer.placing{cursor:crosshair;outline:1px dashed var(--tape);outline-offset:-8px}
+  /* set dressing: masking-tape labels, the way props are marked on a storyboard */
+  .prop{position:absolute;transform:translate(-50%,-50%) rotate(-2deg);cursor:grab;animation:pop .25s}
+  .prop:nth-child(2n){transform:translate(-50%,-50%) rotate(1.5deg)}
+  .prop .tag{display:block;font:500 clamp(9px,1.05vw,12px)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--tape);color:#1d1b16;padding:.55em .8em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.45);
+    clip-path:polygon(0 8%,4% 0,96% 4%,100% 0,99% 92%,95% 100%,5% 96%,1% 100%)}
+  @keyframes pop{from{opacity:0}}
+  .hud-in{position:absolute;top:12px;left:14px;font:500 11px var(--mono);letter-spacing:.08em;color:#e4dfd4;text-shadow:0 1px 3px #000;pointer-events:none;display:flex;flex-direction:column;gap:3px}
+  .hud-in .rec{color:var(--red)}
+  .hud-in .aqi.bad{color:#ff9a7d}
+  .hud-in .aqi.good{color:var(--green)}
+  .shot-tag{position:absolute;top:12px;right:14px;font:500 11px var(--mono);letter-spacing:.06em;color:#e4dfd4;text-shadow:0 1px 3px #000;text-align:right;pointer-events:none}
+  .caption{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);max-width:78%;text-align:center;font:400 clamp(14px,1.7vw,21px)/1.35 var(--sans);color:#f6f1e6;text-shadow:0 1px 4px #000,0 0 2px #000;pointer-events:none;transition:opacity .4s}
+
+  /* generation overlay */
+  .gen{position:absolute;inset:0;background:rgba(9,9,8,.95);display:flex;flex-direction:column;justify-content:center;padding:6% 8%;gap:14px;z-index:20}
+  .gen .h{font:500 11.5px var(--mono);letter-spacing:.18em;color:var(--amber);display:flex;align-items:center;gap:10px;text-transform:uppercase}
+  .gen .dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:.15}}
+  .gen .title{font:700 clamp(24px,3.6vw,44px)/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+  .gen pre{font:12.5px/1.65 var(--mono);color:#bdb6a8;white-space:pre-wrap;max-height:48%;overflow:hidden;border-left:2px solid var(--amber);padding-left:14px}
+  .gen .bar{height:2px;background:var(--line)}
+  .gen .bar div{height:100%;width:0;background:var(--amber)}
+
+  /* choice / screens overlay */
+  .over{position:absolute;inset:0;z-index:30;background:rgba(9,9,8,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3% 4%;overflow:auto}
+  .over>:first-child{margin-top:auto} .over>:last-child{margin-bottom:auto}
+  .over .kicker{font:500 11px var(--mono);letter-spacing:.18em;color:var(--amber);text-transform:uppercase}
+  .over h2{font:700 clamp(18px,2.1vw,25px)/1.3 var(--sans);text-align:center;margin:8px 0 6px;max-width:820px}
+  .over .sub{color:var(--muted);text-align:center;max-width:720px;margin-bottom:16px;font-size:14px}
+  .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;width:100%;max-width:1040px;counter-reset:opt}
+  .ch{display:flex;flex-direction:column;gap:7px;text-align:left;padding:12px 14px 13px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--line);border-radius:0;font:inherit;letter-spacing:0}
+  .ch::before{counter-increment:opt;content:"Option " counter(opt,upper-alpha);font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .ch:hover:not(:disabled){border-color:var(--line);border-top-color:var(--amber);background:var(--panel2)}
+  .ch:hover:not(:disabled)::before{color:var(--amber)}
+  .ch h3{font:700 19px/1.1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+  .ch h3 .lock{font:500 10px var(--mono);letter-spacing:.1em;border:1px solid var(--faint);color:var(--muted);padding:2px 5px;margin-right:6px;vertical-align:3px}
+  .ch .nar{font-size:13px;line-height:1.38;color:var(--text)}
+  .ch .prod{font:400 11.5px/1.5 var(--mono);color:var(--muted)}
+  .ch .prod::before{content:"Prod. ";color:var(--faint)}
+  .costs{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+  .pill{font:500 10.5px var(--mono);padding:2px 6px;border:1px solid var(--line);color:var(--text)}
+  .pill.co2{color:#ff9a7d;border-color:rgba(255,90,69,.4)}
+  .pill.co2.low{color:var(--green);border-color:rgba(167,199,110,.4)}
+  .pill.bud{color:var(--paper)}
+  .pill.ten{color:var(--amber);border-color:rgba(232,162,58,.35)}
+  .pill.cir{color:var(--green);border-color:rgba(167,199,110,.4)}
+  .req{font:400 11px var(--mono);color:var(--amber)}
+  .req.ok{color:var(--green)}
+
+  /* ---------- side desk ---------- */
+  .desk{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .card{border-bottom:1px solid var(--line);padding:14px 2px}
+  .card h4{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;font-weight:500}
+  .seg{display:flex;gap:4px;flex-wrap:wrap}
+  .seg button{flex:1;padding:7px 8px}
+  .seg button.on{border-color:var(--amber);color:var(--amber)}
+  .seg button.on.clean{border-color:var(--green);color:var(--green)}
+  .hint{font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:8px}
+  .palette{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+  .palette button{text-align:left;padding:8px 9px}
+  .palette button.arm{border-color:var(--tape);background:var(--tape);color:#1d1b16}
+  .abil-list{display:flex;flex-direction:column;gap:2px}
+  .abil-chip{font:400 12px var(--mono);color:var(--text)}
+  .abil-chip i{font-style:normal;color:var(--amber);margin-right:8px}
+  #promptLog{font:11.5px/1.55 var(--mono);color:#b5ae9f;max-height:230px;overflow:auto;white-space:pre-wrap}
+  #promptLog .e{border-bottom:1px dashed var(--line);padding:6px 0}
+  #promptLog .e b{color:var(--amber);font-weight:500}
+
+  /* ---------- timeline (storyboard) ---------- */
+  .timeline{margin-top:12px;display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;counter-reset:frame}
+  .shot{flex:0 0 150px;background:var(--panel);border:1px solid var(--line);overflow:hidden;font-size:11px}
+  .shot canvas{width:100%;aspect-ratio:16/9;display:block;background:#000}
+  .shot div{padding:6px 8px}
+  .shot div::before{counter-increment:frame;content:counter(frame,decimal-leading-zero);display:block;font:500 10px var(--mono);color:var(--faint);letter-spacing:.1em}
+  .shot b{display:block;font:700 13px/1.15 var(--disp);text-transform:uppercase}
+  .shot span{color:var(--muted);font-family:var(--mono);font-size:10px}
+  .shot.now{border-color:var(--amber)}
+
+  /* ---------- full screens (title / preprod / report) ---------- */
+  .screen{max-width:1100px;margin:0 auto;padding:36px 22px 70px}
+  .slate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);max-width:760px;margin-bottom:28px}
+  .slate span{font:500 10.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:9px 12px;border-right:1px solid var(--line)}
+  .slate span:last-child{border-right:0}
+  .slate span b{display:block;font:700 17px/1.1 var(--disp);letter-spacing:.02em;color:var(--text);margin-top:3px}
+  .stripes{height:14px;max-width:760px;margin-bottom:-1px;background:repeating-linear-gradient(-55deg,var(--paper) 0 16px,var(--bg) 16px 32px);opacity:.85}
+  .screen h1{font:700 clamp(64px,12vw,150px)/.86 var(--disp);text-transform:uppercase;letter-spacing:-.005em}
+  .screen h1 span{display:block;font:400 .3em/1.2 var(--disp);letter-spacing:.06em;color:var(--amber);margin-top:.5em}
+  .screen .eyebrow{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+  .screen h2.page{font:700 clamp(34px,5vw,56px)/1 var(--disp);text-transform:uppercase}
+  .screen .lede{color:#d6d0c4;font-size:17px;line-height:1.55;max-width:700px;margin:18px 0 26px}
+  .abilities{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin:18px 0 22px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .ab{position:relative;text-align:left;padding:14px 16px 16px;background:transparent;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;display:flex;flex-direction:column;gap:6px;font:inherit;letter-spacing:0}
+  .ab:hover:not(:disabled){background:var(--panel)}
+  .ab .top{display:flex;flex-direction:column;gap:4px}
+  .ab .ic{font:500 10.5px var(--mono);letter-spacing:.14em;color:var(--amber);text-transform:uppercase}
+  .ab h3{font:700 21px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+  .ab p{font-size:13.5px;line-height:1.45;color:var(--muted)}
+  .ab .unl{font:400 11.5px/1.5 var(--mono);color:var(--text)}
+  .ab.sel{background:var(--paper);color:#16150f}
+  .ab.sel p{color:#4b473e} .ab.sel .unl{color:#16150f} .ab.sel .ic{color:#8a5a0c}
+  .ab.sel::after{content:"Hired";position:absolute;top:12px;right:12px;font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;border:1.5px solid #8a5a0c;color:#8a5a0c;padding:3px 6px;transform:rotate(4deg)}
+  .cta{background:var(--paper);color:#16150f;border:1px solid var(--paper);font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:13px 20px}
+  .cta:hover:not(:disabled){background:var(--amber)!important;border-color:var(--amber)!important}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  input[type=text]{font:15px var(--sans);color:var(--text);background:transparent;border:0;border-bottom:1px solid var(--muted);border-radius:0;padding:10px 2px;min-width:280px}
+  input[type=text]::placeholder{color:var(--faint)}
+  .report{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;width:100%;max-width:900px;margin:14px 0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .stat{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 12px}
+  .stat .k{font:500 10px var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+  .stat .v{font:700 30px/1.1 var(--disp)}
+  .grade{font:700 88px/1 var(--disp)}
+  .credits{font:12px/1.6 var(--mono);color:#b5ae9f;max-width:900px;width:100%;border:1px solid var(--line);padding:10px 14px;max-height:160px;overflow:auto}
+  .fac{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+  .fac .seg button{flex:0 0 auto}
+  .note{font-size:13px;color:var(--muted)}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--paper);color:#16150f;padding:9px 14px;z-index:99;font:500 12px var(--mono);letter-spacing:.04em}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media (max-width:620px){.slate{grid-template-columns:repeat(2,1fr)}.slate span:nth-child(2){border-right:0}.slate span:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+
+<!-- ================= TITLE SCREEN ================= -->
+<section id="scrTitle" class="screen">
+  <div class="stripes" aria-hidden="true"></div>
+  <div class="slate" aria-hidden="true"><span>Prod.<b>Eco Noir</b></span><span>Scene<b>01</b></span><span>Take<b>01</b></span><span>Director<b>Your crew</b></span></div>
+  <h1>Eco Noir<span>The Carbon Ledger</span></h1>
+  <p class="lede">A body in an illegal e-waste dump. Two AI chips with their serial numbers ground off. Your team is the production crew <em>and</em> the writers' room. Every creative and practical decision you make (how you light the scene, how the crew travels, how you dress the set) changes the cut that's built in front of you. Each one also shows up on the production's carbon ledger.</p>
+  <div class="row">
+    <input id="teamName" type="text" placeholder="Production company name (e.g. Team Kestrel)" maxlength="40" />
+    <button class="cta" id="toPreprod">Begin pre-production →</button>
+  </div>
+  <p class="note" style="margin-top:14px">Best on a laptop or desktop in Chrome, Edge or Firefox, with sound on. Each run streams roughly 50 to 150 MB of video. <a href="../eco-noir.html">About this game</a> · <a href="../films.html">Back to the films</a></p>
+</section>
+
+<!-- ================= PRE-PRODUCTION ================= -->
+<section id="scrPre" class="screen hidden">
+  <div class="eyebrow">Pre-production</div>
+  <h2 class="page">Hire your crew and kit</h2>
+  <p class="lede">You have room for <b>three</b> departments. Each one unlocks options later in the story or makes some of them cheaper. Choose carefully: what you skip now you'll have to hire at a premium, or do without.</p>
+  <div class="abilities" id="abilityGrid"></div>
+  <div class="row">
+    <button class="cta" id="startShoot" disabled>Pick 3 to roll camera</button>
+    <span class="note" id="pickCount">0 / 3 selected · Starting budget: 100 credits</span>
+  </div>
+</section>
+
+<!-- ================= GAME ================= -->
+<section id="scrGame" class="hidden">
+  <header>
+    <div class="brand">Eco Noir<small id="hdrTeam">The Carbon Ledger</small></div>
+    <div class="meters">
+      <div class="meter"><div class="lbl"><span>Carbon</span><b id="mCO2">0.0 t</b></div><div class="track"><div class="fill" id="fCO2"></div></div></div>
+      <div class="meter"><div class="lbl"><span>Budget</span><b id="mBud">100</b></div><div class="track"><div class="fill" id="fBud"></div></div></div>
+      <div class="meter"><div class="lbl"><span>Tension</span><b id="mTen">0</b></div><div class="track"><div class="fill" id="fTen"></div></div></div>
+      <div class="meter"><div class="lbl"><span>Circularity</span><b id="mCir">0</b></div><div class="track"><div class="fill" id="fCir"></div></div></div>
+    </div>
+    <div class="hdr-btns">
+      <button id="btnMute" title="Clip sound on or off" aria-pressed="false">Sound on</button>
+      <button id="btnVoice" title="Spoken narration (text to speech)" aria-pressed="false">Narrator off</button>
+      <button id="btnFac" title="Facilitator tools">Facilitator</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div>
+      <div class="stage" id="stage">
+        <div class="graded" id="graded">
+          <video id="vid" playsinline preload="auto"></video>
+          <div id="dressLayer"></div>
+        </div>
+        <canvas id="smog"></canvas>
+        <div class="vignette"></div>
+        <div class="hud-in"><span class="rec">● REC · LIVE CUT</span><span class="aqi" id="aqi">AQI —</span><span id="powerHud">POWER —</span></div>
+        <div class="shot-tag" id="shotTag"></div>
+        <div class="caption" id="caption"></div>
+
+        <div class="gen hidden" id="gen">
+          <div class="h"><span class="dot"></span><span id="genH">GENERATING SHOT</span></div>
+          <div class="title" id="genTitle"></div>
+          <pre id="genPrompt"></pre>
+          <div class="bar"><div id="genBar"></div></div>
+        </div>
+
+        <div class="over hidden" id="over"></div>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+
+    <aside class="desk">
+      <div class="card">
+        <h4>Live power source <span id="rateTxt" style="color:var(--amber)"></span></h4>
+        <div class="seg" id="powerSeg"></div>
+        <div class="hint">Switch while a shot is rolling. Carbon ticks up live, and the haze in the frame follows the generators.</div>
+      </div>
+      <div class="card">
+        <h4>Set dressing <span id="dressCount"></span></h4>
+        <div class="palette" id="palette"></div>
+        <div class="hint">Pick a prop, then click inside the frame to place it (up to 3 per shot). Drag to move it, double-click to remove it. Props become part of the shot's prompt.</div>
+      </div>
+      <div class="card">
+        <h4>Your crew</h4>
+        <div class="abil-list" id="crewList"></div>
+      </div>
+      <div class="card">
+        <h4>Generation log <button id="btnExport" style="font-size:11px;padding:3px 8px">Export</button></h4>
+        <div id="promptLog"></div>
+      </div>
+      <div class="card hidden" id="facCard">
+        <h4>Facilitator</h4>
+        <div class="note">Jump to any shot to discuss it (meters keep their current values).</div>
+        <div class="seg" id="jumpSeg" style="margin-top:8px"></div>
+        <div class="fac"><label class="note"><input type="checkbox" id="facCosts"> Reveal carbon costs on all choices</label></div>
+        <div class="fac row"><button id="btnSkip">Skip to end of shot</button><button id="btnRestart">Restart</button></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+/* ==========================================================================
+   DATA: abilities, scenes (mapped onto your clips), forks
+   All a_N / b_N clips share the same first 31 s (dump → GPU discovery),
+   then diverge for their final 10 s. Cut points measured from the footage.
+   ========================================================================== */
+const TAIL = 30.97;
+const ABILITIES = {
+  diesel:  {name:"Diesel Generator Rig", desc:"Power anywhere, all night. Big, bright, dramatic, and the dirtiest option on the truck.", unl:"Floodlit night shoot and diesel power with no hire fee."},
+  solar:   {name:"Solar Battery Kit", desc:"Silent, fume-free location power charged from panels. Limited, but clean.", unl:"Unlocks: solar power source. LED battery lighting and rooftop solar rig with no hire fee."},
+  vp:      {name:"Virtual Production Stage", desc:"An LED-volume studio. Recreate locations without hauling a crew across the city.", unl:"Unlocks: virtual dump plate. Digital-twin route with no hire fee. Lower-carbon server vault."},
+  ai:      {name:"AI Production Planner", desc:"AI tools that plan schedules and crew routes and speed up virtual builds. Smart, but every run burns compute.", unl:"−30% carbon on location moves. Virtual scenes 5 credits cheaper. Adds 0.1 t of compute carbon each time it's used."},
+  coord:   {name:"Sustainability Coordinator", desc:"Tracks every litre and kilometre. You'll know the carbon cost before you choose.", unl:"Reveals CO₂ on every choice. Set dressing worth +50% circularity."},
+  vehicles:{name:"Picture Vehicle Unit", desc:"Convoy SUVs, police cars, drivers and permits, already on the books.", unl:"Convoy and police-arrest scenes with no hire fee."},
+  salvage: {name:"Prop Salvage Team", desc:"Builds set dressing from reclaimed e-waste instead of buying new.", unl:"Set dressing is free. Unlocks 2 extra props."},
+  local:   {name:"Local Crew Network", desc:"Crew hired locally, travelling by tram and bike. Knows the repair collectives.", unl:"Halves travel carbon on location moves. Local dawn shoot with no early-call fee."}
+};
+
+const SCENES = {
+  intro:{clip:"01_trucks_and_body",start:0,end:20,act:"Shot 1",title:"Between the Idling Trucks",
+    base:"Night. A vast illegal e-waste dump under a neon megacity. Idling diesel trucks, burning scrap, rain. A detective in a long leather coat walks through headlights and smoke and finds a body under plastic sheeting.",
+    vo:s=>[[0.8,"The city throws away four million machines a night."],[6,"Some of them end up here."],[11.5,"So do some of the people who ask where they go."],[16,"Whoever this was, somebody made sure they'd stop asking."]],
+    next:"F1"},
+  evidence:{clip:"a_1",start:11.2,end:TAIL,act:"Shot 2",title:"Scraped Serials",
+    base:"The detective moves between the trucks, crouches in the debris beside the body and pulls out two high-end AI GPUs, their serial plates ground off.",
+    vo:s=>[[0.5, s.flags.dark?"No floodlights. In the dark you learn to look with your hands.": s.power==="diesel"?"Under the floodlights nothing hides. Not even the things that want to.":"A pool of clean light. The dump goes quiet around it."],[8,"Two AI accelerators. Serial plates ground off."],[13,"Too clean for a dump. Somebody upstream is laundering compute."]],
+    next:"F2"},
+  convoy:{clip:"a_1",start:TAIL,end:41,act:"Shot 3",title:"Armoured Convoy",
+    base:"Rain-slick city boulevard at night. A convoy of black armoured SUVs. The detective steps out carrying a hard case holding the GPUs.",
+    vo:s=>[[0.4,"We moved the evidence like a head of state."],[5,"Three SUVs, a road closure, and a city choking in our wake."]],
+    next:"F3A"},
+  market:{clip:"c_1",start:0,end:10,act:"Shot 3",power:()=>has("solar")?"solar":"none",title:"The Fixers' Market",
+    base:"Night, light rain. A narrow covered street market of electronics repair stalls lit by warm battery LED string lights and paper lanterns. The detective steps off an old electric tram with a hard case and shows an elderly stallholder in magnifying loupes a GPU with its serial plate ground off.",
+    vo:s=>[[0.4,"No convoy. A tram ticket and a case full of evidence."]],
+    next:"FL1"},
+  sister:{clip:"c_2",start:0,end:10,act:"Shot 4",power:()=>"none",title:"The Picker's Sister",
+    base:"Early dawn on an informal rooftop community of reclaimed materials beside the e-waste dump: small solar panels, vegetables, hanging laundry. A grieving young woman hands the detective a cracked phone full of night photos of diesel trucks.",
+    vo:s=>[[0.4,"The victim had a sister. And a phone full of trucks."]],
+    next:"FL2"},
+  twin:{clip:"v_1",start:0,end:10,act:"Shot 3",power:()=>"grid",capture:"LED-volume virtual production stage, photogrammetry scan of the dump",title:"The Digital Twin",
+    base:"A dark forensic studio wrapped in a curved LED wall showing a photoreal 3D reconstruction of the night-time e-waste dump. The detective stands inside it while the technician on a tablet rewinds the scene, and ghostly holographic diesel trucks reverse into frame.",
+    vo:s=>[[0.4,"We never went back to the dump. We brought the dump to us."]],
+    next:"FV1"},
+  trace:{clip:"v_2",start:0,end:10,act:"Shot 4",power:()=>"grid",capture:"LED-volume virtual production stage, AI-generated data visualisation",title:"The Energy Signature",
+    base:"The LED wall shows a glowing 3D power-grid map of the megacity. An abstract ribbon of AI light traces the chips' power draw across the city to one corporate tower that flares red inside a smog-coloured carbon heat map. The detective and technician watch, faces lit red and cyan.",
+    vo:s=>[[0.4, s.flags.aiDirty?"The AI found them in seconds. It burned a small town's worth of coal to do it.":"The trace ran all night on wind power. It found them anyway."]],
+    next:"FV2"},
+  stakeout:{clip:"c_3",start:0,end:10,act:"Shot 5",power:()=>has("solar")?"solar":"none",title:"The Depot Stakeout",
+    base:"Night, drizzle. The detective and the victim's sister crouch on a rusted gantry above a fenced truck depot at the edge of the dump. Under sodium lights, workers load sealed crates into an idling diesel truck. She photographs it on a cracked phone; the driver looks up and the detective pulls her into shadow.",
+    vo:s=>[[0.4, s.visited.includes("sister")?"Her brother died taking photos like these. She wanted to take the last one herself.":"The victim's sister found us first. She knew where the trucks loaded."]],
+    next:"FL3"},
+  reclaim:{clip:"c_4",start:0,end:10,act:"Final shot",power:()=>has("solar")?"solar":"grid",title:"The Reclaimed Chips",
+    base:"Bright morning in a busy community repair workshop. Volunteers pull high-end graphics cards out of seized crates, test them and sort them into reuse bins. The victim's sister installs one into an old school computer while children watch. The detective smiles in the doorway.",
+    vo:s=>[[0.4,"The chips a man died over ended up in school computers."],[6, s.co2>10?"A good ending. Pity about the diesel it took to get here.":"No handcuffs this time. Just a second life."]],
+    ending:true},
+  ghost:{clip:"v_3",start:0,end:10,act:"Shot 5",power:()=>"grid",capture:"LED-volume virtual production stage, AI-generated holographic performance",title:"The Ghost Interrogation",
+    base:"A dark virtual production studio. In the centre stands a flickering cyan hologram of the corporate executive, generated by an AI from call logs and metadata. The detective circles it, questioning it. The technician warns that it's a prediction, not a confession. The hologram glitches.",
+    vo:s=>[[0.4,"We built him out of call logs and metadata. Then we asked him questions."]],
+    next:"FV3"},
+  powerdown:{clip:"v_4",start:0,end:10,act:"Final shot",power:()=>"solar",capture:"LED-volume stage powering down to rooftop-solar battery storage",title:"Powering Down",
+    base:"The technician shuts down the LED wall panel by panel until the studio is lit only by green status lights on a wall of solar battery storage. The detective watches the last panel go dark: case closed, now see what it cost.",
+    vo:s=>[[0.4,"No convoys. No company moves. Just a wall of light, and a bill."]],
+    ending:true},
+  workshop:{clip:"b_1",start:TAIL,end:40,act:"Shot 3",power:()=>"grid",title:"The Repair Collective",
+    base:"Daylight. A warm community repair workshop full of salvaged electronics. The detective studies a hand-written intake ledger at a workbench.",
+    vo:s=>[[0.4,"The collective fixes what the city throws away."],[4.5,"They log every machine that comes through the door. Two of our serials were in the book."]],
+    next:"F3B"},
+  vault:{clip:"a_2",start:TAIL,end:41,act:"Shot 4",power:()=>"grid",title:"The Server Vault",
+    base:"A cold underground server vault, blue rack lights and red warning glow. The detective confronts the corporate executive between the humming racks.",
+    vo:s=>[[0.4,"Below the tower the stolen chips were already running."],[5,"He knew I was coming. He just didn't think it mattered."]],
+    next:"F5"},
+  technician:{clip:"b_2",start:TAIL,end:41,act:"Shot 4",power:()=>"grid",title:"The Technician",
+    base:"Sunlit repair workshop. A technician in an apron examines the GPU with the detective over the open ledger.",
+    vo:s=>[[0.4,"Ines reads a chip the way I read a liar."],[5,"The serials weren't scraped to hide them. They were scraped to resell them."]],
+    next:"F4"},
+  rooftop:{clip:"b_3",start:TAIL,end:41,act:"Shot 5",power:()=>has("solar")?"solar":"grid",title:"The Rooftop Rig",
+    base:"Bright day on a rooftop garden with solar panels and wind turbines. The technician decrypts the GPU on a rugged laptop while the detective watches the data appear.",
+    vo:s=>[[0.4,"Twelve panels and a borrowed battery. Enough power to crack a corporation."],[5.5,"Every stolen chip, every buyer, every shell company."]],
+    next:"F6"},
+  arrest:{clip:"a_3",start:TAIL,end:41,act:"Final shot",title:"Arrest on the Plaza",
+    base:"Grey rainy dawn outside the corporate glass tower. Police lights, officers lead the executive away past crates of seized hardware while the detective watches.",
+    vo:s=>[[0.4,"They put him in the van in front of every camera in the city."],[5.5, s.flags.aiOnly?"All we had was what a hologram said. I hoped it would be enough.": s.co2>9?"Case closed. The smog didn't notice.":"Case closed. For once, the air was clear enough to see it."]],
+    ending:true},
+  sunrise:{clip:"b_4",start:TAIL,end:41,act:"Final shot",power:()=>has("solar")?"solar":"grid",title:"Sunrise Over the Tower",
+    base:"Golden sunrise over a green rooftop city of solar panels and turbines. The detective and the technician watch the corporate tower's server lights shut down floor by floor.",
+    vo:s=>[[0.4,"The next morning the tower went dark, one floor at a time."],[5.5,"Some cases end with handcuffs. This one ended with the lights going out."]],
+    ending:true}
+};
+
+/* cost: co2 (t), budget (credits), tension, circ. req = ability. alt = cost if you lack it (null = locked) */
+const FORKS = {
+  F1:{kicker:"Production decision",q:"The body is found. Next we shoot the evidence search. How do we light the dump?",
+    sub:"Your lighting choice sets the power source for the shot, and the look of the frame.",
+    opts:[
+      {t:"Floodlit night shoot",nar:"Blast the dump with light. Every shard of evidence glints.",prod:"4 diesel generators, 12 HMI floodlights, a night on location.",
+        c:{co2:1.8,bud:-8,ten:15,cir:0},req:"diesel",alt:{bud:-20,note:"No rig: hire one (+12 credits)"},fx:{power:"diesel"},to:"evidence"},
+      {t:"Battery LED kit",nar:"Pools of cold light. The detective works in a halo.",prod:"Solar-charged battery packs and LED panels. Quiet set, no fumes.",
+        c:{co2:0.2,bud:-6,ten:10,cir:5},req:"solar",alt:{bud:-21,note:"No kit: rent batteries (+15 credits)"},fx:{power:"solar"},to:"evidence"},
+      {t:"Recreate it on the LED volume",nar:"The dump, rebuilt as a perfect digital night.",prod:"Studio shoot against a virtual plate. No night location at all.",
+        c:{co2:0.5,bud:-22,ten:10,cir:0},req:"vp",alt:null,fx:{power:"grid",flag:"virtual"},to:"evidence"},
+      {t:"Available light only",nar:"Fires and sodium lamps. The detective searches half-blind.",prod:"No extra kit. Faster, cheaper, darker.",
+        c:{co2:0.05,bud:0,ten:6,cir:0},fx:{power:"none",flag:"dark"},to:"evidence"}
+    ]},
+  F2:{kicker:"Story + logistics",q:"Two GPUs with scraped serials. Where does the trail lead, and how does the crew get there?",
+    opts:[
+      {t:"Seize them: armoured convoy",nar:"Treat the chips like a head of state. Rush them to the corporate district.",prod:"3 picture SUVs, a road closure, 40 crew moved across the city.",
+        c:{co2:3.2,bud:-14,ten:20,cir:0},req:"vehicles",alt:{bud:-30,note:"No vehicle unit: hire picture cars (+16)"},to:"convoy"},
+      {t:"Walk the fixers' market",nar:"Ask the people who actually fix these machines.",prod:"Real night-market location. Crew of 8 on the tram, battery lanterns only.",
+        c:{co2:0.5,bud:-6,ten:8,cir:10},travel:true,to:"market"},
+      {t:"Rebuild the scene as a digital twin",nar:"Scan the dump, rebuild it in a studio, and rewind the night it happened.",prod:"LED-volume day using a photogrammetry scan from the first shoot. Nobody goes back to location.",
+        c:{co2:0.8,bud:-16,ten:12,cir:0},req:"vp",alt:{bud:-30,note:"No stage: rent an LED volume (+14)"},virtual:true,to:"twin"}
+    ]},
+  FL1:{kicker:"Story + logistics",q:"The old fixer knows the chips: \u201cThese came back three times. Always the same buyer.\u201d",
+    opts:[
+      {t:"Find the victim's family at dawn",nar:"Someone knew what the victim was doing out there.",prod:"Rooftop community location, natural dawn light, 4-person crew.",
+        c:{co2:0.2,bud:-4,ten:14,cir:5},travel:true,to:"sister"},
+      {t:"Check the repair collective's ledger",nar:"If the chips keep coming back, someone wrote them down.",prod:"Existing workshop location. Small unit travels by tram.",
+        c:{co2:0.3,bud:-4,ten:6,cir:12},travel:true,to:"workshop"}
+    ]},
+  FL2:{kicker:"Story + logistics",q:"The sister's photos show every truck and every number plate. What do you do with them?",
+    opts:[
+      {t:"Take them to the repair collective",nar:"Match the plates against the collective's intake ledger.",prod:"Workshop location, tram crew, no company move.",
+        c:{co2:0.3,bud:-4,ten:8,cir:12},travel:true,to:"workshop"},
+      {t:"Load them into a digital twin",nar:"Rebuild the dump from her photos and watch the trucks arrive.",prod:"LED-volume day. Her photos become the 3D scan.",
+        c:{co2:0.8,bud:-16,ten:12,cir:0},req:"vp",alt:{bud:-30,note:"No stage: rent an LED volume (+14)"},virtual:true,to:"twin"},
+      {t:"Stake out the truck depot tonight",nar:"She knows where the trucks load. Go and watch them do it.",prod:"Real depot at night: practical sodium lights, 5-person crew, one battery camera.",
+        c:{co2:0.3,bud:-6,ten:16,cir:0},travel:true,to:"stakeout"},
+      {t:"Go straight to the police",nar:"Plates, faces, timestamps. Enough for a warrant.",prod:"Company move across town, extras, police vehicles.",
+        c:{co2:2.2,bud:-16,ten:18,cir:0},vehCheaper:true,to:"arrest"}
+    ]},
+  FL3:{kicker:"Story + logistics",q:"Crates of stolen chips, loaded onto a diesel truck. Her photos prove it. The truck leaves at dawn.",
+    opts:[
+      {t:"Seize the crates and give the chips a second life",nar:"Let the community that found them put them back to work.",prod:"Workshop location, real volunteers as extras, set dressed with salvaged electronics.",
+        c:{co2:0.2,bud:-6,ten:8,cir:20},req:"salvage",alt:{bud:-14,note:"No salvage crew: buy set dressing (+8)"},to:"reclaim"},
+      {t:"Call in a police raid on the depot",nar:"Floodlights, sirens, everyone face down in the rain.",prod:"Night company move, police vehicles, generator floodlights.",
+        c:{co2:2.6,bud:-18,ten:20,cir:0},vehCheaper:true,fx:{power:"diesel"},to:"arrest"},
+      {t:"Take a crate to the technician",nar:"Find out who the chips were really meant for.",prod:"Workshop location, small unit by tram.",
+        c:{co2:0.2,bud:-4,ten:6,cir:12},travel:true,to:"technician"}
+    ]},
+  FV1:{kicker:"AI + production decision",q:"The reconstruction shows the trucks arriving. Now find out where the stolen chips are running.",
+    sub:"Same scene on screen either way. The difference is where the AI does its computing.",
+    opts:[
+      {t:"AI trace on a renewable cloud region",nar:"Let the model trace the chips' power draw across the grid.",prod:"GPU hours in a data centre running on wind and hydro. Slower and pricier.",
+        c:{co2:0.1,bud:-8,ten:12,cir:0},fx:{flag:"aiGreen"},to:"trace"},
+      {t:"AI trace on the cheapest nearby data centre",nar:"Same trace, instant results.",prod:"Fast and cheap, on a coal-heavy grid region. The crew notices the irony.",
+        c:{co2:0.9,bud:-3,ten:12,cir:0},fx:{flag:"aiDirty"},to:"trace"},
+      {t:"Take the reconstruction to the fixers' market",nar:"Show the people on the ground what the model can't explain.",prod:"Real night-market location. Crew of 8 on the tram.",
+        c:{co2:0.5,bud:-6,ten:6,cir:10},travel:true,to:"market"}
+    ]},
+  FV2:{kicker:"Story + logistics",q:"\u201cUnregistered load. Forty megawatts. Sub-level three.\u201d The chips are under Obsidian Tower.",
+    opts:[
+      {t:"Raid the server vault",nar:"Go down to sub-level three and pull the plug yourself.",prod:"Rent a live data centre for a night.",
+        c:{co2:2.4,bud:-18,ten:22,cir:0},vpCheaper:true,to:"vault"},
+      {t:"Publish the energy map from a solar rooftop",nar:"Show the whole city what the tower is burning.",prod:"Rooftop garden location, solar-powered playback, natural daylight.",
+        c:{co2:0.2,bud:-8,ten:12,cir:15},req:"solar",alt:{bud:-23,note:"No kit: rent a solar trailer (+15)"},to:"rooftop"},
+      {t:"Have the technician confirm the chips first",nar:"An AI map isn't evidence. A chip on a workbench is.",prod:"Workshop location, small unit by tram.",
+        c:{co2:0.2,bud:-4,ten:8,cir:12},travel:true,to:"technician"},
+      {t:"Interrogate an AI reconstruction of the executive",nar:"Feed his calls and messages to a model and question what comes out.",prod:"LED-volume day, AI-generated holographic performance. No actor on set.",
+        c:{co2:0.6,bud:-12,ten:18,cir:0},req:"vp",alt:{bud:-26,note:"No stage: rent an LED volume (+14)"},virtual:true,to:"ghost"}
+    ]},
+  FV3:{kicker:"AI + ethics decision",q:"\u201cIt's a prediction, not a confession.\u201d The hologram has named names, but nobody actually said them.",
+    sub:"Is AI output evidence? Your call changes the ending.",
+    opts:[
+      {t:"Act on the hologram: arrest him now",nar:"The model has never been wrong before. Move before he runs.",prod:"Dawn street closure, extras, police vehicles.",
+        c:{co2:2.0,bud:-16,ten:20,cir:0},vehCheaper:true,fx:{flag:"aiOnly"},to:"arrest"},
+      {t:"Get real proof: have the technician read the chips",nar:"A chip on a workbench can't make things up.",prod:"Workshop location, small unit by tram.",
+        c:{co2:0.2,bud:-4,ten:8,cir:12},travel:true,to:"technician"},
+      {t:"Hand the energy trace to regulators and wrap the stage",nar:"The power data is real. Let the regulators shut the tower down.",prod:"Wrap the LED volume early. Last shot runs on rooftop-solar battery storage.",
+        c:{co2:0.05,bud:-2,ten:6,cir:5},to:"powerdown"}
+    ]},
+  F3A:{kicker:"Story + logistics",q:"The convoy reaches the tower. The chips' trail leads underground.",
+    opts:[
+      {t:"Storm the server vault",nar:"Go below the tower and confront whoever's running them.",prod:"Rent a live data centre for a night: power-hungry, cooling running.",
+        c:{co2:2.4,bud:-18,ten:22,cir:0},vpCheaper:true,to:"vault"},
+      {t:"Public arrest on the plaza",nar:"Force it into the open. Every camera in the city watching.",prod:"40 extras, 6 police vehicles, a dawn street closure.",
+        c:{co2:2.0,bud:-16,ten:16,cir:0},vehCheaper:true,to:"arrest"},
+      {t:"Change course: find a technician",nar:"Muscle won't read a scraped chip. Someone with a soldering iron might.",prod:"Strike the convoy. Small unit to a community workshop.",
+        c:{co2:0.3,bud:-5,ten:-4,cir:15},travel:true,to:"technician"}
+    ]},
+  F3B:{kicker:"Story + logistics",q:"The ledger shows the same two chips bought back three times. Someone is reselling stolen compute.",
+    opts:[
+      {t:"Bring in the technician",nar:"Ines can pull data off a chip that's meant to be dead.",prod:"Same location, one extra actor. Zero company moves.",
+        c:{co2:0.2,bud:-4,ten:10,cir:12},to:"technician"},
+      {t:"Tip off the police, go to the tower",nar:"Enough evidence for a warrant. Make it loud.",prod:"Company move across town, extras, police vehicles.",
+        c:{co2:2.2,bud:-16,ten:18,cir:0},vehCheaper:true,to:"arrest"},
+      {t:"Stake out the depot where the chips are loaded",nar:"The ledger names a depot. Watch it tonight.",prod:"Real depot at night: practical sodium lights, 5-person crew, one battery camera.",
+        c:{co2:0.3,bud:-6,ten:16,cir:0},travel:true,to:"stakeout"}
+    ]},
+  F4:{kicker:"Story + logistics",q:"The serials decode to Obsidian Compute's hidden server farm. How do you expose it?",
+    opts:[
+      {t:"Decrypt on the rooftop solar rig",nar:"Crack the files in the open, powered by the sun, and publish everything.",prod:"Rooftop garden location, solar-powered playback, natural daylight.",
+        c:{co2:0.2,bud:-8,ten:12,cir:15},req:"solar",alt:{bud:-23,note:"No kit: rent a solar trailer (+15)"},to:"rooftop"},
+      {t:"Break into the server vault",nar:"Get a confession from the man running the stolen racks.",prod:"Rent a live data centre for a night.",
+        c:{co2:2.4,bud:-18,ten:22,cir:0},vpCheaper:true,to:"vault"}
+    ]},
+  F5:{kicker:"Story + logistics",q:"The executive is cornered among the humming servers.",
+    opts:[
+      {t:"Arrest him in front of the cameras",nar:"Drag it into daylight. A public reckoning.",prod:"Dawn street closure, extras, police vehicles.",
+        c:{co2:2.0,bud:-16,ten:16,cir:0},vehCheaper:true,to:"arrest"},
+      {t:"Copy the logs, leak them from a rooftop",nar:"Let the data do the arresting.",prod:"Move to the rooftop location with a small unit.",
+        c:{co2:0.4,bud:-8,ten:12,cir:10},travel:true,to:"rooftop"}
+    ]},
+  F6:{kicker:"Production decision",q:"The final shot: sunrise over the tower. How do we capture it?",
+    opts:[
+      {t:"Overnight for a real sunrise",nar:"Wait for the real thing. Nothing beats it.",prod:"Full crew hotel stay, generator-powered unit base overnight.",
+        c:{co2:1.1,bud:-10,ten:8,cir:0},fx:{flag:"realSun",power:"diesel"},to:"sunrise"},
+      {t:"Local crew walks up at dawn",nar:"A skeleton crew who live ten minutes away.",prod:"4 people, bikes and a tram, one battery camera.",
+        c:{co2:0.1,bud:-3,ten:6,cir:5},req:"local",alt:{bud:-9,note:"No local network: pay early call (+6)"},fx:{flag:"realSun"},to:"sunrise"},
+      {t:"Grade it in post",nar:"Shoot what we have. Warm it up in the edit.",prod:"No extra shoot day. Colourist does the work.",
+        c:{co2:0.05,bud:-2,ten:2,cir:0},fx:{flag:"gradeWarm"},to:"sunrise"}
+    ]}
+};
+
+const PROPS = [
+  {id:"recycle",n:"Recycling station"},
+  {id:"green",n:"Green wall"},
+  {id:"repair",n:"Repair café sign"},
+  {id:"battery",n:"Battery bank",salvage:true},
+  {id:"bike",n:"Bike rack",salvage:true}
+];
+const POWER = {
+  diesel:{n:"Diesel gen",rate:0.07,smog:0.55,hud:"POWER: DIESEL GEN ×4"},
+  grid:{n:"Grid tie-in",rate:0.025,smog:0.18,hud:"POWER: GRID TIE-IN"},
+  solar:{n:"Solar battery",rate:0.004,smog:0.02,hud:"POWER: SOLAR BATTERY"},
+  none:{n:"Practicals only",rate:0.008,smog:0.1,hud:"POWER: PRACTICALS ONLY"}
+};
+
+/* ==========================================================================
+   STATE
+   ========================================================================== */
+let S;
+function freshState(){
+  return {team:"",abilities:[],co2:0,bud:100,ten:0,cir:0,power:"grid",flags:{},
+          scene:null,cut:[],props:{},log:[],mode:"idle",replayIdx:0,visited:[],stageCo2:0};
+}
+/* shots made on the LED volume instead of on location (used by the "Powering Down" ending) */
+function isVirtualShot(id){
+  return !!SCENES[id].capture || (id==="evidence" && S.flags.virtual) || (id==="vault" && has("vp"));
+}
+S = freshState();
+const $ = id => document.getElementById(id);
+const vid = $("vid");
+const has = a => S.abilities.includes(a);
+let facReveal = false, voiceOn = false;
+
+/* ==========================================================================
+   SCREENS
+   ========================================================================== */
+function show(id){ ["scrTitle","scrPre","scrGame"].forEach(s=>$(s).classList.toggle("hidden",s!==id)); }
+
+$("toPreprod").onclick = () => { S.team = $("teamName").value.trim() || "Untitled Pictures"; buildAbilityGrid(); show("scrPre"); };
+
+function buildAbilityGrid(){
+  const g = $("abilityGrid"); g.innerHTML = "";
+  Object.entries(ABILITIES).forEach(([id,a],k)=>{
+    const b = document.createElement("button"); b.className="ab"; b.type="button";
+    b.innerHTML = `<div class="top"><span class="ic">Dept ${String(k+1).padStart(2,"0")}</span><h3>${a.name}</h3></div><p>${a.desc}</p><div class="unl">${a.unl}</div>`;
+    b.onclick = () => {
+      const i = S.abilities.indexOf(id);
+      if (i>=0) S.abilities.splice(i,1); else if (S.abilities.length<3) S.abilities.push(id);
+      [...g.children].forEach((c,k)=>c.classList.toggle("sel",S.abilities.includes(Object.keys(ABILITIES)[k])));
+      $("pickCount").textContent = `${S.abilities.length} / 3 selected · Starting budget: 100 credits`;
+      $("startShoot").disabled = S.abilities.length!==3;
+      $("startShoot").textContent = S.abilities.length===3 ? "Roll camera" : "Pick 3 to roll camera";
+    };
+    g.appendChild(b);
+  });
+}
+
+$("startShoot").onclick = () => {
+  show("scrGame");
+  $("hdrTeam").textContent = S.team + " presents";
+  $("crewList").innerHTML = S.abilities.map(a=>`<span class="abil-chip"><i>${String(Object.keys(ABILITIES).indexOf(a)+1).padStart(2,"0")}</i>${ABILITIES[a].name}</span>`).join("");
+  S.power = has("solar") ? "solar" : "grid";
+  buildPower(); buildPalette(); buildJump(); updateMeters();
+  playScene("intro");
+};
+
+/* ==========================================================================
+   METERS
+   ========================================================================== */
+function updateMeters(flashKeys=[]){
+  $("mCO2").textContent = S.co2.toFixed(1)+" t";
+  $("fCO2").style.width = Math.min(100,S.co2/20*100)+"%";
+  $("mBud").textContent = Math.round(S.bud);
+  $("mBud").style.color = S.bud<0 ? "var(--red)" : "";
+  $("fBud").style.width = Math.max(0,Math.min(100,S.bud))+"%";
+  $("mTen").textContent = Math.round(S.ten);
+  $("fTen").style.width = Math.max(0,Math.min(100,S.ten))+"%";
+  $("mCir").textContent = Math.round(S.cir);
+  $("fCir").style.width = Math.max(0,Math.min(100,S.cir))+"%";
+  flashKeys.forEach(k=>{const el=$( {co2:"mCO2",bud:"mBud",ten:"mTen",cir:"mCir"}[k] ).closest(".meter"); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");});
+  const p = POWER[S.power];
+  const aqi = Math.round(35 + S.co2*13 + p.smog*90);
+  $("aqi").textContent = `AQI ${aqi} · ${aqi>150?"SMOG ALERT":aqi>90?"HAZE":"CLEAR"}`;
+  $("aqi").className = "aqi " + (aqi>150?"bad":aqi<80?"good":"");
+  $("powerHud").textContent = p.hud;
+  $("rateTxt").textContent = "+" + (p.rate*60).toFixed(2) + " t/min";
+  applyGrade();
+}
+
+/* live look: grade + haze driven by state */
+function gradeFor(st){
+  const f=[];
+  if (st.power==="diesel") f.push("contrast(1.18) brightness(1.06) saturate(.8)");
+  if (st.power==="solar")  f.push("contrast(1.03) brightness(1.04) saturate(1.06)");
+  if (st.flags.dark && st.scene==="evidence") f.push("brightness(.62) contrast(1.15)");
+  const warm = Math.min(.35, st.cir/220 + (st.flags.gradeWarm && st.scene==="sunrise" ? .25 : 0));
+  if (warm>0) f.push(`sepia(${warm.toFixed(2)}) saturate(${(1+warm).toFixed(2)})`);
+  const grey = Math.min(.5, Math.max(0,(st.co2-6)/24));
+  if (grey>0) f.push(`grayscale(${grey.toFixed(2)})`);
+  return f.join(" ") || "none";
+}
+function applyGrade(){ $("graded").style.filter = gradeFor(S); }
+function smogLevel(){ return Math.min(1, POWER[S.power].smog + S.co2/22); }
+
+/* ==========================================================================
+   SMOG PARTICLES (canvas over the frame)
+   ========================================================================== */
+const sc = $("smog"), sx = sc.getContext("2d");
+let puffs = [];
+function resizeSmog(){ sc.width = sc.clientWidth; sc.height = sc.clientHeight; }
+window.addEventListener("resize", resizeSmog);
+function smogLoop(){
+  const lvl = (S.mode==="replay" && S._replayState) ? S._replayState.smog : smogLevel();
+  const target = Math.round(lvl*70);
+  while (puffs.length < target) puffs.push({x:Math.random()*sc.width,y:sc.height*(.35+Math.random()*.7),r:60+Math.random()*160,vx:.15+Math.random()*.45,vy:-.05-Math.random()*.15,a:0});
+  if (puffs.length > target) puffs.length = Math.max(target, puffs.length-1);
+  sx.clearRect(0,0,sc.width,sc.height);
+  const tint = lvl>.5 ? "150,130,110" : "140,150,160";
+  for (const p of puffs){
+    p.x += p.vx; p.y += p.vy; p.a = Math.min(.09*lvl+.02, p.a+.002);
+    if (p.x - p.r > sc.width) { p.x = -p.r; } if (p.y + p.r < 0) p.y = sc.height + p.r;
+    const g = sx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+    g.addColorStop(0,`rgba(${tint},${p.a})`); g.addColorStop(1,`rgba(${tint},0)`);
+    sx.fillStyle = g; sx.beginPath(); sx.arc(p.x,p.y,p.r,0,Math.PI*2); sx.fill();
+  }
+  requestAnimationFrame(smogLoop);
+}
+
+/* ==========================================================================
+   LIVE DESK: power + set dressing
+   ========================================================================== */
+function buildPower(){
+  const seg = $("powerSeg"); seg.innerHTML = "";
+  Object.entries(POWER).forEach(([id,p])=>{
+    const b = document.createElement("button"); b.textContent = p.n;
+    if (id==="solar" && !has("solar")) { b.disabled = true; b.title = "Requires Solar Battery Kit"; }
+    if (id==="diesel" && !has("diesel")) b.title = "No rig: costs 3 credits per shot to hire";
+    b.onclick = () => { setPower(id, true); };
+    b.dataset.id = id; seg.appendChild(b);
+  });
+  refreshPower();
+}
+function refreshPower(){ [...$("powerSeg").children].forEach(b=>{ b.classList.toggle("on",b.dataset.id===S.power); b.classList.toggle("clean",b.dataset.id==="solar"); }); updateMeters(); }
+function setPower(id, manual){
+  if (S.mode==="replay") return;
+  if (id==="diesel" && !has("diesel") && S.power!=="diesel") { S.bud -= 3; updateMeters(["bud"]); }
+  S.power = id; refreshPower();
+  const cur = S.cut[S.cut.length-1]; if (cur && manual) { cur.powerChanges = (cur.powerChanges||0)+1; cur.power = id; }
+}
+
+let armed = null;
+function buildPalette(){
+  const pal = $("palette"); pal.innerHTML = "";
+  PROPS.filter(p=>!p.salvage || has("salvage")).forEach(p=>{
+    const b = document.createElement("button");
+    b.textContent = p.n;
+    b.title = has("salvage") ? "Free (salvaged)" : "2 credits";
+    b.onclick = () => { armed = armed===p.id ? null : p.id; [...pal.children].forEach(c=>c.classList.remove("arm")); if(armed) b.classList.add("arm"); $("dressLayer").classList.toggle("placing",!!armed); };
+    pal.appendChild(b);
+  });
+}
+function propsFor(scene){ return S.props[scene] || (S.props[scene]=[]); }
+function renderProps(scene, list){
+  const L = $("dressLayer"); L.innerHTML = "";
+  (list || propsFor(scene)).forEach((pr,i)=>{
+    const def = PROPS.find(p=>p.id===pr.id);
+    const d = document.createElement("div"); d.className="prop";
+    d.style.left = pr.x*100+"%"; d.style.top = pr.y*100+"%";
+    d.innerHTML = `<span class="tag">${def.n}</span>`;
+    if (S.mode!=="replay"){
+      d.ondblclick = e => { e.stopPropagation(); propsFor(scene).splice(i,1); S.cir -= pr.val; updateMeters(["cir"]); renderProps(scene); dressCount(); };
+      d.onpointerdown = e => {
+        e.stopPropagation(); d.setPointerCapture(e.pointerId); const r = L.getBoundingClientRect();
+        d.onpointermove = ev => { pr.x = Math.min(.97,Math.max(.03,(ev.clientX-r.left)/r.width)); pr.y = Math.min(.95,Math.max(.05,(ev.clientY-r.top)/r.height)); d.style.left=pr.x*100+"%"; d.style.top=pr.y*100+"%"; };
+        d.onpointerup = () => { d.onpointermove = null; };
+      };
+    }
+    L.appendChild(d);
+  });
+}
+function dressCount(){ $("dressCount").textContent = S.scene ? `${propsFor(S.scene).length}/3 this shot` : ""; }
+$("dressLayer").addEventListener("click", e=>{
+  if (!armed || !S.scene || S.mode!=="play") return;
+  const list = propsFor(S.scene);
+  if (list.length>=3) { toast("Max 3 props per shot"); return; }
+  const r = e.currentTarget.getBoundingClientRect();
+  const val = has("coord") ? 6 : 4;
+  list.push({id:armed,x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,val});
+  S.cir += val; if (!has("salvage")) S.bud -= 2;
+  updateMeters(["cir"].concat(has("salvage")?[]:["bud"]));
+  renderProps(S.scene); dressCount();
+  logLine(`  + set dressing: ${PROPS.find(p=>p.id===armed).n.toLowerCase()} composited into frame`);
+  armed = null; [...$("palette").children].forEach(c=>c.classList.remove("arm")); $("dressLayer").classList.remove("placing");
+});
+
+/* ==========================================================================
+   PROMPT GENERATION (what a live video model would be asked for)
+   ========================================================================== */
+function buildPrompt(id){
+  const sc = SCENES[id], p = POWER[S.power];
+  const light = {diesel:"harsh diesel-powered HMI floodlights, exhaust haze hanging in the beams",
+                 solar:"soft battery-powered LED key light, clean air, crisp visibility",
+                 grid:"practical neon and street light",
+                 none:"only burning scrap and sodium lamps, deep shadow"}[S.power];
+  const mods = [];
+  mods.push("LIGHTING: " + light);
+  const sm = smogLevel(); mods.push("ATMOSPHERE: " + (sm>.6?"thick brown smog, low visibility":sm>.3?"grey haze":"clear air"));
+  const g = S.cir>40 ? "warm, hopeful grade" : S.co2>10 ? "desaturated, ash-grey grade" : "cool teal noir grade";
+  mods.push("GRADE: " + g);
+  if (sc.capture) mods.push("CAPTURE: " + sc.capture);
+  if (S.flags.virtual && id==="evidence") mods.push("CAPTURE: LED-volume virtual production, virtual plate background");
+  if (S.flags.gradeWarm && id==="sunrise") mods.push("CAPTURE: existing plate, golden-hour look added in grade");
+  const pr = propsFor(id); if (pr.length) mods.push("SET DRESSING: " + pr.map(x=>PROPS.find(p=>p.id===x.id).n.toLowerCase()).join(", "));
+  return `${sc.base}\n${mods.join("\n")}\nSTYLE: cinematic eco-noir, 35mm anamorphic, rain.`;
+}
+function logLine(txt){ const L=$("promptLog"); const e=L.lastElementChild; if(e){ e.textContent += "\n"+txt; } S.log.push(txt); }
+function logShot(id, prompt){
+  const sc = SCENES[id]; const e = document.createElement("div"); e.className="e";
+  e.innerHTML = `<b>${sc.act.toUpperCase()} · ${sc.title}</b>\n`; e.appendChild(document.createTextNode(prompt));
+  $("promptLog").appendChild(e); $("promptLog").scrollTop = 1e6;
+  S.log.push(`=== ${sc.act} · ${sc.title} ===\n${prompt}`);
+}
+$("btnExport").onclick = () => {
+  const txt = `ECO NOIR — ${S.team}\nCrew: ${S.abilities.map(a=>ABILITIES[a].name).join(", ")}\n\n` + S.log.join("\n\n") +
+    `\n\nFINAL: CO2 ${S.co2.toFixed(1)} t | Budget ${Math.round(S.bud)} | Tension ${Math.round(S.ten)} | Circularity ${Math.round(S.cir)}`;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt],{type:"text/plain"}));
+  a.download = (S.team||"eco_noir").replace(/\W+/g,"_") + "_shot_prompts.txt"; a.click();
+};
+
+/* ==========================================================================
+   PLAYBACK ENGINE
+   ========================================================================== */
+let segEnd = 0, segStart = 0, segDone = null, lastT = null, captionTimers = [];
+function loadSeg(clip, start){
+  return new Promise(res=>{
+    const src = "videos/" + clip + ".mp4";
+    let done = false; const fin = () => { if (!done) { done = true; res(); } };
+    const seek = () => {
+      if (Math.abs(vid.currentTime - start) < 0.02) {
+        if (vid.readyState >= 2) return fin();
+        vid.addEventListener("loadeddata", fin, {once:true}); setTimeout(fin, 4000); return;
+      }
+      vid.addEventListener("seeked", fin, {once:true});
+      vid.currentTime = start;
+      setTimeout(fin, 4000); // never hang the shot on a missed event
+    };
+    if (!vid.src.endsWith(src)) { vid.src = src; vid.addEventListener("loadedmetadata", seek, {once:true}); vid.load(); }
+    else seek();
+  });
+}
+function wait(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+async function generationPass(id, prompt, label){
+  const sc = SCENES[id];
+  $("genH").textContent = label || `GENERATING ${sc.act.toUpperCase()} · composing from your decisions`;
+  $("genTitle").textContent = sc.title;
+  $("genPrompt").textContent = ""; $("genBar").style.width = "0";
+  $("gen").classList.remove("hidden");
+  const loading = loadSeg(sc.clip, sc.start);
+  const dur = 2200, t0 = performance.now();
+  await new Promise(r=>{
+    const step = () => {
+      const k = Math.min(1,(performance.now()-t0)/dur);
+      $("genPrompt").textContent = prompt.slice(0, Math.floor(prompt.length*Math.min(1,k*1.3)));
+      $("genBar").style.width = (k*100)+"%";
+      k<1 ? setTimeout(step, 30) : r();
+    }; step();
+  });
+  await loading;
+  $("gen").classList.add("hidden");
+}
+
+async function playScene(id){
+  const sc = SCENES[id];
+  S.scene = id; S.mode = "play"; S.visited.push(id);
+  sc.act = sc.ending ? "Final shot" : "Shot " + (S.cut.length + 1);
+  closeOver(); renderProps(id); dressCount();
+  if (id==="evidence" || id==="rooftop" || id==="sunrise") {} // keep current power
+  if (!has("diesel") && S.power==="diesel" && S.cut.length) { S.bud -= 3; }
+  updateMeters();
+  const prompt = buildPrompt(id);
+  logShot(id, prompt);
+  await generationPass(id, prompt);
+  const entry = {id, power:S.power, flags:{...S.flags}, co2:S.co2, cir:S.cir, props:propsFor(id)};
+  S.cut.push(entry); renderTimeline();
+  $("shotTag").innerHTML = `${sc.act.toUpperCase()}<br>${sc.title}`;
+  await runSegment(sc, ()=>sc.vo(S));
+  // capture storyboard frame (prop positions may have changed during the shot)
+  entry.props = propsFor(id).map(p=>({...p})); entry.power = S.power; entry.co2 = S.co2; entry.cir = S.cir;
+  renderTimeline();
+  if (sc.ending) return showEnding(id);
+  showFork(sc.next);
+}
+
+function runSegment(sc, voFn){
+  return new Promise(res=>{
+    segStart = sc.start; segEnd = sc.end; lastT = null;
+    captionTimers.forEach(clearTimeout); captionTimers = []; $("caption").textContent = "";
+    voFn().forEach(([t,line])=>{
+      captionTimers.push(setTimeout(()=>{ $("caption").style.opacity=1; $("caption").textContent = line; speak(line); }, t*1000));
+    });
+    segDone = () => { segDone = null; captionTimers.forEach(clearTimeout); vid.pause(); setTimeout(()=>$("caption").style.opacity=0, 300); res(); };
+    vid.play().catch(()=>{ toast("Click the frame to start playback"); $("stage").addEventListener("click",()=>vid.play(),{once:true}); });
+  });
+}
+
+function tick(){
+  if (segDone && !vid.paused){
+    const t = vid.currentTime;
+    if (S.mode==="play" && lastT!==null && t>lastT){
+      S.co2 += POWER[S.power].rate * (t-lastT);
+      if (isVirtualShot(S.scene)) S.stageCo2 += POWER[S.power].rate * (t-lastT);
+      if (Math.random()<.15) updateMeters();
+    }
+    lastT = t;
+    if (t >= segEnd - 0.04 || vid.ended) segDone();
+  }
+
+}
+$("btnSkip").onclick = () => { if (segDone) segDone(); };
+
+/* ==========================================================================
+   FORKS
+   ========================================================================== */
+function costFor(o){
+  const c = {...o.c}; const notes = []; let locked = false;
+  if (o.req && !has(o.req)) {
+    if (o.alt) { c.bud = o.alt.bud; notes.push(o.alt.note); }
+    else { locked = true; notes.push("Requires " + ABILITIES[o.req].name); }
+  } else if (o.req) notes.push("✓ " + ABILITIES[o.req].name);
+  if (o.travel && has("local")) { c.co2 = +(c.co2/2).toFixed(2); notes.push("✓ Local crew: travel carbon halved"); }
+  if (o.travel && has("ai")) { c.co2 = +(c.co2*0.7 + 0.1).toFixed(2); notes.push("✓ AI planner: optimised routes (+0.1 t compute)"); }
+  if (o.virtual && has("ai")) { c.bud += 5; c.co2 = +(c.co2 + 0.1).toFixed(2); notes.push("✓ AI planner: faster virtual build (+0.1 t compute)"); }
+  if (o.vpCheaper && has("vp")) { c.co2 = 0.7; notes.push("✓ Shot on the LED volume instead"); }
+  if (o.vehCheaper && has("vehicles")) { c.bud += 8; notes.push("✓ Vehicle unit already booked"); }
+  return {c, notes, locked};
+}
+function fmt(n){ return (n>0?"+":"") + n; }
+
+function showFork(fid){
+  const f = FORKS[fid]; S.mode = "fork";
+  const reveal = has("coord") || facReveal;
+  const over = $("over"); over.innerHTML = "";
+  over.insertAdjacentHTML("beforeend", `<div class="kicker">${f.kicker}</div><h2>${f.q}</h2><div class="sub">${f.sub||"Each choice changes the next shot, and the production's footprint."}</div>`);
+  const grid = document.createElement("div"); grid.className="choices";
+  const fresh = f.opts.filter(o=>!S.visited.includes(o.to)); // never loop back to a scene already in the cut
+  (fresh.length ? fresh : f.opts).forEach(o=>{
+    const {c,notes,locked} = costFor(o);
+    const b = document.createElement("button"); b.className="ch"; b.disabled = locked;
+    const co2Pill = reveal ? `<span class="pill co2 ${c.co2<0.7?"low":""}">CO₂ +${c.co2} t</span>` : `<span class="pill co2" title="Hire a Sustainability Coordinator to see this">CO₂ ?</span>`;
+    b.innerHTML = `<h3>${locked?`<span class="lock">Locked</span>`:""}${o.t}</h3><div class="nar">${o.nar}</div><div class="prod">${o.prod}</div>
+      ${notes.map(n=>`<div class="req ${n.startsWith("✓")?"ok":""}">${n.replace(/^✓ /,"")}</div>`).join("")}
+      <div class="costs">${co2Pill}<span class="pill bud">Budget ${fmt(c.bud)}</span><span class="pill ten">Tension ${fmt(c.ten)}</span>${c.cir?`<span class="pill cir">Circ. ${fmt(c.cir)}</span>`:""}</div>`;
+    b.onclick = () => choose(o, c);
+    grid.appendChild(b);
+  });
+  over.appendChild(grid);
+  over.classList.remove("hidden");
+}
+function choose(o, c){
+  S.co2 += c.co2; S.bud += c.bud; S.ten += c.ten; S.cir += c.cir;
+  const tgt = SCENES[o.to];
+  if (tgt.power) { const p = tgt.power(); if (p!==S.power) { S.power = p; toast("New location: power is now " + POWER[p].n); } }
+  if (o.fx){ if (o.fx.power) S.power = o.fx.power; if (o.fx.flag) S.flags[o.fx.flag] = true; }
+  refreshPower();
+  if (isVirtualShot(o.to)) S.stageCo2 += c.co2;
+  const last = S.cut[S.cut.length-1]; if (last) last.choice = o.t;
+  updateMeters(["co2","bud","ten","cir"]);
+  logLine(`  > decision: ${o.t} (CO2 +${c.co2} t, budget ${fmt(c.bud)})`);
+  playScene(o.to);
+}
+function closeOver(){ $("over").classList.add("hidden"); }
+
+/* ==========================================================================
+   TIMELINE (storyboard of the cut you've built)
+   ========================================================================== */
+function renderTimeline(){
+  const tl = $("timeline"); tl.innerHTML = "";
+  S.cut.forEach((e,i)=>{
+    const sc = SCENES[e.id];
+    const d = document.createElement("div"); d.className = "shot" + (i===S.cut.length-1 && S.mode!=="replay" ? " now":"");
+    d.innerHTML = `<canvas width="160" height="90"></canvas><div><b>${sc.title}</b><span>${POWER[e.power].n}${e.props.length?" · "+e.props.length+" props":""}</span></div>`;
+    tl.appendChild(d);
+    e.canvas = d.querySelector("canvas");
+    if (e.thumb) e.canvas.getContext("2d").drawImage(e.thumb,0,0);
+  });
+  tl.scrollLeft = 1e6;
+}
+vid.addEventListener("timeupdate", ()=>{
+  // grab a storyboard frame ~3s into each shot
+  const e = S.cut[S.cut.length-1];
+  if (S.mode==="play" && e && !e.thumb && vid.currentTime > segStart + 1.5){
+    const c = document.createElement("canvas"); c.width=160; c.height=90; const g=c.getContext("2d");
+    g.filter = gradeFor(S); g.drawImage(vid,0,0,160,90); e.thumb = c;
+    if (e.canvas) e.canvas.getContext("2d").drawImage(c,0,0);
+  }
+});
+
+/* ==========================================================================
+   ENDINGS + REPORT + REPLAY
+   ========================================================================== */
+function rating(){
+  let pts = 0;
+  pts += S.co2<5?4: S.co2<8?3: S.co2<12?2: S.co2<16?1:0;
+  pts += S.cir>=50?2: S.cir>=25?1:0;
+  pts += S.bud>=0?1:-1;
+  pts += S.ten>=40?1:0;
+  return pts>=7?"A": pts>=5?"B": pts>=3?"C": pts>=2?"D":"E";
+}
+function endingText(id){
+  if (id==="arrest" && S.flags.aiOnly)
+    return {t:"The Synthetic Confession",x:"You arrested a man because an AI hologram said what a model predicted he would say. In court the defence asks one question: who wrote that confession? The case collapses and he walks. The energy data was real. The confession never was."};
+  if (id==="reclaim"){
+    if (S.cir>=45 && S.co2<=8) return {t:"Second Life",x:"The stolen chips end up in school computers, fixed by the people the city ignores. You made the film the same way, with small crews, trams and salvaged props. Story and production both close the loop."};
+    if (S.co2>10) return {t:"Reuse, at a Cost",x:"A warm ending about reuse, but getting here burned a lot of fuel. The story recycles the chips. The production didn't recycle much else."};
+    return {t:"Back in Circulation",x:"The chips go back to the community that found them. A good ending, made with mostly low-carbon choices. Look at the ledger: which shot could have been lighter still?"};
+  }
+  if (id==="powerdown"){
+    return S.co2>9
+      ? {t:"The Expensive Void",x:"No convoys and almost no location work, but the LED wall, the render nodes and the AI still added up to a heavy footprint. Going virtual isn't automatically green. It depends on what powers the stage and the servers."}
+      : {t:"Wrap on the Volume",x:"The case was cracked inside a studio, and the last light on set came from the sun. Virtual production saved the travel. Your choices about power and compute kept the stage from eating those savings."};
+  }
+  if (id==="arrest"){
+    return S.co2>9
+      ? {t:"The Pyrrhic Arrest",x:"You got your man, in front of every camera in the city. But the convoys, the generators and the street closures put more into the air than the case ever took out. The story condemns environmental crime. The production committed some of its own."}
+      : {t:"Clean Collar",x:"A public arrest, made with a lean, low-carbon crew. The spectacle on screen didn't cost the city its air. Proof that a big ending doesn't need a big footprint."};
+  }
+  if (S.cir>=45 && S.co2<=8) return {t:"Circular Justice",x:"You traced the crime through the people who repair, reuse and recycle, and you made the film the same way. Story and production both worked from the ground up."};
+  if (S.co2>12) return {t:"Greenwash Dawn",x:"A beautiful sunrise over solar rooftops, shot by a production that burned through diesel to get there. The film says one thing. Its carbon ledger says another. Audiences are starting to notice the difference."};
+  return {t:"A Brighter Grade",x:"The tower goes dark and the city wakes up green. You made mostly responsible choices, with a few expensive detours. Look back at the ledger: where could the crew have gone lighter?"};
+}
+/* virtual production ledger: what the LED volume + AI used vs. a rough location-shoot estimate */
+const LOCATION_EST = 2.3; // t CO2 for a typical location company move + night shoot in this game
+function vpPanel(id){
+  const shots = S.cut.filter(c=>isVirtualShot(c.id));
+  if (id!=="powerdown" && shots.length<2) return "";
+  const used = S.stageCo2, est = shots.length * LOCATION_EST, saved = est - used;
+  return `<div class="note" style="max-width:700px;margin:10px auto 0;text-align:left;border:1px solid var(--line);border-left:3px solid var(--amber);padding:10px 14px">
+    <b>Virtual production ledger.</b> ${shots.length} shot${shots.length>1?"s":""} made on the LED volume:
+    ${shots.map(c=>SCENES[c.id].title).join(", ")}.<br>
+    Stage, AI and render power used: <b>${used.toFixed(1)} t</b>. The same scenes on location: about <b>${est.toFixed(1)} t</b> (rough estimate, ${LOCATION_EST} t per location move).<br>
+    ${saved>0 ? `Going virtual saved about <b style="color:var(--green)">${saved.toFixed(1)} t</b>.` : `Going virtual cost <b style="color:var(--red)">${(-saved).toFixed(1)} t more</b> than going on location.`}
+    ${S.flags.aiDirty ? " The coal-powered AI trace took a big share of it." : ""}</div>`;
+}
+function showEnding(id){
+  S.mode = "end";
+  const e = endingText(id), g = rating();
+  const credits = S.cut.map((c,i)=>`${String(i+1).padStart(2,"0")}  ${SCENES[c.id].title.padEnd(26," ")} ${POWER[c.power].n.padEnd(16," ")} ${c.props.length?c.props.length+" props":""}${c.choice?"  →  "+c.choice:""}`).join("\n");
+  $("over").innerHTML = `
+    <div class="kicker">Wrap · ${S.team}</div>
+    <h2>${e.t}</h2>
+    <div class="sub">${e.x}${S.flags.aiDirty ? "<br><br><b style='color:#ff9a7d'>Footnote:</b> your AI trace ran on a coal-heavy grid. The tool that found the polluter polluted." : S.flags.aiGreen ? "<br><br><b style='color:var(--green)'>Footnote:</b> your AI trace ran on renewable power. It was slower and cost more, but it was clean." : ""}</div>
+    <div class="report">
+      <div class="stat" style="text-align:center"><div class="k">Green production rating</div><div class="grade" style="color:${"AB".includes(g)?"var(--green)":g==="C"?"var(--amber)":"var(--red)"}">${g}</div></div>
+      <div class="stat"><div class="k">Carbon footprint</div><div class="v">${S.co2.toFixed(1)} t</div></div>
+      <div class="stat"><div class="k">Budget left</div><div class="v" style="color:${S.bud<0?"var(--red)":""}">${Math.round(S.bud)}</div></div>
+      <div class="stat"><div class="k">Story tension</div><div class="v">${Math.round(S.ten)}</div></div>
+      <div class="stat"><div class="k">Circularity</div><div class="v">${Math.round(S.cir)}</div></div>
+    </div>
+    ${vpPanel(id)}
+    <pre class="credits">${credits}</pre>
+    <div class="row" style="margin-top:12px;justify-content:center">
+      <button class="cta" id="btnReplay">Screen your cut</button>
+      <button id="btnExport2">Export shot prompts</button>
+      <button id="btnAgain">New production</button>
+    </div>
+    <div class="note" style="margin-top:10px;max-width:700px;text-align:center">Discuss: which single decision cost the most carbon? Did it make the story better? What would you trade?</div>`;
+  $("over").classList.remove("hidden");
+  $("btnReplay").onclick = replay;
+  $("btnExport2").onclick = () => $("btnExport").click();
+  $("btnAgain").onclick = restart;
+}
+
+async function replay(){
+  closeOver(); S.mode = "replay";
+  const saved = {power:S.power, flags:S.flags, co2:S.co2, cir:S.cir, scene:S.scene};
+  for (const e of S.cut){
+    const sc = SCENES[e.id];
+    S.power = e.power; S.co2 = e.co2; S.cir = e.cir; S.scene = e.id;
+    S._replayState = {smog: Math.min(1, POWER[e.power].smog + e.co2/22)};
+    $("graded").style.filter = gradeFor({...S, flags:e.flags, scene:e.id});
+    $("powerHud").textContent = POWER[e.power].hud;
+    renderProps(e.id, e.props);
+    $("shotTag").innerHTML = `${S.team.toUpperCase()}<br>${sc.title}`;
+    await loadSeg(sc.clip, sc.start);
+    await runSegment(sc, ()=>sc.vo({...S, flags:e.flags}));
+  }
+  Object.assign(S, saved); S._replayState = null; updateMeters();
+  showEnding(S.cut[S.cut.length-1].id);
+}
+
+function restart(){
+  vid.pause(); segDone = null; captionTimers.forEach(clearTimeout);
+  $("caption").textContent = ""; $("promptLog").innerHTML = ""; $("timeline").innerHTML = ""; $("dressLayer").innerHTML = "";
+  const team = S.team; S = freshState(); S.team = team;
+  closeOver(); buildAbilityGrid(); $("startShoot").disabled = true; $("startShoot").textContent = "Pick 3 to roll camera";
+  $("pickCount").textContent = "0 / 3 selected · Starting budget: 100 credits";
+  show("scrPre");
+}
+$("btnRestart").onclick = restart;
+
+/* ==========================================================================
+   MISC: voice, mute, facilitator, toast
+   ========================================================================== */
+function speak(line){
+  if (!voiceOn || !window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(line); u.rate = .92; u.pitch = .7;
+  const v = speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang)) || speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));
+  if (v) u.voice = v; speechSynthesis.speak(u);
+}
+$("btnVoice").onclick = () => { voiceOn = !voiceOn; $("btnVoice").textContent = "Narrator " + (voiceOn?"on":"off"); $("btnVoice").setAttribute("aria-pressed", voiceOn); if(!voiceOn) speechSynthesis.cancel(); };
+$("btnMute").onclick = () => { vid.muted = !vid.muted; $("btnMute").textContent = vid.muted ? "Sound off" : "Sound on"; $("btnMute").setAttribute("aria-pressed", vid.muted); };
+$("btnFac").onclick = () => $("facCard").classList.toggle("hidden");
+$("facCosts").onchange = e => { facReveal = e.target.checked; };
+function buildJump(){
+  const seg = $("jumpSeg"); seg.innerHTML = "";
+  Object.entries(SCENES).forEach(([id,sc])=>{ const b=document.createElement("button"); b.textContent=sc.title; b.onclick=()=>{ if(segDone){segDone=null; vid.pause();} playScene(id); }; seg.appendChild(b); });
+}
+function toast(msg){
+  const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role","status"); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(), 2200);
+}
+
+resizeSmog(); new ResizeObserver(resizeSmog).observe($("stage"));
+smogLoop(); setInterval(tick, 40);
+</script>
+</body>
+</html>
