@@ -60,7 +60,7 @@ ol.steps li::marker,ul.plain li::marker{color:var(--accent);font-family:var(--tc
 @media (max-width:860px){.hero{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
-<body data-page="films">
+<body data-page="eco-noir">
 <main class="wrap">
   <p class="crumb"><a href="films.html">Films</a> / Eco Noir</p>
   <header class="top">
@@ -97,31 +97,31 @@ ol.steps li::marker,ul.plain li::marker{color:var(--accent);font-family:var(--tc
   </section>
 
   <section aria-labelledby="notH">
-    <h2 id="notH">What it does not do</h2>
+    <h2 id="notH">What happens on screen</h2>
     <p class="note">Nothing is generated while you play. The game cuts between sixteen clips made in advance and changes them on the fly with colour grading, a smog overlay, taped-in props and captions. For each shot it also writes the prompt a video generator would have been given, and shows it on screen as the shot loads.</p>
-    <p>That gap is deliberate and worth raising with students. Truly generating each shot on demand would multiply the computing, and the emissions, that this project sets out to count.</p>
-    <p>The carbon figures inside the game are teaching values, scaled so that choices can be compared. They are not measurements of a real production.</p>
+    <p>Generating every shot on demand would multiply the computing and the emissions that this project sets out to count, and students can discuss that cost while they play.</p>
+    <p>The carbon figures inside the game are teaching values, scaled so that choices can be compared. No real production was measured for them.</p>
   </section>
 
   <section aria-labelledby="madeH">
     <h2 id="madeH">How it was made</h2>
-    <p>The game began from eight clips Kääpä supplied: the opening at the dump and seven longer clips that share their first thirty seconds and then split into different scenes. Eight more ten-second clips were added in December 2026 for two new routes, one through location shooting with a local crew and one through virtual production and AI tools. Kääpä generated these in Google’s Gemini from prompts drafted with Claude.</p>
+    <p>The game began from eight clips Kääpä supplied: the opening at the dump and seven longer clips that share their first thirty seconds and then split into different scenes. Eight more ten-second clips were added in December 2026 for two new routes, one through location shooting with a local crew and one through virtual production and AI tools. Kääpä generated these in Google’s Gemini from prompts drafted with Claude. The content credentials embedded in all sixteen files record them as created with Google’s generative AI.</p>
     <p>Claude wrote the game itself, a single web page with no outside code, working to Kääpä’s brief. The story, the cut points in each clip and the costs attached to each choice were worked out between them over several sessions. All characters on screen are generated and do not use any real person’s likeness.</p>
     <p>Two choices on the virtual production route put AI on the production side of the story. One asks the team where an AI trace should run: on a renewable cloud region that is slower and dearer, or on the cheapest nearby data centre, which runs on a coal-heavy grid. Another lets the detective question a hologram an AI has built from call logs. Arresting the executive on what it says leads to an ending where the case collapses in court.</p>
   </section>
 
   <section aria-labelledby="costH">
     <h2 id="costH">What making it emitted</h2>
-    <p>Only part of this is estimated so far. The eight December clips come to <span class="num">80</span> seconds of video. Using the per-second range the <a href="films.html#virtual-production-to-ai">Films page</a> applies to video made in the Gemini app, with Veo 3 as a modelled proxy at <span class="num">2.7</span> to <span class="num">8.5</span> Wh per second of video, they took about <span class="num">0.2</span> to <span class="num">0.7</span> kWh. That counts only the clips that were kept, not discarded takes.</p>
-    <p>Not yet estimated: the eight earlier clips, the Claude sessions that wrote the game and its prompts, and the electricity and data used each time the game is played.</p>
+    <p>Only part of this is estimated so far. The eight December clips come to <span class="num">80</span> seconds of video. Using the per-second range the <a href="films.html#virtual-production-to-ai">Films page</a> applies to video made in the Gemini app, with Veo 3 as a modelled proxy at <span class="num">2.7</span> to <span class="num">8.5</span> Wh per second of video, they took about <span class="num">0.2</span> to <span class="num">0.7</span> kWh. Any discarded takes are left out.</p>
+    <p>Not yet estimated: the eight earlier clips, the Claude sessions that wrote the game and its prompts, and the electricity and data used each time the game is played. The project total on <a href="project-design.html">Project Design</a> does not include the game yet.</p>
   </section>
 
   <section aria-labelledby="classH">
     <h2 id="classH">Using it in class</h2>
     <ul class="plain">
-      <li>One screen per team of three to five works best, with the sound on. A run takes about fifteen to thirty minutes with discussion.</li>
+      <li>The game is designed for teams of three to five sharing one screen, with the sound on. Allow about fifteen to thirty minutes for a run with discussion.</li>
       <li>The Facilitator button in the game opens a panel for the teacher: show carbon costs on every choice, jump to any shot to talk about it, or skip to the end of a shot.</li>
-      <li>Two teams that hire different crews will often end up on different routes. Comparing their ledgers at the end is the quickest way into the discussion: which single decision cost the most, and did it make the film better?</li>
+      <li>Two teams that hire different crews will often end up on different routes. Comparing their ledgers at the end gives them a place to start, for example with the decision that cost the most carbon and what it added to the film.</li>
     </ul>
   </section>
 

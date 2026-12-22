@@ -7,6 +7,7 @@
     ['going-green.html', 'Going Green', 'teach-1', 'Going Green', 'Green'],
     ['walkthroughs.html', 'Location emissions walkthrough', 'teach-2', 'Location', 'Walk'],
     ['films.html', 'Films', 'films', 'Films'],
+    ['eco-noir.html', 'Eco Noir', 'eco-noir', 'Eco Noir', 'Game'],
     ['podcast.html', 'Sustainable AI Podcast', 'podcast', 'Podcast'],
     ['policy.html', 'Policy', 'policy', 'Policy'],
     ['project-design.html', 'Project Design', 'design', 'Design'],
@@ -26,6 +27,7 @@
   @media (max-width:1340px){#dai-nav .l{display:none}#dai-nav .s{display:inline}}
   @media (max-width:640px){#dai-nav{bottom:10px;font-size:12px}#dai-nav a{padding:9px 11px}}
   @media (max-width:480px){#dai-nav{gap:0;padding:3px;font-size:11.5px;letter-spacing:0}#dai-nav .s{display:none}#dai-nav .x{display:inline}#dai-nav a{padding:9px 5px}}
+  @media (max-width:374px){#dai-nav a{padding:9px 3px;font-size:11px}}
   #dai-nav{transition:transform .28s ease,opacity .28s ease}
   #dai-nav.away:not(:focus-within){transform:translate(-50%,calc(100% + 24px));opacity:0;pointer-events:none}
   @media (prefers-reduced-motion:reduce){#dai-nav{transition:none}}

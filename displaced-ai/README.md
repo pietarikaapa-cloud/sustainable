@@ -14,15 +14,13 @@ centres, grids, water and mines, two teaching resources (Going Green, Virtual se
 | `tools/unlock-src.mjs` | Restores `src/` from the encrypted backup. |
 | `src/` | The plain source. Not committed (it would make the lock pointless in a public repository). |
 
-## Added directly to `site/` (copy into `src/` before rebuilding)
+## The Eco Noir game
 
-`lock.mjs` deletes `site/` and rebuilds it from `src/`. These were added straight to `site/` on 22 December 2026
-and are not in the encrypted source yet, so copy them into `src/` first or a rebuild will remove them:
-
-- `site/eco-noir.html`: page about the Eco Noir game.
-- `site/eco-noir/`: the game (`play.html`), its fonts and its 16 clips in `eco-noir/videos/` (about 188 MB; the folder is named `videos` so `--backup` leaves it out, as it does the other videos).
-- `site/assets/eco-noir/poster.jpg`.
-- In `site/films.html`: the Eco Noir reel card, the sentence about it in the opening and the `#eco-noir` section before the sources.
+The game lives in `src/eco-noir/` (`play.html`, its fonts and 16 clips in `eco-noir/videos/`, about 188 MB) with its page in
+`src/eco-noir.html`, and is rebuilt with the rest of the site. The encrypted backup leaves the clips out, so in a fresh
+checkout copy `site/eco-noir/videos/` back into `src/eco-noir/videos/` before rebuilding.
+The game was first published in commit 7e762eb. To bring in a new version made elsewhere, compare it with that commit's
+`play.html` and merge the differences, because the published copy has since had its phone layout, cut points and text revised.
 
 ## Putting it online (GitHub Pages)
 
