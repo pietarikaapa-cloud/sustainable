@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Films · The Displacement Machine</title>
+<meta name="description" content="Three short films on the environmental costs of virtual production and AI: The Displaced Shoot, generated with Seedance; From Virtual Production to AI, generated with Google’s Gemini; and The Sustainable Set, rendered in a 3D engine.">
+<style>
+@font-face{font-family:"Antonio";src:url(assets/fonts/antonio/antonio-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Antonio";src:url(assets/fonts/antonio/antonio-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Spline Sans Mono";src:url(assets/fonts/spline-sans-mono/spline-sans-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(assets/fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(assets/fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(assets/fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --bg:#0a0b0b; --panel:#141615; --line:#2b2e2c; --ink:#ece6da; --dim:#aaa498; --accent:#5fd3c9;
+  --disp:"Antonio","Arial Narrow",sans-serif; --text:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --tc:"Spline Sans Mono",ui-monospace,monospace; --gut:clamp(16px,3vw,40px);
+  color-scheme:dark;
+}
+#sustainable-set{
+  --black:#0a0b0b; --deck:#141615; --deck2:#1d201e; --rule:#2b2e2c; --paper:#ece6da; --faint:#8a857a;
+  --real:#ffb23e; --wall:#55d0ff; --ai:#c4f03c; --rec:#ff4a3d; --mono:var(--tc); --sans:var(--text);
+}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:96px}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+button{font:inherit;color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1200px,100% - 2*var(--gut));margin-inline:auto}
+
+/* ---------- opening ---------- */
+.top{padding:44px 0 0}
+.top h1{margin:0 0 18px;font:700 clamp(56px,9vw,128px)/1 var(--disp);letter-spacing:-.01em}
+.top p{margin:0 0 12px;max-width:66ch}
+.reels{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}
+.reels a{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1.3fr) minmax(0,1.5fr) auto;gap:8px 28px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.reels img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.reels b{font:700 clamp(22px,2.4vw,32px)/1.05 var(--disp)}
+.reels span{color:var(--dim);font-size:16px;line-height:1.4}
+.reels .t{font:400 14px/1 var(--tc);color:var(--ink);white-space:nowrap}
+.reels a:hover b{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+
+/* ---------- each film ---------- */
+.film{padding-top:clamp(80px,11vw,140px)}
+.film-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44ch);gap:14px 48px;align-items:end;margin:0 0 22px}
+.film-h h2{margin:0;font:700 clamp(44px,6.4vw,88px)/.92 var(--disp);letter-spacing:-.005em}
+.film-h .gen{margin:0 0 10px;font:400 14px/1.4 var(--tc);color:var(--accent)}
+.film-h p{margin:0;color:var(--dim)}
+.link{max-width:68ch;margin:0 0 26px}
+.more{margin:22px 0 0;max-width:68ch;color:var(--dim);font-size:15.5px}
+.working{margin:30px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.working>summary{cursor:pointer;padding:16px 0;font:700 clamp(22px,2.4vw,30px)/1.1 var(--disp)}
+.working>summary:hover{color:var(--accent)}
+.working+.working{margin-top:0;border-top:0}
+.working[open]{padding-bottom:28px}
+.sources{margin:0;padding-left:1.6em;max-width:860px;font-size:15px;color:#cfc9bd}
+.sources li{margin:0 0 10px}
+.sources li::marker{color:var(--accent)}
+.close{padding-top:clamp(70px,9vw,110px)}
+.close h2{margin:0 0 12px;font:700 clamp(32px,4vw,50px)/1 var(--disp)}
+.close p{max-width:68ch;margin:0 0 14px}
+.page-foot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 28px}
+[id]{scroll-margin-top:16px}
+
+/* ---------- the two AI films ---------- */
+.ds .player{background:#000;width:min(100%,max(560px,calc((100svh - 440px) * 16 / 9)));margin-inline:auto}
+.ds .viewport{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer}
+.ds .viewport video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.ds .bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;padding:14px 22px 14px 16px;background:rgba(10,11,11,.78);border:1px solid rgba(236,230,218,.4);cursor:pointer;font:700 26px/1 var(--disp)}
+.ds .bigplay svg{width:36px;height:36px}
+.ds .bigplay:hover{border-color:var(--ink)}
+.ds .player.started .bigplay{display:none}
+.ds .bar{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--panel);border-top:1px solid var(--line)}
+.ds .btn{appearance:none;background:none;border:1px solid var(--line);min-width:44px;height:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-size:15px}
+.ds .btn:hover{border-color:var(--ink)}
+.ds .btn svg{width:16px;height:16px;fill:currentColor}
+.ds .track{position:relative;flex:1;min-width:0;height:44px}
+.ds .track .segs{position:absolute;left:0;right:0;top:18px;height:8px;display:flex;gap:2px}
+.ds .track .segs span{height:100%;background:#3a3d3b}
+.ds .track .segs span.on{background:#5b605d}
+.ds .track .fill{position:absolute;left:0;top:18px;height:8px;background:var(--accent);width:0;pointer-events:none;mix-blend-mode:screen;opacity:.75}
+.ds .track input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ds .track:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.ds .tc{font:400 14px/1 var(--tc);font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}
+.ds .tc b{color:var(--ink);font-weight:400}
+.ds section{padding-top:64px}
+.ds h2{margin:0 0 6px;font:700 clamp(32px,4vw,50px)/1 var(--disp)}
+.ds .intro{margin:0 0 22px;color:var(--dim);max-width:60ch}
+.ds .avatar .intro{color:var(--ink);max-width:68ch}
+.ds .intro a{color:var(--accent)}
+.ds .wh{margin:4px 0 26px;max-width:860px;padding:16px 18px;background:var(--panel);border:1px solid var(--line)}
+.ds .wh figcaption{font-size:14px;color:var(--dim);margin-bottom:12px}
+.ds .wh ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ds .wh li{display:grid;grid-template-columns:minmax(0,15em) 1fr 4.5em;gap:12px;align-items:center}
+.ds .wh .nm{font-size:15px;line-height:1.3}
+.ds .wh .wbar{height:14px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 33.33%)}
+.ds .wh .wbar i{display:block;height:100%;background:var(--accent)}
+.ds .wh .v{font:400 14px/1 var(--tc);font-variant-numeric:tabular-nums;text-align:right}
+.ds .wh .ax{margin-top:-6px}
+.ds .wh .ticks{position:relative;height:14px;font:400 11px/1 var(--tc);color:var(--dim)}
+.ds .wh .ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.ds .wh .ticks span:nth-child(1){left:0;transform:none}
+.ds .wh .ticks span:nth-child(2){left:33.33%}
+.ds .wh .ticks span:nth-child(3){left:66.67%}
+.ds .wh .ticks span:nth-child(4){left:100%;transform:translateX(-100%)}
+.ds .wh .fn{margin:12px 0 0;font-size:14px;color:var(--dim)}
+.ds .wh sup,.ds .intro sup{font-size:.72em;line-height:0}
+.ds .wh sup a{color:var(--accent);text-decoration:none;padding:0 2px}
+.ds .takes{margin:4px 0 26px;max-width:860px;padding:16px 18px;background:var(--panel);border:1px solid var(--line)}
+.ds .takes figcaption{font-size:14px;color:var(--dim);margin-bottom:14px}
+.ds .tk-grid{display:grid;gap:8px}
+.ds .tk-row{display:grid;grid-template-columns:4.2em repeat(4,minmax(0,1fr));gap:6px;align-items:center}
+.ds .tk-l{font:400 13px/1 var(--tc);color:var(--dim)}
+.ds .tk-c{display:block;height:22px;border:1px solid #6d6a63;background:transparent}
+.ds .tk-c.keep{background:var(--accent);border-color:var(--accent)}
+.ds .tk-key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0;font-size:13.5px;color:var(--dim)}
+.ds .tk-key span{display:inline-flex;align-items:center;gap:8px}
+.ds .tk-key .tk-c{display:inline-block;width:22px;height:12px}
+.ds .tk-n{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin:16px 0 0;background:var(--line);border:1px solid var(--line)}
+.ds .tk-n div{background:var(--panel);padding:10px 12px}
+.ds .tk-n dt{font-size:13px;color:var(--dim);margin-bottom:6px}
+.ds .tk-n dd{margin:0;font:700 20px/1.1 var(--disp);color:var(--ink)}
+.ds .tk-n small{display:block;margin-top:4px;font:400 12.5px/1 var(--tc);color:var(--dim)}
+@media (max-width:640px){.ds .tk-n{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ds .tk-n div:last-child{grid-column:1/-1}}
+@media (max-width:560px){.ds .wh li{grid-template-columns:1fr 4.5em}
+.ds .wh .nm{grid-column:1/-1}
+.ds .wh .ax .nm{display:none}}
+.ds .vp .intro{color:var(--ink);max-width:68ch}
+.ds .h3{margin:44px 0 10px;font:700 clamp(24px,2.6vw,32px)/1.05 var(--disp)}
+.ds .vplayer{margin:6px 0 22px;background:#000;width:min(100%,max(560px,calc((100svh - 440px) * 16 / 9)))}
+.ds .vplayer video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.ds .tools{margin:0 0 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:1100px}
+.ds .tools div{background:var(--panel);padding:14px 16px 16px}
+.ds .tools dt{font:700 22px/1 var(--disp);color:var(--accent);margin-bottom:8px}
+.ds .tools dd{margin:0;font-size:15.5px;line-height:1.45;color:#cfc9bd}
+.ds .tools sup{font-size:.72em;line-height:0}
+.ds .tools sup a{color:var(--accent);text-decoration:none;padding:0 1px}
+.ds .vp-n{max-width:1100px;margin:0 0 8px}
+.ds .calc{max-width:1100px;overflow-x:auto;border:1px solid var(--line);background:var(--panel);margin:4px 0 18px}
+.ds .calc table{border-collapse:collapse;width:100%;min-width:820px;font-size:14.5px;line-height:1.4}
+.ds .calc caption{text-align:left;padding:12px 14px 4px;color:var(--dim);font-size:14px}
+.ds .calc th,.ds .calc td{padding:9px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.ds .calc thead th{font-weight:700;color:var(--dim);font-size:13px;border-top:0}
+.ds .calc tbody th{font-weight:700;color:var(--ink)}
+.ds .calc td{color:#cfc9bd}
+.ds .calc td:nth-child(4),.ds .calc td:nth-child(5){font:400 13.5px/1.4 var(--tc);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.ds .calc tfoot th,.ds .calc tfoot td{border-top:2px solid var(--accent);font-weight:700;color:var(--ink)}
+.ds .calc sup{font-size:.72em;line-height:0}
+.ds .calc sup a{color:var(--accent);text-decoration:none;padding:0 1px}
+.ds .split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:1100px;margin:0 0 18px}
+.ds .split p{margin:0;background:var(--panel);padding:12px 14px;font-size:15px;color:#cfc9bd}
+.ds .split b{display:block;font:700 26px/1.05 var(--disp);color:var(--ink);margin-bottom:4px}
+.ds .wh li.ref .wbar i{background:#8f8a80}
+.ds .wh .nm small{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+.ds .rng{margin:0 0 18px;max-width:68ch;font-size:14px;color:var(--dim)}
+.ds .vp .method{max-width:68ch;margin:0 0 22px;font-size:14.5px;color:var(--dim)}
+.ds .vp .method summary{cursor:pointer;color:var(--ink)}
+.ds .vp .method p{margin:8px 0 0}
+.ds .vp-av{color:var(--dim);font-size:14.5px;line-height:1.55;max-width:68ch;margin:28px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.ds .vp-av a{color:inherit}
+.ds .ast{text-decoration:none;color:var(--accent);padding:0 2px}
+@media (max-width:640px){.ds .calc{overflow:visible;background:none;border:0}
+.ds .calc table{min-width:0;display:block}
+.ds .calc caption{display:block;padding:0 0 10px}
+.ds .calc thead{display:none}
+.ds .calc tbody,.ds .calc tfoot{display:block}
+.ds .calc tr{display:block;background:var(--panel);border:1px solid var(--line);margin:0 0 8px;padding:10px 12px}
+.ds .calc tfoot tr{border-color:var(--accent)}
+.ds .calc th,.ds .calc td{display:block;border:0;padding:3px 0}
+.ds .calc td:empty{display:none}
+.ds .calc td::before{content:attr(data-label);display:block;font:400 12.5px/1.3 var(--text);color:var(--dim)}
+.ds .calc td:nth-child(4),.ds .calc td:nth-child(5){white-space:normal}
+.ds .calc tfoot th,.ds .calc tfoot td{border:0}}
+@media (max-width:760px){.ds .tools,.ds .split{grid-template-columns:1fr}
+.ds .vplayer{margin-inline:calc(-1*var(--gut));width:auto}}
+@media (max-width:760px){.ds .player{margin-inline:calc(-1*var(--gut))}
+.ds .player{width:auto}
+.ds .bar{gap:8px;padding:8px}
+.ds .btn .lbl{display:none}
+.ds .now{font-size:14px}
+.ds section{padding-top:48px}}
+/* ---------- The Sustainable Set ---------- */
+#sustainable-set .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#sustainable-set .small{font-size:14px;color:var(--dim)}
+#sustainable-set .disclose{width:var(--pw);min-width:min(100%,640px);margin:0 auto 12px;font-size:16px;color:var(--paper);max-width:100%}
+#sustainable-set .screen{margin-top:20px;--pw:min(100%, calc((100svh - 460px) * 16 / 9));}
+#sustainable-set .player{width:var(--pw);min-width:min(100%,640px);margin-inline:auto;background:#000;position:relative}
+#sustainable-set .player:fullscreen{width:100vw;height:100vh;display:flex;flex-direction:column;justify-content:center;min-width:0}
+#sustainable-set .player:fullscreen .viewport{flex:1;min-height:0;aspect-ratio:auto}
+#sustainable-set .viewport{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+#sustainable-set .viewport video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#sustainable-set .bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:18px;
+  background:rgba(8,8,7,.72);border:1px solid rgba(239,234,224,.35);padding:16px 26px 16px 20px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#sustainable-set .bigplay svg{width:42px;height:42px;flex:none}
+#sustainable-set .bigplay b{display:block;font:800 30px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+#sustainable-set .bigplay small{display:block;font-size:13px;color:var(--dim);margin-top:6px}
+#sustainable-set .bigplay:hover{border-color:var(--real)}
+#sustainable-set .player.started .bigplay{display:none}
+#sustainable-set .capstrip{min-height:0;background:#000;text-align:center;font:600 clamp(15px,1.6vw,20px)/1.35 var(--sans);color:#fff;padding:0 16px;display:none}
+#sustainable-set .player.cc .capstrip{display:block;padding:10px 16px 12px;min-height:58px}
+#sustainable-set .capstrip span{background:#000}
+#sustainable-set .transport{background:var(--deck);border-top:1px solid var(--rule);padding:10px 12px 12px;display:grid;gap:8px}
+#sustainable-set .lanes{display:grid;grid-template-columns:52px 1fr;row-gap:3px;column-gap:8px;align-items:center}
+#sustainable-set .lanes .lab{font-size:11px;color:var(--dim);text-align:right;line-height:1}
+#sustainable-set .lane{position:relative;height:6px;background:rgba(255,255,255,.04)}
+#sustainable-set .lane i{position:absolute;top:0;bottom:0;border-left:1px solid var(--deck)}
+#sustainable-set .lane.real i{background:var(--real)}
+#sustainable-set .lane.wall i{background:var(--wall)}
+#sustainable-set .lane.ai i{background:var(--ai)}
+#sustainable-set .scrub{position:relative;height:30px}
+#sustainable-set .scrub .segs{position:absolute;inset:8px 0;display:flex;background:var(--deck2)}
+#sustainable-set .scrub .segs i{height:100%;border-right:2px solid var(--deck);background:#2a2823;position:relative}
+#sustainable-set .scrub .segs i.on{background:#3b3830}
+#sustainable-set .scrub .fill{position:absolute;left:0;top:8px;bottom:8px;background:rgba(239,234,224,.22);pointer-events:none;width:0}
+#sustainable-set .scrub .head{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--rec);pointer-events:none;left:0}
+#sustainable-set .scrub .head::before{content:"";position:absolute;top:-1px;left:-5px;border:6px solid transparent;border-top:8px solid var(--rec)}
+#sustainable-set .scrub input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#sustainable-set .scrub:has(input:focus-visible){outline:2px solid var(--real);outline-offset:2px}
+#sustainable-set .scrub .tip{position:absolute;bottom:34px;transform:translateX(-50%);background:var(--paper);color:var(--black);font-size:12.5px;padding:4px 7px;white-space:nowrap;pointer-events:none;display:none}
+#sustainable-set .scrub:hover .tip{display:block}
+#sustainable-set .lanes .scrubrow{grid-column:2}
+#sustainable-set .ctrls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#sustainable-set .btn{background:none;border:1px solid transparent;min-width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:0 8px;color:var(--paper)}
+#sustainable-set .btn:hover{border-color:var(--rule);background:var(--deck2)}
+#sustainable-set .btn svg{width:20px;height:20px}
+#sustainable-set .btn[aria-pressed=true]{color:var(--black);background:var(--paper)}
+#sustainable-set .btn .k{font-size:13px;font-weight:600}
+#sustainable-set .tc{font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--paper);padding:0 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#sustainable-set .tc em{font-style:normal;color:var(--faint)}
+#sustainable-set .nowch{flex:1;min-width:0;display:flex;gap:10px;align-items:baseline;padding-left:8px;border-left:1px solid var(--rule);overflow:hidden}
+#sustainable-set .nowch b{font:800 20px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sustainable-set .nowch span{color:var(--real);font-size:13px;white-space:nowrap}
+#sustainable-set .keys{margin:10px auto 0;width:var(--pw);min-width:min(100%,640px);color:var(--dim);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 18px}
+#sustainable-set .keys kbd{font:inherit;color:var(--paper);border:1px solid var(--rule);padding:0 5px;margin-right:5px}
+#sustainable-set .sect{margin-top:56px}
+#sustainable-set .sect-h{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:16px}
+#sustainable-set .sect-h h2{margin:0;font:900 clamp(30px,4vw,46px)/.9 var(--disp);text-transform:uppercase;letter-spacing:.005em}
+#sustainable-set .sect-h .small{margin-left:auto;text-align:right}
+#sustainable-set .strip{background:#0d0c0b;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+#sustainable-set .strip ol::before,#sustainable-set .strip ol::after{content:"";position:absolute;left:0;right:0;height:9px;
+  background:repeating-linear-gradient(90deg,transparent 0 9px,#2e2c27 9px 19px,transparent 19px 28px);pointer-events:none}
+#sustainable-set .strip ol::before{top:4px}
+#sustainable-set .strip ol::after{bottom:4px}
+#sustainable-set .strip ol{position:relative;min-width:100%;width:max-content;list-style:none;margin:0;padding:20px 6px;display:flex;gap:6px}
+#sustainable-set .strip li{flex:1 0 150px;width:150px}
+#sustainable-set .frame{all:unset;box-sizing:border-box;display:block;cursor:pointer;position:relative;border:2px solid transparent;width:100%}
+#sustainable-set .frame img{aspect-ratio:16/9;height:auto;object-fit:cover;width:100%;filter:saturate(.75) brightness(.8);transition:filter .25s}
+#sustainable-set .frame:hover img,#sustainable-set .frame.on img{filter:none}
+#sustainable-set .frame.on{border-color:var(--real)}
+#sustainable-set .frame:focus-visible{outline:2px solid var(--real);outline-offset:2px}
+#sustainable-set .frame .meta{display:flex;justify-content:space-between;gap:8px;padding:7px 2px 2px;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+#sustainable-set .frame .ttl{display:block;padding:2px 2px 0;font:800 18px/1 var(--disp);text-transform:uppercase;color:var(--paper)}
+#sustainable-set .frame .prog{position:absolute;left:0;top:0;height:3px;background:var(--real);width:0}
+#sustainable-set .bd{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
+#sustainable-set .tri{display:grid;grid-template-columns:2.1fr 1fr;grid-template-rows:auto auto;gap:6px 6px}
+#sustainable-set .tri figure:nth-child(1){grid-column:2;grid-row:1}
+#sustainable-set .tri figure:nth-child(2){grid-column:2;grid-row:2}
+#sustainable-set .tri figure{margin:0;position:relative}
+#sustainable-set .tri button{all:unset;cursor:pointer;display:block}
+#sustainable-set .tri button:focus-visible{outline:2px solid var(--real);outline-offset:2px}
+#sustainable-set .tri img{aspect-ratio:16/9;height:auto;object-fit:cover;width:100%}
+#sustainable-set .tri figcaption{font-size:13px;color:var(--dim);padding-top:6px}
+#sustainable-set .tri figcaption b{color:var(--paper);font-weight:600;margin-right:6px}
+#sustainable-set .tri .big{grid-column:1;grid-row:1/3}
+#sustainable-set .bd-title{font:900 clamp(38px,5vw,64px)/.86 var(--disp);text-transform:uppercase;margin:0 0 6px}
+#sustainable-set .bd-title small{display:block;font:600 15px/1.4 var(--sans);text-transform:none;color:var(--real);margin-bottom:8px}
+#sustainable-set .bd-tag{color:var(--dim);margin:0 0 18px;font-size:15px}
+#sustainable-set .tracks{border-top:1px solid var(--rule)}
+#sustainable-set .trk{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:start}
+#sustainable-set .trk .id{font-size:13px;line-height:1.25;padding-top:3px;display:flex;flex-direction:column;gap:2px}
+#sustainable-set .trk .id b{font-weight:600}
+#sustainable-set .trk.real .id b{color:var(--real)}
+#sustainable-set .trk.wall .id b{color:var(--wall)}
+#sustainable-set .trk.ai .id b{color:var(--ai)}
+#sustainable-set .trk .id span{color:var(--faint)}
+#sustainable-set .clips{display:flex;flex-wrap:wrap;gap:4px}
+#sustainable-set .clips span{font-size:13.5px;padding:3px 8px;color:#0b0b0a;font-weight:600}
+#sustainable-set .trk.real .clips span{background:var(--real)}
+#sustainable-set .trk.wall .clips span{background:var(--wall)}
+#sustainable-set .trk.ai .clips span{background:var(--ai)}
+#sustainable-set .clips .none{background:none!important;color:var(--faint)!important;border:1px dashed var(--rule);font-weight:400}
+#sustainable-set .ledger{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+#sustainable-set .ledger h3{margin:0 0 4px;font-size:14px;font-weight:600}
+#sustainable-set .ledger .saves h3{color:var(--paper)}
+#sustainable-set .ledger .moves h3{color:#ff7a6e}
+#sustainable-set .ledger p{margin:0;font-size:14.5px;color:var(--dim)}
+#sustainable-set .ledger .moves p{color:var(--paper)}
+#sustainable-set .chk{margin:14px 0 0}
+#sustainable-set .qa{list-style:none;margin:0;padding:0;counter-reset:q;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+#sustainable-set .qa li{counter-increment:q;display:grid;grid-template-columns:64px 1fr;gap:10px;padding:18px 0;border-bottom:1px solid var(--rule)}
+#sustainable-set .qa li::before{content:"Q" counter(q);font:900 40px/.9 var(--disp);color:var(--real)}
+#sustainable-set .qa p{margin:0;font-size:17px;line-height:1.4}
+#sustainable-set .qa p b{font-weight:600}
+#sustainable-set .srcs{margin:0;padding:0;list-style:none;max-width:980px}
+#sustainable-set .srcs li{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+#sustainable-set .srcs .at{all:unset;cursor:pointer;font-size:15px;font-weight:600;color:var(--real);font-variant-numeric:tabular-nums;align-self:start;padding-top:2px}
+#sustainable-set .srcs .at:hover{text-decoration:underline}
+#sustainable-set .srcs .at:focus-visible{outline:2px solid var(--real);outline-offset:2px}
+#sustainable-set .srcs q{color:var(--paper)}
+#sustainable-set .srcs p{margin:4px 0 0;color:var(--dim)}
+#sustainable-set .srcs a{color:var(--paper)}
+#sustainable-set .srcs .caveat p{margin:0;color:var(--paper)}
+#sustainable-set .unsourced{max-width:980px;color:var(--dim);font-size:15px;margin:18px 0 0}
+#sustainable-set .unsourced b{color:var(--paper);font-weight:600}
+@media (max-width:900px){#sustainable-set .bd{grid-template-columns:1fr}
+#sustainable-set .qa{grid-template-columns:1fr}}
+@media (max-width:640px){#sustainable-set .screen{margin-inline:-16px}
+#sustainable-set .player,#sustainable-set .keys{min-width:0;width:100%}
+#sustainable-set .disclose{width:auto;min-width:0;margin:0 16px 10px;font-size:15px}
+#sustainable-set .keys{padding:0 16px}
+#sustainable-set .bigplay{padding:10px 16px 10px 12px;gap:12px}
+#sustainable-set .bigplay svg{width:30px;height:30px}
+#sustainable-set .bigplay b{font-size:22px}
+#sustainable-set .tc .dur{display:none}
+#sustainable-set .tc{font-size:12px;padding:0 4px;margin-right:auto}
+#sustainable-set #b-prev,#sustainable-set #b-next,#sustainable-set .keys{display:none}
+#sustainable-set .bigplay small{display:none}
+#sustainable-set .bigplay b{font-size:20px}
+#sustainable-set .sect-h{flex-wrap:wrap}
+#sustainable-set .sect-h .small{margin-left:0;text-align:left;flex-basis:100%}
+#sustainable-set .srcs li{grid-template-columns:56px 1fr;gap:8px}
+#sustainable-set .ctrls{gap:2px}
+#sustainable-set .nowch{order:5;flex-basis:100%;border-left:0;padding:4px 4px 0}
+#sustainable-set .ctrls .sp{display:none}
+#sustainable-set .btn{min-width:44px;height:44px}
+#sustainable-set .ledger{grid-template-columns:1fr}
+#sustainable-set .trk{grid-template-columns:78px 1fr}
+#sustainable-set .qa li{grid-template-columns:48px 1fr}
+#sustainable-set .qa li::before{font-size:32px}
+#sustainable-set .qa p{font-size:16px}}
+#sustainable-set .alt-lede{max-width:70ch;margin:0 0 18px;color:var(--paper)}
+#sustainable-set .alt-lede b{color:var(--real);font-weight:600}
+#sustainable-set .alt-lede a{color:var(--paper)}
+#sustainable-set .alt-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 22px}
+#sustainable-set .alt-figs div{background:var(--deck);padding:14px 16px}
+#sustainable-set .alt-figs b{display:block;font:900 clamp(34px,4.4vw,52px)/.9 var(--disp);color:var(--paper)}
+#sustainable-set .alt-figs span{display:block;font-size:14px;color:var(--dim);margin-top:6px}
+#sustainable-set .alt{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+#sustainable-set .alt-view{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;user-select:none}
+#sustainable-set .alt-view img,#sustainable-set .alt-view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#sustainable-set .alt-view .top{clip-path:inset(0 0 0 var(--cut,50%))}
+#sustainable-set .alt-view .seam{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;margin-left:-1px;background:var(--paper);pointer-events:none}
+#sustainable-set .alt-view .seam::after{content:"";position:absolute;top:50%;left:50%;width:28px;height:28px;transform:translate(-50%,-50%);border:2px solid var(--paper);border-radius:50%;background:rgba(8,8,7,.6)}
+#sustainable-set .alt-view .tag{position:absolute;top:8px;font:600 12.5px/1.2 var(--sans);background:rgba(8,8,7,.8);padding:4px 7px;pointer-events:none;max-width:45%}
+#sustainable-set .alt-view .tag.l{left:8px}
+#sustainable-set .alt-view .tag.r{right:8px;text-align:right;color:var(--real)}
+#sustainable-set .alt-view input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+#sustainable-set .alt-view:has(input:focus-visible){outline:2px solid var(--real);outline-offset:3px}
+#sustainable-set .alt-view.clip .top,#sustainable-set .alt-view.clip .seam,#sustainable-set .alt-view.clip input,#sustainable-set .alt-view.clip .tag.l,#sustainable-set .alt-view.same .seam,#sustainable-set .alt-view.same input,#sustainable-set .alt-view.same .tag.l{display:none}
+#sustainable-set .alt-view.same .top{clip-path:none}
+#sustainable-set .alt-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+#sustainable-set .alt-bar .small{margin-right:auto}
+#sustainable-set .alt-bar .btn{border-color:var(--rule);height:36px;font-size:14px}
+#sustainable-set .alt-bar .btn[hidden]{display:none}
+#sustainable-set .alt-info{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+#sustainable-set .alt-info h3{margin:0 0 4px;font:800 24px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+#sustainable-set .alt-info .eng{margin:0 0 8px;font-size:13px;color:var(--dim)}
+#sustainable-set .alt-info p{margin:0 0 10px;max-width:62ch}
+#sustainable-set .alt-info dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0}
+#sustainable-set .alt-info dl div{background:var(--deck);padding:8px 10px}
+#sustainable-set .alt-info dt{font-size:12px;color:var(--dim)}
+#sustainable-set .alt-info dd{margin:2px 0 0;font:600 15px/1.25 var(--sans);font-variant-numeric:tabular-nums}
+#sustainable-set .alt-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+#sustainable-set .alt-axis{display:grid;grid-template-columns:1fr;font:400 11px/1 var(--mono);color:var(--faint);position:relative;height:18px;margin:0 0 2px}
+#sustainable-set .alt-axis span{white-space:nowrap;position:absolute;transform:translateX(-50%);top:4px}
+#sustainable-set .alt-opt{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 8px 11px;border-bottom:1px solid var(--rule);cursor:pointer}
+#sustainable-set .alt-opt:hover{background:var(--deck)}
+#sustainable-set .alt-opt[aria-pressed=true]{background:var(--deck2);box-shadow:inset 3px 0 0 var(--real)}
+#sustainable-set .alt-opt:focus-visible{outline:2px solid var(--real);outline-offset:-2px}
+#sustainable-set .alt-opt .row{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+#sustainable-set .alt-opt b{font-weight:600;font-size:15px}
+#sustainable-set .alt-opt .st{font-size:12px;color:var(--dim);margin-left:auto;white-space:nowrap}
+#sustainable-set .alt-opt .meter{display:block;position:relative;height:12px;margin-top:7px;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 25%)}
+#sustainable-set .alt-opt .rng{display:block;position:absolute;top:5px;height:2px;background:var(--faint)}
+#sustainable-set .alt-opt .ctr{display:block;position:absolute;top:0;height:12px;left:0;background:var(--wall);opacity:.85}
+#sustainable-set .alt-opt.base .ctr{background:var(--paper)}
+#sustainable-set .alt-opt .val{display:block;margin-top:5px;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+#sustainable-set .alt-opt .val em{font-style:normal;color:var(--paper)}
+#sustainable-set .alt-key{font-size:13px;color:var(--dim);margin:8px 0 0}
+#sustainable-set .alt-key i{display:inline-block;width:14px;height:8px;background:var(--wall);vertical-align:middle;margin-right:4px}
+#sustainable-set .alt-key s{display:inline-block;width:14px;height:2px;background:var(--faint);vertical-align:middle;margin:0 4px 0 10px;text-decoration:none}
+#sustainable-set .alt-notes{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#sustainable-set .alt-notes h3{margin:0 0 6px;font:800 20px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+#sustainable-set .alt-notes p{margin:0 0 10px;font-size:15px;max-width:62ch;color:var(--paper)}
+#sustainable-set .alt-notes ol{margin:0;padding-left:20px;font-size:14px;color:var(--dim)}
+#sustainable-set .alt-notes li{margin-bottom:6px}
+#sustainable-set .alt-notes sup a,#sustainable-set .alt-info sup a{color:var(--real)}
+@media (max-width:900px){#sustainable-set .alt{grid-template-columns:1fr}
+#sustainable-set .alt-notes{grid-template-columns:1fr}}
+@media (max-width:560px){#sustainable-set .alt-figs{grid-template-columns:1fr}
+#sustainable-set .alt-info dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* joins between the two older pages and this one */
+.film .film-h h2{margin:0;font:700 clamp(44px,6.4vw,88px)/1 var(--disp);letter-spacing:-.005em}
+.ds .bigplay,#sustainable-set .bigplay{white-space:nowrap}
+#sustainable-set .frame .ttl{line-height:1.25;padding-bottom:4px}
+#sustainable-set .nowch b{line-height:1.3}
+
+.ds .player,.ds .vplayer{width:min(100%,max(560px,calc((100svh - 260px) * 16 / 9)))}
+.ds section,#sustainable-set .screen{padding-top:0}
+.ds .avatar{padding-top:44px}
+.ds .avatar h3,.ds .h3{margin:44px 0 10px;font:700 clamp(24px,2.6vw,32px)/1.05 var(--disp)}
+.ds .avatar h3{margin-top:0}
+#sustainable-set .screen{margin-top:0;--pw:min(100%, calc((100svh - 330px) * 16 / 9))}
+#sustainable-set .sect-h h3{margin:0;font:700 clamp(26px,3vw,38px)/1 var(--disp)}
+#sustainable-set .bd-title,#sustainable-set .frame .ttl,#sustainable-set .nowch b,#sustainable-set .bigplay b,#sustainable-set .alt-info h3,#sustainable-set .alt-info h4,#sustainable-set .alt-notes h4{text-transform:none;letter-spacing:0;font-weight:700}
+#sustainable-set .bd-title{line-height:1}
+#sustainable-set .alt-notes h4,#sustainable-set .alt-info h4{margin:0 0 6px;font:700 20px/1.1 var(--disp)}
+#sustainable-set .ledger h4{margin:0 0 4px;font-size:14px;font-weight:700}
+#sustainable-set .ledger .moves h4{color:#ff7a6e}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:760px){
+  .reels a{grid-template-columns:104px minmax(0,1fr);gap:2px 14px;align-items:start}
+  .reels img{grid-row:1/4}
+  .film-h{grid-template-columns:1fr}
+  .ds .player,.ds .vplayer{width:auto;margin-inline:calc(-1*var(--gut))}
+}
+@media (max-width:640px){#sustainable-set .screen{margin-inline:calc(-1*var(--gut))}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-page="films">
+<main class="wrap">
+  <header class="top">
+    <h1>Films</h1>
+    <p>These three short films by Pietari Kääpä ask what happens to the environmental costs of film-making when virtual sets and AI video take the place of location work. They are arranged here by how their pictures were made. The first was generated with Seedance and the second with Google’s Gemini, while the third was rendered in a 3D engine and uses no generated video.</p>
+    <p>They reached the site in a different order. The first render of <cite>The Sustainable Set</cite> dates from November 2026. The two films made with video generators were added to the site in December, when the 3D film was also rendered again.</p>
+    <ol class="reels">
+      <li><a href="#displaced-shoot"><img src="assets/displaced-shoot/poster.jpg" alt="" width="1280" height="720"><b>The Displaced Shoot</b><span>Generated with Seedance 2.0. Making it is estimated at 4.0 kg CO₂e (1.0 to 13 kg).</span><span class="t">1:00</span></a></li>
+      <li><a href="#vpH"><img src="assets/displaced-shoot/vp-poster.jpg" alt="" width="1280" height="720"><b>From Virtual Production to AI</b><span>Generated with Google Gemini and edited by Claude. Making it is estimated at 1.1 kg CO₂e (0.36 to 4.3 kg).</span><span class="t">1:51</span></a></li>
+      <li><a href="#sustainable-set"><img src="assets/sustainable-set/poster.jpg" alt="" width="1280" height="720"><b>The Sustainable Set</b><span>Rendered in a 3D engine built with Claude. Its renders are estimated at 147 g CO₂e (38 to 359 g).</span><span class="t">3:57</span></a></li>
+    </ol>
+  </header>
+
+  <section class="film ds" id="displaced-shoot" aria-labelledby="dsH">
+    <div class="film-h">
+      <div><p class="gen">Seedance 2.0</p><h2 id="dsH">The Displaced Shoot</h2></div>
+      <p>A one-minute film that follows a shoot from its location onto an LED stage and then into data centres, and asks what the move costs and who pays for it. Made with Claude, ChatGPT, Seedance and Gemini.</p>
+    </div>
+    <div class="player" id="d-player">
+    <div class="viewport" id="d-viewport">
+      <video id="film" playsinline preload="metadata" poster="assets/displaced-shoot/poster.jpg" aria-label="The Displaced Shoot, film, 1 minute">
+        <source src="videos/the-displaced-shoot.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English (on-screen text)" src="videos/the-displaced-shoot.vtt" default>
+      </video>
+      <button class="bigplay" id="d-bigplay" type="button"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14.5 11v14l11-7z" fill="currentColor"/></svg>Play the film</button>
+    </div>
+    <div class="bar">
+      <button class="btn" id="play" type="button" aria-label="Play"><svg viewBox="0 0 16 16" aria-hidden="true" id="playIcon"><path d="M4 2l10 6-10 6z"/></svg></button>
+      <button class="btn" id="sound" type="button" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z"/><path id="wave" d="M11 5.5q2 2.5 0 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></button>
+      <div class="track"><div class="segs"><span style="flex:1"></span></div><div class="fill" id="d-fill"></div><input type="range" id="d-seek" min="0" max="60.45" step="0.05" value="0" aria-label="Position in film"></div>
+      <span class="tc" aria-hidden="true"><b id="tcNow">0:00</b> / <span id="tcTot">1:00</span></span>
+    </div>
+  </div>
+    <p class="link" style="margin-top:26px">The film consists of four 15-second clips. Each was generated four times and one version was kept, so three quarters of the generated footage never reached the screen. No energy figure for Seedance 2.0 has been published, so the estimate below relies on research into Seedance 1 and 1.5.</p>
+    <figure class="takes">
+      <figcaption>The 16 generations, four of which are in the film</figcaption>
+      <div class="tk-grid" role="img" aria-label="Four clips, each generated four times: 16 generations of 15 seconds, one of each four used in the film"><div class="tk-row"><span class="tk-l">Clip 1</span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c keep"></span></div><div class="tk-row"><span class="tk-l">Clip 2</span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c keep"></span></div><div class="tk-row"><span class="tk-l">Clip 3</span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c keep"></span></div><div class="tk-row"><span class="tk-l">Clip 4</span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c"></span><span class="tk-c keep"></span></div></div>
+      <p class="tk-key" aria-hidden="true"><span><i class="tk-c keep"></i>In the film</span><span><i class="tk-c"></i>Generated and left out of the film</span></p>
+      <dl class="tk-n">
+        <div><dt>Generations</dt><dd>16</dd></div>
+        <div><dt>Seconds generated</dt><dd>240</dd></div>
+        <div><dt>Seconds kept</dt><dd>60</dd></div>
+        <div><dt>Electricity, video</dt><dd>4.9 kWh<small>2.8–6.4</small></dd></div>
+        <div><dt>Making the film</dt><dd>4.0 kg CO₂e<small>1.0–13</small></dd></div>
+      </dl>
+    </figure>
+    <p class="more">A card in the film gives 1–11 kg CO₂e, an earlier range from before the estimate was revised for the length of the clips. The working is on the film’s <a href="ethics/film-2.html">ethics and footprint page</a>.</p>
+    <section class="avatar" aria-labelledby="avatarH">
+    <h3 id="avatarH">Virtual avatar</h3>
+    <p class="intro">Kääpä used his own likeness for The Displaced Shoot to avoid issues with copyright and the bias embedded in creating virtual avatars. The project also explores the use of his likeness as a tutor for students, through affective identification with climate education. It will evaluate how a virtual–physical hybrid presenter in the classroom compares with an impersonal caricature of a presenter. The idea of affective identification with presenters connects to scholarship that critiques the use of individuals who position themselves as a funnel into climate knowledge.<sup><a href="#src-4">4</a>–<a href="#src-10">10</a></sup></p>
+  </section>
+  </section>
+
+  <section class="film ds" id="virtual-production-to-ai" aria-labelledby="vpH">
+    <div class="film-h">
+      <div><p class="gen">Google Gemini</p><h2 id="vpH">From Virtual Production to AI</h2></div>
+      <p>A film of 1 minute 51 seconds that opens on a virtual production stage showing a snowy Lapland, where a dystopian street then appears on the LED wall. It then follows the pictures into GPUs and data centres and out to the power stations and solar farms that feed them, before moving into a classroom.</p>
+    </div>
+    <p class="link">This film returns to the journey of The Displaced Shoot with a different generator and at nearly twice the length. Google’s Gemini generated the video and Anthropic’s Claude edited it, both working under Kääpä’s direction. Claude’s seven editing sessions are counted in the estimate alongside the generated video.</p>
+    <div class="vp">
+    <figure class="vplayer">
+      <video id="vp-film" controls playsinline preload="metadata" poster="assets/displaced-shoot/vp-poster.jpg" aria-label="From Virtual Production to AI, film, 1 minute 51 seconds">
+        <source src="videos/from-virtual-production-to-ai.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English (on-screen text)" src="videos/from-virtual-production-to-ai.vtt" default>
+      </video>
+    </figure>
+    <dl class="tools">
+      <div><dt>Video generator</dt><dd>Google Gemini, running Gemini Helium<sup><a href="#src-12">12</a></sup>. In the Gemini app, video is made by Gemini Omni, which has replaced Veo<sup><a href="#src-11">11</a></sup>. Twenty generations of 10 seconds each.</dd></div>
+      <div><dt>Editing machine</dt><dd>Claude, made by Anthropic. It chose and trimmed the shots, set Kääpä’s text cards, corrected a wrong place name on screen (Lakeland to Lapland), removed the presenter’s voice<a class="ast" href="#vp-av" aria-label="Note on the generated presenter">*</a>, generated the ambient score in code and rendered the film.</dd></div>
+      <div><dt>Direction</dt><dd>Pietari Kääpä chose the clips, their order and every line of text.</dd></div>
+    </dl>
+    <dl class="tk-n vp-n">
+      <div><dt>Generations</dt><dd>20</dd></div>
+      <div><dt>Seconds generated</dt><dd>200</dd></div>
+      <div><dt>Footage in the film</dt><dd>75 s</dd></div>
+      <div><dt>Electricity</dt><dd>2.0 kWh<small>1.0–6.0</small></dd></div>
+      <div><dt>Making the film</dt><dd>1.1 kg CO₂e<small>0.36–4.3</small></dd></div>
+    </dl>
+    <p class="rng">The small figures give low and high scenarios. The true value may fall outside them, and they leave out any work that was not modelled.</p>
+
+    
+    <details class="working"><summary>How the emissions of this film were estimated</summary>
+    <h3 class="h3">What it emitted</h3>
+    <p class="intro">No provider publishes the energy of a generated video, and no figure has been published for Gemini Omni. The closest figure is a research estimate for Veo 3, Google’s previous video model, used here as a modelled proxy for Gemini Omni: 19.8 to 43.4 Wh for an 8-second 720p clip with sound, counting the chips only<sup><a href="#src-2">2</a></sup>. The researchers derived it from generation times and assumed hardware. The data centre’s overhead is added as it was for The Displaced Shoot. Claude’s editing is counted at a published reference value for one delegated coding-agent task, applied to each editing session, and the machine that rendered the film is estimated from its size and running time.</p>
+    <p class="intro">Each 10-second clip is costed at 10/8 of the 8-second figure, which assumes energy rises in step with clip length. The paper models length non-linearly, with fixed, linear and quadratic parts (section 3.1 and Appendix E)<sup><a href="#src-2">2</a></sup>, so the error could go either way. The paper’s own form, a fixed part plus a part that grows with the square of length, fitted to its Veo 3 estimates at 4, 6 and 8 seconds (23.2, 27.2 and 30.8 Wh, Figure 5), gives about 0.88 kWh for this film’s video, against 0.92 kWh on the linear assumption, because the fixed cost of each generation dominates short clips. The same fit for Seedance 1.5 gives The Displaced Shoot about 4.9 kWh, compared with 3.7 kWh on the linear assumption, because its clips were longer than any the paper tested. If energy rose with the square of length alone, the figures would be about 1.16 kWh and 6.9 kWh. All of these extrapolate from older models. Where the two estimates differ, the higher one is used, which means the fitted 4.9 kWh for The Displaced Shoot and the linear 0.92 kWh for this one.</p>
+    <div class="calc" role="region" aria-label="Footprint of From Virtual Production to AI, table" tabindex="0">
+      <table>
+        <caption>Making From Virtual Production to AI: modelled low / central / high scenarios.</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Coefficient</th><th scope="col">Electricity, kWh</th><th scope="col">kg CO₂e</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Video, Gemini Omni (Veo 3 as proxy)</th><td data-label="Quantity">20 × 10 s = 200 s generated</td><td data-label="Coefficient">2.7 / 4.6 / 8.5 Wh per second, assumed constant with clip length: Veo 3 at 19.8 / 30.8 / 43.4 Wh per 8 s, × overhead 1.1 / 1.2 / 1.56; grid 345 / 384 / 473 g per kWh<sup><a href="#src-2">2</a>, <a href="#src-13">13</a>, <a href="#src-14">14</a>, <a href="#src-16">16</a></sup></td><td data-label="Electricity, kWh">0.54 / 0.92 / 1.69</td><td data-label="kg CO₂e">0.19 / 0.35 / 0.80</td></tr>
+          <tr><th scope="row">Training share, optional sensitivity</th><td data-label="Quantity">0 / 50 / 100% of the video’s emissions</td><td data-label="Coefficient">An assumed allocation drawn from a sector-level model of AI video in 2026, which makes no observation of Google’s training<sup><a href="#src-15">15</a></sup>. 0% leaves the training share out of the total. May overlap with the hardware row.</td><td data-label="Electricity, kWh">–</td><td data-label="kg CO₂e">0 / 0.18 / 0.80</td></tr>
+          <tr><th scope="row">Prompts to Gemini Helium</th><td data-label="Quantity">20 prompts</td><td data-label="Coefficient">0.24 / 0.34 / 4.7 Wh per prompt<sup><a href="#src-16">16</a>, <a href="#src-17">17</a></sup></td><td data-label="Electricity, kWh">0.005 / 0.007 / 0.094</td><td data-label="kg CO₂e">0.002 / 0.003 / 0.044</td></tr>
+          <tr><th scope="row">Editing, Claude</th><td data-label="Quantity">7 editing sessions</td><td data-label="Coefficient">60 / 150 / 600 Wh per session, from reference values for one delegated coding-agent task, applied to an editing session; grid 345 / 384 / 473 g per kWh<sup><a href="#src-17">17</a>, <a href="#src-18">18</a>, <a href="#src-14">14</a></sup></td><td data-label="Electricity, kWh">0.42 / 1.05 / 4.2</td><td data-label="kg CO₂e">0.14 / 0.40 / 1.99</td></tr>
+          <tr><th scope="row">Rendering, Claude’s cloud machine</th><td data-label="Quantity">4 processors, 16 GB, 0.5 / 1 / 2 hours</td><td data-label="Coefficient">9.2 / 14.7 / 20.3 W, × overhead; grid 125 / 384 / 473 g per kWh<sup><a href="#src-19">19</a>, <a href="#src-3">3</a></sup></td><td data-label="Electricity, kWh">0.005 / 0.018 / 0.063</td><td data-label="kg CO₂e">0.001 / 0.007 / 0.030</td></tr>
+          <tr><th scope="row">Making the AI hardware</th><td data-label="Quantity">All the electricity above</td><td data-label="Coefficient">16 / 40 / 70 g per kWh<sup><a href="#src-15">15</a>, <a href="#src-16">16</a></sup></td><td data-label="Electricity, kWh">–</td><td data-label="kg CO₂e">0.016 / 0.080 / 0.42</td></tr>
+          <tr><th scope="row">Kääpä’s laptop, prompting and reviewing</th><td data-label="Quantity">1 / 2 / 4 hours</td><td data-label="Coefficient">Use 1.4 / 2.8 / 8.0 g per hour; manufacture share 7 / 14 / 41 g per hour, allocated by hours of use (use alone, central: 0.006 kg)<sup><a href="#src-20">20</a></sup></td><td data-label="Electricity, kWh">–</td><td data-label="kg CO₂e">0.008 / 0.034 / 0.20</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Making the film</th><td data-label="Quantity"></td><td data-label="Coefficient"></td><td data-label="Electricity, kWh">0.97 / 2.0 / 6.0</td><td data-label="kg CO₂e">0.36 / 1.1 / 4.3</td></tr><tr><th scope="row">Without the training share</th><td data-label="Quantity"></td><td data-label="Coefficient"></td><td data-label="Electricity, kWh">0.97 / 2.0 / 6.0</td><td data-label="kg CO₂e">0.36 / 0.88 / 3.5</td></tr></tfoot>
+      </table>
+    </div>
+    <details class="method"><summary>How the grid and overhead figures are used</summary>
+      <p>The grid figures (world 473 and US 384 g per kWh from Ember; Great Britain 125 from NESO) are annual averages, used as scenarios because where the work ran, and so the electricity that supplied it, is not known. Both sources report CO₂ only; the hardware and laptop figures are CO₂e. Overhead (PUE) is applied only to the video, whose estimate counts the chips alone.</p>
+    </details>
+    <div class="split" aria-label="Central estimate by company">
+      <p><b>0.53 kg</b>Google: generating the video, the prompts, and an assumed training share of 0.18 kg</p>
+      <p><b>0.41 kg</b>Anthropic: Claude’s editing and rendering</p>
+      <p><b>0.11 kg</b>Hardware manufacture and the laptop</p>
+    </div>
+    <p class="intro">With the selected coefficients, Claude’s editing has a slightly larger central estimate than generating the video. The ranges overlap widely (video 0.54–1.69 kWh, editing 0.42–4.2 kWh), and one session fewer would reverse the order, so the comparison carries no empirical weight. The 150 Wh behind the editing figure was published for one delegated coding-agent task, and an editing session may hold several tasks or part of one. Each session also re-reads the whole edit, including frames of the film, many times over. None of these figures was measured. Even with the number of generations known, the range is about twelvefold, because Gemini Omni’s energy, the hardware it runs on and the length of each Claude session are not published.</p>
+
+    <h3 class="h3">Against estimates for other video generators</h3>
+    <figure class="wh">
+      <figcaption>Electricity the proxies imply for 200 seconds of generated video, central estimates, scaled in proportion to length, with data-centre overhead (kWh, log scale)</figcaption>
+      <ol>
+        <li><span class="nm">Veo 3<sup><a href="#src-2">2</a></sup><small>modelled proxy for Gemini Omni, this film</small></span><span class="wbar"><i style="width:32.2%"></i></span><span class="v">0.92</span></li>
+        <li class="ref"><span class="nm">For scale: Claude’s editing of this film<small>7 sessions at the selected coefficient</small></span><span class="wbar"><i style="width:34.0%"></i></span><span class="v">1.05</span></li>
+        <li><span class="nm">Seedance 1.5<sup><a href="#src-2">2</a></sup><small>modelled proxy for Seedance 2.0, The Displaced Shoot</small></span><span class="wbar"><i style="width:49.5%"></i></span><span class="v">3.1</span></li>
+        <li><span class="nm">Runway Gen-4.5<sup><a href="#src-2">2</a></sup><small>modelled estimate</small></span><span class="wbar"><i style="width:66.2%"></i></span><span class="v">9.7</span></li>
+        <li><span class="nm">OpenAI Sora 2 Pro<sup><a href="#src-2">2</a></sup><small>modelled estimate; discontinued in 2026</small></span><span class="wbar"><i style="width:70.0%"></i></span><span class="v">12.6</span></li>
+        <li><span class="nm">An open model<sup><a href="#src-1">1</a></sup><small>measured by MIT Technology Review, one 5-second clip</small></span><span class="wbar"><i style="width:85.8%"></i></span><span class="v">37.6</span></li>
+        <li class="ax" aria-hidden="true"><span class="nm"></span><span class="ticks"><span>0.1</span><span>1</span><span>10</span><span>100</span></span><span class="v"></span></li>
+      </ol>
+      <p class="fn">No bar measures Gemini Omni or Seedance 2.0. The commercial figures are modelled from generation times and assumed hardware for 8-second 720p clips, chips only, with overhead added at 1.2; the MIT figure includes overhead already. On this reading the Veo 3 proxy implies about a third of the Seedance proxy’s electricity per generated second. That describes the proxies and leaves open which current model is more efficient. The Seedance bar uses the paper’s Seedance 1.5 estimate, 102.1 Wh per 8 seconds (Figure 5), as the central estimate for The Displaced Shoot does. Per second kept, the comparison shifts again, since The Displaced Shoot kept 25% of what it generated and this one 37.5%.</p>
+    </figure>
+    
+    <p class="intro">The 240 seconds of video generated for <cite>The Displaced Shoot</cite> are estimated at about 4.9 kWh, and making that film at about 4.0 kg CO₂e (1.0 to 13 kg). With the Veo 3 proxy and the linear assumption, the 200 seconds generated for From Virtual Production to AI come to about a fifth of that electricity, and the whole film, with Claude’s editing counted, to about a quarter of that footprint. The two films used different models and differ in content and length, so these estimates cannot show which workflow uses less. The working for The Displaced Shoot is on <a href="project-design.html#film-2">Project Design</a> and the <a href="ethics/film-2.html">ethics and footprint page</a>.</p>
+    
+    </details>
+    
+      <p class="vp-av" id="vp-av"><span aria-hidden="true">*</span> The presenter in this film is an avatar invented by Gemini and does not use Kääpä’s likeness. Avatars like this one replicate simplistic imaginaries of the individuals who work in the screen industries. The <a href="#avatarH">Virtual avatar</a> section under The Displaced Shoot explains why Kääpä used his own likeness for that film.</p>
+  
+    </div>
+  </section>
+
+  <section class="film" id="sustainable-set" aria-labelledby="ssH">
+    <div class="film-h">
+      <div><p class="gen">3D engine, three.js</p><h2 id="ssH">The Sustainable Set</h2></div>
+      <p>A silent, captioned film of 3 minutes 57 seconds that walks through a virtual production studio. Each of the first five stages shows costs that a virtual set could avoid, such as travel or water, and the sixth follows the electricity into the data centre.</p>
+    </div>
+    <p class="link">The estimates for the first two films depend on video models whose energy use is unpublished. The pictures in The Sustainable Set were computed frame by frame from a 3D scene on a machine whose processing time was logged. Two seconds of the film were then rendered again with other software to compare the computing time. The estimate of 147 g covers the renders and that comparison, and leaves out the work Claude did in coding the 3D scene. No real production was measured for the film, which asks what virtual production and AI tools emit in their own right.</p>
+<!--
+  CHAPTER DATA — the one place to edit when the film is re-cut.
+  start  : fallback start time in seconds.
+  anchor : opening words of the chapter's first subtitle cue. If found in the .vtt, the chapter
+           starts `lead` seconds before that cue (so the page follows a re-timed cut automatically).
+  stills : [file, offset-from-chapter-start (s), label]; files live in assets/sustainable-set/.
+  real / wall / ai : the labels the film shows in each stage (physical / on the LED wall / AI-generated on a real stage).
+-->
+<script type="application/json" id="chapter-data">
+{
+ "duration": 237,
+ "chapters": [
+  {
+   "id": "intro",
+   "no": "00",
+   "title": "Lights up",
+   "tag": "An empty virtual production studio with six bare stages.",
+   "start": 0,
+   "stills": [
+    [
+     "intro-1.jpg",
+     2,
+     "Title"
+    ],
+    [
+     "intro-2.jpg",
+     7.5,
+     "Lobby"
+    ],
+    [
+     "intro-3.jpg",
+     12.5,
+     "Corridor"
+    ]
+   ],
+   "real": [],
+   "wall": [],
+   "ai": [],
+   "saves": "Six locations in one building, so nobody travels between them.",
+   "moves": "Every stage depends on LED walls and the computers that drive them."
+  },
+  {
+   "id": "lapland",
+   "no": "01",
+   "title": "Northern Lapland",
+   "tag": "Kaamos, the polar night, without flying the full unit to the Arctic.",
+   "start": 15,
+   "stills": [
+    [
+     "lapland-1.jpg",
+     6.4,
+     "Bare stage"
+    ],
+    [
+     "lapland-2.jpg",
+     11,
+     "Wall on"
+    ],
+    [
+     "lapland-3.jpg",
+     24.5,
+     "In camera"
+    ]
+   ],
+   "real": [
+    "Snow berm",
+    "Kicksled",
+    "Snow-loaded spruces"
+   ],
+   "wall": [
+    "Kota hut and fells"
+   ],
+   "ai": [
+    "Fell terrain"
+   ],
+   "saves": "Flights to the Arctic for the full unit, and generators running in the cold through days spent waiting for light.",
+   "moves": "The wall and its computers draw power too."
+  },
+  {
+   "id": "street",
+   "no": "02",
+   "title": "Snowbound street",
+   "tag": "Heavy snow on a British street, with no real snow on set.",
+   "start": 45,
+   "stills": [
+    [
+     "street-1.jpg",
+     6.4,
+     "Bare stage"
+    ],
+    [
+     "street-2.jpg",
+     11,
+     "Wall on"
+    ],
+    [
+     "street-3.jpg",
+     24.5,
+     "In camera"
+    ]
+   ],
+   "real": [
+    "Kerb and pavement",
+    "Street lamp"
+   ],
+   "wall": [
+    "Pillar box and terrace"
+   ],
+   "ai": [
+    "Brick and slate surfaces"
+   ],
+   "saves": "Paper or foam snow, a road closure, permits and night-shoot generators.",
+   "moves": "Real-time snow needs powerful GPUs, and they use electricity."
+  },
+  {
+   "id": "aicrowd",
+   "no": "03",
+   "title": "AI crowd street",
+   "tag": "A shopping street at night in the rain, and its passers-by, as AI tools could make them.",
+   "start": 75,
+   "stills": [
+    [
+     "aicrowd-1.jpg",
+     6.4,
+     "Generating"
+    ],
+    [
+     "aicrowd-2.jpg",
+     11.5,
+     "Prompt"
+    ],
+    [
+     "aicrowd-3.jpg",
+     24.5,
+     "In camera"
+    ]
+   ],
+   "real": [
+    "Noodle stall and pavement",
+    "Actors in coats"
+   ],
+   "wall": [
+    "Shop signs"
+   ],
+   "ai": [
+    "Passers-by",
+    "Street and shopfronts"
+   ],
+   "saves": "Background extras travelling to set each night, and a street closed and wetted down for a night shoot.",
+   "moves": "Data-centre power, and questions about work and consent for extras."
+  },
+  {
+   "id": "flood",
+   "no": "04",
+   "title": "The flood",
+   "tag": "A town flooding in a storm, without flooding a set.",
+   "start": 105,
+   "stills": [
+    [
+     "flood-1.jpg",
+     6.2,
+     "Bare stage"
+    ],
+    [
+     "flood-2.jpg",
+     11,
+     "Wall on"
+    ],
+    [
+     "flood-3.jpg",
+     24.5,
+     "In camera"
+    ]
+   ],
+   "real": [
+    "Bus shelter"
+   ],
+   "wall": [
+    "Floodwater on the stage"
+   ],
+   "ai": [],
+   "saves": "A water tank or a flooded street to heat, treat, pump out and dry, and much of the risk to the crew.",
+   "moves": "Many hours of GPU and render-farm time to simulate the water."
+  },
+  {
+   "id": "led",
+   "no": "05",
+   "title": "Lamps, fuel and the wall",
+   "tag": "A café window at golden hour, lit by tungsten on location and by LED panels and the LED wall on a stage.",
+   "start": 135,
+   "stills": [
+    [
+     "led-1.jpg",
+     6.4,
+     "The stage"
+    ],
+    [
+     "led-2.jpg",
+     10.1,
+     "Stage power, no generator"
+    ],
+    [
+     "led-3.jpg",
+     24.3,
+     "In camera"
+    ]
+   ],
+   "real": [
+    "Café window flat",
+    "Table, chairs and lamp"
+   ],
+   "wall": [
+    "Golden-hour seafront"
+   ],
+   "ai": [],
+   "saves": "Hot tungsten lamps, an HMI and a diesel generator on location.",
+   "moves": "The wall, with its computers and cooling, draws far more than the lamps. In this film’s own lighting model, which uses assumed loads, a stage day on a world-average grid would emit about three times more than the diesel location, and stage six follows that power."
+  },
+  {
+   "id": "impacts",
+   "no": "06",
+   "title": "The displaced shoot",
+   "tag": "A data hall, a cooling plant, grids and mines, shown as examples of the wider systems that supply power, water and minerals. None of them is traced to this production.",
+   "start": 165,
+   "stills": [
+    [
+     "impacts-1.jpg",
+     8.5,
+     "Generated backdrop"
+    ],
+    [
+     "impacts-2.jpg",
+     13,
+     "Data hall"
+    ],
+    [
+     "impacts-3.jpg",
+     25,
+     "Cooling plant"
+    ]
+   ],
+   "real": [
+    "Footprint ledger display"
+   ],
+   "wall": [
+    "Hyperscale data hall",
+    "Cooling towers and substation"
+   ],
+   "ai": [
+    "Generated desert backdrop"
+   ],
+   "saves": "This stage adds no saving and shows where the costs avoided in stages one to five could reappear.",
+   "moves": "Data centres worldwide, for all purposes including AI, used about 485 TWh of electricity in 2025 (IEA, listed in this film’s sources), as well as cooling water and mined metals, and they leave e-waste."
+  },
+  {
+   "id": "outro",
+   "no": "→",
+   "title": "Next: the footprint",
+   "tag": "Walls, render computers and AI models all use power, and the next step is to estimate how much.",
+   "start": 218,
+   "stills": [
+    [
+     "outro-1.jpg",
+     2.4,
+     "Pull back"
+    ],
+    [
+     "outro-2.jpg",
+     9.5,
+     "Studio"
+    ],
+    [
+     "outro-3.jpg",
+     16.6,
+     "Next"
+    ]
+   ],
+   "real": [],
+   "wall": [],
+   "ai": [],
+   "saves": "Flights, snow machines, bussed-in extras, a flooded set.",
+   "moves": "Grids and data centres with their GPUs, out of sight of the set."
+  }
+ ]
+}
+</script>
+    <section class="screen" aria-label="Film player">
+    <div class="player" id="player">
+      <div class="viewport" id="viewport">
+        <video id="video" preload="metadata" playsinline poster="assets/sustainable-set/poster.jpg">
+          <track id="track" kind="subtitles" srclang="en" label="English" src="videos/the-sustainable-set.vtt?v=20261220">
+        </video>
+        <button class="bigplay" id="bigplay" type="button" aria-label="Play the film">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg>
+          <span><b>Play the film</b><small id="bp-dur">3:57, captioned, no sound</small></span>
+        </button>
+      </div>
+      <div class="capstrip" id="capstrip" aria-hidden="true"><span id="captext"></span></div>
+      <div class="transport">
+        <div class="lanes" id="lanes">
+          <span class="lab">On set</span><div class="lane real" id="lane-real"></div>
+          <span class="lab">LED wall</span><div class="lane wall" id="lane-wall"></div>
+          <span class="lab">AI</span><div class="lane ai" id="lane-ai"></div>
+          <span class="lab" aria-hidden="true"></span>
+          <div class="scrub scrubrow" id="scrub">
+            <div class="segs" id="segs"></div>
+            <div class="fill" id="fill"></div>
+            <div class="head" id="head"></div>
+            <span class="tip" id="tip"></span>
+            <input type="range" id="seek" min="0" max="237" step="0.1" value="0" aria-label="Seek">
+          </div>
+        </div>
+        <div class="ctrls">
+          <button class="btn" id="b-play" type="button" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="ico-play" d="M5 3v14l12-7z" fill="currentColor"/></svg></button>
+          <button class="btn" id="b-prev" type="button" aria-label="Previous stage"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h2v12H4zM16 4v12L7 10z" fill="currentColor"/></svg></button>
+          <button class="btn" id="b-next" type="button" aria-label="Next stage"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M14 4h2v12h-2zM4 4v12l9-6z" fill="currentColor"/></svg></button>
+          <span class="tc" aria-hidden="true"><span id="tc-now">00:00:00:00</span><span class="dur"> <em>/</em> <span id="tc-dur">00:03:57:00</span></span></span>
+          <div class="nowch" aria-live="polite"><span id="now-no">00</span><b id="now-title">Lights up</b></div>
+          <button class="btn" id="b-cc" type="button" aria-label="Captions" aria-pressed="false"><span class="k">CC</span></button>
+          <button class="btn" id="b-fs" type="button" aria-label="Fullscreen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <p class="keys" aria-label="Keyboard shortcuts"><span><kbd>Space</kbd>play or pause</span><span><kbd>←</kbd><kbd>→</kbd>back or forward 5 seconds</span><span><kbd>,</kbd><kbd>.</kbd>previous or next stage</span><span><kbd>C</kbd>captions</span><span><kbd>F</kbd>full screen</span></p>
+  </section>
+    <section class="sect" aria-labelledby="h-strip">
+    <div class="sect-h"><h3 id="h-strip">Stages</h3><span class="small">Select a picture to play from that stage</span></div>
+    <div class="strip" id="strip"><ol id="frames"></ol></div>
+  </section>
+    <section class="sect" aria-labelledby="h-bd">
+    <div class="sect-h"><h3 id="h-bd">What is real and what is rendered</h3><span class="small">Updates as the film plays to show what would be <span style="color:var(--real)">on set</span>, <span style="color:var(--wall)">on the LED wall</span> or <span style="color:var(--ai)">generated with AI</span> on a real stage</span></div>
+    <div class="bd">
+      <div class="tri" id="tri"></div>
+      <div>
+        <p class="bd-title" id="bd-title"><small id="bd-no">Opening</small><span id="bd-name">Lights up</span></p>
+        <p class="bd-tag" id="bd-tag"></p>
+        <div class="tracks">
+          <div class="trk ai"><div class="id"><b>AI</b><span>would be generated</span></div><div class="clips" id="c-ai"></div></div>
+          <div class="trk wall"><div class="id"><b>On the wall</b><span>rendered</span></div><div class="clips" id="c-wall"></div></div>
+          <div class="trk real"><div class="id"><b>On set</b><span>physical</span></div><div class="clips" id="c-real"></div></div>
+        </div>
+        <p class="sr" id="bd-live" aria-live="polite"></p>
+        <div class="ledger">
+          <div class="saves"><h4>Could be avoided on set</h4><p id="bd-saves"></p></div>
+          <div class="moves"><h4>Where the cost goes</h4><p id="bd-moves"></p></div>
+        </div>
+        <p class="small chk">The labels listed here were checked against the film, stage by stage. What a virtual set could avoid depends on the production it replaces, and the film makes no comparison with a matched real shoot.</p>
+      </div>
+    </div>
+  </section>
+    <details class="working" id="other-ways"><summary id="h-alt">Other ways to make this film</summary>
+    <p class="link">A test of picture quality against computing time, run on one scene of The Sustainable Set.</p>
+    <p class="alt-lede"><b>A more realistic picture usually takes more computing</b>, which uses more electricity and adds to emissions. This research asks how much better the film could look with other free tools, and what each would cost to render.</p>
+    <p class="alt-lede"><b>Two films on this page approach the same question</b> from different sides, asking where a slightly weaker picture might need much less computing and where a better picture is worth the extra emissions. The Sustainable Set explores it with 3D rendering. <a href="films.html#vpH">From Virtual Production to AI</a> explores it with AI video generation, through modelled estimates that take Veo 3 as a proxy for Google’s Gemini Omni and Seedance 1.5 as a proxy for Seedance 2.0, with other generators alongside. Neither comparison ranks the tools in general.</p>
+    <p class="alt-lede"><b>The same two seconds of the rainy street</b> (1:32 to 1:34) were set up in seven ways on one kind of cloud computer, with four virtual CPUs, software graphics and no graphics card, and the CPU time of each was measured. Four produced the two-second clip, two produced only stills, and one was stopped after three frames. Drag across the picture to compare an option with the current version of the film. The list orders the options by an estimate for the whole film, scaled up from this one scene.</p>
+    <p class="alt-lede"><b>This was an exploratory test</b> of one scene on one CPU-only machine. The graphics-card renderers ran outside the hardware they are built for, and the outputs differ in content and quality. CPU time was measured and its energy estimated from it, and the whole-film figures assume this street stands for the rest of the film.</p>
+    <div class="alt-figs">
+      <div><b>243×</b><span>the CPU time of the current version for Blender Cycles at its higher setting, which improves the light and leaves the buildings boxy</span></div>
+      <div><b>+13%</b><span>CPU time on this street for better free 3D models, which the current version uses</span></div>
+      <div><b>32 g</b><span>CO₂ from the electricity of this test itself (central scenario), about seven times the 4.5 g of rendering the film once; about 48 g with a share of server manufacture</span></div>
+    </div>
+    <div class="alt">
+      <div>
+        <div class="alt-view" id="alt-view" style="--cut:50%">
+          <img class="base" id="alt-base" alt="" decoding="async">
+          <img class="top" id="alt-top" alt="" decoding="async">
+          <video id="alt-vid" muted loop playsinline preload="none" hidden></video>
+          <span class="seam" aria-hidden="true"></span>
+          <span class="tag l" aria-hidden="true">Current version</span>
+          <span class="tag r" id="alt-tag" aria-hidden="true"></span>
+          <input type="range" id="alt-cut" min="0" max="100" value="50" aria-label="Wipe between the current version, on the left, and the selected option, on the right">
+        </div>
+        <div class="alt-bar">
+          <span class="small" id="alt-when">Film time 1:32</span>
+          <button class="btn" type="button" id="alt-t92" aria-pressed="true">1:32</button>
+          <button class="btn" type="button" id="alt-t100" aria-pressed="false">1:40</button>
+          <button class="btn" type="button" id="alt-play" aria-pressed="false">Play 2 s clip</button>
+        </div>
+        <div class="alt-info" aria-live="polite">
+          <h4 id="alt-name"></h4>
+          <p class="eng" id="alt-eng"></p>
+          <p id="alt-note"></p>
+          <dl>
+            <div><dt>CPU-seconds a frame</dt><dd id="alt-cpu"></dd></div>
+            <div><dt>Against the current version</dt><dd id="alt-x"></dd></div>
+            <div><dt>CO₂, whole film, scaled up</dt><dd id="alt-g"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div>
+        <div class="alt-axis" aria-hidden="true"><span style="left:0;transform:none">1 g</span><span style="left:25%">10 g</span><span style="left:50%">100 g</span><span style="left:75%">1 kg</span><span style="left:100%;transform:translateX(-100%)">10 kg</span></div>
+        <ul class="alt-list" id="alt-list" aria-label="Ways to render the film, ordered by an estimate of CO₂ for the whole film, scaled up from one scene on a CPU-only machine"></ul>
+        <p class="alt-key"><i></i>central scenario<s></s>illustrative low to high scenarios, log scale</p>
+        <p class="alt-key">The true value can lie outside these scenarios.</p>
+      </div>
+    </div>
+    <div class="alt-notes">
+      <div>
+        <h4>What this test shows</h4>
+        <p>On this scene, better free models changed the picture more, for far less computing, than a heavier renderer did. Blender’s path tracer gives true reflections and soft light, but the street is still made of boxes, and it costs 87 or 243 times the CPU time, depending on the setting. Replacing the boxes with seven free Poly Haven models<sup><a href="#alt-s-5">5</a></sup> and drawing the shop windows as rooms costs 13% more on this street and about the same over the whole film, so the film now uses that version.</p>
+        <p>The Blender options show only the street seen through the LED wall, without the film’s captions and labels, so the outputs are not matched like for like. With a graphics card, which EEVEE is built for, the order could change. A fair comparison would need several representative scenes, matched outputs, repeated runs and metered energy.</p>
+      </div>
+      <div>
+        <h4>How it was measured</h4>
+        <p>CPU time is the machine’s busy time while only that job ran. Energy is CPU-seconds × 0.74, 2.12 or 3.5 W per virtual CPU<sup><a href="#alt-s-1">1</a></sup> × a data-centre overhead of 1.1, 1.2 or 1.56<sup><a href="#alt-s-2">2</a></sup>; emissions use annual average grids, 125 g CO₂/kWh (Britain, 2024)<sup><a href="#alt-s-3">3</a></sup>, 473 g (world) and 560 g (China)<sup><a href="#alt-s-4">4</a></sup>, for the low, central and high scenarios, because the data centre’s real supply is unknown. These factors count CO₂ only. Whole-film figures multiply the cost of these street frames by the film’s 5,688 frames. For the two three.js versions, which were rendered in full, the street frames cost about twice the film’s average, so their scaled-up figures run high; whether the other renderers would scale the same way was not tested. Rendered in full, the first version and the current one each took about 27 minutes and 4.5 g CO₂, counting the whole machine. The 720p file grew by 1.4 MB, which adds about 0.04 g CO₂e to each viewing.</p>
+        <ol>
+          <li id="alt-s-1">Cloud Carbon Footprint, Methodology: 0.74 to 3.5 W per vCPU. <a href="https://www.cloudcarbonfootprint.org/docs/methodology/">cloudcarbonfootprint.org</a></li>
+          <li id="alt-s-2">Uptime Institute (2024) Global Data Center Survey 2024: average PUE 1.56. <a href="https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2024.GlobalDataCenterSurvey.Report.pdf">uptimeinstitute.com (PDF)</a></li>
+          <li id="alt-s-3">National Energy System Operator (2025) Britain’s Electricity Explained: 2024 Review: 125 g CO₂/kWh. <a href="https://www.neso.energy/news/britains-electricity-explained-2024-review">neso.energy</a></li>
+          <li id="alt-s-4">Ember (2025) Global Electricity Review 2025: world 473, China 560 g CO₂/kWh in 2024. <a href="https://ember-energy.org/latest-insights/global-electricity-review-2025/major-countries-and-regions/">ember-energy.org</a></li>
+          <li id="alt-s-5">Poly Haven, CC0 models: Modular Urban Apartments Facade and Utility Box 01 (James Ray Cock), Rollershutter Door and Covered Car (MP), Exterior Aircon Unit (Monsta3D), Metal Trash Can (GurJas Studios), Water Manhole Cover (Raunox). <a href="https://polyhaven.com/models">polyhaven.com</a></li>
+        </ol>
+      </div>
+    </div>
+  </details>
+    <details class="working"><summary id="h-qa">Questions for class discussion</summary>
+    
+    <ol class="qa">
+      <li><p>Pause The Sustainable Set on any stage. <b>On a real stage, what would be physical, on the LED wall, or made with AI?</b> Everything in this film was rendered, so what would you need to know to tell?</p></li>
+      <li><p>Each stage shows a cost a shoot could avoid, such as travel or water. <b>Where does that cost go instead</b>, and who carries it?</p></li>
+      <li><p>Stage three stands in for a crowd made with AI. <b>What would the production gain, and what would extras, crew and audiences lose?</b> Whose past work trains the models that make such crowds?</p></li>
+      <li><p>Is a virtual Lapland still a saving if the wall and the data centre run on fossil-fuel power? <b>What would you need to know to decide?</b></p></li>
+      <li><p>Stage six gives rough energy figures for single AI tasks. <b>Which production choices change the footprint most</b>, and which are out of the production’s hands?</p></li>
+      <li><p>A virtual set lets you film a place without going there. <b>Who used to be paid or consulted when a crew went on location, and who is left out now?</b></p></li>
+    </ol>
+  </details>
+    <details class="working"><summary id="h-src">Sources for the figures quoted in The Sustainable Set</summary>
+    <p class="link">Select a time to play the film from the point where it gives the figure.</p>
+    <ol class="srcs" id="srcs">
+      <li><button class="at" type="button" data-t="32.4">0:32</button><div><q>A real stage would still send a small team north to film or scan the place, but the full unit stays at home.</q><p>Sustainable Production Alliance (2021) <cite>Close Up: Carbon Emissions of Film and Television Production</cite>. For the average tentpole film, fuel was 48% of emissions and air travel about 24%. This is industry context and gives no measured baseline for this film. <a href="https://greenproductionguide.com/wp-content/uploads/2021/04/SPA-Carbon-Emissions-Report.pdf">greenproductionguide.com (PDF)</a></p></div></li>
+      <li><button class="at" type="button" data-t="152">2:32</button><div><q>On the stage the wall does much of the lighting, but with its computers and cooling it draws about 47 kW.</q><p>From the film’s own lighting model (stage five): the 47 kW is an assumed load, and no stage was metered. In that model, swapping tungsten for LED panels cuts the lighting energy by about 85%, but on a stage the wall, its render computers and the cooling they need become the main load: 30 kW and 4 kW are this model’s assumptions, as in stage six. Under the model, on Britain’s 2024 annual average grid (125 g CO₂/kWh, NESO) the stage day would emit less than a location day on diesel; on the 2024 world average (473 g, Ember) about three times more. The result turns on the assumed loads, hours and grid, so it shows how a saving could reverse without estimating what any real stage emits. The Filmakademie Baden-Württemberg’s 2022 report on its own LED-wall short gives the wall about a fifth of the energy and pre- and post-production about two-thirds (checked via a search excerpt; the figure is for one production). An earlier cut of this film said lighting emissions "fall by over 90%"; that left out the wall and mixed the lamp saving with the fuel saving.</p></div></li>
+      <li id="ss-src-1"><button class="at" type="button" data-t="175.8">2:55</button><div><q>Data centres used about 485 TWh in 2025, and the IEA expects about 950 TWh by 2030.</q><p>International Energy Agency (2026) <cite>Key Questions on Energy and AI</cite>, executive summary, 16 April. Paris: IEA. <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">iea.org</a></p></div></li>
+      <li><button class="at" type="button" data-t="181.8">3:01</button><div><q>about 0.24–0.3 Wh for a chatbot answer</q><p>Elsworth, C. et al. (2025) “Measuring the environmental impact of delivering AI at Google scale.” arXiv:2508.15734. A median Gemini text prompt used 0.24 Wh, data-centre overhead included. A company self-report. <a href="https://arxiv.org/abs/2508.15734">arxiv.org/abs/2508.15734</a></p></div></li>
+      <li id="ss-src-2"><button class="at" type="button" data-t="181.8">3:01</button><div><q>about 0.24–0.3 Wh for a chatbot answer</q><p>You, J. (2025) “How much energy does ChatGPT use?” <cite>Gradient Updates</cite>, Epoch AI, 7 February. Estimates about 0.3 Wh for a typical GPT-4o query. <a href="https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use">epoch.ai</a></p></div></li>
+      <li><button class="at" type="button" data-t="181.8">3:01</button><div><q>3 Wh for an image</q><p>Luccioni, A.S., Jernite, Y. and Strubell, E. (2024) “Power Hungry Processing: Watts Driving the Cost of AI Deployment?” <cite>ACM FAccT ’24</cite>. Image generation was the most energy-intensive task measured, about 2.9 kWh per 1,000 images (about 2.9 Wh each). <a href="https://arxiv.org/abs/2311.16863">arxiv.org/abs/2311.16863</a></p></div></li>
+      
+      <li class="caveat"><span></span><div><p>These are dated (2024–25) inference estimates for particular tasks and models. They leave out training and the energy embodied in chips and buildings, and they do not cover newer reasoning and video models. The text figures are per median or typical prompt, and the image and video figures come from particular open models and settings, so none of them sets a minimum for other models, settings or dates.</p></div></li>
+      <li><button class="at" type="button" data-t="187.8">3:07</button><div><q>An estimated 700,000 litres on site to train GPT-3</q><p>Li, P., Yang, J., Islam, M.A. and Ren, S. (2023) “Making AI Less ‘Thirsty’: Uncovering and Addressing the Secret Water Footprint of AI Models.” arXiv:2304.03271, accepted by <cite>Communications of the ACM</cite>. The paper estimates 5.4 million litres of water in total, including 700,000 litres evaporated on site. <a href="https://arxiv.org/abs/2304.03271">arxiv.org/abs/2304.03271</a></p></div></li>
+      <li><button class="at" type="button" data-t="194">3:14</button><div><q>on Poland's coal-heavy grid it emits about 20 times more CO₂ than in Norway</q><p>Ember (2024) <cite>European Electricity Review 2024</cite>: Poland 662 g CO₂/kWh in 2023. Electricity Maps, <cite>Grid in Review 2025: Norway</cite>: about 30 g CO₂/kWh in 2024. 662 ÷ 30 ≈ 22. <a href="https://ember-energy.org/latest-insights/european-electricity-review-2024/eu-electricity-trends/">ember-energy.org</a>, <a href="https://www.electricitymaps.com/grid-in-review-2025/norway">electricitymaps.com</a></p></div></li>
+      <li><button class="at" type="button" data-t="199.6">3:19</button><div><q>Data centres used 23% of Ireland's metered electricity in 2025</q><p>Central Statistics Office, Ireland (2026) <cite>Data Centres Metered Electricity Consumption 2025</cite>, 7 July. <a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/">cso.ie</a></p></div></li>
+      <li><button class="at" type="button" data-t="199.6">3:19</button><div><q>about a quarter of Virginia's in 2023</q><p>EPRI (2024) <cite>Powering Intelligence: Analyzing Artificial Intelligence and Data Center Energy Consumption</cite>. Palo Alto: Electric Power Research Institute. Its state-by-state figures put data centres at about a quarter of Virginia’s electricity consumption in 2023. <a href="https://restservice.epri.com/publicdownload/000000003002028905/0/Product">epri.com (PDF)</a></p></div></li>
+      <li><button class="at" type="button" data-t="205.6">3:25</button><div><q>The hardware needs mined cobalt, copper and gallium</q><p>US Geological Survey (2026) <cite>Mineral Commodity Summaries 2026</cite>: gallium arsenide and gallium nitride are used to make integrated circuits, which took 73% of US gallium consumption. <a href="https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gallium.pdf">pubs.usgs.gov (PDF)</a></p></div></li>
+      <li><button class="at" type="button" data-t="205.6">3:25</button><div><q>in 2022 the world produced 62 million tonnes of e-waste</q><p>Baldé, C.P. et al. (2024) <cite>Global E-waste Monitor 2024</cite>. Geneva/Bonn: ITU and UNITAR. <a href="https://ewastemonitor.info/the-global-e-waste-monitor-2024/">ewastemonitor.info</a></p></div></li>
+    </ol>
+  </details>
+    <p class="more"><a href="videos/the-sustainable-set.mp4?v=20261220" download>Download MP4 (720p)</a> · <a href="videos/the-sustainable-set-480p.mp4?v=20261220" download>Download MP4 (480p)</a> · <a href="videos/the-sustainable-set.vtt?v=20261220">Subtitles (.vtt)</a> · <a href="ethics/film-1.html">Ethics and footprint of this film</a></p>
+  </section>
+
+  <section class="close" aria-labelledby="srcH">
+    <h2 id="srcH">Sources for the two AI films</h2>
+    <ol class="sources">
+      <li id="src-1">O’Donnell, J. and Crownhart, C. (2025) “We did the math on AI’s energy footprint. Here’s the story you haven’t heard.” <cite>MIT Technology Review</cite>, 20 May: about 3.4 million joules (0.94 kWh) for a five-second clip from an open video model, cooling and other overhead included, or about 188 Wh a second. <a href="https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/">technologyreview.com</a></li>
+      <li id="src-2">Jegham, N., Gamazaychikov, B. and Luccioni, S. (2026) “Lights, Camera, Carbon: Architectural Scaling Laws for Video Generation Energy Consumption.” arXiv:2607.04553. Section 4.4 estimates, for an eight-second 720p clip, chips only: Veo 3 19.8–43.4 Wh (mean 30.8), Seedance 1 72.1–87.9 Wh (mean 80.0), Runway Gen-4.5 241.6–410.9 Wh (mean 322.0), Sora 2 Pro 315.1–534.4 Wh (mean 418.5). Modelled from generation times and assumed hardware, without provider metering. Section 3.1 and Appendix E model clip length non-linearly. Appendix E.3, Figure 5 (p. 17) gives Seedance 1.5 at 64.6, 102.1 and 136.7 Wh for 5, 8 and 10-second 720p clips, and Veo 3 at 23.2, 27.2 and 30.8 Wh for 4, 6 and 8 seconds. Preprint, not peer reviewed. <a href="https://arxiv.org/abs/2607.04553">arxiv.org</a></li>
+      <li id="src-3">National Energy System Operator (2025) <cite>Britain’s Electricity Explained: 2024 Review</cite>: Great Britain’s grid averaged 125 g CO₂ per kWh in 2024. <a href="https://www.neso.energy/news/britains-electricity-explained-2024-review">neso.energy</a></li>
+      <li id="src-4">Frentz, T.S. and Rosteck, T. (2009) “Myth and Multiple Readings in Environmental Rhetoric: The Case of <cite>An Inconvenient Truth</cite>.” <cite>Quarterly Journal of Speech</cite> 95(1), pp. 1–19. Reads the film as a mythic journey in which Al Gore’s personal transformation gives him the authority to judge the dangers of global warming.</li>
+      <li id="src-5">Boykoff, M.T. and Goodman, M.K. (2009) “Conspicuous Redemption? Reflections on the Promises and Perils of the ‘Celebritization’ of Climate Change.” <cite>Geoforum</cite> 40(3), pp. 395–406. <a href="https://doi.org/10.1016/j.geoforum.2008.04.006">doi.org</a></li>
+      <li id="src-6">Brockington, D. (2009) <cite>Celebrity and the Environment: Fame, Wealth and Power in Conservation</cite>. London: Zed Books. Includes a chapter on wildlife presenters and wildlife film.</li>
+      <li id="src-7">Gouyon, J.-B. (2019) <cite>BBC Wildlife Documentaries in the Age of Attenborough</cite>. Cham: Palgrave Macmillan. <a href="https://doi.org/10.1007/978-3-030-19982-1">doi.org</a></li>
+      <li id="src-8">Cappi, V. (2025) “A Life to Look Beyond Pristine Nature: Anthropogenic Climate Change in Attenborough’s Netflix Documentaries.” In <cite>Green Narratives, Ecology and Sustainability in Contemporary Television</cite>. Media Mutations, pp. 164–188. Finds that <cite>Our Planet</cite> and <cite>A Life on Our Planet</cite> rely on Attenborough’s credibility and striking images to engage audiences. <a href="https://publishing.mediamutations.org/mediamutations/catalog/book/5/chapter/57">mediamutations.org</a></li>
+      <li id="src-9">Anderson, A. (2011) “Sources, Media, and Modes of Climate Change Communication: The Role of Celebrities.” <cite>WIREs Climate Change</cite> 2(4), pp. 535–546. <a href="https://doi.org/10.1002/wcc.119">doi.org</a></li>
+      <li id="src-10">Doyle, J., Farrell, N. and Goodman, M.K. (2017) “Celebrities and Climate Change.” <cite>Oxford Research Encyclopedia of Climate Science</cite>. Oxford University Press. <a href="https://doi.org/10.1093/acrefore/9780190228620.013.596">doi.org</a></li>
+      <li id="src-11">Google, Gemini Omni: video generation in the Gemini app. Says Omni replaces Veo in the Gemini app; videos carry the SynthID watermark. <a href="https://gemini.google/overview/video-generation/">gemini.google</a> (checked via search excerpt)</li>
+      <li id="src-12">Google (2026) “Gemini Helium: fast AI for high-volume workloads”, 18 December. <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">blog.google</a> (checked via search excerpt)</li>
+      <li id="src-13">Uptime Institute (2024) <cite>Global Data Center Survey 2024</cite>: average PUE 1.56. <a href="https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2024.GlobalDataCenterSurvey.Report.pdf">uptimeinstitute.com</a></li>
+      <li id="src-14">Ember (2025) <cite>Global Electricity Review 2025</cite>: world 473, US 384 g CO₂ per kWh in 2024. <a href="https://ember-energy.org/latest-insights/global-electricity-review-2025/major-countries-and-regions/">ember-energy.org</a></li>
+      <li id="src-15">Coignion, T., Bugeau, A., Guennebaud, G. and Ligozat, A.-L. (2026) “Measured from the feed: the unsustainable growth of AI video generation.” arXiv:2611.17938. Preprint, not peer reviewed. <a href="https://arxiv.org/abs/2611.17938">arxiv.org</a></li>
+      <li id="src-16">Elsworth, C. et al. (2025) “Measuring the environmental impact of delivering AI at Google scale.” arXiv:2508.15734. A Google company study: 0.24 Wh for a median text prompt; section 3.3 gives Google’s 2024 location-based fleet grid factor, 345 g CO₂ per kWh (the low grid scenario here), and its hardware figures. <a href="https://arxiv.org/abs/2508.15734">arxiv.org</a></li>
+      <li id="src-17">Bahi, A. (2026) “TokWatt: an open, boundary-annotated database of AI inference energy.” arXiv:2610.39846. Single-author preprint. <a href="https://arxiv.org/abs/2610.39846">arxiv.org</a></li>
+      <li id="src-18">Hausfather, Z. (2026) “The real energy use of agentic AI.” <cite>The Climate Brink</cite>, August; repost on Skeptical Science. <a href="https://skepticalscience.com/print.php?n=6600">skepticalscience.com</a></li>
+      <li id="src-19">Cloud Carbon Footprint, Methodology: 0.74 to 3.5 W per processor (vCPU); memory 0.392 W per GB. <a href="https://www.cloudcarbonfootprint.org/docs/methodology/">cloudcarbonfootprint.org</a></li>
+      <li id="src-20">Apple (2020) 13-inch MacBook Air Product Environmental Report: 161 kg CO₂e over its life; 76% production, 15% use. <a href="https://www.apple.com/environment/pdf/products/notebooks/13-inch_MacBookAir_PER_Nov2020.pdf">apple.com</a></li>
+    </ol>
+  </section>
+
+  <footer class="page-foot">
+    <span>Films: Pietari Kääpä. Pictures on this page are frames from the films and from the test renders of The Sustainable Set.</span>
+    <a href="how-made.html">How this site was made</a>
+  </footer>
+</main>
+
+<script>
+// one film at a time, and the keyboard goes to the film the reader is at
+(() => {
+  const films = [...document.querySelectorAll('#film, #vp-film, #video')];
+  films.forEach(v => v.addEventListener('play', () => films.forEach(o => { if (o !== v) o.pause(); })));
+  window.filmHasKeys = el => {
+    if (document.activeElement && document.activeElement.id === 'vp-film') return false;
+    const r = el.getBoundingClientRect(), mid = innerHeight / 2;
+    return r.top < mid && r.bottom > mid;
+  };
+  // links from other pages can point inside a closed section
+  const open = () => {
+    const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!el) return;
+    let d = el.closest('details'); if (!d) return;
+    while (d) { d.open = true; d = d.parentElement.closest('details'); }
+    el.scrollIntoView();
+  };
+  addEventListener('hashchange', open); open();
+})();
+</script>
+<script>
+(() => {
+'use strict';
+
+const $ = id => document.getElementById(id);
+const film = $('film'), player = $('d-player'), seek = $('d-seek');
+let dur = 60.45;
+const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+
+/* timeline */
+function layout(){
+  seek.max = dur; $('tcTot').textContent = fmt(dur);
+  update();
+}
+function update(){
+  const t = film.currentTime || 0;
+  $('d-fill').style.width = (t/dur*100) + '%';
+  seek.value = t; seek.setAttribute('aria-valuetext', `${fmt(t)} of ${fmt(dur)}`);
+  $('tcNow').textContent = fmt(t);
+}
+const play = () => { const p = film.play(); if(p && p.catch) p.catch(() => {}); };
+const toggle = () => film.paused || film.ended ? play() : film.pause();
+
+$('d-bigplay').addEventListener('click', e => { e.stopPropagation(); play(); });
+$('d-viewport').addEventListener('click', toggle);
+$('play').addEventListener('click', toggle);
+$('sound').addEventListener('click', () => { film.muted = !film.muted; });
+seek.addEventListener('input', () => { film.currentTime = +seek.value; update(); });
+
+let raf = 0;
+const loop = () => { update(); raf = film.paused ? 0 : requestAnimationFrame(loop); };
+film.addEventListener('play', () => { player.classList.add('started'); $('play').setAttribute('aria-label','Pause'); $('playIcon').innerHTML = '<rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/>'; if(!raf) raf = requestAnimationFrame(loop); });
+film.addEventListener('pause', () => { $('play').setAttribute('aria-label','Play'); $('playIcon').innerHTML = '<path d="M4 2l10 6-10 6z"/>'; update(); });
+film.addEventListener('seeked', update);
+film.addEventListener('timeupdate', () => { if(!raf) update(); });
+film.addEventListener('volumechange', () => { $('sound').setAttribute('aria-pressed', String(film.muted)); $('sound').setAttribute('aria-label', film.muted ? 'Unmute' : 'Mute'); $('wave').style.display = film.muted ? 'none' : ''; });
+film.addEventListener('loadedmetadata', () => { if(isFinite(film.duration) && film.duration > 0) dur = film.duration; layout(); });
+document.addEventListener('keydown', e => {
+  if(e.altKey || e.ctrlKey || e.metaKey || !window.filmHasKeys(player)) return;
+  const tag = e.target.tagName;
+  if(e.key === ' ' && tag !== 'BUTTON' && tag !== 'A' && tag !== 'INPUT' && tag !== 'SUMMARY'){ e.preventDefault(); toggle(); }
+});
+layout();
+
+})();
+</script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById('chapter-data').textContent);
+  // a lighter 480p encode on narrow screens; the 720p file is the download
+  const vid = document.getElementById('video');
+  vid.src = matchMedia('(max-width: 700px)').matches ? 'videos/the-sustainable-set-480p.mp4?v=20261220' : 'videos/the-sustainable-set.mp4?v=20261220';
+  const CH = DATA.chapters.map(c => ({ ...c }));
+  const $ = id => document.getElementById(id);
+  const video = $('video'), player = $('player'), seek = $('seek');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const FPS = 24, IMG = 'assets/sustainable-set/';
+  let dur = DATA.duration || 0, cur = -1, ccOn = false;
+
+  const pad = n => String(Math.floor(n)).padStart(2, '0');
+  const tc = t => { t = Math.max(0, t || 0); return `${pad(t / 3600)}:${pad(t / 60 % 60)}:${pad(t % 60)}:${pad((t % 1) * FPS)}`; };
+  const mmss = t => `${pad(t / 60)}:${pad(t % 60)}`;
+  const fmtm = t => `${Math.floor(t / 60)}:${pad(t % 60)}`;
+  const isStage = c => /^\d+$/.test(c.no) && c.no !== '00';
+  const stageLabel = c => isStage(c) ? `Stage ${+c.no}` : (c.no === '00' ? 'Opening' : 'Closing');
+
+  /* ---- chapter timing: re-anchor to subtitle cues when they are available ---- */
+  function anchorChapters() {
+    const tt = video.textTracks && video.textTracks[0];
+    const cues = tt && tt.cues ? Array.from(tt.cues) : [];
+    const norm = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+    CH.forEach(c => {
+      if (!c.anchor || !cues.length) return;
+      const hit = cues.find(q => norm(q.text).startsWith(norm(c.anchor)));
+      if (hit) c.start = Math.max(0, hit.startTime - (c.lead || 0));
+    });
+    CH.sort((a, b) => a.start - b.start);
+    CH[0].start = 0;
+    layout();
+  }
+  const endOf = i => (i + 1 < CH.length ? CH[i + 1].start : dur);
+  const chapterAt = t => { let i = 0; CH.forEach((c, k) => { if (t >= c.start - 0.01) i = k; }); return i; };
+
+  /* ---- build reel + timeline ---- */
+  const frames = $('frames');
+  CH.forEach((c, i) => {
+    const li = document.createElement('li');
+    const s = c.stills[c.stills.length - 1];
+    li.innerHTML = `<button class="frame" type="button" data-i="${i}"><span class="prog"></span>
+      <img src="${IMG}${s[0]}" alt="" loading="lazy" width="640" height="360">
+      <span class="meta"><span>${stageLabel(c)}</span><span class="t"></span></span>
+      <span class="ttl">${c.title}</span></button>`;
+    frames.appendChild(li);
+  });
+  frames.addEventListener('click', e => { const b = e.target.closest('.frame'); if (b) jump(+b.dataset.i, true); });
+
+  function layout() {
+    if (!dur) return;
+    const pct = (a, b) => `left:${a / dur * 100}%;width:${(b - a) / dur * 100}%`;
+    $('segs').innerHTML = CH.map((c, i) => `<i style="width:${(endOf(i) - c.start) / dur * 100}%"></i>`).join('');
+    ['real', 'wall', 'ai'].forEach(k => {
+      $('lane-' + k).innerHTML = CH.map((c, i) => c[k] && c[k].length ? `<i style="${pct(c.start, endOf(i))}" title="${c.title}"></i>` : '').join('');
+    });
+    frames.querySelectorAll('.frame').forEach((b, i) => {
+      const c = CH[i]; b.dataset.i = i;
+      b.querySelector('.t').textContent = mmss(c.start);
+      b.querySelector('.ttl').textContent = c.title;
+      b.querySelector('img').src = IMG + c.stills[c.stills.length - 1][0];
+      b.setAttribute('aria-label', `${stageLabel(c)}: ${c.title}, at ${mmss(c.start)}`);
+      b.querySelector('.meta span').textContent = stageLabel(c);
+    });
+    seek.max = dur;
+    $('tc-dur').textContent = tc(dur);
+    $('bp-dur').textContent = `${fmtm(dur)}, captioned, no sound`;
+    cur = -1; update();
+  }
+
+  /* ---- breakdown panel ---- */
+  function renderBreakdown(i) {
+    const c = CH[i];
+    $('bd-no').textContent = `${stageLabel(c)}, ${fmtm(c.start)} to ${fmtm(endOf(i))}`;
+    $('bd-name').textContent = c.title;
+    $('bd-tag').textContent = c.tag;
+    $('bd-saves').textContent = c.saves; $('bd-moves').textContent = c.moves;
+    const fill = (id, arr) => { $(id).innerHTML = arr && arr.length ? arr.map(x => `<span>${x}</span>`).join('') : '<span class="none">none labelled</span>'; };
+    fill('c-real', c.real); fill('c-wall', c.wall); fill('c-ai', c.ai);
+    const say = (k, arr) => arr && arr.length ? `${k}: ${arr.join(', ')}.` : '';
+    $('bd-live').textContent = `${stageLabel(c)}, ${c.title}. ${[say('On set', c.real), say('On the wall', c.wall), say('Would be made with AI', c.ai)].filter(Boolean).join(' ') || 'No labels in this part.'}`;
+    $('tri').innerHTML = c.stills.map((s, k) => `<figure class="${k === 2 ? 'big' : ''}"><button type="button" data-t="${c.start + s[1]}" aria-label="Play from ${s[2]} (${fmtm(c.start + s[1])})">
+      <img src="${IMG}${s[0]}" alt="${c.title}: ${s[2]}" width="640" height="360"></button>
+      <figcaption><b>${s[2]}</b> at ${fmtm(c.start + s[1])}</figcaption></figure>`).join('');
+  }
+  $('srcs').addEventListener('click', e => { const b = e.target.closest('.at'); if (b) { video.currentTime = +b.dataset.t; play(); $('player').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' }); } });
+  $('tri').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { video.currentTime = +b.dataset.t; play(); } });
+
+  /* ---- state update ---- */
+  const frameBtns = () => frames.querySelectorAll('.frame');
+  function update() {
+    const t = video.currentTime || 0, p = dur ? t / dur * 100 : 0;
+    $('fill').style.width = p + '%'; $('head').style.left = p + '%';
+    if (!seeking) seek.value = t;
+    seek.setAttribute('aria-valuetext', `${mmss(t)} of ${mmss(dur)}`);
+    $('tc-now').textContent = tc(t);
+    const i = chapterAt(t);
+    const fb = frameBtns();
+    if (fb[i]) fb[i].querySelector('.prog').style.width = Math.min(100, (t - CH[i].start) / (endOf(i) - CH[i].start) * 100) + '%';
+    if (i !== cur) {
+      cur = i; const c = CH[i];
+      $('now-no').textContent = stageLabel(c); $('now-title').textContent = c.title;
+      fb.forEach((b, k) => { b.classList.toggle('on', k === i); b.querySelector('.prog').style.width = k < i ? '100%' : (k > i ? '0' : b.querySelector('.prog').style.width); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      $('segs').querySelectorAll('i').forEach((s, k) => s.classList.toggle('on', k === i));
+      renderBreakdown(i);
+      const strip = $('strip'), b = fb[i];
+      if (b && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: b.parentElement.offsetLeft - 24, behavior: reduce.matches ? 'auto' : 'smooth' });
+    }
+  }
+  let raf = 0;
+  const loop = () => { update(); raf = video.paused ? 0 : requestAnimationFrame(loop); };
+
+  /* ---- controls ---- */
+  const play = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+  const toggle = () => (video.paused || video.ended) ? play() : video.pause();
+  function jump(i, autoplay) { i = Math.max(0, Math.min(CH.length - 1, i)); video.currentTime = CH[i].start + 0.05; update(); if (autoplay) play(); }
+  const nudge = d => { video.currentTime = Math.max(0, Math.min(dur, video.currentTime + d)); update(); };
+  function setCC(on) {
+    ccOn = on; player.classList.toggle('cc', on); $('b-cc').setAttribute('aria-pressed', on);
+    const tt = video.textTracks[0]; if (tt) tt.mode = 'hidden';
+    showCue();
+  }
+  function showCue() {
+    const tt = video.textTracks[0]; const a = tt && tt.activeCues ? Array.from(tt.activeCues) : [];
+    $('captext').textContent = ccOn ? a.map(c => c.text.replace(/<[^>]+>/g, '')).join(' ') : '';
+  }
+  function fs() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    if (player.requestFullscreen) player.requestFullscreen().catch(() => {});
+    else if (player.webkitRequestFullscreen) player.webkitRequestFullscreen();
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+  }
+
+  $('bigplay').addEventListener('click', e => { e.stopPropagation(); play(); });
+  $('viewport').addEventListener('click', toggle);
+  $('viewport').addEventListener('dblclick', fs);
+  $('b-play').addEventListener('click', toggle);
+  $('b-prev').addEventListener('click', () => { const i = chapterAt(video.currentTime); jump(video.currentTime - CH[i].start > 2 ? i : i - 1); });
+  $('b-next').addEventListener('click', () => jump(chapterAt(video.currentTime) + 1));
+  $('b-cc').addEventListener('click', () => setCC(!ccOn));
+  $('b-fs').addEventListener('click', fs);
+
+  let seeking = false;
+  seek.addEventListener('input', () => { seeking = true; video.currentTime = +seek.value; update(); });
+  seek.addEventListener('change', () => { seeking = false; });
+  const scrub = $('scrub'), tip = $('tip');
+  scrub.addEventListener('pointermove', e => {
+    const r = scrub.getBoundingClientRect(), x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), t = x * dur;
+    tip.style.left = Math.max(40, Math.min(r.width - 40, x * r.width)) + 'px';
+    tip.textContent = `${fmtm(t)} ${CH[chapterAt(t)].title}`;
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || !window.filmHasKeys(player)) return;
+    const tg = e.target, tag = tg.tagName;
+    if (tag === 'TEXTAREA' || (tag === 'INPUT' && tg.type !== 'range') || tg.isContentEditable) return;
+    const onCtl = tag === 'BUTTON' || tag === 'A';
+    const k = e.key;
+    if ((k === ' ' || k === 'Spacebar') && !onCtl) { e.preventDefault(); toggle(); }
+    else if (k === 'k' || k === 'K') toggle();
+    else if ((k === 'ArrowLeft' || k === 'ArrowRight') && tag !== 'INPUT') { e.preventDefault(); nudge(k === 'ArrowLeft' ? -5 : 5); }
+    else if (k === 'j' || k === 'J') nudge(-10);
+    else if (k === 'l' || k === 'L') nudge(10);
+    else if (k === ',' || k === '<') $('b-prev').click();
+    else if (k === '.' || k === '>') $('b-next').click();
+    else if (k === 'c' || k === 'C') setCC(!ccOn);
+    else if (k === 'f' || k === 'F') fs();
+  });
+
+  video.addEventListener('play', () => { player.classList.add('playing', 'started'); $('b-play').setAttribute('aria-label', 'Pause'); $('ico-play').setAttribute('d', 'M5 3h3.5v14H5zM11.5 3H15v14h-3.5z'); if (!raf) raf = requestAnimationFrame(loop); });
+  video.addEventListener('pause', () => { player.classList.remove('playing'); $('b-play').setAttribute('aria-label', 'Play'); $('ico-play').setAttribute('d', 'M5 3v14l12-7z'); update(); });
+  video.addEventListener('seeked', update);
+  video.addEventListener('timeupdate', () => { if (video.currentTime > 0.2) player.classList.add('started'); if (!raf) update(); });
+  video.addEventListener('loadedmetadata', () => { if (isFinite(video.duration) && video.duration > 0) dur = video.duration; layout(); });
+
+  const trackEl = $('track');
+  const tt = video.textTracks[0];
+  if (tt) { tt.mode = 'hidden'; tt.addEventListener('cuechange', showCue); }
+  trackEl.addEventListener('load', anchorChapters);
+  if (trackEl.readyState === 2) anchorChapters();
+
+  layout();
+  // burnt-in subtitles are tiny on phones: start with the caption strip on there
+  if (matchMedia('(max-width: 640px)').matches) setCC(true);
+})();
+</script>
+<script>
+(() => {
+  const P = 'assets/sustainable-set/options/';
+  const O = [
+    {id:'threejs-current', name:'First version', eng:'three.js in a browser, with software graphics', st:'Whole film rendered', cpu:'1.99', x:'0.89×', g:[0.32,3.79,9.63], clip:1, t100:1,
+     note:'Real-time rendering, in which the wet road reflects the signs and the lamps throw cones of light through the rain. The buildings and parked cars are boxes, the buildings with painted windows, and the shop windows look like lit fridges.'},
+    {id:'threejs-cc0kit', name:'Current version', eng:'three.js, plus seven free (CC0) Poly Haven models', st:'Whole film rendered', cpu:'2.24', x:'1×', g:[0.36,4.27,10.8], clip:1, t100:1,
+     note:'The first version\u2019s renderer and lighting, with better models. The nearer buildings get modelled facades with lit windows, closed shops get roller shutters, the cars are under covers, and bins, cabinets and manholes line the street. Shop windows are drawn as rooms with shelves and counters. Facades stay dark between lit windows, and the crowd is unchanged.'},
+    {id:'cycles-48spp', name:'Blender Cycles, 48 samples', eng:'Path tracing on the CPU, with a denoiser', st:'Clip rendered', cpu:'544', x:'243×', g:[87.5,1040,2630], clip:1, t100:1,
+     note:'Every sign and window reflects in the wet road, and light spills softly onto the stage through glowing mist. The buildings, shop windows and cars are the same boxes as in the first version, so it looks like a game cinematic.'},
+    {id:'cycles-16spp', name:'Blender Cycles, 16 samples', eng:'Path tracing on the CPU, with a denoiser', st:'Clip rendered', cpu:'194', x:'87×', g:[31.3,370,939], clip:1, t100:1,
+     note:'At this size it is hard to tell from 48 samples, because the denoiser does most of the work. It costs a third as much as 48 samples, which is still nearly a hundred times the current version.'},
+    {id:'eevee-16spp-rt', name:'Blender EEVEE, ray traced', eng:'EEVEE, 16 samples, with its graphics work done on the CPU', st:'Stills only', cpu:'849', x:'379×', g:[136,1610,4100], t100:1,
+     note:'Close to Cycles on reflections and mist. EEVEE is made for a graphics card, so this test ran it outside its intended hardware; without one it was the slowest option here. A two-second clip would have taken about seven hours, so only stills were made.'},
+    {id:'eevee-4spp', name:'Blender EEVEE, 4 samples', eng:'EEVEE without ray tracing, graphics work on the CPU', st:'Stills only', cpu:'268', x:'120×', g:[43.1,509,1290], t100:1,
+     note:'Faster settings without ray tracing, again without the graphics card EEVEE is built for. The mist is softer than in the first version, but the wet road loses its reflections.'},
+    {id:'workbench', name:'Blender Workbench', eng:'Blender\u2019s preview renderer, on the CPU', st:'3 frames, stopped', cpu:'about 98', x:'about 44×', g:[15.7,186,472],
+     note:'It cannot show the street through the LED wall, which renders as a blank grey screen, so the run was stopped after three frames.'},
+    {id:'godot', name:'Godot 4', eng:'Open-source game engine', st:'Not tried', none:1,
+     note:'Using it would mean weeks of work rewriting all six stages and about 30 custom shaders, and without a graphics card it would also draw on the CPU.'}
+  ];
+  const $ = id => document.getElementById(id);
+  const view = $('alt-view'), top = $('alt-top'), base = $('alt-base'), vid = $('alt-vid'), list = $('alt-list');
+  if (!view) return;
+  const fmt = g => g >= 1000 ? (g/1000).toFixed(g >= 10000 ? 0 : 1).replace(/\.0$/,'') + ' kg' : (g >= 10 ? Math.round(g) : g.toFixed(1)) + ' g';
+  const pos = g => Math.max(0, Math.min(100, Math.log10(g) * 25));
+  const ranked = O.slice().sort((a,b) => (a.none?1e9:a.g[1]) - (b.none?1e9:b.g[1]));
+  let cur = O[0], t = 92, playing = false, near = false;
+  ranked.forEach(o => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'alt-opt' + (o.id === 'threejs-cc0kit' ? ' base' : ''); b.dataset.id = o.id;
+    b.innerHTML = '<span class="row"><b></b><span class="st"></span></span>' +
+      (o.none ? '<span class="val">No measurement</span>' :
+       '<span class="meter" aria-hidden="true"><span class="rng"></span><span class="ctr"></span></span><span class="val"><em></em> CO₂, scenarios <span class="lo"></span> to <span class="hi"></span></span>');
+    b.querySelector('b').textContent = o.name; b.querySelector('.st').textContent = o.st;
+    if (!o.none) {
+      const l = pos(o.g[0]), h = pos(o.g[2]), c = pos(o.g[1]);
+      Object.assign(b.querySelector('.rng').style, {left: l + '%', width: (h - l) + '%'});
+      b.querySelector('.ctr').style.width = Math.max(c, 0.8) + '%';
+      b.querySelector('em').textContent = fmt(o.g[1]);
+      b.querySelector('.lo').textContent = fmt(o.g[0]); b.querySelector('.hi').textContent = fmt(o.g[2]);
+    }
+    b.addEventListener('click', () => select(o));
+    li.appendChild(b); list.appendChild(li);
+  });
+  function stopClip() { playing = false; vid.pause(); vid.hidden = true; view.classList.remove('clip'); $('alt-play').setAttribute('aria-pressed','false'); $('alt-play').textContent = 'Play 2 s clip'; }
+  function render() {
+    const same = cur.id === 'threejs-cc0kit';
+    view.classList.toggle('same', same);
+    const tt = (t === 100 && !cur.t100) ? 92 : t;
+    const shown = cur.none ? 'threejs-cc0kit' : cur.id;
+    if (near) { base.src = P + 'threejs-cc0kit-' + tt + '.jpg'; top.src = P + shown + '-' + tt + '.jpg'; }
+    top.alt = cur.none ? 'No picture: this option was not tried. The current version is shown.' :
+      'Film time ' + (tt === 92 ? '1:32' : '1:40') + ' rendered with ' + cur.name + (same ? '' : ', on the right of the wipe, with the current version on the left');
+    $('alt-tag').textContent = cur.none ? 'Not tried' : cur.name;
+    $('alt-when').textContent = 'Film time ' + (tt === 92 ? '1:32' : '1:40') + (t === 100 && !cur.t100 ? ' (no 1:40 picture for this option)' : '');
+    $('alt-t92').setAttribute('aria-pressed', String(t === 92)); $('alt-t100').setAttribute('aria-pressed', String(t === 100));
+    $('alt-play').hidden = !cur.clip;
+    $('alt-name').textContent = cur.name; $('alt-eng').textContent = cur.eng + '. ' + cur.st + '.'; $('alt-note').textContent = cur.note;
+    $('alt-cpu').textContent = cur.cpu || '–'; $('alt-x').textContent = cur.x || '–';
+    $('alt-g').textContent = cur.none ? '–' : fmt(cur.g[1]) + ' (' + fmt(cur.g[0]) + '–' + fmt(cur.g[2]) + ')';
+    list.querySelectorAll('.alt-opt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === cur.id)));
+  }
+  function select(o) { cur = o; stopClip(); render(); }
+  $('alt-cut').addEventListener('input', e => view.style.setProperty('--cut', e.target.value + '%'));
+  $('alt-t92').addEventListener('click', () => { t = 92; stopClip(); render(); });
+  $('alt-t100').addEventListener('click', () => { t = 100; stopClip(); render(); });
+  $('alt-play').addEventListener('click', () => {
+    if (playing) { stopClip(); return; }
+    playing = true; vid.src = P + cur.id + '.mp4'; vid.hidden = false; view.classList.add('clip');
+    vid.setAttribute('aria-label', 'Two-second clip, film time 1:32 to 1:34, rendered with ' + cur.name);
+    vid.play().catch(() => {});
+    $('alt-play').setAttribute('aria-pressed','true'); $('alt-play').textContent = 'Stop clip';
+  });
+  render();
+  // pictures load only when the reader comes near the section
+  const go = () => { near = true; render(); };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, {rootMargin: '400px 0px'});
+    io.observe(view);
+  } else go();
+})();
+</script>
+<script src="shared/subtabs.js" defer data-root="./"></script>
+<script src="shared/nav.js" defer data-root="./"></script>
+</body>
+</html>

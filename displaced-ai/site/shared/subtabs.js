@@ -6,8 +6,6 @@
   const map = {
     'teach-1': ['going-green.html', 'Teaching resource', 'going-green'],
     'teach-2': ['walkthroughs.html', 'Walkthrough', 'virtual-sets'],
-    'film-1': ['sustainable-set.html', 'Film', 'film-1'],
-    'film-2': ['displaced-shoot.html', 'Film', 'film-2'],
     'podcast': ['podcast.html', 'Episodes', 'podcast'],
   };
   const b = document.body; const pg = b.dataset.page || '';
@@ -16,6 +14,10 @@
     // Project Design has its own pair: the research page and the Displacement Ledger briefing tool
     const onLedger = b.dataset.sub === 'ledger';
     bar.innerHTML = `<div class="in"><a href="${root}project-design.html"${onLedger ? '' : ' aria-current="page"'}>Project Design</a><a href="${root}ledger.html"${onLedger ? ' aria-current="page"' : ''}>Displacement Ledger</a><a class="pd" href="${root}assets/ledger/displacement-ledger.zip" download>Download the ledger<span class="sr"> (zip, 2.8 MB)</span></a></div>`;
+  } else if (/^film(s|-[12])$/.test(pg)) {
+    // one page holds the three films; the two film ethics pages sit beside it
+    const cur = id => pg === id ? ' aria-current="page"' : '';
+    bar.innerHTML = `<div class="in"><a href="${root}films.html"${cur('films')}>Films</a><a href="${root}ethics/film-2.html"${cur('film-2')}>Ethics: The Displaced Shoot</a><a href="${root}ethics/film-1.html"${cur('film-1')}>Ethics: The Sustainable Set</a><a class="pd" href="${root}project-design.html#${pg === 'film-1' ? 'film-1' : 'film-2'}">Project Design<span class="sr"> section for the films</span> →</a></div>`;
   } else {
   const m = map[pg]; if (!m) return;
   const onEthics = b.dataset.sub === 'ethics';

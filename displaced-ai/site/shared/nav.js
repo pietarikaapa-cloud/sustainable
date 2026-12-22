@@ -6,13 +6,12 @@
     ['home.html', 'The Displacement Machine', 'home', 'Home'],
     ['going-green.html', 'Going Green', 'teach-1', 'Going Green', 'Green'],
     ['walkthroughs.html', 'Location emissions walkthrough', 'teach-2', 'Location', 'Walk'],
-    ['sustainable-set.html', 'Film: The Sustainable Set', 'film-1', 'Film 1'],
-    ['displaced-shoot.html', 'The Displaced Shoot', 'film-2', 'Displaced Shoot', 'Shoot'],
+    ['films.html', 'Films', 'films', 'Films'],
     ['podcast.html', 'Sustainable AI Podcast', 'podcast', 'Podcast'],
     ['policy.html', 'Policy', 'policy', 'Policy'],
     ['project-design.html', 'Project Design', 'design', 'Design'],
   ];
-  const here = (document.body.dataset.page || '');
+  const here = (document.body.dataset.page || '').replace(/^film-[12]$/, 'films'); // the two film ethics pages belong to the Films tab
   const nav = document.createElement('nav'); nav.id = 'dai-nav'; nav.setAttribute('aria-label', 'The Displacement Machine');
   nav.innerHTML = tabs.map(([href, label, id, short, xs]) => `<a href="${root}${href}" data-id="${id}" aria-label="${label}"${id === here ? ' aria-current="page"' : ''}><span class="l">${label}</span><span class="s" aria-hidden="true">${short}</span><span class="x" aria-hidden="true">${xs || short}</span></a>`).join('');
   const st = document.createElement('style');
