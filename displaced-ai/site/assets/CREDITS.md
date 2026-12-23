@@ -62,13 +62,6 @@ Round 3 (The Displacement Machine):
 - `assets/landing/ai-film-set.jpg`: AI-generated image supplied by the project owner, as stated in the page's disclaimer.
 - Fonts, self-hosted from @fontsource (SIL Open Font License 1.1): Space Grotesk, Inter, IBM Plex Mono (`assets/fonts/space-grotesk/`, `inter/`, `ibm-plex-mono/`, licence files alongside).
 
-## Sustainable AI Podcast (podcast.html)
-
-- Episodes, scripts, story summaries and transcripts: the Sustainable AI Podcast, a daily briefing designed by Pietari Kääpä and produced with Claude from published reporting. The site keeps only the five most recent episodes: every five days a scheduled task copies the newest five from the briefing (`tools/podcast-sync.mjs`) and deletes the rest.
-- Voices "Max" and "Nova" are synthetic (text-to-speech). Audio re-encoded to 40 kbit/s mono AAC for the site.
-- Each story links to the report it summarises; those reports belong to their publishers.
-- Home page thumbnails `assets/home/thumbs/pc-1..4.jpg`: waveforms drawn from episode audio with ffmpeg.
-
 ## Project Design (project-design.html) and Ethics and footprint pages (ethics/*.html)
 
 - Drafted by Claude agents for the author: ethics research, emissions estimates, visual design, a critical-friend review and a check of that review; the page discloses this at the top. Every source carries a label saying how it was checked.
@@ -85,7 +78,7 @@ Round 3 (The Displacement Machine):
 ## Layout pass, 12 December 2026
 
 - Home: the film still stays at the top of the page and scrolls away, instead of shrinking into a corner that followed the scroll over the globe. The globe's "Diagram, not measured flows" label was removed; the notes now explain that the lines show connections, not amounts. On phones the place labels stack above the globe instead of over it. The "Five ways in" titles and lines sit under the picture strips, and the Sustainable Set strip uses frames from the current render.
-- The tab bar slides away while scrolling down and returns on scrolling up, at the top and at the end of a page. Players on the film and podcast pages and the walkthroughs location picker were resized or spaced so the tab bar does not cover them on the first screen.
+- The tab bar slides away while scrolling down and returns on scrolling up, at the top and at the end of a page. Players on the film pages and the walkthroughs location picker were resized or spaced so the tab bar does not cover them on the first screen.
 - Going Green: the collage captions sit under the screenshots, the tool's "Part 1 / Part 2" tags no longer overlap the card headings, and `island-world.webp` was recaptured with the current figures.
 - An audit agent checked every page at 1440 and 390 px for covered content; the fixes above follow its report.
 
@@ -113,7 +106,3 @@ Re-cut, 14 December 2026:
 
 - `eco-noir/videos/*.mp4` (16 clips): generated with Google's AI video tools by Pietari Kääpä; the content credentials are kept in the files. Game page written by Claude to Kääpä's brief. Fonts: Antonio, Atkinson Hyperlegible, Spline Sans Mono (SIL Open Font License).
 - `assets/eco-noir/poster.jpg` and `assets/home/thumbs/en-1.jpg` to `en-6.jpg`: frames from those clips.
-
-## Podcast withdrawn, 23 December 2026
-
-- The Sustainable AI Podcast page, its episodes and its home-page thumbnails were removed from the site. The footprint of making it is still recorded on Project Design.
