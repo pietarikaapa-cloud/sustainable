@@ -6,7 +6,6 @@
   const map = {
     'teach-1': ['going-green.html', 'Teaching resource', 'going-green'],
     'teach-2': ['walkthroughs.html', 'Walkthrough', 'virtual-sets'],
-    'podcast': ['podcast.html', 'Episodes', 'podcast'],
   };
   const b = document.body; const pg = b.dataset.page || '';
   const bar = document.createElement('nav'); bar.id = 'dai-sub'; bar.setAttribute('aria-label', 'Section');

@@ -8,7 +8,6 @@
     ['walkthroughs.html', 'Location emissions walkthrough', 'teach-2', 'Location', 'Walk'],
     ['films.html', 'Films', 'films', 'Films'],
     ['eco-noir.html', 'Eco Noir', 'eco-noir', 'Eco Noir', 'Game'],
-    ['podcast.html', 'Sustainable AI Podcast', 'podcast', 'Podcast'],
     ['policy.html', 'Policy', 'policy', 'Policy'],
     ['project-design.html', 'Project Design', 'design', 'Design'],
   ];

@@ -113,3 +113,7 @@ Re-cut, 14 December 2026:
 
 - `eco-noir/videos/*.mp4` (16 clips): generated with Google's AI video tools by Pietari Kääpä; the content credentials are kept in the files. Game page written by Claude to Kääpä's brief. Fonts: Antonio, Atkinson Hyperlegible, Spline Sans Mono (SIL Open Font License).
 - `assets/eco-noir/poster.jpg` and `assets/home/thumbs/en-1.jpg` to `en-6.jpg`: frames from those clips.
+
+## Podcast withdrawn, 23 December 2026
+
+- The Sustainable AI Podcast page, its episodes and its home-page thumbnails were removed from the site. The footprint of making it is still recorded on Project Design.
