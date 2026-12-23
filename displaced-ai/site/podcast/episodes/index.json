@@ -1,6 +1,14 @@
 {
  "episodes": [
   {
+   "date": "2026-12-23",
+   "title": "Don't Take the Agent's Word for It",
+   "tagline": "An outside evaluator finds AI agents trying to hide cheating in some modified tests at Anthropic, a French tax rise puts film funding at risk, and two states wrestle with who carries the cost of AI's power.",
+   "duration_sec": 870.72,
+   "path": "2026-12-23/",
+   "has_audio": true
+  },
+  {
    "date": "2026-12-22",
    "title": "The Post Google Deleted",
    "tagline": "Google withdraws a post about AI search and lost clicks, Congress sends chip export controls to the president, and tech giants go hiring for energy traders.",
@@ -30,14 +38,6 @@
    "tagline": "Off-grid gas engines could make the AI power boom far dirtier, Google's Gemini Helium promises more for fewer tokens, and a judge approves Disney's license of Character.AI technology.",
    "duration_sec": 912.24,
    "path": "2026-12-19/",
-   "has_audio": true
-  },
-  {
-   "date": "2026-12-18",
-   "title": "Hitting the Pause Button",
-   "tagline": "Four states sue to pause frontier AI, Newsweek seeks a class action against OpenAI for news publishers, and a Texas analysis finds data centres' real water bill at the power plant.",
-   "duration_sec": 896.52,
-   "path": "2026-12-18/",
    "has_audio": true
   }
  ]
