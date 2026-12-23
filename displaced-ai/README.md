@@ -1,22 +1,23 @@
 # The Displacement Machine
 
-The site for The Displacement Machine project: an entry page (`index.html`), a home page (`home.html`) on how AI's footprint is displaced into data
-centres, grids, water and mines, two teaching resources (Going Green, Virtual sets) and two films
-(The Sustainable Set, The Displaced Shoot).
+The site for The Displacement Machine project: a landing page (`index.html`), a home page (`home.html`) on how AI's footprint is
+displaced into data centres, grids, water and mines, two teaching resources (Going Green and the island location shoot), a page
+with three films (`films.html`: The Displaced Shoot, From Virtual Production to AI, The Sustainable Set), a detective game
+(Eco Noir), a Policy page, and Project Design with the Displacement Ledger and the ethics pages.
 
 ## What is in this folder
 
 | Path | What it is |
 |---|---|
 | `site/` | The published site. Since 15 December 2026 it is open: pages are published as plain HTML, with no password. |
-| `source.tar.gz.enc` | An encrypted backup of the site source (without videos and the copied 3D walkthrough). |
-| `tools/lock.mjs` | Builds `site/` from `src/`: `--open` publishes plain pages, without it every page is encrypted behind the password; `--backup` refreshes `source.tar.gz.enc`. |
+| `source.tar.gz.enc` | An encrypted backup of the site source (without videos and the 3D walkthrough's models and libraries). |
+| `tools/lock.mjs` | Builds `site/` from `src/`: `--open` publishes plain pages with link previews and a sitemap and rebuilds the Ledger download; without it every page is encrypted behind the password; `--backup` refreshes `source.tar.gz.enc`. |
 | `tools/unlock-src.mjs` | Restores `src/` from the encrypted backup. |
 | `src/` | The plain source. Not committed (it would make the lock pointless in a public repository). |
 
 ## The Eco Noir game
 
-The game lives in `src/eco-noir/` (`play.html`, its fonts and 16 clips in `eco-noir/videos/`, about 188 MB) with its page in
+The game lives in `src/eco-noir/` (`play.html`, its fonts and 16 clips in `eco-noir/videos/`, about 52 MB; they were trimmed to the parts the game shows on 23 December 2026) with its page in
 `src/eco-noir.html`, and is rebuilt with the rest of the site. The encrypted backup leaves the clips out, so in a fresh
 checkout copy `site/eco-noir/videos/` back into `src/eco-noir/videos/` before rebuilding.
 The game was first published in commit 7e762eb. To bring in a new version made elsewhere, compare it with that commit's
@@ -32,18 +33,14 @@ The game was first published in commit 7e762eb. To bring in a new version made e
 
 ```bash
 DAI_PASSWORD='…' node tools/unlock-src.mjs          # restores src/
-# copy the videos back into src/videos/ and the walkthrough into src/resources/sustainable-set/
-#   (from going-green/vp-walkthrough: everything except film/ and tools/)
+# copy the videos back from site/videos/ into src/videos/ and from site/eco-noir/videos/ into src/eco-noir/videos/
+# the withdrawn 3D walkthrough is no longer published; its models and libraries are in this repository's history
+#   (commit 4311dc2, displaced-ai/site/resources/sustainable-set/)
 # edit src/…
 DAI_PASSWORD='…' node tools/lock.mjs --open --backup   # rebuild the open site/ and the encrypted backup
 ```
 
 To change the password, run `lock.mjs --backup` with the new one; the old password stops working.
-
-## Adding The Displaced Shoot video
-
-Put the file at `src/videos/the-displaced-shoot.mp4` and rebuild. The page plays the storyboard animatic until the
-file exists, then switches to the film on its own.
 
 ## What the lock did and did not cover (before the site was opened)
 

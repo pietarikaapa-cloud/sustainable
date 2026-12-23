@@ -9,10 +9,11 @@
 // password once, keeps the derived key on that device (localStorage, 30 days) and decrypts each page in place.
 // Media files (images, video, scripts) are copied unencrypted but are only referenced from encrypted pages.
 import { webcrypto as crypto } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, copyFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, copyFileSync, existsSync, mkdtempSync } from 'node:fs';
 import { join, dirname, relative, extname } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { tmpdir } from 'node:os';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src'), OUT = join(ROOT, 'site');
@@ -38,6 +39,7 @@ function walk(dir, out = []) {
   for (const n of readdirSync(dir)) {
     const p = join(dir, n);
     if (n === '.DS_Store' || n === 'BRIEF.md' || /^ROUND\d*\.md$/.test(n)) continue;
+    if (relative(SRC, p) === 'resources/sustainable-set') continue; // the 3D walkthrough is withdrawn; a redirect is written below
     if (dir === SRC && n === 'drafts') continue; // unpublished drafts stay in the encrypted source only
     statSync(p).isDirectory() ? walk(p, out) : out.push(p);
   }
@@ -87,6 +89,54 @@ await open(k);
 })();
 </script></body></html>`;
 
+// The public address, used for canonical links, link previews and the sitemap
+const BASE = 'https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/';
+const esc = (s) => s.replace(/"/g, '&quot;');
+const sitemap = [];
+function head(html, rel) {
+  if (/name="robots" content="noindex|http-equiv="refresh"/.test(html)) return html; // redirects and unlisted pages
+  const url = BASE + (rel === 'index.html' ? '' : rel.replace(/(^|\/)index\.html$/, '$1'));
+  const up = '../'.repeat(rel.split('/').length - 1);
+  const title = (html.match(/<title>([^<]*)/) || [])[1] || 'The Displacement Machine';
+  const desc = (html.match(/name="description" content="([^"]*)/) || [])[1] || '';
+  sitemap.push(url);
+  const tags = [
+    `<link rel="canonical" href="${url}">`,
+    `<link rel="icon" type="image/svg+xml" href="${up}assets/favicon.svg">`,
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="The Displacement Machine">',
+    `<meta property="og:title" content="${esc(title)}">`,
+    desc && `<meta property="og:description" content="${desc}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:image" content="${BASE}assets/og.jpg">`,
+    '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+    '<meta property="og:image:alt" content="A power station beside a data centre, a frame from the project\'s film From Virtual Production to AI">',
+    '<meta name="twitter:card" content="summary_large_image">',
+  ].filter((x) => x && !(x.includes('canonical') && /rel="canonical"/.test(html)) && !(x.includes('rel="icon"') && /rel="icon"/.test(html)));
+  return html.replace('</title>', '</title>\n' + tags.join('\n'));
+}
+
+// The Ledger download: the page, its clips and fonts as one folder that works offline
+function ledgerZip() {
+  const tmp = mkdtempSync(join(tmpdir(), 'ledger-')), dir = join(tmp, 'displacement-ledger');
+  let h = readFileSync(join(SRC, 'ledger.html'), 'utf8');
+  h = h.replace(/assets\/ledger\/clips\//g, 'clips/').replace(/assets\/fonts\//g, 'fonts/')
+    .replace(/<script src="shared\/[^>]*><\/script>\s*/g, '')
+    .replace(/href="(?=(?:project-design|films|home|policy|how-made|ethics\/[a-z0-9-]+)\.html)/g, `href="${BASE}`);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), h);
+  copyFileSync(join(SRC, 'assets/ledger/README.txt'), join(dir, 'README.txt'));
+  for (const [a, b] of [['assets/ledger/clips', 'clips'], ['assets/fonts/archivo', 'fonts/archivo'], ['assets/fonts/atkinson-hyperlegible', 'fonts/atkinson-hyperlegible']]) {
+    mkdirSync(join(dir, b), { recursive: true });
+    for (const n of readdirSync(join(SRC, a))) copyFileSync(join(SRC, a, n), join(dir, b, n));
+  }
+  const zip = join(SRC, 'assets/ledger/displacement-ledger.zip');
+  rmSync(zip, { force: true });
+  execFileSync('zip', ['-qrX', zip, 'displacement-ledger'], { cwd: tmp });
+  rmSync(tmp, { recursive: true, force: true });
+}
+if (OPEN) ledgerZip();
+
 rmSync(OUT, { recursive: true, force: true });
 let pages = 0, files = 0;
 for (const f of walk(SRC)) {
@@ -96,17 +146,29 @@ for (const f of walk(SRC)) {
   mkdirSync(dirname(dst), { recursive: true });
   if (extname(f) === '.html') {
     const html = readFileSync(f, 'utf8');
-    writeFileSync(dst, OPEN ? html : gate(await enc(html), 'The Displacement Machine'));
+    writeFileSync(dst, OPEN ? head(html, rel) : gate(await enc(html), 'The Displacement Machine'));
     pages++;
   } else { copyFileSync(f, dst); files++; }
 }
-writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+if (OPEN) {
+  const dir = join(OUT, 'resources/sustainable-set');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>The Displacement Machine</title>
+<meta http-equiv="refresh" content="0;url=../../films.html#sustainable-set">
+<style>body{margin:0;background:#0a0b0b;color:#ece6da;font:18px/1.5 system-ui,sans-serif;padding:40px 20px}a{color:inherit}</style></head>
+<body><p>The 3D walkthrough has been withdrawn. <a href="../../films.html#sustainable-set">Watch the film made from it</a></p></body></html>
+`);
+  writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.sort().map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+}
+writeFileSync(join(OUT, 'robots.txt'), OPEN ? `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
 console.log(`site/: ${pages} ${OPEN ? 'open' : 'encrypted'} pages, ${files} other files`);
 
 if (process.argv.includes('--backup')) {
-  const tar = execFileSync('tar', ['-czf', '-', '--exclude=videos', '--exclude=*.m4a', '--exclude=resources/sustainable-set', '-C', SRC, '.'], { maxBuffer: 1 << 30 });
+  const tar = execFileSync('tar', ['-czf', '-', '--exclude=videos', '--exclude=*.m4a', '--exclude=resources/sustainable-set/assets', '--exclude=resources/sustainable-set/vendor', '-C', SRC, '.'], { maxBuffer: 1 << 30 });
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, tar));
   writeFileSync(join(ROOT, 'source.tar.gz.enc'), Buffer.concat([Buffer.from('DAI1'), Buffer.from(SALT), Buffer.from(iv), Buffer.from(ct)]));
-  console.log(`source.tar.gz.enc: ${(ct.length / 1e6).toFixed(1)} MB (videos, podcast audio and the copied walkthrough excluded)`);
+  console.log(`source.tar.gz.enc: ${(ct.length / 1e6).toFixed(1)} MB (videos and the walkthrough’s models and libraries excluded)`);
 }

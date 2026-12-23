@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Desert Island Film Shoot · 360° Location Tour</title>
+<title>Island location shoot · 360° Location Tour</title>
+<link rel="canonical" href="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/resources/desert-island/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Displacement Machine">
+<meta property="og:title" content="Island location shoot · 360° Location Tour">
+<meta property="og:url" content="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/resources/desert-island/">
+<meta property="og:image" content="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A power station beside a data centre, a frame from the project's film From Virtual Production to AI">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:"Sofia Sans Extra Condensed";src:url(../../assets/fonts/sofia-sans-extra-condensed/sofia-sans-extra-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Sofia Sans Extra Condensed";src:url(../../assets/fonts/sofia-sans-extra-condensed/sofia-sans-extra-condensed-latin-900-normal.woff2) format("woff2");font-weight:800 900;font-display:swap}
@@ -268,6 +279,11 @@ body{font-variant-numeric:tabular-nums}
 .db-how p{margin:8px 0 0}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+#db-save{margin-left:10px}
+.fb-why{display:block;margin-top:12px;font-size:14px}
+.fb-why input{display:block;width:100%;margin-top:6px;padding:10px 12px;font:inherit;font-size:16px;color:inherit;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.3)}
+.db-miss{display:block;margin:8px auto 0;padding:9px 16px;font:inherit;font-size:14px;color:inherit;background:none;border:1px solid rgba(255,255,255,.35);cursor:pointer}
 </style>
 </head>
 <body>
@@ -281,10 +297,11 @@ body{font-variant-numeric:tabular-nums}
 <!-- ── Cinematic Intro ── -->
 <div id="intro">
   <div class="intro-eyebrow">A teaching tool for media production students</div>
-  <h1 class="intro-title">The Desert Island<br>Film Shoot</h1>
+  <h1 class="intro-title">Island location<br>shoot</h1>
   <div class="intro-subtitle">A 360° location tour</div>
   <div class="intro-divider"></div>
   <p class="intro-brief">You are the sustainability consultant on a three-week shoot on a remote island. The director worries you will slow things down and the crew worries you will take their generator away. The client has asked for a net-zero shoot, and the island council wants its reef left as it found it and its water and fuel supplies left intact.<br><br>At each of ten locations, look around and then choose how the production should work there. Your choices add up to a footprint score in points, which the author set by hand as teaching values.</p>
+  <p class="intro-brief" style="border-left:2px solid currentColor;padding-left:14px;text-align:left">The scoring assumes that work done in a studio is the most sustainable approach, because travel to a location can cause more emissions than virtual production or AI. That is an assumption of the teaching tool and should not be read as advice to industry. <a href="../../walkthroughs.html#assumption" style="color:inherit">Read about this assumption</a>.</p>
   <div class="intro-stats">
     <div class="intro-stat"><span class="st-val">10</span><span class="st-lbl">locations</span></div>
     <div class="intro-stat"><span class="st-val">4</span><span class="st-lbl">options at each</span></div>
@@ -302,7 +319,7 @@ body{font-variant-numeric:tabular-nums}
 <div id="hud" class="hidden">
   <div id="topbar">
     <div id="brand-row">
-      <div id="brand">The Desert Island Film Shoot</div>
+      <div id="brand">Island location shoot</div>
       <div id="stop-badge">—</div>
     </div>
     <div id="strip"></div>
@@ -376,6 +393,7 @@ body{font-variant-numeric:tabular-nums}
       <li>IEA (2026) <i>Key Questions on Energy and AI</i>. Data centres used about 485 TWh in 2025; the IEA projects about 950 TWh by 2030, around 3% of global electricity. <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary" target="_blank" rel="noopener">IEA</a></li>
     </ol>
     <button class="db-replay" id="db-replay">Take the tour again</button>
+      <button class="db-save" id="db-save">Download your choices</button>
     <a class="db-back" href="../../going-green.html">← Back to Going Green</a>
   </div>
 </div>
@@ -498,7 +516,8 @@ const weighted=(fp,slug)=>fp*WEIGHT[slug];
 // change at its location; where that alters a score the option carries wRule (its score with the
 // rule on). A class can set it with ?rule=on in the link.
 let RULE=false;
-try{ RULE=new URLSearchParams(location.search).get('rule')==='on'; }catch(e){}
+let SHOWPTS=false; // ?points=on shows every score before the choice, for tutors
+try{ const q=new URLSearchParams(location.search); RULE=q.get('rule')==='on'; SHOWPTS=q.get('points')==='on'; }catch(e){}
 const optFP=o=>(RULE&&o.wRule!=null)?o.wRule:o.fp;
 const chFP=slug=>{ const ch=choices[slug]; return ch?optFP(NODES.find(n=>n.slug===slug).opts[ch.optIdx]):100; };
 
@@ -521,7 +540,7 @@ const BRIEFS = {
 // ================================================================
 // STATE
 // ================================================================
-const choices = {}; // slug -> {optIdx}
+const choices = {}; // slug -> {optIdx, why}
 let cur = 0;
 let tourActive = false;
 
@@ -688,7 +707,7 @@ function openSheet(){
       (fp>=70?' sel-bad':fp>=50?' sel-mid':' sel'):'');
     btn.innerHTML=(o.ai?'<span class="ai-tag">Uses AI</span>':'')+
       `<span class="ot">${o.t}</span>`+
-      `<span class="pts">Footprint points: ${fp===100?'100 (the assumed default plan)':fp+' out of 100'}</span>`;
+      `<span class="pts"${existing||SHOWPTS?'':' hidden'}>Footprint points: ${fp===100?'100 (the assumed default plan)':fp+' out of 100'}</span>`;
     if(!existing) btn.addEventListener('click',()=>selectOpt(idx));
     else if(existing.optIdx!==idx) btn.style.opacity='.35';
     container.appendChild(btn);
@@ -708,6 +727,7 @@ function selectOpt(optIdx){
   const n=NODES[cur]; const o=n.opts[optIdx];
   choices[n.slug]={optIdx};
   const fp=optFP(o);
+  document.querySelectorAll('.sh-opts .pts').forEach(p=>p.hidden=false); // all four scores, once the choice is made
   document.querySelectorAll('.sh-opts .opt').forEach((b,i)=>{
     b.style.pointerEvents='none';
     if(i===optIdx){ b.className='opt'+(fp>=70?' sel-bad':fp>=50?' sel-mid':' sel'); }
@@ -728,12 +748,14 @@ function renderFeedback(n, optIdx){
     aiNote='This option uses AI, and its computing has an energy cost of its own, which is part of this score. ';
     if(o.wRule!=null) aiNote+=RULE?`With the precautionary rule on, this option scores ${o.wRule} where it would otherwise score ${o.fp}, which makes it worse than the other changes here. `:`With the precautionary rule on it would score ${o.wRule}. `;
     else aiNote+='It scores worse than the other changes here on its own described outcome, with or without the precautionary rule. ';
-    aiNote='<br><br><em style="color:#c9b8ff;font-size:13px">'+aiNote+'See the footprint ledger in <a href="../sustainable-set/index.html?stage=6" style="color:inherit">stage six of the walkthrough</a>.</em>';
+    aiNote='<br><br><em style="color:#c9b8ff;font-size:13px">'+aiNote+'The film <a href="../../films.html#sustainable-set" style="color:inherit">The Sustainable Set</a> follows that computing into the data centre.</em>';
   }
   const wrap=document.createElement('div'); wrap.className='fb-wrap';
   wrap.innerHTML=`<div class="fb-label"><span>${label}</span><span>${fp} / 100 (illustrative)</span></div>`+
     `<div class="fb-bar"><div class="fb-fill" style="width:${fp}%;background:${color}"></div></div>`+
-    `<div class="fb-text">${o.r}${aiNote}</div>`;
+    `<div class="fb-text">${o.r}${aiNote}</div>`+
+    `<label class="fb-why">Why this one? <input type="text" maxlength="300" autocomplete="off" placeholder="One line, kept in your results"></label>`;
+  const why=wrap.querySelector('input'); why.value=choices[n.slug].why||''; why.addEventListener('input',()=>{ choices[n.slug].why=why.value; });
   const foot=$('sh-foot');
   if(foot) foot.insertAdjacentElement('beforebegin', wrap);
   else $('sheet').appendChild(wrap);
@@ -769,15 +791,6 @@ function attachHUDEvents(){
       if((e.key==='Enter'||e.key===' ')&&tourActive&&(e.target===document.body||e.target===renderer.domElement)){ e.preventDefault(); openSheet(); }
     }
   });
-  let swipeX=0;
-  renderer.domElement.addEventListener('touchstart',e=>{ swipeX=e.touches[0].clientX; },{passive:true});
-  renderer.domElement.addEventListener('touchend',e=>{
-    const dx=e.changedTouches[0].clientX-swipeX;
-    if(Math.abs(dx)>55&&!$('sheet').classList.contains('show')){
-      if(dx<0&&cur<NODES.length-1) goTo(cur+1);
-      if(dx>0&&cur>0) goTo(cur-1);
-    }
-  },{passive:true});
 }
 
 // ================================================================
@@ -791,6 +804,7 @@ function showDebrief(){
     return NODES.find(n=>n.slug===k).opts[ch.optIdx].ai;
   }).length;
 
+  const missing=NODES.filter(n=>!choices[n.slug]);
   const color=totalFP<=400?'#00e676':totalFP<=600?'#ffab00':'#ff3d00';
   let grade,gradeLabel,verdict;
   if(totalFP<=280){
@@ -813,12 +827,18 @@ function showDebrief(){
     verdict='You chose the high-impact default each time. Take the tour again and compare the options at each location.';
   }
 
+  if(missing.length){
+    grade=(10-missing.length)+' of 10'; gradeLabel='Not finished yet';
+    verdict='You have chosen at '+(10-missing.length)+' of 10 locations. A result needs a choice at every one. Still to visit:';
+  }
   $('db-rule-state').textContent=RULE?'on':'off';
   $('db-title').textContent=grade;
   $('db-grade-label').textContent=gradeLabel;
-  $('db-score-num').textContent=totalFP;
-  $('db-score-num').style.color=color;
+  $('db-score-num').textContent=missing.length?'—':totalFP;
+  $('db-score-num').style.color=missing.length?'':color;
   $('db-verdict').textContent=verdict;
+  if(missing.length) missing.forEach(n=>{ const b=document.createElement('button'); b.type='button'; b.className='db-miss'; b.textContent=n.name;
+    b.addEventListener('click',()=>{ $('debrief').classList.add('hidden'); $('hud').classList.remove('hidden'); goTo(NODES.indexOf(n)); }); $('db-verdict').appendChild(b); });
 
   $('db-ai-text').innerHTML=aiCount===0?
     `You chose <strong>no options that use AI</strong>. Consider whether that was a reasoned choice at each location.`:
@@ -826,12 +846,12 @@ function showDebrief(){
 
   const rows=$('db-rows'); rows.innerHTML='';
   NODES.forEach(n=>{
-    const fp=chFP(n.slug);
-    const cls=fp<45?'g':fp<70?'a':'r';
+    const seen=!!choices[n.slug], fp=seen?chFP(n.slug):0;
+    const cls=!seen?'':fp<45?'g':fp<70?'a':'r';
     const row=document.createElement('div'); row.className='db-row';
     row.innerHTML=`<span class="ri">${NODES.indexOf(n)+1}</span><span class="rn">${n.name}</span>`+
       `<div class="db-row-bar"><div class="db-row-fill" style="width:${fp}%;background:${fp<45?'#00e676':fp<70?'#ffab00':'#ff3d00'}"></div></div>`+
-      `<span class="rc ${cls}">${fp}</span>`;
+      `<span class="rc ${cls}">${seen?fp:'not visited'}</span>`;
     rows.appendChild(row);
   });
 
@@ -850,6 +870,13 @@ document.querySelectorAll('.rule-toggle').forEach(t=>t.addEventListener('change'
   if(!$('debrief').classList.contains('hidden')){ const y=$('debrief').scrollTop; showDebrief(); $('debrief').scrollTop=y; }
 }));
 syncRule();
+$('db-save').addEventListener('click',()=>{
+  const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+  const out=[['Location','Choice','Footprint points (illustrative)','Why this one']].concat(NODES.map(n=>{ const c=choices[n.slug]; return c?[n.name,n.opts[c.optIdx].t,chFP(n.slug),c.why||'']:[n.name,'not visited','','']; }));
+  out.push(['Precautionary rule',RULE?'on':'off','','']);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+out.map(x=>x.map(q).join(',')).join('\r\n')],{type:'text/csv'}));
+  a.download='island-tour-choices.csv'; a.click();
+});
 $('db-replay').addEventListener('click',()=>{
   Object.keys(choices).forEach(k=>delete choices[k]);
   $('debrief').classList.add('hidden');

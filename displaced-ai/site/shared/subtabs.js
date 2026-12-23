@@ -12,7 +12,7 @@
   if (pg === 'design') {
     // Project Design has its own pair: the research page and the Displacement Ledger briefing tool
     const onLedger = b.dataset.sub === 'ledger';
-    bar.innerHTML = `<div class="in"><a href="${root}project-design.html"${onLedger ? '' : ' aria-current="page"'}>Project Design</a><a href="${root}ledger.html"${onLedger ? ' aria-current="page"' : ''}>Displacement Ledger</a><a class="pd" href="${root}assets/ledger/displacement-ledger.zip" download>Download the ledger<span class="sr"> (zip, 2.8 MB)</span></a></div>`;
+    bar.innerHTML = `<div class="in"><a href="${root}project-design.html"${onLedger ? '' : ' aria-current="page"'}>Project Design</a><a href="${root}ledger.html"${onLedger ? ' aria-current="page"' : ''}>Displacement Ledger</a><a class="pd" href="${root}assets/ledger/displacement-ledger.zip" download>Download the ledger<span class="sr"> (zip, 3.3 MB)</span></a></div>`;
   } else if (/^film(s|-[12])$/.test(pg)) {
     // one page holds the three films; the two film ethics pages sit beside it
     const cur = id => pg === id ? ' aria-current="page"' : '';

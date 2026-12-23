@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How this site was made · The Displacement Machine</title>
+<link rel="canonical" href="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/how-made.html">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Displacement Machine">
+<meta property="og:title" content="How this site was made · The Displacement Machine">
+<meta property="og:description" content="Who and what made each part of The Displacement Machine, and what we can say about the footprint of making and delivering it.">
+<meta property="og:url" content="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/how-made.html">
+<meta property="og:image" content="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A power station beside a data centre, a frame from the project's film From Virtual Production to AI">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Who and what made each part of The Displacement Machine, and what we can say about the footprint of making and delivering it.">
 <style>
 @font-face{font-family:"Antonio";src:url(assets/fonts/antonio/antonio-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -72,16 +84,28 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:v
     <h2 id="h-made">What made what</h2>
     <ul class="made">
       <li class="code"><span class="glyph" aria-hidden="true">&lt;/&gt;</span><div><span class="t">Website code and text</span>
-        <p>Written with Claude, Anthropic’s AI model, working as coding agents under Pietari Kääpä’s direction.</p></div></li>
+        <p>Written with Claude, Anthropic’s AI model, working as coding agents under Pietari Kääpä’s direction. That includes Project Design, Policy and the ethics pages, and the emissions calculations. The Displacement Ledger was also made with Claude.</p></div></li>
       <li><img src="assets/sustainable-set/poster.jpg" alt="Frame from The Sustainable Set: a virtual-production stage with an LED wall" width="640" height="360" loading="lazy">
         <span class="t">The Sustainable Set</span>
-        <p>Rendered frame by frame from the 3D walkthrough, without the use of any image or video generator.</p></li>
+        <p>Rendered frame by frame from a 3D studio built in code by Claude, without the use of any image or video generator.</p></li>
       <li><img src="assets/walkthroughs/stage-lapland.jpg" alt="The 3D walkthrough: a stage with a snowy forest on the LED wall" loading="lazy">
-        <span class="t">The 3D walkthrough</span>
-        <p>three.js, CC0 models and textures (Poly Haven, ambientCG), MakeHuman characters with Mixamo animations. The items it labels “made with AI” are the ones that would be made with AI on a real stage. In the walkthrough, code draws them along with everything else.</p></li>
+        <span class="t">The 3D studio</span>
+        <p>The scene behind the film: three.js, CC0 models and textures (Poly Haven, ambientCG) and MakeHuman characters with Mixamo animations. The things it labels “made with AI” are ones that would be made with AI on a real stage, and here they are drawn in code. It could be visited as a walkthrough until December 2026, when it was withdrawn because it did not run reliably.</p></li>
       <li><img src="assets/displaced-shoot/poster.jpg" alt="Frame from The Displaced Shoot" width="1280" height="720" loading="lazy">
         <span class="t">The Displaced Shoot</span>
-        <p>Made by Pietari Kääpä with Claude, ChatGPT, Seedance and Gemini. The Films page also holds From Virtual Production to AI, generated with Google Gemini and edited by Claude.</p></li>
+        <p>Made by Pietari Kääpä with Claude, ChatGPT, Seedance 2.0 and Gemini. The presenter is the author’s own likeness.</p></li>
+      <li><img src="assets/home/thumbs/vp-1.jpg" alt="Frame from From Virtual Production to AI" loading="lazy">
+        <span class="t">From Virtual Production to AI</span>
+        <p>Twenty clips generated with Google Gemini by Pietari Kääpä, edited and captioned by Claude.</p></li>
+      <li><img src="assets/eco-noir/poster.jpg" alt="Frame from the game Eco Noir" loading="lazy">
+        <span class="t">Eco Noir</span>
+        <p>Sixteen clips generated with Gemini and Google’s AI tools by Pietari Kääpä. Claude wrote the game’s code and text to the author’s brief.</p></li>
+      <li><img src="assets/home/thumbs/gg-1.jpg" alt="An island location from the Going Green tool" loading="lazy">
+        <span class="t">Going Green and the island tour</span>
+        <p>Code by Claude. The 360° panoramas of the island were made with ChatGPT. The figures in the game are MakeHuman models.</p></li>
+      <li><img src="assets/home/set-aurora.jpg" alt="A virtual studio with a snowy forest and aurora on its LED wall" loading="lazy">
+        <span class="t">Single pictures</span>
+        <p>The robot on the landing page was made with Gemini. The picture that opens the home page is an early render from The Sustainable Set.</p></li>
     </ul>
   </section>
 
@@ -91,32 +115,39 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:v
       <caption>The table gives measured values and says where nothing was measured. Estimates follow below it.</caption>
       <tr><th scope="row">Rendering The Sustainable Set</th><td class="n">42 min</td><td>
         <p>An earlier cut, 4 min 44 s long, took 42 minutes 9 seconds of wall-clock time on 10 December 2026, encode included, and consisted of 6,828 frames at 1280×720 and 24 frames a second. It ran on a machine with 4 virtual CPUs (Intel Xeon), 15 GB of memory and no graphics card, so WebGL ran in software (SwiftShader) in a headless browser with two render workers. The current 3 min 57 s cut is 5,688 frames, rendered on the same kind of machine with three workers in about 27 minutes.</p>
-        <p>Only the time and hardware were recorded. The render ran on a shared cloud machine with no power meter and an unknown grid, so no energy was measured. <a href="project-design.html#film-1">Project Design</a> estimates the render at about 150 g CO₂e (40 to 360 g), counting the re-renders and a comparison of other ways to render it. The render logs show at least seven full renders and five partial runs between 7 and 15 December, about 3.6 hours of machine time; an earlier Blender test of the street, about 110 minutes on four CPUs, is counted as well. The <a href="ethics/film-1.html">footprint page for The Sustainable Set</a> lists every logged run.</p></td></tr>
+        <p>Only the time and hardware were recorded. The render ran on a shared cloud machine with no power meter and an unknown grid, so no energy was measured. <a href="project-design.html#film-1">Project Design</a> estimates the renders at about 150 g CO₂e (40 to 360 g), counting the re-renders and a comparison of other ways to render it. The render logs show at least seven full renders and five partial runs between 7 and 15 December, about 3.6 hours of machine time; an earlier Blender test of the street, about 110 minutes on four CPUs, is counted as well. The <a href="ethics/film-1.html">footprint page for The Sustainable Set</a> lists every logged run.</p></td></tr>
       <tr><th scope="row">Building the site with AI agents</th><td class="n">–</td><td>
-        <p>This was not measured. <a href="project-design.html#site">Project Design</a> gives an estimate of about 19 kg CO₂e (4.8 to 95 kg).</p></td></tr>
+        <p>This was not measured. <a href="project-design.html#site">Project Design</a> gives an estimate of about 36 kg CO₂e (12 to 138 kg), based on the tokens logged from 29 November to 23 December 2026.</p></td></tr>
       <tr><th scope="row">Sending it to you: selected cold page loads</th><td class="n">4.5 MB</td><td>
-        <p>The nine pages listed below, each loaded once in a desktop browser with an empty cache. The sizes are decoded file sizes, before any compression by the web server. The bytes actually sent over the network were not recorded separately. Pictures that load only when the reader scrolls to them are not counted, nor is streaming a film (see the rows below), and repeat visits served from the browser’s cache would send less. Project Design, Policy, the Ledger and the four ethics pages were not measured, and pages edited since may have changed size. The 3D studio walkthrough, 41.8 MB on its own, was withdrawn in December 2026.</p>
-        <ul class="pages"><li>Landing <b>282 KB</b></li><li>Home <b>604 KB</b></li><li>Going Green <b>509 KB</b></li><li>Location emissions walkthrough <b>652 KB</b></li><li>The Sustainable Set page, now part of Films <b>566 KB</b></li><li>The Displaced Shoot page, now part of Films <b>474 KB</b></li><li>This page <b>348 KB</b></li><li>Going Green tool <b>338 KB</b></li><li>Island tour <b>744 KB</b></li></ul></td></tr>
-      <tr><th scope="row">Playing a film once</th><td class="n">65 MB</td><td>
-        <p>The Sustainable Set: 65 MB at 720p, or 13 MB at 480p, which narrow screens get by default. The Displaced Shoot: 30 MB.</p></td></tr>
+        <p>The nine pages listed below, each loaded once in a desktop browser with an empty cache. The sizes are decoded file sizes, before any compression by the web server. The bytes actually sent over the network were not recorded separately. Pictures that load only when the reader scrolls to them are not counted, nor is streaming a film (see the rows below), and repeat visits served from the browser’s cache would send less. Eco Noir, Project Design, Policy, the Ledger and the four ethics pages were not measured, and pages edited since may have changed size. The 3D studio walkthrough, 41.8 MB on its own, was withdrawn in December 2026.</p>
+        <ul class="pages"><li>Landing <b>282 KB</b></li><li>Home <b>604 KB</b></li><li>Going Green <b>509 KB</b></li><li>Island location shoot <b>652 KB</b></li><li>The Sustainable Set page, now part of Films <b>566 KB</b></li><li>The Displaced Shoot page, now part of Films <b>474 KB</b></li><li>This page <b>348 KB</b></li><li>Going Green tool <b>338 KB</b></li><li>Island tour <b>744 KB</b></li></ul></td></tr>
+      \1
+      <tr><th scope="row">Playing Eco Noir once</th><td class="n">15–40 MB</td><td>
+        <p>The amount depends on how many shots a team chooses. The game’s clips come to 52 MB in all.</p></td></tr>
     </table>
     <h3 id="h-est">Estimates*</h3>
-    <p class="fn" style="margin:0 0 12px">Each figure is a central estimate with illustrative low and high scenarios in brackets. The real value can lie outside those scenarios, which also leave out activities that were not measured.</p>
+    <p class="fn" style="margin:0 0 12px">Each figure is a central estimate with low and high scenarios in brackets. The real value can lie outside those scenarios, which also leave out activities that were not measured.</p>
     <ul class="est">
-      <li>Building the site with AI agents: about 19 kg CO₂e (4.8 to 95 kg).</li>
-      <li>Rendering The Sustainable Set, every logged render, the Blender test and the render comparison included: about 150 g (40 to 360 g).</li>
-      <li>Making The Displaced Shoot (Seedance): about 4.0 kg (1.0 to 13 kg).</li>
-      <li>Making From Virtual Production to AI (Gemini, edited by Claude): about 1.1 kg (0.36 to 4.3 kg).</li>
-      <li>Together: about 24 kg (6.2 to 113 kg).</li>
+      <li>Building the site with AI agents: about 36 kg CO₂e (12 to 138 kg).</li>
+      <li>Rendering The Sustainable Set, every logged render, the Blender test and the render comparison included: about 150 g (40 to 360 g). The coding of the scene is in the line above.</li>
+      <li>Making The Displaced Shoot (Seedance): about 2.8 kg (1.0 to 9.2 kg).</li>
+      <li>Making From Virtual Production to AI (Gemini, edited by Claude): about 0.86 kg (0.35 to 3.4 kg).</li>
+      <li>Generating the clips of Eco Noir: about 0.35 kg (0.18 to 0.83 kg).</li>
+      <li>Together: about 40 kg (13 to 150 kg).</li>
       <li>Delivering one visit to the site: about 1.2 g (0.3 to 9.9 g).</li>
     </ul>
-    <p class="fn">The 24 kg covers the modelled production activities up to 19 December 2026, worked out from the activity records available and borrowed energy figures. It is a partial estimate that leaves out the author’s research chats with AI assistants, some earlier development work, any renders missing from the logs and the training of text and image models. The figures for the two AI films include a rough share of the video model’s training.</p>
+    <p class="fn">The 40 kg covers the modelled production activities up to 23 December 2026, worked out from the activity records available and borrowed energy figures. It leaves out the author’s research chats with AI assistants, some earlier development work, any renders missing from the logs and the training of the AI models. A rough share of training the video models, about 1.5 kg (0 to 5.1 kg), is given separately on Project Design.</p>
     <p class="fn">* Last updated 23 December 2026. This is a live site, and these estimates change as it does. The working is on the <a href="project-design.html#summary">Project Design</a> page, and for From Virtual Production to AI on the <a href="films.html#vpH">Films</a> page.</p>
+  </section>
+
+  <section aria-labelledby="h-acc">
+    <h2 id="h-acc">Accessibility</h2>
+    <p>The three films have captions and a written transcript on the Films page. The charts on Project Design have tables or text versions beside them, and motion is reduced for readers whose device asks for that. The 360° tour, the 3D game in Going Green and Eco Noir depend heavily on pictures and have no full text version. The site has been checked by software and by Claude on desktop and phone sizes. Nobody who uses a screen reader has tested it yet.</p>
   </section>
 
   <footer>
     <a href="home.html">The Displacement Machine</a>
-    <span>Pictures on this page: frames from the films and the walkthrough</span>
+    <span>Pictures on this page: frames from the films, the game and the teaching tools</span>
   </footer>
 </main>
 <script src="shared/nav.js" defer data-root="./"></script>

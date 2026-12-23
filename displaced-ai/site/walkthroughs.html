@@ -3,8 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Location emissions walkthrough · The Displacement Machine</title>
-<meta name="description" content="Teaching resource 2: a location emissions walkthrough. A 360° tour of a desert-island film shoot, deciding how the crew works at ten locations.">
+<title>Island location shoot · The Displacement Machine</title>
+<link rel="canonical" href="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/walkthroughs.html">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Displacement Machine">
+<meta property="og:title" content="Island location shoot · The Displacement Machine">
+<meta property="og:description" content="Teaching resource 2: an island location shoot. A 360° tour of a desert-island film shoot, deciding how the crew works at ten locations.">
+<meta property="og:url" content="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/walkthroughs.html">
+<meta property="og:image" content="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A power station beside a data centre, a frame from the project's film From Virtual Production to AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Teaching resource 2: an island location shoot. A 360° tour of a desert-island film shoot, deciding how the crew works at ten locations.">
 <style>
 @font-face{font-family:"Archivo WT";src:url(assets/fonts/archivo/archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(assets/fonts/archivo/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 
@@ -148,28 +160,40 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+.assume{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:10px clamp(20px,4vw,56px);padding:clamp(22px,3vw,38px) clamp(16px,4vw,56px);background:#10130f;border-bottom:1px solid rgba(255,255,255,.12)}
+.assume h2{margin:0;font-size:clamp(22px,2.3vw,30px);line-height:1.15}
+.assume p{margin:0 0 .8em;max-width:68ch;font-size:17px;line-height:1.55}.assume p:last-child{margin:0}
+@media (max-width:760px){.assume{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body data-page="teach-2">
 
-<!-- ═════════ 01 · THE DESERT ISLAND ═════════ -->
+<section class="assume" id="assumption" aria-labelledby="as-h">
+  <h2 id="as-h">What the game assumes</h2>
+  <div>
+    <p>The game assumes that a studio-based shoot is the most sustainable approach. By its logic, travelling to a location can cause more emissions than work done in virtual production or with AI.</p>
+    <p>This is not a solution one could recommend to the industry, and it would cut back on the creativity of film and television production. These concerns are being evaluated as part of the project and will be included in any publication that comes out of it.</p>
+  </div>
+</section>
+
+<!-- ═════════ 01 · THE ISLAND ═════════ -->
 <section id="island" aria-labelledby="t-island">
   <canvas id="pano" tabindex="0" role="img" aria-label="360 degree AI-generated image of a location on the fictional island, made with ChatGPT. Drag, or use the arrow keys, to look around."></canvas>
   <div id="pano-fallback" hidden></div>
   <div class="vignette"></div>
 
   <header class="slate">
-    <h1>Location emissions walkthrough<span>Teaching resource 2: a 360° location tour</span></h1>
+    <h1>Island location shoot<span>Teaching resource 2: a 360° location tour</span></h1>
   </header>
 
   <div class="drag-cue" id="cue" aria-hidden="true">Drag to look around</div>
 
   <div class="island-copy">
     <div class="copy-box">
-      <h2 class="wide" id="t-island">The Desert Island Film Shoot<small>A 360° virtual location tour</small></h2>
+      <h2 class="wide" id="t-island">Tour the island<small>A 360° virtual location tour</small></h2>
       <p class="what">Students act as sustainability consultant to a shoot on a fictional island, choosing how the crew works at ten locations. A points meter compares the choices on a teaching scale, with no measured emissions behind it.</p>
       <div class="launch-row">
-        <button type="button" class="launch" data-launch="resources/desert-island/index.html" data-title="The Desert Island Film Shoot · Virtual Location Tour">Open the tour full screen</button>
+        <button type="button" class="launch" data-launch="resources/desert-island/index.html" data-title="Island location shoot · Virtual Location Tour">Open the tour full screen</button>
         <a class="alt" href="resources/desert-island/index.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
       </div>
     </div>
@@ -197,9 +221,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </section>
 
 <footer class="end">
-  <span>The Displacement Machine: teaching resource 2, location emissions walkthrough</span>
+  <span>The Displacement Machine: teaching resource 2, island location shoot</span>
   <span>The island is fictional. Its panoramas were made with ChatGPT.</span>
-  <span>Last updated 19 December 2026</span>
+  <span>Last updated 23 December 2026</span>
   <a href="how-made.html">How this site was made</a>
 </footer>
 

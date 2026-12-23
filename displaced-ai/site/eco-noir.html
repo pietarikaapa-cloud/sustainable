@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eco Noir: The Carbon Ledger · The Displacement Machine</title>
+<link rel="canonical" href="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/eco-noir.html">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Displacement Machine">
+<meta property="og:title" content="Eco Noir: The Carbon Ledger · The Displacement Machine">
+<meta property="og:description" content="Eco Noir: The Carbon Ledger, a branching detective film that students produce as they watch. Their crew, power and set decisions change the cut and its carbon ledger. Built from AI-generated clips.">
+<meta property="og:url" content="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/eco-noir.html">
+<meta property="og:image" content="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A power station beside a data centre, a frame from the project's film From Virtual Production to AI">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Eco Noir: The Carbon Ledger, a branching detective film that students produce as they watch. Their crew, power and set decisions change the cut and its carbon ledger. Built from AI-generated clips.">
 <link rel="preload" href="assets/fonts/antonio/antonio-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -90,9 +102,10 @@ ol.steps li::marker,ul.plain li::marker{color:var(--accent);font-family:var(--tc
     <ol class="steps">
       <li>The team names its production company and hires three of eight departments, among them a diesel generator rig, a solar battery kit, an LED virtual production stage, an AI production planner and a local crew who travel by tram and bike. Each one opens up some options later and makes others cheaper.</li>
       <li>At each decision the team chooses where the story goes and how that scene is made. Some choices are about the story: stake out the truck depot, find the victim’s family, arrest the executive in public. Others are practical: send an armoured convoy across the city, take the tram, or rebuild a location as a digital twin.</li>
-      <li>While a shot plays, the team can switch the power source and tape set dressing into the frame, such as a recycling station or a green wall. The grade and haze of the picture follow the power source, and the carbon counter rises with every second of footage.</li>
-      <li>At the end the team gets a production rating, totals for carbon and budget, and a list of the shots it made, and can screen the cut it built. The shot prompts can be exported as a text file that also gives the carbon and budget cost of each decision.</li>
+      <li>While a shot plays, the team can switch the power source and tape set dressing into the frame, such as a recycling station or a green wall. The grade and haze of the picture follow the power source. Each set-up adds a fixed number of carbon points that depends on the power used, so skipping to the end of a shot changes nothing.</li>
+      <li>At the end the team gets a production rating, totals for carbon and budget, a list of the crew it hired and the work its choices replaced, and a list of the shots it made. It can then screen the cut it built. The shot prompts can be exported as a text file that also gives the carbon and budget cost of each decision.</li>
     </ol>
+    <p>The game contains a dead body and references to a killing.</p>
     <div class="cta-row"><a class="btn primary" href="eco-noir/play.html">Play the game</a><a class="btn" href="films.html">Back to the films</a></div>
   </section>
 
@@ -100,20 +113,21 @@ ol.steps li::marker,ul.plain li::marker{color:var(--accent);font-family:var(--tc
     <h2 id="notH">What happens on screen</h2>
     <p class="note">Nothing is generated while you play. The game cuts between sixteen clips made in advance and changes them on the fly with colour grading, a smog overlay, taped-in props and captions. For each shot it also writes the prompt a video generator would have been given, and shows it on screen as the shot loads.</p>
     <p>Generating every shot on demand would multiply the computing and the emissions that this project sets out to count, and students can discuss that cost while they play.</p>
-    <p>The carbon figures inside the game are teaching values, scaled so that choices can be compared. No real production was measured for them.</p>
+    <p>The carbon figures inside the game are teaching points, set so that choices can be compared. They have no unit of weight, and no real production was measured for them. The points for AI tools are larger than their real share would be, so that a team notices them.</p>
   </section>
 
   <section aria-labelledby="madeH">
     <h2 id="madeH">How it was made</h2>
-    <p>The game began from eight clips Kääpä had generated with Gemini and Google’s AI tools: the opening at the dump and seven longer clips that share their first thirty seconds and then split into different scenes. Eight more ten-second clips were added in December 2026 for two new routes, one through location shooting with a local crew and one through virtual production and AI tools. Kääpä generated these in Gemini from prompts drafted with Claude. The content credentials embedded in all sixteen files record them as created with Google’s generative AI.</p>
+    <p>The game began from eight clips Kääpä had generated with Gemini and Google’s AI tools: the opening at the dump and seven longer clips that share their first thirty seconds and then split into different scenes. Eight more ten-second clips were added in December 2026 for two new routes, one through location shooting with a local crew and one through virtual production and AI tools. Kääpä generated these in Gemini from prompts drafted with Claude. The content credentials embedded in all sixteen original files record them as created with Google’s generative AI. The game plays shorter copies, trimmed and compressed in December 2026 to save data and with their sound levels evened out, and the credentials did not survive that step.</p>
     <p>Claude wrote the game itself, a single web page with no outside code, working to Kääpä’s brief. The story, the cut points in each clip and the costs attached to each choice were worked out between them over several sessions. All characters on screen are generated and do not use any real person’s likeness.</p>
     <p>Two choices on the virtual production route put AI on the production side of the story. One asks the team where an AI trace should run: on a renewable cloud region that is slower and dearer, or on the cheapest nearby data centre, which runs on a coal-heavy grid. Another lets the detective question a hologram an AI has built from call logs. Arresting the executive on what it says leads to an ending where the case collapses in court.</p>
   </section>
 
   <section aria-labelledby="costH">
     <h2 id="costH">What making it emitted</h2>
-    <p>The sixteen clips hold about <span class="num">190</span> seconds of separately generated video, once the opening that several of them share is counted a single time. The <a href="films.html#virtual-production-to-ai">Films page</a> uses Veo 3 as a modelled proxy for video made in the Gemini app, at <span class="num">2.7</span> to <span class="num">8.5</span> Wh per second. At that rate the clips took about <span class="num">0.9</span> kWh (<span class="num">0.5</span> to <span class="num">1.6</span>), or roughly <span class="num">0.3</span> kg CO₂e (<span class="num">0.2</span> to <span class="num">0.8</span>) with the same page’s grid figures.</p>
-    <p>Each clip was generated in a single take, so the estimate covers all the video made for the game so far. The Claude sessions that wrote the game and its prompts, and the electricity and data used each time it is played, have still to be added. The project total on <a href="project-design.html">Project Design</a> does not include the game yet.</p>
+    <p>The sixteen clips hold about <span class="num">190</span> seconds of separately generated video, once the opening that several of them share is counted a single time. The <a href="films.html#virtual-production-to-ai">Films page</a> uses Veo 3 as a modelled proxy for video made in the Gemini app, and the same method is used here. The clips and the prompts for them took about <span class="num">0.8</span> kWh (<span class="num">0.5</span> to <span class="num">1.5</span>), which comes to about <span class="num">0.35</span> kg CO₂e (<span class="num">0.18</span> to <span class="num">0.83</span>) with a share of the hardware. A share of the model’s training would add <span class="num">0.16</span> kg (<span class="num">0</span> to <span class="num">0.72</span>) and is kept out of the total. The time Kääpä spent prompting was not recorded and is missing from the figure.</p>
+    <p>Each clip was generated in a single take, so the estimate covers all the video made for the game so far. The Claude sessions that wrote the game are counted with the rest of the website build, because the logs do not separate them. Both figures are in the project total on <a href="project-design.html#eco-noir">Project Design</a>.</p>
+    <p>The clips now come to <span class="num">52</span> MB, down from <span class="num">188</span> MB, and a run loads between about <span class="num">15</span> and <span class="num">40</span> MB. Playing for twenty minutes on a laptop is estimated at about <span class="num">7</span> g CO₂e, most of it a share of making the laptop.</p>
   </section>
 
   <section aria-labelledby="classH">

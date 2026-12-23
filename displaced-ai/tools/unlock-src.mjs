@@ -17,4 +17,4 @@ const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 25
 const tar = Buffer.from(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct));
 mkdirSync(join(ROOT, 'src'), { recursive: true });
 execFileSync('tar', ['-xzf', '-', '-C', join(ROOT, 'src')], { input: tar });
-console.log('src/ restored (copy videos/ and resources/sustainable-set/ back in separately)');
+console.log('src/ restored (copy videos/ and the walkthrough’s assets/ and vendor/ back in separately)');

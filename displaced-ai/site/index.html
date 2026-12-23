@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Displacement Machine</title>
-<meta name="description" content="An experimental site on AI and sustainable filmmaking that asks where the costs of a shoot settle once parts of it move into models and data centres.">
+<link rel="canonical" href="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Displacement Machine">
+<meta property="og:title" content="The Displacement Machine">
+<meta property="og:description" content="An exploratory project on AI in film and television production, and on where its environmental and social costs fall.">
+<meta property="og:url" content="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/">
+<meta property="og:image" content="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A power station beside a data centre, a frame from the project's film From Virtual Production to AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="An exploratory project on AI in film and television production, and on where its environmental and social costs fall.">
 <style>
 @font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(assets/fonts/space-grotesk/space-grotesk-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(assets/fonts/space-grotesk/space-grotesk-latin-500-normal.woff2) format("woff2")}
@@ -22,16 +34,19 @@ a{color:var(--ink);text-decoration:none}
 a:hover{color:var(--accent)}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wrap{max-width:1280px;margin:0 auto;padding-left:40px;padding-right:40px}
-.hero{position:relative;height:780px;min-height:100svh;max-height:1000px;overflow:hidden}
+.hero{position:relative;display:flex;flex-direction:column;min-height:max(720px,min(100svh,1000px));overflow:hidden}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,14,12,.55) 0%,rgba(13,14,12,.05) 28%,rgba(13,14,12,.35) 58%,rgba(13,14,12,.96) 100%)}
-.top{position:relative;padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,14,12,.55) 0%,rgba(13,14,12,.1) 26%,rgba(13,14,12,.55) 58%,rgba(13,14,12,.96) 100%)}
+.top{position:relative;width:100%;padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
 .brand{font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
-.copy{position:absolute;left:0;right:0;bottom:0}
+.copy{position:relative;margin-top:auto;padding-top:120px}
 .copy .wrap{padding-bottom:56px;display:flex;flex-direction:column;gap:22px}
 .eyebrow{margin:0;text-shadow:0 1px 8px rgba(0,0,0,.85);font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 h1{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(48px,8vw,112px);line-height:.95;letter-spacing:-.03em;max-width:960px}
 .lede{margin:0;font-size:clamp(17px,1.6vw,21px);line-height:1.5;max-width:640px;color:var(--ink2)}
+.lede{text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.lede.disp{padding-left:16px;border-left:2px solid var(--accent)}
+.lede b{font-weight:500;color:var(--ink)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;font-weight:500;font-size:15px;border-radius:2px}
 .btn.primary{background:var(--ink);color:var(--bg)}
@@ -49,7 +64,10 @@ footer{border-top:1px solid var(--rule)}
 footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:14px;color:var(--mute)}
 @media (max-width:600px){
   .wrap{padding-left:16px;padding-right:16px}
+  .hero .shade{background:linear-gradient(180deg,rgba(13,14,12,.6) 0%,rgba(13,14,12,.3) 18%,rgba(13,14,12,.78) 42%,rgba(13,14,12,.95) 100%)}
+  .copy{padding-top:96px}
   .copy .wrap{padding-bottom:40px;gap:18px}
+  .btn{flex:1 1 100%;justify-content:center}
   .what{padding-top:64px;padding-bottom:72px}
   .note p,.what .big{flex-basis:100%}
 }
@@ -67,12 +85,14 @@ footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;ga
       <div class="wrap">
         <p class="eyebrow">An experiment in AI and sustainable filmmaking</p>
         <h1 id="title">The Displacement Machine</h1>
-        <p class="lede">Exploratory project investigating the role of AI in sustainable screen production and how it reshapes questions of environmental responsibility, labour, place and authorship as the management of such concerns is displaced from physical practice into virtual/material infrastructure.</p>
+        <p class="lede">When part of a film shoot moves from locations and sets into AI tools and virtual studios, some of its environmental and human costs move with it. This project makes films, a game, teaching tools and a carbon ledger with those same technologies, and tries to count what they cost.</p>
+        <p class="lede disp"><b>Displacement</b> here means that AI tools move physical emissions from the set into the black box of data centres and server farms. AI use can cut back on some emissions, but it generates others that may be more difficult to trace.</p>
         <div class="ctas">
           <a class="btn primary" href="home.html">Enter the project
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn ghost" href="how-made.html">Read the method</a>
-          <a class="btn ghost" href="project-design.html">Ethics and project design</a>
+          <a class="btn ghost" href="how-made.html">How it was made</a>
+          <a class="btn ghost" href="project-design.html">Ethics and footprint</a>
+          <a class="btn ghost" href="ledger.html">Carbon ledger for funders</a>
         </div>
       </div>
     </div>
