@@ -166,7 +166,7 @@ writeFileSync(join(OUT, 'robots.txt'), OPEN ? `User-agent: *\nAllow: /\nSitemap:
 console.log(`site/: ${pages} ${OPEN ? 'open' : 'encrypted'} pages, ${files} other files`);
 
 if (process.argv.includes('--backup')) {
-  const tar = execFileSync('tar', ['-czf', '-', '--exclude=videos', '--exclude=*.m4a', '--exclude=resources/sustainable-set/assets', '--exclude=resources/sustainable-set/vendor', '-C', SRC, '.'], { maxBuffer: 1 << 30 });
+  const tar = execFileSync('tar', ['-czf', '-', '--exclude=videos', '--exclude=resources/sustainable-set/assets', '--exclude=resources/sustainable-set/vendor', '-C', SRC, '.'], { maxBuffer: 1 << 30 });
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, tar));
   writeFileSync(join(ROOT, 'source.tar.gz.enc'), Buffer.concat([Buffer.from('DAI1'), Buffer.from(SALT), Buffer.from(iv), Buffer.from(ct)]));
