@@ -57,6 +57,7 @@
   .graded video{width:100%;height:100%;object-fit:cover;display:block}
   #smog{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
   .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.5) 100%)}
+  .dip{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
   #dressLayer{position:absolute;inset:0}
   #dressLayer.placing{cursor:crosshair;outline:1px dashed var(--tape);outline-offset:-8px}
   /* set dressing: masking-tape labels, the way props are marked on a storyboard */
@@ -70,7 +71,7 @@
   .hud-in .aqi.bad{color:#ff9a7d}
   .hud-in .aqi.good{color:var(--green)}
   .shot-tag{position:absolute;top:12px;right:14px;font:500 11px var(--mono);letter-spacing:.06em;color:#e4dfd4;text-shadow:0 1px 3px #000;text-align:right;pointer-events:none}
-  .caption{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);max-width:78%;text-align:center;font:400 clamp(14px,1.7vw,21px)/1.35 var(--sans);color:#f6f1e6;text-shadow:0 1px 4px #000,0 0 2px #000;pointer-events:none;transition:opacity .4s}
+  .caption{position:absolute;left:11%;right:11%;bottom:7%;text-align:center;font:400 clamp(14px,1.7vw,21px)/1.35 var(--sans);color:#f6f1e6;text-shadow:0 1px 4px #000,0 0 2px #000;pointer-events:none;transition:opacity .4s}
 
   /* generation overlay */
   .gen{position:absolute;inset:0;background:rgba(9,9,8,.95);display:flex;flex-direction:column;justify-content:center;padding:6% 8%;gap:14px;z-index:20}
@@ -184,6 +185,7 @@
   /* phones and small tablets: decisions and the report open out below the header at full height */
   @media (max-width:900px){
     header{padding:10px 14px;gap:10px 14px}
+    .meters{order:3;flex:1 0 100%}
     .meter{min-width:0;padding:0 10px} .meter .lbl{font-size:10px;letter-spacing:.04em} .meter .lbl b{font-size:19px}
     .hdr-btns button{min-height:40px}
     .layout{padding:12px 14px 40px}
@@ -198,7 +200,7 @@
     .meter .lbl{display:block;font-size:9.5px;letter-spacing:0} .meter .lbl b{display:block;margin-top:3px}
     .hud-in,.shot-tag{font-size:9.5px;letter-spacing:.02em;top:8px} .hud-in{left:9px} .shot-tag{right:9px;max-width:42%}
     .gen{padding:12px 16px;gap:8px} .gen .h{font-size:10px;letter-spacing:.06em} .gen pre{font-size:10.5px;line-height:1.5}
-    .caption{max-width:92%;bottom:5%}
+    .caption{left:4%;right:4%;bottom:5%}
     .over h2{font-size:19px;text-align:left} .over .kicker,.over .sub{text-align:left} .over>.kicker,.over>h2,.over>.sub{align-self:stretch}
     .report{grid-template-columns:repeat(2,minmax(0,1fr))} .report .stat:first-child{grid-column:1/-1}
     .screen{padding:28px 16px 60px}
@@ -220,8 +222,8 @@
     <button class="cta" id="toPreprod">Begin pre-production →</button>
   </div>
   <p class="note" style="margin-top:14px"><b>Content note.</b> Contains a dead body and references to a killing.</p>
-  <p class="note" style="margin-top:8px">All the video in this game was generated in advance with Gemini and Google’s AI tools, and nothing is generated while you play. Carbon is counted in teaching points, which are set by hand and measure nothing. The points for AI computing are set high so that the choice shows up in play.</p>
-  <p class="note" style="margin-top:8px">Best on a laptop or desktop in Chrome, Edge or Firefox, with sound on. Each run streams roughly 15 to 40 MB of video. <a href="../eco-noir.html">About this game</a> · <a href="../films.html">Back to the films</a></p>
+  <p class="note" style="margin-top:8px">All the video in this game was generated in advance with Gemini and Google’s AI tools, and nothing is generated while you play. The narrator is a synthetic voice. Carbon is counted in teaching points, which are set by hand and measure nothing. The points for AI computing are set high so that the choice shows up in play.</p>
+  <p class="note" style="margin-top:8px">Best on a laptop or desktop in Chrome, Edge or Firefox, with sound on. Each run streams roughly 15 to 40 MB. <a href="../eco-noir.html">About this game</a> · <a href="../films.html">Back to the films</a></p>
 </section>
 
 <!-- ================= PRE-PRODUCTION ================= -->
@@ -247,8 +249,9 @@
       <div class="meter"><div class="lbl"><span>Circularity</span><b id="mCir">0</b></div><div class="track"><div class="fill" id="fCir"></div></div></div>
     </div>
     <div class="hdr-btns">
-      <button id="btnMute" title="Clip sound on or off" aria-pressed="false">Sound on</button>
-      <button id="btnVoice" title="Spoken narration (text to speech)" aria-pressed="false">Narrator off</button>
+      <button id="btnMute" title="All sound on or off" aria-pressed="false">Sound on</button>
+      <button id="btnVoice" title="The detective's narration" aria-pressed="true">Narrator on</button>
+      <button id="btnMusic" title="Score" aria-pressed="true">Music on</button>
       <button id="btnFac" title="Facilitator tools">Facilitator</button>
     </div>
   </header>
@@ -262,6 +265,7 @@
         </div>
         <canvas id="smog"></canvas>
         <div class="vignette"></div>
+        <div class="dip" id="dip"></div>
         <div class="hud-in"><span class="rec">YOUR CUT</span><span class="aqi" id="aqi">AQI —</span><span id="powerHud">POWER —</span></div>
         <div class="shot-tag" id="shotTag"></div>
         <div class="caption" id="caption" aria-live="polite"></div>
@@ -312,7 +316,7 @@
 <script>
 /* ==========================================================================
    DATA: abilities, scenes (mapped onto your clips), forks
-   Clips are trimmed to the part each scene uses. "opening" is the four clips A1-A4 joined: city 0-10 s, detective 10-20, body 20-28, chips 28-38.
+   Clips are trimmed to the part each scene uses. "opening" is the four clips A1-A4 joined: with long dissolves: city 0-11 s, detective 11-20, body 20-26, chips 26-35.
    ========================================================================== */
 const ABILITIES = {
   diesel:  {name:"Diesel Generator Rig", desc:"Power anywhere, all night. Bright enough for dramatic lighting, and the dirtiest option on the truck.", unl:"Diesel floodlights and diesel power with no hire fee."},
@@ -325,74 +329,104 @@ const ABILITIES = {
   local:   {name:"Local Crew Network", desc:"Crew hired locally, travelling by tram and bike. Knows the repair collectives.", unl:"Halves travel carbon on location moves. Local dawn shoot with no early-call fee."}
 };
 
+/* The detective's narration. Each line has a recording of the same name in audio/, made with tools/noir-sound. */
+const LINES = {
+  "intro-1":"They had me on nights that winter. The city kept its lights on till morning, and whatever wore out got trucked down to the dump.",
+  "intro-2":"I'd been a detective too long to like a call from down there. The drivers kept their engines running. Nobody had seen anything.",
+  "intro-3":"His name was Joss Vale. He'd been taking pictures of the trucks.",
+  "evidence-1":"There were two AI chips in the mud beside him, worth more than my car. Somebody had ground the serial numbers off.",
+  "convoy-1":"They gave me three armoured cars and a closed road, to carry two chips across town. I could taste the exhaust.",
+  "market-1":"I took the tram down to the fixers' market. The old man there could read a circuit board like other people read a newspaper.",
+  "sister-1":"Joss had a sister called Mina. She gave me his phone. It was full of pictures of trucks.",
+  "twin-1":"They scanned the dump and built it again in a studio. I stood there and watched the trucks run backwards.",
+  "trace-dirty":"The machine found the chips in about a minute. The power for that came from a coal plant.",
+  "trace-green":"The machine took all night to find the chips. It was running on wind power, so I waited.",
+  "stakeout-met":"Mina knew where the trucks loaded. She wanted to take the last picture herself.",
+  "stakeout-new":"Joss Vale had a sister, Mina, and she found me first. She knew where the trucks loaded.",
+  "reclaim-1":"The chips went into school computers. Joss would have liked that.",
+  "reclaim-high":"We'd burned a lot of diesel to get them there.",
+  "reclaim-open":"Nobody has answered for him yet. Mina is keeping the case open.",
+  "ghost-1":"They built him out of his phone calls and gave him a voice. I asked it questions as if it was a man.",
+  "powerdown-1":"She shut the wall down one panel at a time. We hadn't driven anywhere, and there was still a bill for the power.",
+  "workshop-1":"The collective mends what the city throws out, and they write everything down. Our two chips were in the book.",
+  "vault-1":"The stolen chips were under the tower, already working. He'd known I was coming. He hadn't bothered to leave.",
+  "technician-1":"Ines could get a number off a chip after somebody had taken a grinder to it. These had been cleaned up to sell again.",
+  "rooftop-1":"Twelve solar panels and a borrowed battery. By noon Ines had every stolen chip, and the name of everyone who'd bought one.",
+  "arrest-1":"They put him in the van with every camera in the city watching.",
+  "arrest-ai":"All we had was what a hologram said. I hoped it would hold up.",
+  "arrest-diesel":"He was charged with ordering the killing. Our generators ran the whole time.",
+  "arrest-2":"He was charged with ordering the killing of Joss Vale.",
+  "sunrise-1":"The tower went dark the next morning, one floor at a time. I went up on a roof with Ines and watched it happen."
+};
+const LINE_SECONDS = {"intro-1":8.4,"intro-2":9.0,"intro-3":4.9,"evidence-1":8.1,"convoy-1":8.1,"market-1":8.4,"sister-1":7.2,"twin-1":6.9,"trace-dirty":6.0,"trace-green":6.0,"stakeout-met":5.4,"stakeout-new":6.4,"reclaim-1":4.8,"reclaim-high":2.9,"reclaim-open":5.2,"ghost-1":6.9,"powerdown-1":7.2,"workshop-1":7.2,"vault-1":8.1,"technician-1":7.8,"rooftop-1":8.8,"arrest-1":3.7,"arrest-ai":5.0,"arrest-diesel":5.5,"arrest-2":3.6,"sunrise-1":7.9};
 const SCENES = {
-  intro:{clip:"opening",start:0,end:28,act:"Shot 1",title:"Between the Idling Trucks",
+  intro:{clip:"opening",start:0,end:25.96,act:"Shot 1",title:"Between the Idling Trucks",
     base:"Night, light rain. The camera glides over wet rooftops from a neon megacity down to a huge illegal e-waste dump with small fires and idling diesel trucks. A weary detective in a long black leather coat looks around, walks between the trucks, finds a man's body under clear plastic sheeting and looks up into the rain.",
-    vo:s=>[[1,"The city throws away four million machines a night."],[6.2,"Some of them end up here."],[13,"So do some of the people who ask where they go."],[22.6,"His name was Joss Vale. Somebody made sure he'd stop asking."]],
+    vo:s=>[[1.5,"intro-1"],[11.2,"intro-2"],[21.2,"intro-3"]],
     cont:"evidence"},
-  evidence:{clip:"opening",start:28,end:38,act:"Shot 2",title:"Scraped Serials",
+  evidence:{clip:"opening",start:25.96,end:35.2,act:"Shot 2",title:"Scraped Serials",
     base:"Beside the body, the detective notices expensive graphics cards thrown in the mud next to a heap of old computers. He crouches, picks one up and turns it to the headlights. The plate that carried its serial number has been ground down to scratched metal.",
-    vo:s=>[[0.5,"Two metres from the body, something lay in the mud that nobody throws away."],[5.3,"Two AI accelerators, serial plates ground off. Too clean for a dump."]],
+    vo:s=>[[.8,"evidence-1"]],
     next:"F2"},
   convoy:{clip:"a_1",start:0,end:9.9,act:"Shot 3",title:"Armoured Convoy",
     base:"Rain-slick city boulevard at night. A convoy of black armoured SUVs. The detective steps out carrying a hard case holding the GPUs.",
-    vo:s=>[[0.4,"We moved the evidence like a head of state."],[5,"Three SUVs, a road closure, and a city choking in our wake."]],
+    vo:s=>[[.6,"convoy-1"]],
     next:"F3A"},
   market:{clip:"c_1",start:0,end:10,act:"Shot 3",power:()=>has("solar")?"solar":"none",title:"The Fixers' Market",
     base:"Night, light rain. A narrow covered street market of electronics repair stalls lit by warm battery LED string lights and paper lanterns. The detective steps off an old electric tram with a hard case and shows an elderly stallholder in magnifying loupes a GPU with its serial plate ground off.",
-    vo:s=>[[0.4,"No convoy. A tram ticket and a case full of evidence."]],
+    vo:s=>[[.6,"market-1"]],
     next:"FL1"},
   sister:{clip:"c_2",start:0,end:10,act:"Shot 4",power:()=>"none",title:"The Picker's Sister",
     base:"Early dawn on an informal rooftop community of reclaimed materials beside the e-waste dump: small solar panels, vegetables, hanging laundry. A grieving young woman hands the detective a cracked phone full of night photos of diesel trucks.",
-    vo:s=>[[0.4,"Joss had a sister, Mina. She had his phone, and it was full of trucks."]],
+    vo:s=>[[.9,"sister-1"]],
     next:"FL2"},
   twin:{clip:"v_1",start:0,end:10,act:"Shot 3",power:()=>"grid",capture:"LED-volume virtual production stage, photogrammetry scan of the dump",title:"The Digital Twin",
     base:"A dark forensic studio wrapped in a curved LED wall showing a photoreal 3D reconstruction of the night-time e-waste dump. The detective stands inside it while the technician on a tablet rewinds the scene, and ghostly holographic diesel trucks reverse into frame.",
-    vo:s=>[[0.4,"We never went back to the dump. We brought the dump to us."]],
+    vo:s=>[[.9,"twin-1"]],
     next:"FV1"},
   trace:{clip:"v_2",start:0,end:10,act:"Shot 4",power:()=>"grid",capture:"LED-volume virtual production stage, AI-generated data visualisation",title:"The Energy Signature",
     base:"The LED wall shows a glowing 3D power-grid map of the megacity. An abstract ribbon of AI light traces the chips' power draw across the city to one corporate tower that flares red inside a smog-coloured carbon heat map. The detective and technician watch, faces lit red and cyan.",
-    vo:s=>[[0.4, s.flags.aiDirty?"The AI found them in seconds, on a grid that runs mostly on coal.":"The trace ran all night on wind power. It found them anyway."]],
+    vo:s=>[[1.2,s.flags.aiDirty?"trace-dirty":"trace-green"]],
     next:"FV2"},
   stakeout:{clip:"c_3",start:0,end:10,act:"Shot 5",power:()=>has("solar")?"solar":"none",title:"The Depot Stakeout",
     base:"Night, drizzle. The detective and the victim's sister crouch on a rusted gantry above a fenced truck depot at the edge of the dump. Under sodium lights, workers load sealed crates into an idling diesel truck. She photographs it on a cracked phone; the driver looks up and the detective pulls her into shadow.",
-    vo:s=>[[0.4, s.visited.includes("sister")?"Joss died taking photos like these. Mina wanted to take the last one herself.":"Joss Vale's sister found us first. Mina knew where the trucks loaded."]],
+    vo:s=>[[1.2,s.visited.includes("sister")?"stakeout-met":"stakeout-new"]],
     next:"FL3"},
   reclaim:{clip:"c_4",start:0,end:10,act:"Final shot",power:()=>has("solar")?"solar":"grid",title:"The Reclaimed Chips",
     base:"Bright morning in a busy community repair workshop. Volunteers pull high-end graphics cards out of seized crates, test them and sort them into reuse bins. The victim's sister installs one into an old school computer while children watch. The detective smiles in the doorway.",
-    vo:s=>[[0.4,"The chips Joss died over ended up in school computers."],[6, s.co2>10?"A good ending. Pity about the diesel it took to get here.":"Nobody has answered for Joss yet. Mina is keeping the case open."]],
+    vo:s=>[[.3,"reclaim-1"],[5.2,s.co2>10?"reclaim-high":"reclaim-open"]],
     ending:true},
   ghost:{clip:"v_3",start:0,end:10,act:"Shot 5",power:()=>"grid",capture:"LED-volume virtual production stage, AI-generated holographic performance",title:"The Ghost Interrogation",
     base:"A dark virtual production studio. In the centre stands a flickering cyan hologram of the corporate executive, generated by an AI from call logs and metadata. The detective circles it, questioning it. The technician warns that it's a prediction, not a confession. The hologram glitches.",
-    vo:s=>[[0.4,"We built him out of call logs and metadata. Then we asked him questions."]],
+    vo:s=>[[.9,"ghost-1"]],
     next:"FV3"},
   powerdown:{clip:"v_4",start:0,end:10,act:"Final shot",power:()=>"solar",capture:"LED-volume stage powering down to rooftop-solar battery storage",title:"Powering Down",
     base:"The technician shuts down the LED wall panel by panel until the studio is lit only by green status lights on a wall of solar battery storage. The detective watches the last panel go dark: case closed, now see what it cost.",
-    vo:s=>[[0.4,"No convoys. No company moves. Just a wall of light, and a bill."]],
+    vo:s=>[[.8,"powerdown-1"]],
     ending:true},
   workshop:{clip:"b_1",start:0,end:8.9,act:"Shot 3",power:()=>"grid",title:"The Repair Collective",
     base:"Daylight. A warm community repair workshop full of salvaged electronics. The detective studies a hand-written intake ledger at a workbench.",
-    vo:s=>[[0.4,"The collective fixes what the city throws away."],[4.5,"They log every machine that comes through the door. Two of our serials were in the book."]],
+    vo:s=>[[.6,"workshop-1"]],
     next:"F3B"},
   vault:{clip:"a_2",start:0,end:9.9,act:"Shot 4",power:()=>"grid",title:"The Server Vault",
     base:"A cold underground server vault, blue rack lights and red warning glow. The detective confronts the corporate executive between the humming racks.",
-    vo:s=>[[0.4,"Below the tower the stolen chips were already running."],[5,"He knew I was coming. He just didn't think it mattered."]],
+    vo:s=>[[.8,"vault-1"]],
     next:"F5"},
   technician:{clip:"b_2",start:0,end:9.9,act:"Shot 4",power:()=>"grid",title:"The Technician",
     base:"Sunlit repair workshop. A technician in an apron examines the GPU with the detective over the open ledger.",
-    vo:s=>[[0.4,"Ines reads a chip the way I read a liar."],[5,"The serials weren't scraped to hide them. They were scraped to resell them."]],
+    vo:s=>[[.6,"technician-1"]],
     next:"F4"},
   rooftop:{clip:"b_3",start:0,end:9.9,act:"Shot 5",power:()=>has("solar")?"solar":"grid",title:"The Rooftop Rig",
     base:"Bright day on a rooftop garden with solar panels and wind turbines. The technician decrypts the GPU on a rugged laptop while the detective watches the data appear.",
-    vo:s=>[[0.4,"Twelve panels and a borrowed battery. Enough power to crack a corporation."],[5.5,"Every stolen chip, every buyer, every shell company."]],
+    vo:s=>[[.6,"rooftop-1"]],
     next:"F6"},
   arrest:{clip:"a_3",start:0,end:9.9,act:"Final shot",title:"Arrest on the Plaza",
     base:"Grey rainy dawn outside the corporate glass tower. Police lights, officers lead the executive away past crates of seized hardware while the detective watches.",
-    vo:s=>[[0.4,"They put him in the van in front of every camera in the city."],[5.5, s.flags.aiOnly?"All we had was what a hologram said. I hoped it would be enough.": s.power==="diesel"?"He was charged with ordering the killing. Our generators ran all through it.":"He was charged with ordering the killing of Joss Vale."]],
+    vo:s=>[[.5,"arrest-1"],[4.5,s.flags.aiOnly?"arrest-ai":s.power==="diesel"?"arrest-diesel":"arrest-2"]],
     ending:true},
   sunrise:{clip:"b_4",start:0,end:9.9,act:"Final shot",power:()=>has("solar")?"solar":"grid",title:"Sunrise Over the Tower",
     base:"Golden sunrise over a green rooftop city of solar panels and turbines. The detective and the technician watch the corporate tower's server lights shut down floor by floor.",
-    vo:s=>[[0.4,"The next morning the tower went dark, one floor at a time."],[5.5,"Some cases end with handcuffs. This one ended with the lights going out."]],
+    vo:s=>[[.8,"sunrise-1"]],
     ending:true}
 };
 
@@ -549,7 +583,7 @@ S = freshState();
 const $ = id => document.getElementById(id);
 const vid = $("vid");
 const has = a => S.abilities.includes(a);
-let facReveal = false, voiceOn = false;
+let facReveal = false, voiceOn = true, musicOn = true;
 
 /* ==========================================================================
    SCREENS
@@ -576,6 +610,7 @@ function buildAbilityGrid(){
 }
 
 $("startShoot").onclick = () => {
+  unlockAudio();
   show("scrGame");
   $("hdrTeam").textContent = S.team + " presents";
   $("crewList").innerHTML = S.abilities.map(a=>`<span class="abil-chip"><i>${String(Object.keys(ABILITIES).indexOf(a)+1).padStart(2,"0")}</i>${ABILITIES[a].name}</span>`).join("");
@@ -759,7 +794,7 @@ vid.addEventListener("error", ()=>toast("This clip did not load. Check the conne
 /* ==========================================================================
    PLAYBACK ENGINE
    ========================================================================== */
-let segEnd = 0, segStart = 0, segDone = null, lastT = null, captionTimers = [];
+let segScene = null, segEnd = 0, segStart = 0, segDone = null, lastT = null, captionTimers = [];
 function loadSeg(clip, start){
   return new Promise(res=>{
     const src = "videos/" + clip + ".mp4";
@@ -797,6 +832,7 @@ async function generationPass(id, prompt, label){
     }; step();
   });
   await loading;
+  if (sc.clip!=="opening") $("dip").style.opacity = 1; // come up from black
   $("gen").classList.add("hidden");
 }
 
@@ -828,12 +864,19 @@ async function playScene(id){
 
 function runSegment(sc, voFn){
   return new Promise(res=>{
-    segStart = sc.start; segEnd = sc.end; lastT = null;
+    segStart = sc.start; segEnd = sc.end; lastT = null; segScene = sc;
+    if (sc!==SCENES.evidence || vid.paused) hush(); // a line may run over the join inside the opening
+    playCue(sc===SCENES.intro ? "opening" : sc.ending ? "ending" : sc===SCENES.evidence && cue==="opening" ? "opening" : "bed");
     captionTimers.forEach(clearTimeout); captionTimers = []; $("caption").textContent = "";
     voFn().forEach(([t,line])=>{
-      captionTimers.push(setTimeout(()=>{ $("caption").style.opacity=1; $("caption").textContent = line; speak(line); }, t*1000));
+      captionTimers.push(setTimeout(()=>speak(line), t*1000));
+      // captions follow the voice one sentence at a time
+      const parts = LINES[line].match(/[^.]+\./g), all = LINES[line].length; let at = 0;
+      parts.forEach(p=>{ captionTimers.push(setTimeout(()=>{ $("caption").style.opacity=1; $("caption").textContent = p.trim(); }, (t+LINE_SECONDS[line]*at/all)*1000)); at += p.length; });
+      captionTimers.push(setTimeout(()=>{ $("caption").style.opacity=0; }, (t+LINE_SECONDS[line]+.5)*1000));
     });
     segDone = () => { segDone = null; grabThumb(); captionTimers.forEach(clearTimeout); if (!sc.cont) vid.pause(); setTimeout(()=>$("caption").style.opacity=0, 300); res(); };
+    if (sc.clip!=="opening") $("dip").style.opacity = 1; else $("dip").style.opacity = 0;
     if (vid.paused) vid.play().catch(()=>{ toast("Click the frame to start playback"); $("stage").addEventListener("click",()=>vid.play(),{once:true}); });
   });
 }
@@ -846,11 +889,14 @@ function tick(){
       if (Math.random()<.15) updateMeters();
     }
     lastT = t;
+    // each shot comes up from black and goes down to black; the opening has its own fades
+    const own = segScene.clip==="opening", k = own ? 0 : Math.max(0, 1-(t-segStart)/.8, 1-(segEnd-t)/.7);
+    $("dip").style.opacity = k; clipFade = 1-Math.min(1,k);
     if (t >= segEnd - 0.04 || vid.ended) segDone();
   }
 
 }
-$("btnSkip").onclick = () => { if (segDone) segDone(); };
+$("btnSkip").onclick = () => { if (segDone) { hush(); if (cue==="opening") playCue("bed"); segDone(); } };
 
 /* ==========================================================================
    FORKS
@@ -1044,7 +1090,7 @@ async function replay(){
 }
 
 function restart(){
-  vid.pause(); segDone = null; captionTimers.forEach(clearTimeout);
+  vid.pause(); segDone = null; captionTimers.forEach(clearTimeout); hush(); score.pause(); cue = nextCue = ""; $("dip").style.opacity = 0;
   $("caption").textContent = ""; $("promptLog").innerHTML = ""; $("timeline").innerHTML = ""; $("dressLayer").innerHTML = "";
   const team = S.team; S = freshState(); S.team = team;
   closeOver(); buildAbilityGrid(); $("startShoot").disabled = true; $("startShoot").textContent = "Pick 3 to roll camera";
@@ -1056,15 +1102,38 @@ $("btnRestart").onclick = restart;
 /* ==========================================================================
    MISC: voice, mute, facilitator, toast
    ========================================================================== */
-function speak(line){
-  if (!voiceOn || !window.speechSynthesis) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(line); u.rate = .92; u.pitch = .7;
-  const v = speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang)) || speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));
-  if (v) u.voice = v; speechSynthesis.speak(u);
+/* Three layers: the clip's own sound, the narration and the score. The first two duck the score, and speech ducks the clip. */
+const voice = new Audio(), score = new Audio(); voice.preload = score.preload = "auto";
+let cue = "", scoreGain = 0, scoreTo = 0, nextCue = "";
+function unlockAudio(){ // phones only allow sound that starts from a tap
+  [voice, score].forEach(a=>{ a.muted = true; a.src = "audio/silence.mp3"; a.play().then(()=>{ a.muted = vid.muted; }).catch(()=>{ a.muted = vid.muted; }); });
 }
-$("btnVoice").onclick = () => { voiceOn = !voiceOn; $("btnVoice").textContent = "Narrator " + (voiceOn?"on":"off"); $("btnVoice").setAttribute("aria-pressed", voiceOn); if(!voiceOn) speechSynthesis.cancel(); };
-$("btnMute").onclick = () => { vid.muted = !vid.muted; $("btnMute").textContent = vid.muted ? "Sound off" : "Sound on"; $("btnMute").setAttribute("aria-pressed", vid.muted); };
+function speak(id){
+  if (!voiceOn) return;
+  voice.src = "audio/" + id + ".mp3"; voice.play().catch(()=>{});
+}
+function hush(){ voice.pause(); }
+function startCue(name){
+  cue = name; nextCue = ""; score.src = "audio/score-" + name + ".mp3"; score.loop = name==="bed";
+  scoreGain = name==="opening" ? 1 : 0; scoreTo = 1; if (musicOn) score.play().catch(()=>{});
+}
+function playCue(name){ // fade the current cue out, then start the next
+  if (cue===name || nextCue===name) return;
+  if (!cue || score.paused || name==="opening") return startCue(name);
+  nextCue = name; scoreTo = 0;
+}
+score.onended = () => { if (cue==="opening") startCue("bed"); else cue = ""; };
+let clipFade = 1;
+setInterval(()=>{
+  const talking = !voice.paused && !voice.ended;
+  scoreGain += Math.sign(scoreTo-scoreGain)*Math.min(.035, Math.abs(scoreTo-scoreGain));
+  if (nextCue && scoreGain<=0) startCue(nextCue);
+  const lvl = scoreGain*(talking ? .5 : .85); score.volume = Math.max(0, Math.min(1, score.volume + (lvl-score.volume)*.18));
+  const cl = clipFade*(talking ? .4 : .7); vid.volume = Math.max(0, Math.min(1, vid.volume + (cl-vid.volume)*.3));
+}, 50);
+$("btnVoice").onclick = () => { voiceOn = !voiceOn; $("btnVoice").textContent = "Narrator " + (voiceOn?"on":"off"); $("btnVoice").setAttribute("aria-pressed", voiceOn); if(!voiceOn) hush(); };
+$("btnMusic").onclick = () => { musicOn = !musicOn; $("btnMusic").textContent = "Music " + (musicOn?"on":"off"); $("btnMusic").setAttribute("aria-pressed", musicOn); if (!musicOn) score.pause(); else if (cue) score.play().catch(()=>{}); else if (S.mode!=="idle") startCue("bed"); };
+$("btnMute").onclick = () => { vid.muted = voice.muted = score.muted = !vid.muted; $("btnMute").textContent = vid.muted ? "Sound off" : "Sound on"; $("btnMute").setAttribute("aria-pressed", vid.muted); };
 $("btnFac").onclick = () => $("facCard").classList.toggle("hidden");
 $("facCosts").onchange = e => { facReveal = e.target.checked; };
 function buildJump(){
