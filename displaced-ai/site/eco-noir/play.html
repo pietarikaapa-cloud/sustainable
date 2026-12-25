@@ -312,12 +312,12 @@
 <script>
 /* ==========================================================================
    DATA: abilities, scenes (mapped onto your clips), forks
-   Clips are trimmed to the part each scene uses. "evidence" is 11.2-29.9 s of the original a_1, with the sound of the opening clip.
+   Clips are trimmed to the part each scene uses. "opening" is the four clips A1-A4 joined: city 0-10 s, detective 10-20, body 20-28, chips 28-38.
    ========================================================================== */
 const ABILITIES = {
-  diesel:  {name:"Diesel Generator Rig", desc:"Power anywhere, all night. Bright enough for dramatic lighting, and the dirtiest option on the truck.", unl:"Floodlit night shoot and diesel power with no hire fee."},
+  diesel:  {name:"Diesel Generator Rig", desc:"Power anywhere, all night. Bright enough for dramatic lighting, and the dirtiest option on the truck.", unl:"Diesel floodlights and diesel power with no hire fee."},
   solar:   {name:"Solar Battery Kit", desc:"Silent location power without fumes, charged from panels. Its capacity is limited.", unl:"Unlocks: solar power source. LED battery lighting and rooftop solar rig with no hire fee."},
-  vp:      {name:"Virtual Production Stage", desc:"An LED-volume studio. Recreate locations without hauling a crew across the city.", unl:"Unlocks: virtual dump plate. Digital-twin route with no hire fee. Lower-carbon server vault."},
+  vp:      {name:"Virtual Production Stage", desc:"An LED-volume studio. Recreate locations without hauling a crew across the city.", unl:"Digital-twin route with no hire fee. Lower-carbon server vault."},
   ai:      {name:"AI Production Planner", desc:"AI tools that plan schedules and crew routes and speed up virtual builds. Every run uses computing power.", unl:"−30% carbon on location moves. Virtual scenes 5 credits cheaper. Adds 0.1 points of compute carbon each time it's used."},
   coord:   {name:"Sustainability Coordinator", desc:"Tracks every litre and kilometre. You'll know the carbon cost before you choose.", unl:"Reveals the carbon points on every choice."},
   vehicles:{name:"Picture Vehicle Unit", desc:"Convoy SUVs, police cars, drivers and permits, already on the books.", unl:"Convoy and police-arrest scenes with no hire fee."},
@@ -326,13 +326,13 @@ const ABILITIES = {
 };
 
 const SCENES = {
-  intro:{clip:"01_trucks_and_body",start:0,end:20,act:"Shot 1",title:"Between the Idling Trucks",
-    base:"Night. A vast illegal e-waste dump under a neon megacity. Idling diesel trucks, burning scrap, rain. A detective in a long leather coat walks through headlights and smoke and finds a body under plastic sheeting.",
-    vo:s=>[[0.8,"The city throws away four million machines a night."],[6,"Some of them end up here."],[11.5,"So do some of the people who ask where they go."],[16,"His name was Joss Vale. Somebody made sure he'd stop asking."]],
-    next:"F1"},
-  evidence:{clip:"evidence",start:0,end:18.7,act:"Shot 2",title:"Scraped Serials",
-    base:"The detective moves between the trucks, crouches in the debris beside the body and pulls out two high-end AI GPUs, their serial plates ground off. Rain.",
-    vo:s=>[[0.5, s.flags.dark?"No floodlights. In the dark you learn to look with your hands.": s.power==="diesel"?"Under the floodlights nothing hides. Not even the things that want to.":"A pool of clean light. The dump goes quiet around it."],[8,"Two AI accelerators. Serial plates ground off."],[13,"Too clean for a dump. Somebody upstream is laundering compute."]],
+  intro:{clip:"opening",start:0,end:28,act:"Shot 1",title:"Between the Idling Trucks",
+    base:"Night, light rain. The camera glides over wet rooftops from a neon megacity down to a huge illegal e-waste dump with small fires and idling diesel trucks. A weary detective in a long black leather coat looks around, walks between the trucks, finds a man's body under clear plastic sheeting and looks up into the rain.",
+    vo:s=>[[1,"The city throws away four million machines a night."],[6.2,"Some of them end up here."],[13,"So do some of the people who ask where they go."],[22.6,"His name was Joss Vale. Somebody made sure he'd stop asking."]],
+    cont:"evidence"},
+  evidence:{clip:"opening",start:28,end:38,act:"Shot 2",title:"Scraped Serials",
+    base:"Beside the body, the detective notices expensive graphics cards thrown in the mud next to a heap of old computers. He crouches, picks one up and turns it to the headlights. The plate that carried its serial number has been ground down to scratched metal.",
+    vo:s=>[[0.5,"Two metres from the body, something lay in the mud that nobody throws away."],[5.3,"Two AI accelerators, serial plates ground off. Too clean for a dump."]],
     next:"F2"},
   convoy:{clip:"a_1",start:0,end:9.9,act:"Shot 3",title:"Armoured Convoy",
     base:"Rain-slick city boulevard at night. A convoy of black armoured SUVs. The detective steps out carrying a hard case holding the GPUs.",
@@ -398,24 +398,23 @@ const SCENES = {
 
 /* cost: co2 (t), budget (credits), tension, circ. req = ability. alt = cost if you lack it (null = locked) */
 const FORKS = {
-  F1:{kicker:"Production decision",q:"The body is found. Next we shoot the evidence search. How do we light the dump?",
+  /* asked once, at the first night location the trail leads to (options marked night:true); "@" is that scene */
+  F1:{kicker:"Production decision",q:()=>S.pending==="market"?"The market only opens after dark. How do we light it?":"The convoy moves at night. How do we light the street?",
     sub:"Your lighting choice sets the power source for the shot, and the look of the frame.",
     opts:[
-      {t:"Floodlit night shoot",work:"A full night crew, with electricians and a generator operator.",nar:"Blast the dump with light. Every shard of evidence glints.",prod:"4 diesel generators, 12 HMI floodlights, a night on location.",
-        c:{co2:1.8,bud:-8,ten:15,cir:0},req:"diesel",alt:{bud:-20,note:"No rig: hire one (+12 credits)"},fx:{power:"diesel"},to:"evidence"},
-      {t:"Battery LED kit",work:"A small lighting crew for one night.",nar:"Pools of cold light. The detective works in a halo.",prod:"Solar-charged battery packs and LED panels. Quiet set, no fumes.",
-        c:{co2:0.2,bud:-6,ten:10,cir:5},req:"solar",alt:{bud:-21,note:"No kit: rent batteries (+15 credits)"},fx:{power:"solar"},to:"evidence"},
-      {t:"Recreate it on the LED volume",work:"Stage operators and 3D artists. The location crew is not hired.",nar:"The dump, rebuilt as a perfect digital night.",prod:"Studio shoot against a virtual plate. No night location at all.",
-        c:{co2:0.5,bud:-22,ten:10,cir:0},req:"vp",alt:null,fx:{power:"grid",flag:"virtual"},to:"evidence"},
-      {t:"Available light only",work:"The smallest unit. No lighting crew is hired.",nar:"Fires and sodium lamps. The detective searches half-blind.",prod:"No extra kit. Faster, cheaper, darker.",
-        c:{co2:0.05,bud:0,ten:6,cir:0},fx:{power:"none",flag:"dark"},to:"evidence"}
+      {t:"Diesel floodlights",work:"A full night crew, with electricians and a generator operator.",nar:"Flood the street until every wet surface glints.",prod:"4 diesel generators, 12 HMI floodlights, a night on location.",
+        c:{co2:1.8,bud:-8,ten:15,cir:0},req:"diesel",alt:{bud:-20,note:"No rig: hire one (+12 credits)"},fx:{power:"diesel"},to:"@"},
+      {t:"Battery LED kit",work:"A small lighting crew for one night.",nar:"Small pools of cold light with deep shadow around them.",prod:"Solar-charged battery packs and LED panels. Quiet set, no fumes.",
+        c:{co2:0.2,bud:-6,ten:10,cir:5},req:"solar",alt:{bud:-21,note:"No kit: rent batteries (+15 credits)"},fx:{power:"solar"},to:"@"},
+      {t:"Available light only",work:"The smallest unit. No lighting crew is hired.",nar:"Street lamps, headlights and lanterns. Half the frame falls into the dark.",prod:"No extra kit. Faster, cheaper, darker.",
+        c:{co2:0.05,bud:0,ten:6,cir:0},fx:{power:"none",flag:"dark"},to:"@"}
     ]},
   F2:{kicker:"Story + logistics",q:"Two GPUs with scraped serials. Where does the trail lead, and how does the crew get there?",
     opts:[
       {t:"Seize them: armoured convoy",work:"Drivers, traffic marshals and a crew of 40.",nar:"Treat the chips like a head of state. Rush them to the corporate district.",prod:"3 picture SUVs, a road closure, 40 crew moved across the city.",
-        c:{co2:3.2,bud:-14,ten:20,cir:0},req:"vehicles",alt:{bud:-30,note:"No vehicle unit: hire picture cars (+16)"},to:"convoy"},
-      {t:"Walk the fixers' market",work:"A crew of 8. The stallholders on camera need permission and a fee.",nar:"Ask the people who actually fix these machines.",prod:"Real night-market location. Crew of 8 on the tram, battery lanterns only.",
-        c:{co2:0.5,bud:-6,ten:8,cir:10},travel:true,to:"market"},
+        c:{co2:3.2,bud:-14,ten:20,cir:0},req:"vehicles",alt:{bud:-30,note:"No vehicle unit: hire picture cars (+16)"},night:true,to:"convoy"},
+      {t:"Walk the fixers' market",work:"A crew of 8. The stallholders on camera need permission and a fee.",nar:"Ask the people who actually fix these machines.",prod:"Real night-market location. Crew of 8 on the tram.",
+        c:{co2:0.5,bud:-6,ten:8,cir:10},travel:true,night:true,to:"market"},
       {t:"Rebuild the scene as a digital twin",work:"Scanning and stage crew. The location unit is not hired for a second night.",nar:"Scan the dump, rebuild it in a studio, and rewind the night it happened.",prod:"LED-volume day using a photogrammetry scan from the first shoot. Nobody goes back to location.",
         c:{co2:0.8,bud:-16,ten:12,cir:0},req:"vp",alt:{bud:-30,note:"No stage: rent an LED volume (+14)"},virtual:true,to:"twin"}
     ]},
@@ -454,7 +453,7 @@ const FORKS = {
       {t:"AI trace on the cheapest nearby data centre",work:"No graphics team is hired for the sequence.",nar:"Same trace, instant results.",prod:"Fast and cheap, on a coal-heavy grid region. The crew notices the irony.",
         c:{co2:0.9,bud:-3,ten:12,cir:0},fx:{flag:"aiDirty"},to:"trace"},
       {t:"Take the reconstruction to the fixers' market",work:"A crew of 8. The stallholders on camera need permission and a fee.",nar:"Show the people on the ground what the model can't explain.",prod:"Real night-market location. Crew of 8 on the tram.",
-        c:{co2:0.5,bud:-6,ten:6,cir:10},travel:true,to:"market"}
+        c:{co2:0.5,bud:-6,ten:6,cir:10},travel:true,night:true,to:"market"}
     ]},
   FV2:{kicker:"Story + logistics",q:"\u201cUnregistered load. Forty megawatts. Sub-level three.\u201d The chips are under Obsidian Tower.",
     opts:[
@@ -540,11 +539,11 @@ const POWER = {
 let S;
 function freshState(){
   return {team:"",abilities:[],co2:0,bud:100,ten:0,cir:0,power:"grid",flags:{},
-          scene:null,cut:[],props:{},log:[],mode:"idle",replayIdx:0,visited:[],stageCo2:0,small:0,work:[],base:0,charge:0};
+          scene:null,cut:[],props:{},log:[],mode:"idle",pending:null,lit:false,replayIdx:0,visited:[],stageCo2:0,small:0,work:[],base:0,charge:0};
 }
 /* shots made on the LED volume instead of on location (used by the "Powering Down" ending) */
 function isVirtualShot(id){
-  return !!SCENES[id].capture || (id==="evidence" && S.flags.virtual) || (id==="vault" && has("vp"));
+  return !!SCENES[id].capture || (id==="vault" && has("vp"));
 }
 S = freshState();
 const $ = id => document.getElementById(id);
@@ -613,7 +612,7 @@ function gradeFor(st){
   const f=[];
   if (st.power==="diesel") f.push("contrast(1.18) brightness(1.06) saturate(.8)");
   if (st.power==="solar")  f.push("contrast(1.03) brightness(1.04) saturate(1.06)");
-  if (st.flags.dark && st.scene==="evidence") f.push("brightness(.62) contrast(1.15)");
+  if (st.flags.dark===st.scene) f.push("brightness(.78) contrast(1.1)");
   const warm = Math.min(.35, st.cir/220 + (st.flags.gradeWarm && st.scene==="sunrise" ? .25 : 0));
   if (warm>0) f.push(`sepia(${warm.toFixed(2)}) saturate(${(1+warm).toFixed(2)})`);
   const grey = Math.min(.5, Math.max(0,(st.co2-6)/24));
@@ -730,14 +729,13 @@ function buildPrompt(id){
   const light = {diesel:"harsh diesel-powered HMI floodlights, exhaust haze hanging in the beams",
                  solar:"soft battery-powered LED key light, clean air, crisp visibility",
                  grid:"practical neon and street light",
-                 none:"only burning scrap and sodium lamps, deep shadow"}[S.power];
+                 none:"only the lamps, headlights and fires already there, deep shadow"}[S.power];
   const mods = [];
   mods.push("LIGHTING: " + light);
   const sm = smogLevel(); mods.push("ATMOSPHERE: " + (sm>.6?"thick brown smog, low visibility":sm>.3?"grey haze":"clear air"));
   const g = S.cir>40 ? "warm, hopeful grade" : S.co2>10 ? "desaturated, ash-grey grade" : "cool teal noir grade";
   mods.push("GRADE: " + g);
   if (sc.capture) mods.push("CAPTURE: " + sc.capture);
-  if (S.flags.virtual && id==="evidence") mods.push("CAPTURE: LED-volume virtual production, virtual plate background");
   if (S.flags.gradeWarm && id==="sunrise") mods.push("CAPTURE: existing plate, golden-hour look added in grade");
   const pr = propsFor(id); if (pr.length) mods.push("SET DRESSING: " + pr.map(x=>PROPS.find(p=>p.id===x.id).n.toLowerCase()).join(", "));
   return `${sc.base}\n${mods.join("\n")}\nSTYLE: cinematic eco-noir, 35mm anamorphic.`;
@@ -766,6 +764,7 @@ function loadSeg(clip, start){
   return new Promise(res=>{
     const src = "videos/" + clip + ".mp4";
     let done = false; const fin = () => { if (!done) { done = true; res(); } };
+    if (vid.src.endsWith(src) && !vid.paused && Math.abs(vid.currentTime - start) < .3) return fin(); // running straight on
     const seek = () => {
       if (Math.abs(vid.currentTime - start) < 0.02) {
         if (vid.readyState >= 2) return fin();
@@ -807,12 +806,12 @@ async function playScene(id){
   sc.act = sc.ending ? "Final shot" : "Shot " + (S.cut.length + 1);
   closeOver(); renderProps(id); dressCount();
   if (innerWidth<=900 && S.cut.length) $("stage").scrollIntoView({block:"start"});
-  if (id==="evidence" || id==="rooftop" || id==="sunrise") {} // keep current power
   if (!has("diesel") && S.power==="diesel" && S.cut.length) { S.bud -= 3; }
   updateMeters();
   const prompt = buildPrompt(id);
   logShot(id, prompt);
-  await generationPass(id, prompt);
+  if (S.cut.length && SCENES[S.cut[S.cut.length-1].id].cont===id) await loadSeg(sc.clip, sc.start); // same sequence: no loading card
+  else await generationPass(id, prompt);
   S.mode = "play"; S.base = S.co2; S.charge = POWER[S.power].setup;
   const entry = {id, power:S.power, flags:{...S.flags}, co2:S.co2, cir:S.cir, props:propsFor(id)};
   S.cut.push(entry); renderTimeline();
@@ -823,6 +822,7 @@ async function playScene(id){
   entry.props = propsFor(id).map(p=>({...p})); entry.power = S.power; entry.co2 = S.co2; entry.cir = S.cir;
   renderTimeline();
   if (sc.ending) return showEnding(id);
+  if (sc.cont) return playScene(sc.cont); // the opening runs on without a question
   showFork(sc.next);
 }
 
@@ -833,8 +833,8 @@ function runSegment(sc, voFn){
     voFn().forEach(([t,line])=>{
       captionTimers.push(setTimeout(()=>{ $("caption").style.opacity=1; $("caption").textContent = line; speak(line); }, t*1000));
     });
-    segDone = () => { segDone = null; grabThumb(); captionTimers.forEach(clearTimeout); vid.pause(); setTimeout(()=>$("caption").style.opacity=0, 300); res(); };
-    vid.play().catch(()=>{ toast("Click the frame to start playback"); $("stage").addEventListener("click",()=>vid.play(),{once:true}); });
+    segDone = () => { segDone = null; grabThumb(); captionTimers.forEach(clearTimeout); if (!sc.cont) vid.pause(); setTimeout(()=>$("caption").style.opacity=0, 300); res(); };
+    if (vid.paused) vid.play().catch(()=>{ toast("Click the frame to start playback"); $("stage").addEventListener("click",()=>vid.play(),{once:true}); });
   });
 }
 
@@ -874,7 +874,7 @@ function showFork(fid){
   const f = FORKS[fid]; S.mode = "fork";
   const reveal = has("coord") || facReveal;
   const over = $("over"); over.innerHTML = "";
-  over.insertAdjacentHTML("beforeend", `<div class="kicker">${f.kicker}</div><h2>${f.q}</h2><div class="sub">${f.sub||"Each choice changes the next shot, and the production's footprint."}</div>`);
+  over.insertAdjacentHTML("beforeend", `<div class="kicker">${f.kicker}</div><h2>${typeof f.q==="function"?f.q():f.q}</h2><div class="sub">${f.sub||"Each choice changes the next shot, and the production's footprint."}</div>`);
   const grid = document.createElement("div"); grid.className="choices";
   const fresh = f.opts.filter(o=>!S.visited.includes(o.to)); // never loop back to a scene already in the cut
   (fresh.length ? fresh : f.opts).forEach(o=>{
@@ -892,15 +892,16 @@ function showFork(fid){
 }
 function choose(o, c){
   S.co2 += c.co2; S.bud += c.bud; S.ten += c.ten; S.cir += c.cir; if (o.travel) S.small++; if (o.work) S.work.push(o.t + ": " + o.work);
-  const tgt = SCENES[o.to];
-  if (tgt.power) { const p = tgt.power(); if (p!==S.power) { S.power = p; toast("New location: power is now " + POWER[p].n); } }
-  if (o.fx){ if (o.fx.power) S.power = o.fx.power; if (o.fx.flag) S.flags[o.fx.flag] = true; }
+  const to = o.to==="@" ? S.pending : o.to, tgt = SCENES[to];
+  if (tgt.power) { const p = tgt.power(); if (p!==S.power) { S.power = p; if (!o.night || S.lit) toast("New location: power is now " + POWER[p].n); } }
+  if (o.fx){ if (o.fx.power) S.power = o.fx.power; if (o.fx.flag) S.flags[o.fx.flag] = o.fx.flag==="dark" ? to : true; }
   refreshPower();
-  if (isVirtualShot(o.to)) S.stageCo2 += c.co2;
-  const last = S.cut[S.cut.length-1]; if (last) last.choice = o.t;
+  if (isVirtualShot(to)) S.stageCo2 += c.co2;
+  const last = S.cut[S.cut.length-1]; if (last) last.choice = o.to==="@" ? last.choice + ", " + o.t.toLowerCase().replace("led","LED") : o.t;
   updateMeters(["co2","bud","ten","cir"]);
   logLine(`  > decision: ${o.t} (carbon +${c.co2} points, budget ${fmt(c.bud)})`);
-  playScene(o.to);
+  if (o.night && !S.lit) { S.lit = true; S.pending = to; return showFork("F1"); }
+  playScene(to);
 }
 /* move keyboard and screen-reader focus to the question, and bring it into view on small screens */
 function focusOver(){ const h=$("over").querySelector("h2"); h.tabIndex=-1; h.focus({preventScroll:true}); if (innerWidth<=900) $("over").scrollIntoView({block:"start"}); }

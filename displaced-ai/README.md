@@ -17,7 +17,7 @@ with three films (`films.html`: The Displaced Shoot, From Virtual Production to 
 
 ## The Eco Noir game
 
-The game lives in `src/eco-noir/` (`play.html`, its fonts and 16 clips in `eco-noir/videos/`, about 52 MB; they were trimmed to the parts the game shows on 23 December 2026) with its page in
+The game lives in `src/eco-noir/` (`play.html`, its fonts and 16 video files in `eco-noir/videos/`, about 50 MB; `opening.mp4` joins the four opening clips A1 to A4) with its page in
 `src/eco-noir.html`, and is rebuilt with the rest of the site. The encrypted backup leaves the clips out, so in a fresh
 checkout copy `site/eco-noir/videos/` back into `src/eco-noir/videos/` before rebuilding.
 The game was first published in commit 7e762eb. To bring in a new version made elsewhere, compare it with that commit's
