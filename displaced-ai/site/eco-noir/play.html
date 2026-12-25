@@ -358,7 +358,8 @@ const LINES = {
   "arrest-2":"He was charged with ordering the killing of Joss Vale.",
   "sunrise-1":"The tower went dark the next morning, one floor at a time. I went up on a roof with Ines and watched it happen."
 };
-const LINE_SECONDS = {"intro-1":8.4,"intro-2":9.0,"intro-3":4.9,"evidence-1":8.1,"convoy-1":8.1,"market-1":8.4,"sister-1":7.2,"twin-1":6.9,"trace-dirty":6.0,"trace-green":6.0,"stakeout-met":5.4,"stakeout-new":6.4,"reclaim-1":4.8,"reclaim-high":2.9,"reclaim-open":5.2,"ghost-1":6.9,"powerdown-1":7.2,"workshop-1":7.2,"vault-1":8.1,"technician-1":7.8,"rooftop-1":8.8,"arrest-1":3.7,"arrest-ai":5.0,"arrest-diesel":5.5,"arrest-2":3.6,"sunrise-1":7.9};
+/* when each sentence of a line starts, and when the line ends, in seconds (timings.json from voice.py) */
+const LINE_TIMES = {"intro-1":[0.0,2.76,7.53],"intro-2":[0.0,3.94,6.8,8.98],"intro-3":[0.0,2.57,4.65],"evidence-1":[0.0,5.16,7.78],"convoy-1":[0.0,7.08,9.0],"market-1":[0.0,3.85,9.0],"sister-1":[0.0,3.11,5.26,7.59],"twin-1":[0.0,3.44,6.52],"trace-dirty":[0.0,3.7,6.15],"trace-green":[0.0,3.48,5.97],"stakeout-met":[0.0,3.1,5.6],"stakeout-new":[0.0,4.59,6.5],"reclaim-1":[0.0,3.01,4.66],"reclaim-high":[0.0,2.66],"reclaim-open":[0.0,3.05,5.14],"ghost-1":[0.0,4.72,7.12],"powerdown-1":[0.0,4.62,8.43],"workshop-1":[0.0,5.14,6.88],"vault-1":[0.0,4.26,6.44,8.19],"technician-1":[0.0,5.42,7.69],"rooftop-1":[0.0,2.93,7.85],"arrest-1":[0.0,3.29],"arrest-ai":[0.0,2.67,4.64],"arrest-diesel":[0.0,3.18,5.6],"arrest-2":[0.0,3.53],"sunrise-1":[0.0,4.87,7.77]};
 const SCENES = {
   intro:{clip:"opening",start:0,end:25.96,act:"Shot 1",title:"Between the Idling Trucks",
     base:"Night, light rain. The camera glides over wet rooftops from a neon megacity down to a huge illegal e-waste dump with small fires and idling diesel trucks. A weary detective in a long black leather coat looks around, walks between the trucks, finds a man's body under clear plastic sheeting and looks up into the rain.",
@@ -871,9 +872,9 @@ function runSegment(sc, voFn){
     voFn().forEach(([t,line])=>{
       captionTimers.push(setTimeout(()=>speak(line), t*1000));
       // captions follow the voice one sentence at a time
-      const parts = LINES[line].match(/[^.]+\./g), all = LINES[line].length; let at = 0;
-      parts.forEach(p=>{ captionTimers.push(setTimeout(()=>{ $("caption").style.opacity=1; $("caption").textContent = p.trim(); }, (t+LINE_SECONDS[line]*at/all)*1000)); at += p.length; });
-      captionTimers.push(setTimeout(()=>{ $("caption").style.opacity=0; }, (t+LINE_SECONDS[line]+.5)*1000));
+      const at = LINE_TIMES[line];
+      LINES[line].match(/[^.]+\./g).forEach((p,i)=>captionTimers.push(setTimeout(()=>{ $("caption").style.opacity=1; $("caption").textContent = p.trim(); }, (t+at[i])*1000)));
+      captionTimers.push(setTimeout(()=>{ $("caption").style.opacity=0; }, (t+at[at.length-1]+.4)*1000));
     });
     segDone = () => { segDone = null; grabThumb(); captionTimers.forEach(clearTimeout); if (!sc.cont) vid.pause(); setTimeout(()=>$("caption").style.opacity=0, 300); res(); };
     if (sc.clip!=="opening") $("dip").style.opacity = 1; else $("dip").style.opacity = 0;
