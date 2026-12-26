@@ -356,10 +356,17 @@ const LINES = {
   "arrest-ai":"All we had was what a hologram said. I hoped it would hold up.",
   "arrest-diesel":"He was charged with ordering the killing. Our generators ran the whole time.",
   "arrest-2":"He was charged with ordering the killing of Joss Vale.",
-  "sunrise-1":"The tower went dark the next morning, one floor at a time. I went up on a roof with Ines and watched it happen."
+  "sunrise-1":"The tower went dark the next morning, one floor at a time. I went up on a roof with Ines and watched it happen.",
+  "backroom-1":"The back room was full of cards with the numbers ground off. He'd tied a date to every one.",
+  "courier-1":"A man in a yellow raincoat came for the good ones. He paid cash, and he didn't ask what was wrong with them.",
+  "tram-1":"I rode the last tram with him. He held that case on his knees like somebody was going to count it.",
+  "tramstop-1":"He got paid by the box, he said, and never asked what was in it. Then he wrote me down two places.",
+  "arches-1":"He handed the box over and they gave him an envelope. The truck never turned its engine off.",
+  "fires-new":"She was burning cable to get at the copper. She knew Joss's face, and she showed me where his family lived.",
+  "fires-met":"She was burning cable to get at the copper. She'd seen Joss by the trucks, the night he died."
 };
 /* when each sentence of a line starts, and when the line ends, in seconds (timings.json from voice.py) */
-const LINE_TIMES = {"intro-1":[0.0,2.76,7.53],"intro-2":[0.0,3.94,6.8,8.98],"intro-3":[0.0,2.57,4.65],"evidence-1":[0.0,5.16,7.78],"convoy-1":[0.0,7.08,9.0],"market-1":[0.0,3.85,9.0],"sister-1":[0.0,3.11,5.26,7.59],"twin-1":[0.0,3.44,6.52],"trace-dirty":[0.0,3.7,6.15],"trace-green":[0.0,3.48,5.97],"stakeout-met":[0.0,3.1,5.6],"stakeout-new":[0.0,4.59,6.5],"reclaim-1":[0.0,3.01,4.66],"reclaim-high":[0.0,2.66],"reclaim-open":[0.0,3.05,5.14],"ghost-1":[0.0,4.72,7.12],"powerdown-1":[0.0,4.62,8.43],"workshop-1":[0.0,5.14,6.88],"vault-1":[0.0,4.26,6.44,8.19],"technician-1":[0.0,5.42,7.69],"rooftop-1":[0.0,2.93,7.85],"arrest-1":[0.0,3.29],"arrest-ai":[0.0,2.67,4.64],"arrest-diesel":[0.0,3.18,5.6],"arrest-2":[0.0,3.53],"sunrise-1":[0.0,4.87,7.77]};
+const LINE_TIMES = {"intro-1":[0.0,2.76,7.53],"intro-2":[0.0,3.94,6.8,8.98],"intro-3":[0.0,2.57,4.65],"evidence-1":[0.0,5.16,7.78],"convoy-1":[0.0,7.08,9.0],"market-1":[0.0,3.85,9.0],"sister-1":[0.0,3.11,5.26,7.59],"twin-1":[0.0,3.44,6.52],"trace-dirty":[0.0,3.7,6.15],"trace-green":[0.0,3.48,5.97],"stakeout-met":[0.0,3.1,5.6],"stakeout-new":[0.0,4.59,6.5],"reclaim-1":[0.0,3.01,4.66],"reclaim-high":[0.0,2.66],"reclaim-open":[0.0,3.05,5.14],"ghost-1":[0.0,4.72,7.12],"powerdown-1":[0.0,4.62,8.43],"workshop-1":[0.0,5.14,6.88],"vault-1":[0.0,4.26,6.44,8.19],"technician-1":[0.0,5.42,7.69],"rooftop-1":[0.0,2.93,7.85],"arrest-1":[0.0,3.29],"arrest-ai":[0.0,2.67,4.64],"arrest-diesel":[0.0,3.18,5.6],"arrest-2":[0.0,3.53],"sunrise-1":[0.0,4.87,7.77],"backroom-1":[0.0,4.66,6.6],"courier-1":[0.0,4.01,6.95],"tram-1":[0.0,2.53,6.15],"tramstop-1":[0.0,4.97,7.22],"arches-1":[0.0,4.26,6.47],"fires-new":[0.0,2.87,6.83],"fires-met":[0.0,2.65,5.44]};
 const SCENES = {
   intro:{clip:"opening",start:0,end:25.96,act:"Shot 1",title:"Between the Idling Trucks",
     base:"Night, light rain. The camera glides over wet rooftops from a neon megacity down to a huge illegal e-waste dump with small fires and idling diesel trucks. A weary detective in a long black leather coat looks around, walks between the trucks, finds a man's body under clear plastic sheeting and looks up into the rain.",
@@ -377,6 +384,30 @@ const SCENES = {
     base:"Night, light rain. A narrow covered street market of electronics repair stalls lit by warm battery LED string lights and paper lanterns. The detective steps off an old electric tram with a hard case and shows an elderly stallholder in magnifying loupes a GPU with its serial plate ground off.",
     vo:s=>[[.6,"market-1"]],
     next:"FL1"},
+  backroom:{clip:"m_1",start:0,end:7.7,act:"Shot 4",power:()=>"none",title:"The Back Room",
+    base:"Night. A cramped back room behind a market stall, lit by one work lamp and a paper lantern. Shelves to the ceiling hold rows of old graphics cards, each with a paper tag on a string. The fixer lifts one down and turns it under the lamp to show the detective where the serial number has been ground off.",
+    vo:s=>[[.5,"backroom-1"]],
+    next:"FM1"},
+  courier:{clip:"m_2",start:0,end:10,act:"Shot 4",power:()=>has("solar")?"solar":"none",title:"The Collection",
+    base:"Night, light rain, a narrow market street with paper lanterns and an old tram waiting at the end. A courier in a yellow waterproof jacket with a square black backpack collects repaired graphics cards from the fixer's stall, packs them into a black case and walks off towards the tram. The detective steps out from behind a tarpaulin and watches him go.",
+    vo:s=>[[.8,"courier-1"]],
+    next:"FM2"},
+  tram:{clip:"m_3",start:0,end:10,act:"Shot 5",power:()=>"none",capture:s=>s.flags.virtualTram?"LED-volume virtual production stage, tram interior built as a set with the city playing outside the windows":"",title:"The Last Tram",
+    base:"Inside an old electric tram late at night, wooden seats, brass rails, rain and neon on the windows. The courier in the yellow jacket sits with the black case on his knees among a few tired passengers. The camera pulls back to the detective, who watches him in the reflection on the glass.",
+    vo:s=>[[.9,"tram-1"]],
+    next:"FM3"},
+  tramstop:{clip:"m_4",start:0,end:10,act:"Shot 6",power:()=>has("solar")?"solar":"none",title:"The Tram Stop",
+    base:"Night. A lit tram shelter on an empty road above the city. The courier in the yellow jacket sits alone with his case on the ground. The detective walks out of the dark and sits down beside him. After a while the courier takes a folded paper from his jacket and hands it over.",
+    vo:s=>[[.9,"tramstop-1"]],
+    next:"FM4"},
+  arches:{clip:"m_5",start:0,end:8.95,act:"Shot 6",power:()=>"none",title:"Under the Arches",
+    base:"Night, mist and exhaust under a railway viaduct, heaps of scrapped computers on both sides. From behind a concrete pillar the detective watches the courier in the yellow jacket hand his black box to a man in a long dark coat at the back of an idling truck full of crates, and take an envelope in return.",
+    vo:s=>[[.6,"arches-1"]],
+    next:"FM5"},
+  fires:{clip:"m_6",start:0,end:10,act:"Shot 7",power:()=>"none",title:"The Cable Fires",
+    base:"Grey dawn on the edge of the e-waste dump. Scrap workers with covered faces stand round a small fire, burning the plastic off cable to get at the copper. The detective shows an older woman in a red headscarf a photograph of the dead man. She recognises him and points across the dump to a row of makeshift houses.",
+    vo:s=>[[.8,s.visited.includes("sister")?"fires-met":"fires-new"]],
+    next:"FM6"},
   sister:{clip:"c_2",start:0,end:10,act:"Shot 4",power:()=>"none",title:"The Picker's Sister",
     base:"Early dawn on an informal rooftop community of reclaimed materials beside the e-waste dump: small solar panels, vegetables, hanging laundry. A grieving young woman hands the detective a cracked phone full of night photos of diesel trucks.",
     vo:s=>[[.9,"sister-1"]],
@@ -455,10 +486,63 @@ const FORKS = {
     ]},
   FL1:{kicker:"Story + logistics",q:"The old fixer knows the chips: \u201cThese came back three times. Always the same buyer.\u201d",
     opts:[
+      {t:"Look in his back room",work:"The same crew. The stallholder is paid for a second hour.",nar:"The cards he won't sell are behind a curtain. Ask him why he keeps them.",prod:"Same market stall, one small set, two lamps. Zero company moves.",
+        c:{co2:0.05,bud:-3,ten:6,cir:6},to:"backroom"},
+      {t:"Wait for the buyer's courier",work:"The same crew of 8 stays late and is paid overtime.",nar:"Somebody comes to collect. Stand in the dark and see who it is.",prod:"A few more hours at the market. No move and no extra kit.",
+        c:{co2:0.1,bud:-5,ten:12,cir:0},to:"courier"},
       {t:"Find Joss Vale's family at dawn",work:"A crew of 4, filming in people’s homes with their consent.",nar:"Someone knew what Joss was doing out there.",prod:"Rooftop community location, natural dawn light, 4-person crew.",
-        c:{co2:0.2,bud:-4,ten:14,cir:5},travel:true,to:"sister"},
+        c:{co2:0.2,bud:-4,ten:14,cir:5},travel:true,to:"sister"}
+    ]},
+  FM1:{kicker:"Story + logistics",q:"Every card has a date on its tag. The good ones are sold on, and the same courier always collects them.",
+    opts:[
+      {t:"Wait for the courier",work:"The same crew of 8 stays late and is paid overtime.",nar:"He is due tonight. See what he takes and where he takes it.",prod:"A few more hours at the market. No move and no extra kit.",
+        c:{co2:0.1,bud:-5,ten:12,cir:0},to:"courier"},
+      {t:"Go to where the cables burn",work:"A crew of 5 in respirators. The scrap workers are asked first and paid for their time.",nar:"The fixer buys his broken cards from the people who work the edge of the dump. Ask them about Joss.",prod:"Edge of the dump at dawn, one battery camera, a crew of 5 who come by tram.",
+        c:{co2:0.3,bud:-6,ten:12,cir:5},travel:true,to:"fires"},
       {t:"Check the repair collective's ledger",work:"A small unit. The collective loses a working day, which the production should pay for.",nar:"If the chips keep coming back, someone wrote them down.",prod:"Existing workshop location. Small unit travels by tram.",
         c:{co2:0.3,bud:-4,ten:6,cir:12},travel:true,to:"workshop"}
+    ]},
+  FM2:{kicker:"Production decision",q:"The courier is catching the last tram. How do you film on it?",
+    sub:"The scene on screen is much the same each time. The bill and the footprint are different.",
+    opts:[
+      {t:"Ride the ordinary service",work:"A crew of 4. Passengers in shot have to be asked, and some will say no.",nar:"Real people going home, and one chance to get it.",prod:"The last tram of the night, one camera, the lamps already in the ceiling.",
+        c:{co2:0.05,bud:-3,ten:12,cir:4},travel:true,to:"tram"},
+      {t:"Hire the tram for the night",work:"A crew of 25, a driver and paid extras in every seat.",nar:"Go round the loop until the shot is right.",prod:"A chartered tram on a closed loop, with lighting trucks following it on the road.",
+        c:{co2:0.9,bud:-14,ten:14,cir:0},to:"tram"},
+      {t:"Build the carriage on the LED volume",work:"Stage crew and 3D artists. No driver, and fewer extras.",nar:"The seats are real and the city outside the window is a recording.",prod:"Studio day. A carriage set with the wet street playing on the wall behind it.",
+        c:{co2:0.6,bud:-14,ten:10,cir:0},req:"vp",alt:{bud:-28,note:"No stage: rent an LED volume (+14)"},virtual:true,fx:{flag:"virtualTram",power:"grid"},to:"tram"}
+    ]},
+  FM3:{kicker:"Story + logistics",q:"He hasn't noticed you. What do you do when he gets off?",
+    opts:[
+      {t:"Sit down next to him",work:"Two actors and a crew of 6.",nar:"It is late and he is tired. He may want to tell somebody.",prod:"One tram shelter with its own light. The crew arrive and leave by tram.",
+        c:{co2:0.1,bud:-3,ten:8,cir:4},travel:true,to:"tramstop"},
+      {t:"Hang back and follow him",work:"A night crew of 12, with a truck driver and a safety officer.",nar:"Stay out of the light and see who he meets.",prod:"Railway arches at night, a truck with its engine running, and loads of scrap brought in as dressing.",
+        c:{co2:0.7,bud:-10,ten:18,cir:0},vehCheaper:true,to:"arches"}
+    ]},
+  FM4:{kicker:"Story + logistics",q:"He has written down two places: the depot where he leaves the boxes, and the edge of the dump where he used to see Joss.",
+    opts:[
+      {t:"Go to the edge of the dump",work:"A crew of 5 in respirators. The scrap workers are asked first and paid for their time.",nar:"People burn cable there every morning. Ask them about Joss.",prod:"Edge of the dump at dawn, one battery camera, a crew of 5 who come by tram.",
+        c:{co2:0.3,bud:-6,ten:12,cir:5},travel:true,to:"fires"},
+      {t:"Watch the depot",work:"A crew of 5 on a night shift.",nar:"If the boxes go in, they have to come out again.",prod:"Real depot at night: practical sodium lights, 5-person crew, one battery camera.",
+        c:{co2:0.3,bud:-6,ten:16,cir:0},travel:true,to:"stakeout"}
+    ]},
+  FM5:{kicker:"Story + logistics",q:"The truck pulls out with the courier's box in the back. Where do you go from here?",
+    opts:[
+      {t:"Follow the truck to its depot",work:"A crew of 5 on a night shift.",nar:"Find a place to watch from and see what else they load.",prod:"Real depot at night: practical sodium lights, 5-person crew, one battery camera.",
+        c:{co2:0.3,bud:-6,ten:16,cir:0},travel:true,to:"stakeout"},
+      {t:"Find Joss Vale's family at dawn",work:"A crew of 4, filming in people’s homes with their consent.",nar:"Joss photographed trucks like this one. Somebody at home may have the pictures.",prod:"Rooftop community location, natural dawn light, 4-person crew.",
+        c:{co2:0.2,bud:-4,ten:14,cir:5},travel:true,to:"sister"}
+    ]},
+  FM6:{kicker:"Story + logistics",q:()=>S.visited.includes("sister")?"She saw the trucks that night. What do you do with that?":"She is pointing across the dump, to the houses where Joss lived. How does the crew go on from here?",
+    opts:[
+      {t:"Walk across to the family",work:"A crew of 4 carrying their own kit, filming in people’s homes with their consent.",nar:"It takes twenty minutes on foot, and people see you coming.",prod:"No vehicles. Natural dawn light on the rooftops.",
+        c:{co2:0.05,bud:-3,ten:10,cir:5},to:"sister"},
+      {t:"Drive the full unit round to the family",work:"A crew of 20, with drivers and caterers.",nar:"Everything you might need, parked outside their door.",prod:"Three vans, a catering truck and a generator for the unit base.",
+        c:{co2:1.1,bud:-10,ten:10,cir:0},vehCheaper:true,to:"sister"},
+      {t:"Check the repair collective's ledger",work:"A small unit. The collective loses a working day, which the production should pay for.",nar:"If the chips keep coming back, someone wrote them down.",prod:"Existing workshop location. Small unit travels by tram.",
+        c:{co2:0.3,bud:-4,ten:6,cir:12},travel:true,to:"workshop"},
+      {t:"Watch the depot tonight",work:"A crew of 5 on a night shift.",nar:"She knows which gate the trucks use.",prod:"Real depot at night: practical sodium lights, 5-person crew, one battery camera.",
+        c:{co2:0.3,bud:-6,ten:16,cir:0},travel:true,to:"stakeout"}
     ]},
   FL2:{kicker:"Story + logistics",q:"Joss's photos show every truck and every number plate. What do you do with them?",
     opts:[
@@ -578,8 +662,9 @@ function freshState(){
 }
 /* shots made on the LED volume instead of on location (used by the "Powering Down" ending) */
 function isVirtualShot(id){
-  return !!SCENES[id].capture || (id==="vault" && has("vp"));
+  return !!captureOf(id) || (id==="vault" && has("vp"));
 }
+function captureOf(id){ const c = SCENES[id].capture; return typeof c==="function" ? c(S) : c; }
 S = freshState();
 const $ = id => document.getElementById(id);
 const vid = $("vid");
@@ -771,7 +856,7 @@ function buildPrompt(id){
   const sm = smogLevel(); mods.push("ATMOSPHERE: " + (sm>.6?"thick brown smog, low visibility":sm>.3?"grey haze":"clear air"));
   const g = S.cir>40 ? "warm, hopeful grade" : S.co2>10 ? "desaturated, ash-grey grade" : "cool teal noir grade";
   mods.push("GRADE: " + g);
-  if (sc.capture) mods.push("CAPTURE: " + sc.capture);
+  const cap = captureOf(id); if (cap) mods.push("CAPTURE: " + cap);
   if (S.flags.gradeWarm && id==="sunrise") mods.push("CAPTURE: existing plate, golden-hour look added in grade");
   const pr = propsFor(id); if (pr.length) mods.push("SET DRESSING: " + pr.map(x=>PROPS.find(p=>p.id===x.id).n.toLowerCase()).join(", "));
   return `${sc.base}\n${mods.join("\n")}\nSTYLE: cinematic eco-noir, 35mm anamorphic.`;
@@ -940,8 +1025,10 @@ function showFork(fid){
 function choose(o, c){
   S.co2 += c.co2; S.bud += c.bud; S.ten += c.ten; S.cir += c.cir; if (o.travel) S.small++; if (o.work) S.work.push(o.t + ": " + o.work);
   const to = o.to==="@" ? S.pending : o.to, tgt = SCENES[to];
-  if (tgt.power) { const p = tgt.power(); if (p!==S.power) { S.power = p; if (!o.night || S.lit) toast("New location: power is now " + POWER[p].n); } }
+  const was = S.power;
+  if (tgt.power) S.power = tgt.power();
   if (o.fx){ if (o.fx.power) S.power = o.fx.power; if (o.fx.flag) S.flags[o.fx.flag] = o.fx.flag==="dark" ? to : true; }
+  if (S.power!==was && (!o.night || S.lit)) toast("New location: power is now " + POWER[S.power].n);
   refreshPower();
   if (isVirtualShot(to)) S.stageCo2 += c.co2;
   const last = S.cut[S.cut.length-1]; if (last) last.choice = o.to==="@" ? last.choice + ", " + o.t.toLowerCase().replace("led","LED") : o.t;

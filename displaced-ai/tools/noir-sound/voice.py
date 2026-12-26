@@ -3,7 +3,7 @@
 #        python3 voice.py finish WORK_DIR OUT_DIR [ids]      uneven delivery, rasp, breath and microphone; writes mp3s and timings.json
 import sys,os,json,re,random,subprocess,numpy as np,soundfile as sf
 HERE=os.path.dirname(os.path.abspath(__file__)); L=json.load(open(HERE+'/lines.json')); SR=24000
-MAX={'intro-1':9.4,'intro-2':9.6,'intro-3':5.2,'evidence-1':8.3,'reclaim-1':4.9,'reclaim-high':4.2,'reclaim-open':5.2,'arrest-1':4.0,'arrest-ai':5.6,'arrest-diesel':5.6,'arrest-2':5.2,'workshop-1':8.2}; DEF=9.0; Q=float(os.environ.get('ROUGH','.55')) # how rough: 0 clean, 1 hard to follow
+MAX={'intro-1':9.4,'intro-2':9.6,'intro-3':5.2,'evidence-1':8.3,'reclaim-1':4.9,'reclaim-high':4.2,'reclaim-open':5.2,'arrest-1':4.0,'arrest-ai':5.6,'arrest-diesel':5.6,'arrest-2':5.2,'workshop-1':8.2,'backroom-1':6.6,'arches-1':6.8}; DEF=9.0; Q=float(os.environ.get('ROUGH','.55')) # how rough: 0 clean, 1 hard to follow
 sent=lambda t:[p.strip() for p in re.findall(r'(?:A\.I\.|[^.])+\.',t)]
 rnd=lambda k:random.Random('noir2'+k)
 def takes(C,W,part='0/1'):
@@ -13,8 +13,9 @@ def takes(C,W,part='0/1'):
     for j,(id,t) in enumerate(L.items()):
         if j%n!=i: continue
         r=rnd(id)
-        for s,p in enumerate(sent(t)): # each sentence is a slightly different mood of the same man, at its own pace
+        for s,p in enumerate(sent(t)): # sentences already in WORK_DIR are kept; each is a slightly different mood of the same man, at its own pace
             b=r.uniform(.05,.28); d=r.uniform(0,.14); sp=r.choice((.8,.86,.92,.98))*r.uniform(.97,1.03)
+            if os.path.exists(f'{W}/{id}.{s}.wav'): continue
             a,_=k.create(p,voice=A*(1-b-d)+B*b+D*d,speed=sp,lang='en-us'); sf.write(f'{W}/{id}.{s}.wav',a.astype(np.float32),SR)
 def env(x,ms): n=int(SR*ms/1000); return np.sqrt(np.convolve(x*x,np.ones(n)/n,'same')+1e-12)
 def f0(x):
