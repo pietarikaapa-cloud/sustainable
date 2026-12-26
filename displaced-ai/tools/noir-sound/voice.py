@@ -3,7 +3,7 @@
 #        python3 voice.py finish WORK_DIR OUT_DIR [ids]      uneven delivery, rasp, breath and microphone; writes mp3s and timings.json
 import sys,os,json,re,random,subprocess,numpy as np,soundfile as sf
 HERE=os.path.dirname(os.path.abspath(__file__)); L=json.load(open(HERE+'/lines.json')); SR=24000
-MAX={'intro-1':9.4,'intro-2':9.6,'intro-3':5.2,'evidence-1':8.3,'reclaim-1':4.9,'reclaim-high':4.2,'reclaim-open':5.2,'arrest-1':4.0,'arrest-ai':5.6,'arrest-diesel':5.6,'arrest-2':5.2,'workshop-1':8.2,'backroom-1':6.6,'arches-1':6.8}; DEF=9.0; Q=float(os.environ.get('ROUGH','.55')) # how rough: 0 clean, 1 hard to follow
+MAX={'intro-1':9.4,'intro-2':9.6,'intro-3':5.2,'evidence-1':8.3,'reclaim-1':4.9,'reclaim-high':4.2,'reclaim-open':5.2,'arrest-1':4.0,'arrest-ai':5.6,'arrest-diesel':5.6,'arrest-2':5.2,'workshop-1':8.2,'backroom-1':6.6,'arches-1':6.8,'convoy-2':8.2,'interview-1':3.9,'interview-ghost':3.9,'verdict-strong':2.6,'verdict-weak':2.6,'port-1':6.9,'coast-1':2.6,'coast-flew':2.6}; DEF=9.0; Q=float(os.environ.get('ROUGH','.55')) # how rough: 0 clean, 1 hard to follow
 sent=lambda t:[p.strip() for p in re.findall(r'(?:A\.I\.|[^.])+\.',t)]
 rnd=lambda k:random.Random('noir2'+k)
 def takes(C,W,part='0/1'):

@@ -17,11 +17,11 @@ with three films (`films.html`: The Displaced Shoot, From Virtual Production to 
 
 ## The Eco Noir game
 
-The game lives in `src/eco-noir/` (`play.html`, its fonts and 22 video files in `eco-noir/videos/`, about 63 MB; `opening.mp4` joins the four opening clips A1 to A4) with its page in
+The game lives in `src/eco-noir/` (`play.html`, its fonts and 26 video files in `eco-noir/videos/`, about 71 MB; `opening.mp4` and `convoy.mp4` are cut from A1 and the 40-second f_4 by `tools/noir-sound/join-long-take.sh`) with its page in
 `src/eco-noir.html`, and is rebuilt with the rest of the site. The encrypted backup leaves the clips out, so in a fresh
 checkout copy `site/eco-noir/videos/` back into `src/eco-noir/videos/` before rebuilding.
 The narration and score are in `eco-noir/audio/`. `tools/noir-sound/` holds what made them: `lines.json` (the narration, which must match
-`LINES` in `play.html`), `voice.py` (Kokoro; its `timings.json` goes into `LINE_TIMES` in `play.html`), `score.py` (needs `fluidsynth` and `fluid-soundfont-gm`) and `join-opening.sh` (the edit of A1 to A4).
+`LINES` in `play.html`), `voice.py` (Kokoro; its `timings.json` goes into `LINE_TIMES` in `play.html`), `score.py` (needs `fluidsynth` and `fluid-soundfont-gm`) and `join-long-take.sh` (the opening and the convoy).
 The game was first published in commit 7e762eb. To bring in a new version made elsewhere, compare it with that commit's
 `play.html` and merge the differences, because the published copy has since had its phone layout, cut points and text revised.
 

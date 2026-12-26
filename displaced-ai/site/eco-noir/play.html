@@ -316,15 +316,16 @@
 <script>
 /* ==========================================================================
    DATA: abilities, scenes (mapped onto your clips), forks
-   Clips are trimmed to the part each scene uses. "opening" is the four clips A1-A4 joined: with long dissolves: city 0-11 s, detective 11-20, body 20-26, chips 26-35.
+   Clips are trimmed to the part each scene uses. "opening" is the city shot A1 running into the first 24 s of the long take f_4 (from 8.4 s); "convoy" is the rest of f_4.
+   vo is the narrator. say is dialogue recorded in the clip itself: [from, to, speaker, words], in seconds.
    ========================================================================== */
 const ABILITIES = {
   diesel:  {name:"Diesel Generator Rig", desc:"Power anywhere, all night. Bright enough for dramatic lighting, and the dirtiest option on the truck.", unl:"Diesel floodlights and diesel power with no hire fee."},
   solar:   {name:"Solar Battery Kit", desc:"Silent location power without fumes, charged from panels. Its capacity is limited.", unl:"Unlocks: solar power source. LED battery lighting and rooftop solar rig with no hire fee."},
-  vp:      {name:"Virtual Production Stage", desc:"An LED-volume studio. Recreate locations without hauling a crew across the city.", unl:"Digital-twin route with no hire fee. Lower-carbon server vault."},
+  vp:      {name:"Virtual Production Stage", desc:"An LED-volume studio. Recreate locations without hauling a crew across the city.", unl:"Digital twin, tram, interview room and courtroom with no hire fee. Lower-carbon server vault."},
   ai:      {name:"AI Production Planner", desc:"AI tools that plan schedules and crew routes and speed up virtual builds. Every run uses computing power.", unl:"−30% carbon on location moves. Virtual scenes 5 credits cheaper. Adds 0.1 points of compute carbon each time it's used."},
   coord:   {name:"Sustainability Coordinator", desc:"Tracks every litre and kilometre. You'll know the carbon cost before you choose.", unl:"Reveals the carbon points on every choice."},
-  vehicles:{name:"Picture Vehicle Unit", desc:"Convoy SUVs, police cars, drivers and permits, already on the books.", unl:"Convoy and police-arrest scenes with no hire fee."},
+  vehicles:{name:"Picture Vehicle Unit", desc:"Armoured trucks, police cars, drivers and permits, already on the books.", unl:"Tactical-unit and police-arrest scenes with no hire fee."},
   salvage: {name:"Prop Salvage Team", desc:"Builds set dressing from reclaimed e-waste instead of buying new.", unl:"Set dressing is free. Unlocks 2 extra props."},
   local:   {name:"Local Crew Network", desc:"Crew hired locally, travelling by tram and bike. Knows the repair collectives.", unl:"Halves travel carbon on location moves. Local dawn shoot with no early-call fee."}
 };
@@ -335,7 +336,6 @@ const LINES = {
   "intro-2":"I'd been a detective too long to like a call from down there. The drivers kept their engines running. Nobody had seen anything.",
   "intro-3":"His name was Joss Vale. He'd been taking pictures of the trucks.",
   "evidence-1":"There were two AI chips in the mud beside him, worth more than my car. Somebody had ground the serial numbers off.",
-  "convoy-1":"They gave me three armoured cars and a closed road, to carry two chips across town. I could taste the exhaust.",
   "market-1":"I took the tram down to the fixers' market. The old man there could read a circuit board like other people read a newspaper.",
   "sister-1":"Joss had a sister called Mina. She gave me his phone. It was full of pictures of trucks.",
   "twin-1":"They scanned the dump and built it again in a studio. I stood there and watched the trucks run backwards.",
@@ -363,22 +363,31 @@ const LINES = {
   "tramstop-1":"He got paid by the box, he said, and never asked what was in it. Then he wrote me down two places.",
   "arches-1":"He handed the box over and they gave him an envelope. The truck never turned its engine off.",
   "fires-new":"She was burning cable to get at the copper. She knew Joss's face, and she showed me where his family lived.",
-  "fires-met":"She was burning cable to get at the copper. She'd seen Joss by the trucks, the night he died."
+  "fires-met":"She was burning cable to get at the copper. She'd seen Joss by the trucks, the night he died.",
+  "convoy-2":"They closed a whole road to send it. Every truck kept its engine running while they waited for the order. I could taste the exhaust.",
+  "interview-1":"He sat there as if he'd paid for the room.",
+  "interview-ghost":"I'd already questioned a machine's idea of him.",
+  "verdict-strong":"Mina didn't say anything.",
+  "verdict-weak":"It wasn't the charge I'd come about.",
+  "port-1":"The paperwork said donated computers. The ship was booked before anybody checked.",
+  "coast-1":"She had the whole story before I rang her.",
+  "coast-flew":"We'd flown twelve people out to hear that."
 };
 /* when each sentence of a line starts, and when the line ends, in seconds (timings.json from voice.py) */
-const LINE_TIMES = {"intro-1":[0.0,2.76,7.53],"intro-2":[0.0,3.94,6.8,8.98],"intro-3":[0.0,2.57,4.65],"evidence-1":[0.0,5.16,7.78],"convoy-1":[0.0,7.08,9.0],"market-1":[0.0,3.85,9.0],"sister-1":[0.0,3.11,5.26,7.59],"twin-1":[0.0,3.44,6.52],"trace-dirty":[0.0,3.7,6.15],"trace-green":[0.0,3.48,5.97],"stakeout-met":[0.0,3.1,5.6],"stakeout-new":[0.0,4.59,6.5],"reclaim-1":[0.0,3.01,4.66],"reclaim-high":[0.0,2.66],"reclaim-open":[0.0,3.05,5.14],"ghost-1":[0.0,4.72,7.12],"powerdown-1":[0.0,4.62,8.43],"workshop-1":[0.0,5.14,6.88],"vault-1":[0.0,4.26,6.44,8.19],"technician-1":[0.0,5.42,7.69],"rooftop-1":[0.0,2.93,7.85],"arrest-1":[0.0,3.29],"arrest-ai":[0.0,2.67,4.64],"arrest-diesel":[0.0,3.18,5.6],"arrest-2":[0.0,3.53],"sunrise-1":[0.0,4.87,7.77],"backroom-1":[0.0,4.66,6.6],"courier-1":[0.0,4.01,6.95],"tram-1":[0.0,2.53,6.15],"tramstop-1":[0.0,4.97,7.22],"arches-1":[0.0,4.26,6.47],"fires-new":[0.0,2.87,6.83],"fires-met":[0.0,2.65,5.44]};
+const LINE_TIMES = {"intro-1":[0.0,2.76,7.53],"intro-2":[0.0,3.94,6.8,8.98],"intro-3":[0.0,2.57,4.65],"evidence-1":[0.0,5.16,7.78],"market-1":[0.0,3.85,9.0],"sister-1":[0.0,3.11,5.26,7.59],"twin-1":[0.0,3.44,6.52],"trace-dirty":[0.0,3.7,6.15],"trace-green":[0.0,3.48,5.97],"stakeout-met":[0.0,3.1,5.6],"stakeout-new":[0.0,4.59,6.5],"reclaim-1":[0.0,3.01,4.66],"reclaim-high":[0.0,2.66],"reclaim-open":[0.0,3.05,5.14],"ghost-1":[0.0,4.72,7.12],"powerdown-1":[0.0,4.62,8.43],"workshop-1":[0.0,5.14,6.88],"vault-1":[0.0,4.26,6.44,8.19],"technician-1":[0.0,5.42,7.69],"rooftop-1":[0.0,2.93,7.85],"arrest-1":[0.0,3.29],"arrest-ai":[0.0,2.67,4.64],"arrest-diesel":[0.0,3.18,5.6],"arrest-2":[0.0,3.53],"sunrise-1":[0.0,4.87,7.77],"backroom-1":[0.0,4.66,6.6],"courier-1":[0.0,4.01,6.95],"tram-1":[0.0,2.53,6.15],"tramstop-1":[0.0,4.97,7.22],"arches-1":[0.0,4.26,6.47],"fires-new":[0.0,2.87,6.83],"fires-met":[0.0,2.65,5.44],"convoy-2":[0.0,2.5,6.29,8.2],"interview-1":[0.0,2.58],"interview-ghost":[0.0,3.32],"verdict-strong":[0.0,1.97],"verdict-weak":[0.0,2.59],"port-1":[0.0,3.57,6.85],"coast-1":[0.0,2.42],"coast-flew":[0.0,2.14]};
 const SCENES = {
-  intro:{clip:"opening",start:0,end:25.96,act:"Shot 1",title:"Between the Idling Trucks",
-    base:"Night, light rain. The camera glides over wet rooftops from a neon megacity down to a huge illegal e-waste dump with small fires and idling diesel trucks. A weary detective in a long black leather coat looks around, walks between the trucks, finds a man's body under clear plastic sheeting and looks up into the rain.",
-    vo:s=>[[1.5,"intro-1"],[11.2,"intro-2"],[21.2,"intro-3"]],
+  intro:{clip:"opening",start:0,end:23.5,act:"Shot 1",title:"Between the Idling Trucks",
+    base:"Night, light rain. The camera glides over wet rooftops from a neon megacity down to a huge illegal e-waste dump with small fires and idling diesel trucks. In one long take a detective in a long black leather coat walks away from camera between two of the trucks, crouches beside a sheet of clear plastic and folds it back from the face of a young man.",
+    vo:s=>[[.9,"intro-1"],[9,"intro-2"],[18.7,"intro-3"]],
     cont:"evidence"},
-  evidence:{clip:"opening",start:25.96,end:35.2,act:"Shot 2",title:"Scraped Serials",
-    base:"Beside the body, the detective notices expensive graphics cards thrown in the mud next to a heap of old computers. He crouches, picks one up and turns it to the headlights. The plate that carried its serial number has been ground down to scratched metal.",
-    vo:s=>[[.8,"evidence-1"]],
+  evidence:{clip:"opening",start:23.5,end:32.55,act:"Shot 2",title:"Scraped Serials",
+    base:"The same take goes on. Two expensive graphics cards lie in the mud beside the body. The detective lifts one, wipes it and turns it to the headlights. The plate that carried its serial number has been ground down to scratched metal.",
+    vo:s=>[[.4,"evidence-1"]],
     next:"F2"},
-  convoy:{clip:"a_1",start:0,end:9.9,act:"Shot 3",title:"Armoured Convoy",
-    base:"Rain-slick city boulevard at night. A convoy of black armoured SUVs. The detective steps out carrying a hard case holding the GPUs.",
-    vo:s=>[[.6,"convoy-1"]],
+  convoy:{clip:"convoy",start:0,end:14.85,act:"Shot 3",title:"The Tactical Unit",
+    base:"Still crouched beside the body, the detective raises a police radio and calls in a tactical unit as the camera pulls back over the dump. Dissolve to a wide, rain-slick boulevard at night with steam rising from the vents. A convoy of black armoured trucks drives towards camera, the lead truck brakes and officers in black tactical gear step out.",
+    vo:s=>[[5.9,"convoy-2"]],
+    say:[[2.2,4.8,"Detective, on the radio","Send a tactical unit. All of it."]],
     next:"F3A"},
   market:{clip:"c_1",start:0,end:10,act:"Shot 3",power:()=>has("solar")?"solar":"none",title:"The Fixers' Market",
     base:"Night, light rain. A narrow covered street market of electronics repair stalls lit by warm battery LED string lights and paper lanterns. The detective steps off an old electric tram with a hard case and shows an elderly stallholder in magnifying loupes a GPU with its serial plate ground off.",
@@ -452,6 +461,25 @@ const SCENES = {
     base:"Bright day on a rooftop garden with solar panels and wind turbines. The technician decrypts the GPU on a rugged laptop while the detective watches the data appear.",
     vo:s=>[[.6,"rooftop-1"]],
     next:"F6"},
+  interview:{clip:"d_1",start:0,end:10,act:"Shot 5",power:()=>"grid",capture:s=>s.flags.virtualRoom?"LED-volume virtual production stage, interview room built as a virtual set":"",title:"The Interview Room",
+    base:"A bare concrete police interview room at night, one hard overhead light, rain on a small high window. The corporate executive sits with his hands folded across from the detective. The technician puts a graphics card with a scraped serial plate on the table in an evidence bag, and the executive's composure slips.",
+    vo:s=>[[.5,s.visited.includes("ghost")?"interview-ghost":"interview-1"]],
+    say:[[4.6,6.3,"Ines","This one isn't a prediction."],[6.4,8,"Ines","It's the real thing."]],
+    next:"FD1"},
+  port:{clip:"e_1",start:0,end:10,act:"Shot 6",power:()=>"none",capture:s=>s.flags.aiPort?"no camera on location, image generated from a text description":s.flags.stockPort?"licensed stock footage of a working port":"",title:"The Container Port",
+    base:"Cold blue dawn at an industrial container port, cranes and mist over black water. The detective opens a container marked with a charity logo and finds it packed with broken electronics. He holds up a circuit board and looks out at the waiting cargo ship.",
+    vo:s=>[[.8,"port-1"]],
+    next:"FE1"},
+  coast:{clip:"e_2",start:0,end:10,act:"Shot 7",power:()=>"none",capture:s=>s.flags.remoteCoast?"directed remotely over a video link":s.flags.localCoast?"filmed by the journalist's own team":"",title:"The Coast",
+    base:"A smoky e-waste burning site by the sea under a hazy orange sky. A local investigative journalist holds a graphics card with a scraped serial plate up to a handheld camera and speaks to the viewer while people sort scrap behind her.",
+    vo:s=>[[7,s.flags.flewCrew?"coast-flew":"coast-1"]],
+    say:[[1.4,3.4,"Journalist","Your city's chips end up here."],[3.5,5.1,"Journalist","We film this ourselves."],[5.2,6.9,"Journalist","You don't need to fly anyone out."]],
+    next:"FE2"},
+  verdict:{clip:"d_2",start:0,end:11.7,act:"Final shot",power:()=>"grid",capture:s=>s.flags.virtualCourt?"LED-volume virtual production stage, courtroom built as a virtual set":"",title:"The Verdict",
+    base:"Pale morning light in a worn public courtroom. Bagged graphics cards lie on the evidence table and a power-grid map with one red tower glows on a screen. The verdict is read out. Mina, in the gallery, closes her eyes and the detective breathes out.",
+    vo:s=>[[8.75,evidenceCount(s)>=3?"verdict-strong":"verdict-weak"]],
+    say:[[2.9,5.4,"Judge","On the charges of illegal energy theft,"],[5.5,8.6,"Judge","I find the defendant guilty as charged."]],
+    ending:true},
   arrest:{clip:"a_3",start:0,end:9.9,act:"Final shot",title:"Arrest on the Plaza",
     base:"Grey rainy dawn outside the corporate glass tower. Police lights, officers lead the executive away past crates of seized hardware while the detective watches.",
     vo:s=>[[.5,"arrest-1"],[4.5,s.flags.aiOnly?"arrest-ai":s.power==="diesel"?"arrest-diesel":"arrest-2"]],
@@ -477,7 +505,7 @@ const FORKS = {
     ]},
   F2:{kicker:"Story + logistics",q:"Two GPUs with scraped serials. Where does the trail lead, and how does the crew get there?",
     opts:[
-      {t:"Seize them: armoured convoy",work:"Drivers, traffic marshals and a crew of 40.",nar:"Treat the chips like a head of state. Rush them to the corporate district.",prod:"3 picture SUVs, a road closure, 40 crew moved across the city.",
+      {t:"Radio for the tactical unit",work:"Drivers, traffic marshals and a crew of 40.",nar:"Get armoured trucks rolling towards the corporate district before anyone can move the rest of the chips.",prod:"A convoy of armoured picture trucks, a road closure, 40 crew moved across the city.",
         c:{co2:3.2,bud:-14,ten:20,cir:0},req:"vehicles",alt:{bud:-30,note:"No vehicle unit: hire picture cars (+16)"},night:true,to:"convoy"},
       {t:"Walk the fixers' market",work:"A crew of 8. The stallholders on camera need permission and a fee.",nar:"Ask the people who actually fix these machines.",prod:"Real night-market location. Crew of 8 on the tram.",
         c:{co2:0.5,bud:-6,ten:8,cir:10},travel:true,night:true,to:"market"},
@@ -562,7 +590,8 @@ const FORKS = {
       {t:"Call in a police raid on the depot",work:"A night crew, drivers, stunt performers and extras.",nar:"Floodlights, sirens, everyone face down in the rain.",prod:"Night company move, police vehicles, generator floodlights.",
         c:{co2:2.6,bud:-18,ten:20,cir:0},vehCheaper:true,fx:{power:"diesel"},to:"arrest"},
       {t:"Take a crate to the technician",work:"One extra actor and a small unit.",nar:"Find out who the chips were really meant for.",prod:"Workshop location, small unit by tram.",
-        c:{co2:0.2,bud:-4,ten:6,cir:12},travel:true,to:"technician"}
+        c:{co2:0.2,bud:-4,ten:6,cir:12},travel:true,to:"technician"},
+      {t:"Follow the truck to the port",nar:"Let it leave, and find out who is waiting at the other end.",prod:"You decide how to film the port next.",ask:"FP",to:"port"}
     ]},
   FV1:{kicker:"AI + production decision",q:"The reconstruction shows the trucks arriving. Now find out where the stolen chips are running.",
     sub:"Same scene on screen either way. The difference is where the AI does its computing.",
@@ -595,13 +624,13 @@ const FORKS = {
       {t:"Hand the energy trace to regulators and wrap the stage",work:"The stage crew finishes early, and the days booked still have to be paid.",nar:"The power data is real. Let the regulators shut the tower down.",prod:"Wrap the LED volume early. Last shot runs on rooftop-solar battery storage.",
         c:{co2:0.05,bud:-2,ten:6,cir:5},to:"powerdown"}
     ]},
-  F3A:{kicker:"Story + logistics",q:"The convoy reaches the tower. The chips' trail leads underground.",
+  F3A:{kicker:"Story + logistics",q:"The trucks reach the corporate tower, and the chips' trail goes underground.",
     opts:[
       {t:"Storm the server vault",work:"A night crew, with the site’s own engineers on call.",nar:"Go below the tower and confront whoever's running them.",prod:"Rent a live data centre for a night: power-hungry, cooling running.",
         c:{co2:2.4,bud:-18,ten:22,cir:0},vpCheaper:true,to:"vault"},
       {t:"Public arrest on the plaza",work:"40 extras, drivers and a street crew before dawn.",nar:"Force it into the open. Every camera in the city watching.",prod:"40 extras, 6 police vehicles, a dawn street closure.",
         c:{co2:2.0,bud:-16,ten:16,cir:0},vehCheaper:true,to:"arrest"},
-      {t:"Change course: find a technician",work:"One extra actor. The convoy drivers are released early.",nar:"Muscle won't read a scraped chip. Someone with a soldering iron might.",prod:"Strike the convoy. Small unit to a community workshop.",
+      {t:"Change course: find a technician",work:"One extra actor. The truck drivers are released early.",nar:"Muscle won't read a scraped chip. Someone with a soldering iron might.",prod:"Send the trucks home. Small unit to a community workshop.",
         c:{co2:0.3,bud:-5,ten:-4,cir:15},travel:true,to:"technician"}
     ]},
   F3B:{kicker:"Story + logistics",q:"The ledger shows the same two chips bought back three times. Someone is reselling stolen compute.",
@@ -611,20 +640,79 @@ const FORKS = {
       {t:"Tip off the police, go to the tower",work:"Extras, drivers and a location crew.",nar:"Enough evidence for a warrant. Make it loud.",prod:"Company move across town, extras, police vehicles.",
         c:{co2:2.2,bud:-16,ten:18,cir:0},vehCheaper:true,to:"arrest"},
       {t:"Stake out the depot where the chips are loaded",work:"A crew of 5 on a night shift.",nar:"The ledger names a depot. Watch it tonight.",prod:"Real depot at night: practical sodium lights, 5-person crew, one battery camera.",
-        c:{co2:0.3,bud:-6,ten:16,cir:0},travel:true,to:"stakeout"}
+        c:{co2:0.3,bud:-6,ten:16,cir:0},travel:true,to:"stakeout"},
+      {t:"Follow a shipment to the port",nar:"The machines nobody repairs are listed as charity donations, and they all leave by sea.",prod:"You decide how to film the port next.",ask:"FP",to:"port"}
     ]},
   F4:{kicker:"Story + logistics",q:"The serials decode to Obsidian Compute's hidden server farm. How do you expose it?",
     opts:[
       {t:"Decrypt on the rooftop solar rig",work:"A small unit working in daylight.",nar:"Crack the files in the open, powered by the sun, and publish everything.",prod:"Rooftop garden location, solar-powered playback, natural daylight.",
         c:{co2:0.2,bud:-8,ten:12,cir:15},req:"solar",alt:{bud:-23,note:"No kit: rent a solar trailer (+15)"},to:"rooftop"},
       {t:"Break into the server vault",work:"A night crew, with the site’s own engineers on call.",nar:"Get a confession from the man running the stolen racks.",prod:"Rent a live data centre for a night.",
-        c:{co2:2.4,bud:-18,ten:22,cir:0},vpCheaper:true,to:"vault"}
+        c:{co2:2.4,bud:-18,ten:22,cir:0},vpCheaper:true,to:"vault"},
+      {t:"Bring the executive in for questioning",nar:"Put the chip on a table in front of him and see what he does.",prod:"You decide where to film the interview next.",ask:"FI",to:"interview"},
+      {t:"Trace the chips that never came back",nar:"Some serials vanish from the data after a stop at the container port.",prod:"You decide how to film the port next.",ask:"FP",to:"port"}
     ]},
   F5:{kicker:"Story + logistics",q:"The executive is cornered among the humming servers.",
     opts:[
       {t:"Arrest him in front of the cameras",work:"Extras, drivers and a street crew before dawn.",nar:"Drag it into daylight. A public reckoning.",prod:"Dawn street closure, extras, police vehicles.",
         c:{co2:2.0,bud:-16,ten:16,cir:0},vehCheaper:true,to:"arrest"},
       {t:"Copy the logs, leak them from a rooftop",work:"A small unit working in daylight.",nar:"Let the data do the arresting.",prod:"Move to the rooftop location with a small unit.",
+        c:{co2:0.4,bud:-8,ten:12,cir:10},travel:true,to:"rooftop"},
+      {t:"Take him in for questioning",nar:"Keep the cameras away for now. Sit him down with the evidence first.",prod:"You decide where to film the interview next.",ask:"FI",to:"interview"}
+    ]},
+  FI:{kicker:"Production decision",q:"The interview needs a bare room, one table and a lamp. Where do you film it?",
+    sub:"The scene on screen is much the same each time. The bill and the footprint are different.",
+    opts:[
+      {t:"Hire a working police station",work:"A crew of 25 on a night shift. The officers on duty have to work around you.",nar:"A real corridor, a real door, and an officer who asks you to keep the noise down.",prod:"Overnight location hire, crew of 25 moved across town.",
+        c:{co2:0.7,bud:-12,ten:16,cir:0},travel:true,to:"interview"},
+      {t:"Redress a set you already have",work:"Two carpenters and a painter for a day.",nar:"Turn a wall around and repaint it.",prod:"A standing set, second-hand furniture, no company move.",
+        c:{co2:0.15,bud:-4,ten:12,cir:12},to:"interview"},
+      {t:"Build the room on the LED volume",work:"Stage crew and 3D artists. No carpenters or painters are hired.",nar:"Concrete walls and a rainy window, all of them pixels.",prod:"Studio day against a virtual set.",
+        c:{co2:0.5,bud:-14,ten:12,cir:0},req:"vp",alt:{bud:-28,note:"No stage: rent an LED volume (+14)"},virtual:true,fx:{flag:"virtualRoom"},to:"interview"}
+    ]},
+  FD1:{kicker:"Story + logistics",q:"He looks at the chip and his composure slips. What do you do with that?",
+    opts:[
+      {t:"Take the case to court",nar:"Put everything you have gathered in front of a judge, however much or little that is.",prod:"You decide how to stage the trial next.",ask:"FT",to:"verdict"},
+      {t:"Follow the chips to the port",nar:"He sells the good ones. Find out where the rest go.",prod:"You decide how to film the port next.",ask:"FP",to:"port"},
+      {t:"Leak the files from a rooftop",work:"A small unit working in daylight.",nar:"Publish what you know before his lawyers wake up.",prod:"Rooftop garden location with a small unit.",
+        c:{co2:0.4,bud:-8,ten:12,cir:10},travel:true,to:"rooftop"}
+    ]},
+  FT:{kicker:"Production decision",q:"The trial opens in the morning. How do you stage it?",
+    sub:"What the verdict leads to depends on the evidence your crew collected along the way.",
+    opts:[
+      {t:"Full courthouse, packed gallery",work:"60 extras, with costume and catering for all of them.",nar:"Every seat taken and people standing at the back.",prod:"Historic location, 60 extras, two days of set-up.",
+        c:{co2:1.6,bud:-18,ten:20,cir:0},to:"verdict"},
+      {t:"Small public hearing",work:"A handful of extras who live nearby, paid for the day.",nar:"A few rows of benches and the people the case is about.",prod:"Borrowed council chamber, daylight, a small unit by tram.",
+        c:{co2:0.3,bud:-6,ten:12,cir:5},travel:true,to:"verdict"},
+      {t:"Courtroom on the LED volume",work:"Stage crew and 3D artists. Most of the gallery is digital, so few extras are hired.",nar:"Tall windows and morning light at any hour you like.",prod:"Studio day against a virtual set, benches from the prop store.",
+        c:{co2:0.6,bud:-14,ten:12,cir:0},req:"vp",alt:{bud:-28,note:"No stage: rent an LED volume (+14)"},virtual:true,fx:{flag:"virtualCourt"},to:"verdict"}
+    ]},
+  FP:{kicker:"AI + production decision",q:"The next scene is a container port at dawn. How do you get the pictures?",
+    sub:"Is it honest to use invented images in a film about real harm?",
+    opts:[
+      {t:"Take the train to a real port",work:"A crew of 6 away from home for a night.",nar:"Stand on the quay and film what is there.",prod:"Crew of 6 by rail, dawn light, one permit.",
+        c:{co2:0.4,bud:-8,ten:14,cir:5},travel:true,to:"port"},
+      {t:"Licence stock footage",work:"No crew is called. The camera operator who shot it was paid once, by the library.",nar:"Somebody has already filmed a port at dawn.",prod:"No shoot day. The port is real, though it isn't the one in the story.",
+        c:{co2:0.05,bud:-5,ten:6,cir:0},fx:{flag:"stockPort"},to:"port"},
+      {t:"Generate the port with AI",work:"No crew, no permit and no port staff.",nar:"Describe it and choose the version you like.",prod:"Several rounds of video generation in a data centre.",
+        c:{co2:0.1,bud:-3,ten:12,cir:0},fx:{flag:"aiPort"},to:"port"}
+    ]},
+  FE1:{kicker:"Story + logistics",q:"The container is booked to an e-waste beach overseas. How do you film what happens there?",
+    opts:[
+      {t:"Fly your crew out",work:"12 people away from home for a week. Nobody is hired locally.",nar:"See it for yourselves.",prod:"12 people and their kit on long-haul return flights, four nights in a hotel.",
+        c:{co2:8,bud:-24,ten:16,cir:0},fx:{flag:"flewCrew"},to:"coast"},
+      {t:"Commission the local journalist's team",work:"A local crew paid at your own rates, with a credit and a share of the rights.",nar:"A reporter on that coast has been following the ships for two years.",prod:"Her team, her contacts and her kit. Your crew stays at home.",
+        c:{co2:0.2,bud:-10,ten:16,cir:15},fx:{flag:"localCoast"},to:"coast"},
+      {t:"Direct it over a video link",work:"One local camera operator, hired by the day.",nar:"Your shots, somebody else's hands.",prod:"A hired camera on the beach and your director on a laptop at home.",
+        c:{co2:0.2,bud:-7,ten:10,cir:4},fx:{flag:"remoteCoast"},to:"coast"},
+      {t:"Stop the ship and open the container to repairers",work:"Volunteers appear as extras. A production would normally pay them.",nar:"Keep it here, where people can still fix some of it.",prod:"Workshop location, real volunteers as extras, set dressed with salvaged electronics.",
+        c:{co2:0.2,bud:-6,ten:8,cir:20},req:"salvage",alt:{bud:-14,note:"No salvage crew: buy set dressing (+8)"},to:"reclaim"}
+    ]},
+  FE2:{kicker:"Story + logistics",q:"She has the scraped card and the footage to go with it. Who needs to see them?",
+    opts:[
+      {t:"The executive, across a table",nar:"Bring him in and show him where his chips ended up.",prod:"You decide where to film the interview next.",ask:"FI",to:"interview"},
+      {t:"A judge",nar:"Take the footage to court with everything else you have.",prod:"You decide how to stage the trial next.",ask:"FT",to:"verdict"},
+      {t:"Everyone",work:"A small unit working in daylight.",nar:"Publish it from a rooftop, with her name on it.",prod:"Rooftop garden location with a small unit.",
         c:{co2:0.4,bud:-8,ten:12,cir:10},travel:true,to:"rooftop"}
     ]},
   F6:{kicker:"Production decision",q:"The final shot: sunrise over the tower. How do we capture it?",
@@ -658,11 +746,16 @@ const POWER = {
 let S;
 function freshState(){
   return {team:"",abilities:[],co2:0,bud:100,ten:0,cir:0,power:"grid",flags:{},
-          scene:null,cut:[],props:{},log:[],mode:"idle",pending:null,lit:false,replayIdx:0,visited:[],stageCo2:0,small:0,work:[],base:0,charge:0};
+          scene:null,cut:[],props:{},log:[],mode:"idle",pending:null,lit:false,asked:false,replayIdx:0,visited:[],stageCo2:0,small:0,work:[],base:0,charge:0};
 }
 /* shots made on the LED volume instead of on location (used by the "Powering Down" ending) */
 function isVirtualShot(id){
-  return !!captureOf(id) || (id==="vault" && has("vp"));
+  return /^LED-volume/.test(captureOf(id)||"") || (id==="vault" && has("vp"));
+}
+/* kinds of evidence gathered before the trial; port pictures count only if somebody filmed that port */
+function evidenceCount(s){
+  const v = x => s.visited.includes(x);
+  return [v("sister")||v("stakeout"), v("tramstop")||v("arches"), v("fires"), v("trace"), v("workshop"), v("technician"), v("vault"), v("port") && !s.flags.aiPort && !s.flags.stockPort, v("coast")].filter(Boolean).length;
 }
 function captureOf(id){ const c = SCENES[id].capture; return typeof c==="function" ? c(S) : c; }
 S = freshState();
@@ -961,6 +1054,10 @@ function runSegment(sc, voFn){
       LINES[line].match(/[^.]+\./g).forEach((p,i)=>captionTimers.push(setTimeout(()=>{ $("caption").style.opacity=1; $("caption").textContent = p.trim(); }, (t+at[i])*1000)));
       captionTimers.push(setTimeout(()=>{ $("caption").style.opacity=0; }, (t+at[at.length-1]+.4)*1000));
     });
+    (sc.say||[]).forEach(([a,b,who,words])=>{
+      captionTimers.push(setTimeout(()=>{ $("caption").style.opacity=1; $("caption").textContent = who + ": \u201c" + words + "\u201d"; }, a*1000));
+      captionTimers.push(setTimeout(()=>{ $("caption").style.opacity=0; }, b*1000));
+    });
     segDone = () => { segDone = null; grabThumb(); captionTimers.forEach(clearTimeout); if (!sc.cont) vid.pause(); setTimeout(()=>$("caption").style.opacity=0, 300); res(); };
     if (sc.clip!=="opening") $("dip").style.opacity = 1; else $("dip").style.opacity = 0;
     if (vid.paused) vid.play().catch(()=>{ toast("Click the frame to start playback"); $("stage").addEventListener("click",()=>vid.play(),{once:true}); });
@@ -988,7 +1085,7 @@ $("btnSkip").onclick = () => { if (segDone) { hush(); if (cue==="opening") playC
    FORKS
    ========================================================================== */
 function costFor(o){
-  const c = {...o.c}; const notes = []; let locked = false;
+  const c = {co2:0,bud:0,ten:0,cir:0,...o.c}; const notes = []; let locked = false;
   if (o.req && !has(o.req)) {
     if (o.alt) { c.bud = o.alt.bud; notes.push(o.alt.note); }
     else { locked = true; notes.push("Requires " + ABILITIES[o.req].name); }
@@ -1015,7 +1112,7 @@ function showFork(fid){
     const co2Pill = reveal ? `<span class="pill co2 ${c.co2<0.7?"low":""}">Carbon +${c.co2} points</span>` : `<span class="pill co2" title="Hire a Sustainability Coordinator to see this">Carbon ?</span>`;
     b.innerHTML = `<h3>${locked?`<span class="lock">Locked</span>`:""}${o.t}</h3><div class="nar">${o.nar}</div><div class="prod">${o.prod}</div>${o.work?`<div class="work">Work. ${o.work}</div>`:""}
       ${notes.map(n=>`<div class="req ${n.startsWith("✓")?"ok":""}">${n.replace(/^✓ /,"")}</div>`).join("")}
-      <div class="costs">${co2Pill}<span class="pill bud">Budget ${fmt(c.bud)}</span><span class="pill ten">Tension ${fmt(c.ten)}</span>${c.cir?`<span class="pill cir">Circ. ${fmt(c.cir)}</span>`:""}</div>`;
+      ${o.ask?"":`<div class="costs">${co2Pill}<span class="pill bud">Budget ${fmt(c.bud)}</span><span class="pill ten">Tension ${fmt(c.ten)}</span>${c.cir?`<span class="pill cir">Circ. ${fmt(c.cir)}</span>`:""}</div>`}`;
     b.onclick = () => choose(o, c);
     grid.appendChild(b);
   });
@@ -1023,6 +1120,10 @@ function showFork(fid){
   over.classList.remove("hidden"); focusOver();
 }
 function choose(o, c){
+  if (o.ask) { // the cost comes with the next question
+    const l = S.cut[S.cut.length-1]; if (l) { l.choice = o.t; S.asked = true; }
+    logLine(`  > decision: ${o.t}`); return showFork(o.ask);
+  }
   S.co2 += c.co2; S.bud += c.bud; S.ten += c.ten; S.cir += c.cir; if (o.travel) S.small++; if (o.work) S.work.push(o.t + ": " + o.work);
   const to = o.to==="@" ? S.pending : o.to, tgt = SCENES[to];
   const was = S.power;
@@ -1031,7 +1132,7 @@ function choose(o, c){
   if (S.power!==was && (!o.night || S.lit)) toast("New location: power is now " + POWER[S.power].n);
   refreshPower();
   if (isVirtualShot(to)) S.stageCo2 += c.co2;
-  const last = S.cut[S.cut.length-1]; if (last) last.choice = o.to==="@" ? last.choice + ", " + o.t.toLowerCase().replace("led","LED") : o.t;
+  const last = S.cut[S.cut.length-1]; if (last) last.choice = o.to==="@" || S.asked ? last.choice + ", " + o.t.toLowerCase().replace(/\bled\b/,"LED").replace(/\bai\b/,"AI") : o.t; S.asked = false;
   updateMeters(["co2","bud","ten","cir"]);
   logLine(`  > decision: ${o.t} (carbon +${c.co2} points, budget ${fmt(c.bud)})`);
   if (o.night && !S.lit) { S.lit = true; S.pending = to; return showFork("F1"); }
@@ -1082,6 +1183,8 @@ const CASE = { // what happened to the murder case, one line for every ending
   arrest:"The executive is charged with ordering the killing of Joss Vale, who had photographed the night deliveries of stolen chips. The man who carried it out has not been found.",
   reclaim:"Nobody has been charged with killing Joss Vale. His photographs are with Mina's lawyer, and she has asked for the case to stay open.",
   powerdown:"Regulators can fine the company for the power it hid, but they cannot charge anyone with murder. The killing of Joss Vale stays open, with the energy trace added to the police file.",
+  verdict:"The conviction covers the stolen electricity. The evidence was strong enough for a second trial, over who ordered the killing of Joss Vale, and his photographs will be part of it.",
+  verdictWeak:"The conviction covers the stolen electricity and nothing else. There was too little evidence to charge anyone with killing Joss Vale, and Mina has asked for the file to stay open.",
   sunrise:"The published files show who ordered the night deliveries that Joss Vale was photographing when he was killed. The police have reopened the case, and nobody has been charged yet."
 };
 /* production practice that the two reuse endings describe */
@@ -1091,11 +1194,18 @@ function reusePractice(){
   if (has("salvage")) l.push("A salvage team supplied the set dressing.");
   return S.small>=2 && l.length ? "Small units travelled by tram. " + l.join(" ") : "";
 }
-function endingText(id){ const e = endingBase(id); return {t:e.t, x:e.x + "<br><br><b>The case.</b> " + CASE[id==="arrest" && S.flags.aiOnly ? "aiOnly" : id]}; }
+function endingText(id){ const e = endingBase(id); return {t:e.t, x:e.x + "<br><br><b>The case.</b> " + CASE[id==="arrest" && S.flags.aiOnly ? "aiOnly" : id==="verdict" && evidenceCount(S)<3 ? "verdictWeak" : id]}; }
 function endingBase(id){
   const reuse = reusePractice();
   if (id==="arrest" && S.flags.aiOnly)
     return {t:"The Synthetic Confession",x:"You arrested a man because an AI hologram said what a model predicted he would say. In court the defence asks who wrote that confession, the case collapses and he walks. The energy data was real, but he never made that confession."};
+  if (id==="verdict"){
+    const pics = S.flags.aiPort ? " The defence asked where the port footage came from, and the pictures generated with AI had to be withdrawn." : S.flags.stockPort ? " The defence pointed out that the port on screen was a different one, and the stock footage was withdrawn." : "";
+    const load = S.co2>12 ? " The production behind it was one of the heavier ones in the game." : "";
+    return evidenceCount(S)>=3
+      ? {t:"Guilty as Charged",x:"The clerk needed most of an hour to read out what your crew had brought. The executive is convicted of stealing the power that ran the chips." + pics + load}
+      : {t:"The Lesser Charge",x:"The executive is convicted of stealing electricity and pays a fine the company will hardly notice. Your crew reached the courtroom quickly, with few kinds of evidence." + pics + load};
+  }
   if (id==="reclaim"){
     if (has("salvage") && reuse && S.co2<=8) return {t:"Second Life",x:"The stolen chips end up in school computers, fixed by the people the city ignores. The film was made in a similar way. " + reuse};
     if (S.co2>10) return {t:"Reuse, at a Cost",x:"A warm ending about reuse, but getting here burned a lot of fuel. The chips find a second use in the story, while the production itself reused very little."};
@@ -1190,7 +1300,7 @@ $("btnRestart").onclick = restart;
 /* ==========================================================================
    MISC: voice, mute, facilitator, toast
    ========================================================================== */
-/* Three layers: the clip's own sound, the narration and the score. The first two duck the score, and speech ducks the clip. */
+/* Three layers: the clip's own sound, the narration and the score. The narrator turns down the score and the clip. When somebody on screen speaks, the score drops further and the clip comes up. */
 const voice = new Audio(), score = new Audio(); voice.preload = score.preload = "auto";
 let cue = "", scoreGain = 0, scoreTo = 0, nextCue = "";
 function unlockAudio(){ // phones only allow sound that starts from a tap
@@ -1213,11 +1323,12 @@ function playCue(name){ // fade the current cue out, then start the next
 score.onended = () => { if (cue==="opening") startCue("bed"); else cue = ""; };
 let clipFade = 1;
 setInterval(()=>{
-  const talking = !voice.paused && !voice.ended;
+  const talking = !voice.paused && !voice.ended, at = vid.currentTime - segStart;
+  const spoken = !!segDone && !vid.paused && (segScene.say||[]).some(([a,b])=>at>a-.4 && at<b); // somebody on screen is speaking
   scoreGain += Math.sign(scoreTo-scoreGain)*Math.min(.035, Math.abs(scoreTo-scoreGain));
   if (nextCue && scoreGain<=0) startCue(nextCue);
-  const lvl = scoreGain*(talking ? .5 : .85); score.volume = Math.max(0, Math.min(1, score.volume + (lvl-score.volume)*.18));
-  const cl = clipFade*(talking ? .4 : .7); vid.volume = Math.max(0, Math.min(1, vid.volume + (cl-vid.volume)*.3));
+  const lvl = scoreGain*(spoken ? .35 : talking ? .5 : .85); score.volume = Math.max(0, Math.min(1, score.volume + (lvl-score.volume)*.18));
+  const cl = clipFade*(spoken ? 1 : talking ? .4 : .7); vid.volume = Math.max(0, Math.min(1, vid.volume + (cl-vid.volume)*.3));
 }, 50);
 $("btnVoice").onclick = () => { voiceOn = !voiceOn; $("btnVoice").textContent = "Narrator " + (voiceOn?"on":"off"); $("btnVoice").setAttribute("aria-pressed", voiceOn); if(!voiceOn) hush(); };
 $("btnMusic").onclick = () => { musicOn = !musicOn; $("btnMusic").textContent = "Music " + (musicOn?"on":"off"); $("btnMusic").setAttribute("aria-pressed", musicOn); if (!musicOn) score.pause(); else if (cue) score.play().catch(()=>{}); else if (S.mode!=="idle") startCue("bed"); };
