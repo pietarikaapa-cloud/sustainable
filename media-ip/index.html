@@ -2,165 +2,341 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<!-- Privacy: this policy makes the browser block any request the page could send out. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; media-src blob:; form-action 'none'; base-uri 'none'">
+<!-- Privacy: the browser blocks every outgoing request except the YouTube and Vimeo players, which load only when someone adds such a link. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; media-src blob:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>AI rights workbench</title>
-<meta name="claude:search" content="A simple classroom tool on generative AI and intellectual property. Students answer five quick questions about something they made with an AI tool and see how UK and EU rules would treat it, in colour-coded answers with short reasons and a discussion question. Printing-ink colours on white.">
+<meta name="claude:search" content="A classroom tool on media, generative AI and intellectual property. Students open an image, audio, video or text, or add a YouTube link, then highlight parts of it and say what they are. Each highlight is coloured by legal risk and linked to the UK and EU rules that apply. Printing-ink colours on white, like an annotated proof.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f3f3f3);--soft:light-dark(#f0f0ee,#222);--line:light-dark(#8a8a8a,#777);--mute:light-dark(#555,#b5b5b5);--cy:#3cc4ea;--ye:#ffdc1f;--ma:#c4005c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
 .inks{height:12px;background:linear-gradient(90deg,var(--cy) 27%,var(--ma) 0 45%,var(--ye) 0 55%,var(--ink) 0)}
-main,footer{max-width:1280px;margin:auto;padding:0 max(16px,3vw)}
-h1{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 4px}
-p{margin:0 0 10px}a{color:inherit;text-underline-offset:3px}
-.top{margin-bottom:16px}.mute{color:var(--mute);font-size:14px}
-.bench{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:36px;align-items:start}
-fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;padding:0;margin-bottom:6px}
-.opts{display:flex;flex-wrap:wrap;gap:6px}
-.opts label{position:relative;cursor:pointer}
-.opts input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-.opts span,button,.file{display:inline-flex;align-items:center;min-height:44px;padding:6px 13px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
-.opts label:hover span,button:hover,.file:hover{background:var(--soft)}
-.opts input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.opts input:focus-visible+span,button:focus-visible,summary:focus-visible,.file:focus-within{outline:3px solid var(--ma);outline-offset:2px}
-.file{position:relative}.file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
-#show>*{display:block;max-width:100%;max-height:200px;margin-top:10px}#show audio{width:100%}
-.row{margin-bottom:12px}.row h2{font-size:18px;margin:0 0 5px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-details{padding:9px 13px}
-summary{cursor:pointer;list-style:none;min-height:44px}summary::-webkit-details-marker{display:none}
-summary b{display:flex;justify-content:space-between;gap:8px}summary u{font-weight:400;font-size:14px;text-underline-offset:3px}
-details p{font-size:16px;margin:8px 0 4px}
-.l0{background:var(--soft)}.l1{background:var(--ye);color:#111}.l2{background:var(--ma);color:#fff}
-#ask{border-top:4px solid var(--ink);padding-top:12px;margin-top:18px;font-size:20px;font-weight:700}
-footer{padding-block:18px 36px}
-@media(max-width:820px){.bench{grid-template-columns:minmax(0,1fr);gap:18px}}
-@media(max-width:420px){details{padding:8px 10px}summary b{flex-wrap:wrap}}
+main,footer{max-width:1360px;margin:auto;padding:0 max(16px,3vw)}
+h1{font-size:clamp(28px,3.2vw,40px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 4px}
+h2{font-size:20px;line-height:1.2;margin:0 0 10px}h3{font-size:16px;margin:0 0 4px}p{margin:0 0 10px}
+a{color:inherit;text-underline-offset:3px}.mute{color:var(--mute);font-size:14px}
+button,select,textarea,input{font:inherit;color:inherit}
+button,.file{display:inline-flex;align-items:center;min-height:44px;padding:6px 13px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
+button:hover,.file:hover{background:var(--soft)}
+.main,.main:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+:focus-visible,.file:focus-within{outline:3px solid var(--ma);outline-offset:2px}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+select,textarea,input[type=text],input[type=url]{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+label b{display:block;margin-bottom:3px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
+#linkform{display:flex;flex:1 1 320px;gap:8px}
+#linkform button{flex:none}#textform{margin:8px 0}#textform button{margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px}
+.bench{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:30px;align-items:start}
+#stage{position:relative;background:var(--soft);width:fit-content;max-width:100%;margin:0 auto}
+#stage.wide{width:100%}
+#stage>img,#stage>video{display:block;max-width:100%;max-height:68vh}
+#stage>audio{display:block;width:100%;padding:24px 12px}
+#stage>iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.card{padding:26px 18px;overflow-wrap:anywhere}
+#text{white-space:pre-wrap;padding:18px 20px;font-size:18px;line-height:1.75}
+#text mark{padding:3px 2px;cursor:pointer}
+#text mark::before{content:attr(data-n);font-size:12px;font-weight:700;margin-right:4px;padding:1px 5px;background:#111;color:#fff}
+#pad{position:absolute;inset:0;pointer-events:none}
+#pad.on{pointer-events:auto;cursor:crosshair;touch-action:none;outline:4px dashed var(--ma);outline-offset:-4px}
+.box{position:absolute;border:4px solid;background:none!important;padding:0;min-height:0;display:block;pointer-events:auto}
+#pad.on .box{pointer-events:none}
+.box i{position:absolute;left:-4px;top:-4px;font:700 14px/24px Arial,sans-serif;min-width:26px;text-align:center}
+.box.l0{border-color:#fff;box-shadow:0 0 0 2px #111}.box.l1{border-color:var(--ye);box-shadow:0 0 0 1px #111}.box.l2{border-color:var(--ma);box-shadow:0 0 0 1px #fff}
+.box.sel{outline:3px solid #111;outline-offset:3px}.box.dim,mark.dim{opacity:.25}
+.l0{background:light-dark(#e6e6e3,#333);color:var(--ink)}.l1{background:var(--ye);color:#111}.l2{background:var(--ma);color:#fff}
+.box.l0 i{background:#fff;color:#111}.box.l1 i{background:var(--ye);color:#111}.box.l2 i{background:var(--ma);color:#fff}
+#marks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+#marks button{border:0}#marks button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}#marks .l0:hover{background:light-dark(#dadad6,#444)}#marks .l1:hover{background:#ffe75c}#marks .l2:hover{background:#a8004f}
+.edit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.find{margin-bottom:14px}.find .hd{padding:9px 13px;font-weight:700}.find .bd{padding:10px 0 0}
+.find ul{margin:0;padding:0;list-style:none}.find li{margin-bottom:7px;font-size:15px}
+.ask{background:var(--soft);padding:12px 14px;font-weight:600}
+section{margin-top:34px;border-top:4px solid var(--ink);padding-top:14px}
+#laws{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+#laws button{display:block;text-align:left;height:100%;width:100%}#laws button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#laws small{display:block;font-size:14px}
+#say{min-height:23px}
+footer{padding-block:22px 40px}
+@media(max-width:900px){.bench{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.edit{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div class="inks"></div>
 <main>
 <h1>AI rights workbench</h1>
-<p class="top">Make something with an AI tool, answer five questions about it, and see how UK and EU rules would probably treat it.</p>
+<p>Add something you made or found, highlight the parts that belong to someone or came from an AI, and see which UK and EU rules apply to each.</p>
+<div class="bar">
+<label class="file main"><input type="file" id="file" accept="image/*,audio/*,video/*,.txt">Upload a file</label>
+<form id="linkform"><input type="url" id="link" aria-label="Link" placeholder="or paste a link, such as YouTube"><button>Add link</button></form>
+<button id="textbtn" aria-expanded="false">Paste text</button>
+</div>
+<div class="bar" style="margin-top:0"><span>Examples:</span><button id="ex1">Film poster</button><button id="ex2">News article</button></div>
+<form id="textform" hidden><textarea id="textin" rows="6" aria-label="Text to check"></textarea><button>Use this text</button></form>
+<div class="facts" id="facts"></div>
 <div class="bench">
 <div>
-<fieldset><legend>Try an example</legend><div class="opts" id="cases"></div></fieldset>
-<form id="form" autocomplete="off"></form>
-<label class="file"><input type="file" id="file" accept="image/*,audio/*,video/*">Show my work on screen</label>
-<div id="show"></div>
+<div class="bar" style="margin-top:0"><button class="main" id="add"></button><label id="timebox" hidden><input type="text" id="time" aria-label="Time, in minutes and seconds" placeholder="Time, e.g. 1:24" style="width:150px"></label><button id="whole">Highlight the whole thing</button></div>
+<p id="say" class="mute" aria-live="polite"></p>
+<div id="stage"><div id="content"></div><div id="pad"></div></div>
+<p id="info" class="mute" style="margin-top:8px"></p>
 </div>
-<div><div id="board"></div><p id="ask"></p></div>
+<div><h2>What the highlights raise</h2><div id="marks"></div><div id="detail"></div></div>
 </div>
+<section><h2>Laws in play</h2><p class="mute">Select a law to pick out the highlights it affects.</p><div id="laws"></div></section>
+<section><h2>Keep your findings</h2><p>Nothing is saved, so copy the findings into your own document before leaving.</p><button id="copy" class="main">Copy findings</button>
+<p id="copied" role="status" class="mute" style="margin-top:8px"></p><textarea id="out" rows="8" readonly hidden aria-label="Findings"></textarea></section>
 </main>
-<footer class="mute">Nothing you choose or open leaves this browser tab. This is a simplified teaching aid and can't give legal advice. Law as reported on 26 December 2026.</footer>
+<footer class="mute">Files and text stay in this browser tab. A YouTube or Vimeo link loads that company's player, so the company can see that someone is watching. The tool doesn't recognise works or faces by itself: it applies fixed rules to what you highlight. Simplified for teaching, not legal advice. Law as reported on 26 December 2026.</footer>
 <script>
-/* ---------- LEGAL CONTENT: edit this part when the law changes ----------
-   Each answer is a(level, short answer, reason, source label, source link).
-   Levels: 0 Probably fine, 1 It depends, 2 Likely problem. */
+/* ---------- LEGAL CONTENT: edit this part when the law changes ---------- */
 const LEVELS = ['Probably fine', 'It depends', 'Likely problem'];
-const a = (level, short, why, label, url) => ({ level, short, why, label, url });
-const LAW = 'https://www.legislation.gov.uk/ukpga/1988/48/section/', EUR = 'https://eur-lex.europa.eu/eli/', ACT = 'https://artificialintelligenceact.eu/article/50/';
-
-const QUESTIONS = [
-  ['made', 'What did you make?', [['image', 'Image'], ['text', 'Text'], ['audio', 'Music or voice'], ['video', 'Video']]],
-  ['author', 'Who made most of the creative choices?', [['ai', 'The AI'], ['me', 'Me']]],
-  ['copy', 'Does it borrow from anyone?', [['no', 'No'], ['style', "An artist's style"], ['work', 'A known work, character or logo']]],
-  ['person', "Is a real person's face or voice in it?", [['no', 'No'], ['agreed', 'Yes, they agreed'], ['not', "Yes, they haven't agreed"]]],
-  ['use', 'Where is it going?', [['class', 'Class only'], ['social', 'My social media'], ['sold', 'Sold or advertised'], ['news', 'Published as news']]]
+const C = 'https://www.legislation.gov.uk/ukpga/1988/48/', E = 'https://eur-lex.europa.eu/eli/';
+const LAWS = {
+  ukcopy: ['UK', 'Copyright act, section 16', 'Only the owner can copy, share or adapt a substantial part.', C + 'section/16'],
+  ukrec: ['UK', 'Copyright act, section 5A', 'Gives a sound recording its own copyright, separate from the song.', C + 'section/5A'],
+  uk30: ['UK', 'Copyright act, section 30', 'Fair dealing for criticism, review, quotation and news reporting.', C + 'section/30'],
+  uk30A: ['UK', 'Copyright act, section 30A', 'Fair dealing for caricature, parody or pastiche.', C + 'section/30A'],
+  uk31: ['UK', 'Copyright act, section 31', 'Allows incidental inclusion, though not music added on purpose.', C + 'section/31'],
+  uk32: ['UK', 'Copyright act, section 32', 'Fair dealing to illustrate teaching.', C + 'section/32'],
+  uk9: ['UK', 'Copyright act, section 9', 'Says who the author is, including for computer-generated works.', C + 'section/9'],
+  uktm: ['UK', 'Trade Marks Act, section 10', 'Limits use of registered names and logos in trade.', 'https://www.legislation.gov.uk/ukpga/1994/26/section/10'],
+  ukgdpr: ['UK', 'Data Protection Act 2018 and UK GDPR', 'An identifiable face or voice is personal data.', 'https://www.legislation.gov.uk/ukpga/2018/12/contents'],
+  ukpass: ['UK', 'Passing off and privacy case law', 'Used against false endorsement and misuse of private information.', 'https://ppc.land/uk-to-consult-on-ai-replicas-of-performers-voices-and-faces/'],
+  ukint: ['UK', 'Data (Use and Access) Act, section 138', 'Makes creating sexual images of an adult without consent a crime.', 'https://www.legislation.gov.uk/ukpga/2025/18/section/138'],
+  ukmis: ['UK', 'Government report on copyright and AI', 'Confirms there is no general AI label law, and proposes ending section 9(3).', 'https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence'],
+  ukgetty: ['UK', 'Getty v Stability AI, 2026', 'Held that an AI model holding no copies is not itself an infringing copy.', 'https://www.twobirds.com/en/insights/2026/uk/getty-v-stability-ai-court-of-appeal-dismisses-secondary-copyright-infringement-appeal'],
+  eucopy: ['EU', 'Copyright directive 2001/29', 'Sets rights to copy and share, with exceptions such as quotation and parody.', E + 'dir/2001/29/oj'],
+  eupel: ['EU', 'Pelham II ruling, 2026', 'Defines pastiche as a recognisable creative dialogue with an earlier work.', 'https://ipcuria.eu/case?reference=C-590%2F23'],
+  eudsm: ['EU', 'Digital copyright directive 2019/790', 'Covers teaching use, data mining for AI, and platform liability under Article 17.', E + 'dir/2019/790/oj'],
+  eutm: ['EU', 'Trade mark regulation', 'Protects registered EU names and logos in trade.', E + 'reg/2017/1001/oj'],
+  eugdpr: ['EU', 'GDPR', 'An identifiable face or voice is personal data.', E + 'reg/2016/679/oj'],
+  euimg: ['EU', 'National image rights', 'Germany and France protect a person’s image directly, and Denmark is debating a new law.', 'https://www.biometricupdate.com/202610/denmark-moves-to-give-people-legal-control-over-deepfake-likenesses'],
+  eu50: ['EU', 'AI Act, Article 50', 'Requires deepfakes and some AI news text to be disclosed.', 'https://artificialintelligenceact.eu/article/50/'],
+  eu53: ['EU', 'AI Act, Article 53', 'Makes AI model companies publish a summary of their training content.', 'https://artificialintelligenceact.eu/article/53/']
+};
+const TYPES = [['work', "Someone else's picture, footage or writing"], ['music', 'Music or a sound recording'], ['character', 'A known character'], ['logo', 'A logo or brand'], ['person', "A real person's face or voice"], ['style', "An artist's style"], ['ai', 'Made by AI']];
+const SHORT = { work: 'Borrowed work', music: 'Music', character: 'Character', logo: 'Logo', person: 'Person', style: 'Style', ai: 'AI-made' };
+const PERM = [['no', 'No permission'], ['unsure', 'Not sure about permission'], ['yes', 'Permission given']];
+const REAL = [['no', 'Looks or sounds made'], ['yes', 'Could pass as real']];
+const FACTS = [
+  ['use', 'Where does it appear?', [['class', 'In class only'], ['social', 'On personal social media'], ['sold', 'Sold, advertised or monetised'], ['news', 'Published as news']]],
+  ['purpose', 'Why is the material used?', [['plain', 'As part of the work'], ['parody', 'Parody or pastiche'], ['review', 'Criticism, review or quotation'], ['teach', 'To illustrate teaching']]],
+  ['author', 'Who made the creative choices?', [['me', 'Mostly a person'], ['ai', 'Mostly the AI']]],
+  ['told', 'Is AI use disclosed?', [['no', 'No, or not clearly'], ['yes', 'Yes, visibly'], ['none', 'No AI was used']]]
 ];
+const ASK = {
+  work: 'How much of someone else’s work can you use before it stops being yours?', music: 'Two seconds of a drum loop led to more than twenty years of court cases. Was that proportionate?',
+  character: 'Should fans be free to make new stories with characters they love?', logo: 'When is a logo part of culture, and when is it property?',
+  person: 'Should your face and voice belong to you, like property?', style: 'Should an artist be able to own a style now that AI can copy it in seconds?', ai: 'Does an AI label help the audience, or mostly protect the publisher?'
+};
+/* x holds the four facts plus made ('text' or other); m is the highlight. Returns [level, headline, reason, laws]. */
+function judge(place, m, x) {
+  const uk = place === 'UK', trade = ['sold', 'news'].includes(x.use), teaching = x.use === 'class';
+  const music = m.type === 'music', cp = uk ? (music ? ['ukcopy', 'ukrec'] : ['ukcopy']) : ['eucopy'];
+  if (['work', 'music', 'character'].includes(m.type)) {
+    const two = music ? ' Music usually needs clearing twice, once for the song and once for the recording.' : '';
+    if (m.perm === 'yes') return [0, 'Fine, if the permission fits this use', 'Check that it covers this kind of use, editing and any AI processing.' + two, cp];
+    if (x.purpose === 'parody') return [1, 'Parody or pastiche may be a defence', (uk ? 'The use has to be fair, which turns on how much was taken and whether it competes with the original.' : 'Pastiche must evoke the earlier work, differ noticeably from it and be in a recognisable dialogue with it.') + two, uk ? [...cp, 'uk30A'] : [...cp, 'eupel']];
+    if (x.purpose === 'review') return [1, 'Quotation or review may be a defence', 'Take no more than the point needs, and credit the source.' + two, uk ? [...cp, 'uk30'] : cp];
+    if (teaching) return [1, 'Class use gives some room', (uk ? 'Fair dealing can cover teaching that is not commercial, with a credit.' : 'Teaching inside a secure course space is allowed, with a credit.') + ' That ends if the work is posted publicly.' + two, uk ? [...cp, 'uk32'] : [...cp, 'eudsm']];
+    if (m.perm === 'unsure') return [1, 'Find out who owns it first', 'Being online does not make something free to use. Look for a licence, such as Creative Commons, and follow its conditions.' + two, cp];
+    return [2, 'Likely copyright infringement', (m.type === 'character' ? 'A distinctive character can be protected as well as the work it comes from, and its name may be a trade mark.' : 'A substantial or creative part appears to be used without permission or a clear exception.') + (uk && !music ? ' If it is only in the background by accident, section 31 may help.' : '') + two, [...cp, ...(m.type === 'character' ? [uk ? 'uktm' : 'eutm'] : []), ...(uk ? ['uk31'] : []), ...(!uk && x.use === 'social' ? ['eudsm'] : [])]];
+  }
+  if (m.type === 'logo') {
+    const l = [uk ? 'uktm' : 'eutm', uk ? 'ukcopy' : 'eucopy'];
+    if (m.perm === 'yes') return [0, 'Fine, if the brand agreed to this', 'Brand permissions often come with rules on size, colour and context.', l];
+    if (teaching) return [0, 'Low risk in class', 'Trade mark law is mostly about commercial use, though a logo can be an artistic work as well.', l];
+    if (!trade || x.purpose !== 'plain' || x.use === 'news') return [1, 'Showing a brand is not always a breach', 'The risk grows if people might think the brand is involved, or if the use harms its reputation.', l];
+    return [2, 'Likely trade mark problem', 'Commercial use of someone’s mark can infringe, especially where it suggests a connection.', l];
+  }
+  if (m.type === 'style') return [1, 'Style is free, but specific works are not', 'Copyright protects expression and leaves style open. Highlight it as a borrowed work too if parts of a real piece have come through.', cp.concat(uk ? ['ukpass'] : [])];
+  if (m.type === 'person') {
+    const l = uk ? ['ukgdpr', 'ukpass'] : ['eugdpr', 'euimg'];
+    if (uk && m.perm !== 'yes' && ['image', 'video', 'link'].includes(x.made)) l.push('ukint');
+    if (m.perm === 'yes') return [1, 'Agreement should be specific', 'Have it in writing, covering this use, any AI alteration and how long it lasts.', l];
+    const deep = ' If the likeness was made by AI, highlight it as AI-made as well.';
+    if (teaching || x.use === 'news' || x.purpose !== 'plain') return [1, 'Balanced against free expression', 'Journalism, comment and study have more freedom, and the person’s privacy still counts.' + deep, l];
+    return [m.perm === 'unsure' ? 1 : 2, 'The person could object', (uk ? 'There is no single image right in the UK, so people rely on privacy, data protection and false endorsement.' : 'Many EU countries protect image and voice directly, on top of GDPR.') + deep, l];
+  }
+  const own = x.author === 'me' ? 'The human choices in the work can still be protected.' : uk ? 'The UK may still give rights in work without a human author, though the government has proposed ending that.' : 'Without human creative choices, probably nobody owns this part.';
+  const said = x.told === 'yes', train = uk ? ['ukgetty'] : ['eu53'];
+  if (uk) return [1, trade && !said ? 'No label law, but it must not mislead' : teaching ? 'Declare it under your university’s rules' : 'No general label law', 'Consumer law and advertising codes forbid misleading people. ' + own, ['ukmis', 'uk9', ...train]];
+  const duty = trade && (x.made === 'text' ? x.use === 'news' : m.perm === 'yes');
+  if (duty && !said) return x.purpose === 'parody' && x.made !== 'text' ? [1, 'Must be disclosed, though discreetly', 'Evidently artistic or satirical work can disclose in a way that does not spoil it. ' + own, ['eu50', ...train]]
+    : [2, 'Must be disclosed', (x.made === 'text' ? 'AI text on public matters needs a label, unless a person has reviewed it and takes editorial responsibility. ' : 'A realistic AI image, voice or video used professionally has to be clearly labelled. ') + own, ['eu50', 'eucopy', ...train]];
+  return [1, duty ? 'Disclosed, but ownership is unsure' : 'Label probably not required', (duty ? '' : 'The duty covers professional use of realistic fakes, and AI text on public matters. ') + own, ['eu50', 'eucopy', ...train]];
+}
 
-const ANSWERS = [
-{ q: 'Do I own it?',
-  UK: x => x.author === 'me'
-    ? a(0, 'Your own creative choices are protected.', 'Using AI as a helper does not remove copyright from the parts that express your own choices.', 'UK copyright act, section 9', LAW + 9)
-    : a(1, 'Possibly, under an unusual UK rule.', 'The UK can protect works with no human author, and gives them to whoever made the arrangements. The government proposed scrapping this rule in March 2026, but it is still law.', 'UK copyright act, section 9', LAW + 9),
-  EU: x => x.author === 'me'
-    ? a(0, 'Your own creative choices are protected.', "EU law looks for the author's own intellectual creation, and a tool can be part of making it.", 'EU copyright directive', EUR + 'dir/2001/29/oj')
-    : a(1, 'Probably nobody owns it.', 'EU law expects human creative choices, and one prompt is unlikely to be enough. Others might be free to reuse the result.', 'EU copyright directive', EUR + 'dir/2001/29/oj') },
-{ q: 'Am I copying someone?',
-  UK: x => x.copy === 'no' ? a(0, 'Nothing flagged.', 'AI output can still resemble an existing work by accident, so a quick reverse image or lyric search is worthwhile.', 'UK copyright act, section 16', LAW + 16)
-    : x.copy === 'style' ? a(1, 'Style is free to use, but specific works are not.', 'Copyright protects how an idea is expressed and leaves style open. Trouble starts when the result repeats parts of a particular work, or suggests the artist was involved.', 'UK copyright act, section 16', LAW + 16)
-    : x.use === 'class' ? a(1, 'Teaching gives you some room.', 'Fair dealing for teaching can cover coursework, if it is not commercial and you credit the source. It would not cover posting or selling the work later.', 'UK copyright act, section 32', LAW + 32)
-    : a(2, 'You probably need permission.', 'Using a substantial part of a work can infringe, even if the AI put it there without your knowing. Parody, pastiche and quotation are possible defences, and logos raise trade mark law as well.', 'UK copyright act, section 30A', LAW + '30A'),
-  EU: x => x.copy === 'no' ? a(0, 'Nothing flagged.', 'Similarity can still happen by accident, since the tool may have learned from protected works.', 'EU copyright directive', EUR + 'dir/2001/29/oj')
-    : x.copy === 'style' ? a(1, 'Style is free to use, but specific works are not.', 'EU law also protects expression and leaves style open, so the question is whether recognisable parts of a real work have come through.', 'EU copyright directive', EUR + 'dir/2001/29/oj')
-    : x.use === 'class' ? a(1, 'Teaching gives you some room.', 'EU rules allow some digital teaching uses inside a secure course space, with the source credited. A public website falls outside.', 'EU digital copyright directive', EUR + 'dir/2019/790/oj')
-    : a(2, 'You probably need permission.', "Pastiche is a possible defence. In April 2026 the EU's top court said it must evoke the earlier work, differ noticeably from it, and be in a recognisable creative dialogue with it.", 'Pelham II ruling', 'https://ipcuria.eu/case?reference=C-590%2F23') },
-{ q: 'Is the person protected?',
-  UK: x => x.person === 'no' ? a(0, 'No real person involved.', 'An invented face or voice can still resemble someone by chance, so look twice before publishing.', 'UK plans on digital replicas (news)', REPLICA)
-    : x.person === 'agreed' ? a(1, 'Get the agreement in writing.', 'It should cover this use, including the AI alteration, where it will appear and how long for.', 'EU and UK data protection rules', EUR + 'reg/2016/679/oj')
-    : a(x.use === 'class' ? 1 : 2, 'There is no single right, but they could still object.', 'The UK has no general right in your own face or voice, so people rely on privacy, data protection and false endorsement. ' + (['image', 'video'].includes(x.made) ? 'Making sexual images of an adult without consent is a crime, even if never shared.' : 'The government has promised a consultation on AI copies of people.'), 'UK plans on digital replicas (news)', REPLICA),
-  EU: x => x.person === 'no' ? a(0, 'No real person involved.', 'Image rights and data protection both concern real, identifiable people.', 'GDPR', EUR + 'reg/2016/679/oj')
-    : x.person === 'agreed' ? a(1, 'Get the agreement in writing.', 'A face or voice is personal data, and consent has to be specific and can be withdrawn.', 'GDPR', EUR + 'reg/2016/679/oj')
-    : a(x.use === 'class' ? 1 : 2, 'Many countries protect faces and voices directly.', 'Germany and France have image rights, and GDPR applies across the EU. Denmark was debating a new law on AI imitations in late 2026.', 'Danish bill (news)', 'https://www.biometricupdate.com/202610/denmark-moves-to-give-people-legal-control-over-deepfake-likenesses') },
-{ q: 'Do I have to say it is AI?',
-  UK: x => x.use === 'class' ? a(1, 'Your university probably expects it.', 'No general UK law requires a label, but coursework rules usually ask you to declare AI use.', 'UK report on copyright and AI', REPORT)
-    : x.use === 'social' ? a(0, 'No general law requires it.', 'The platform may have its own rule on labelling realistic AI content.', 'UK report on copyright and AI', REPORT)
-    : a(1, 'No label law, but you must not mislead people.', 'Consumer law and the advertising codes forbid misleading an audience, and a realistic fake without a label could do that.', 'UK report on copyright and AI', REPORT),
-  EU: x => ['class', 'social'].includes(x.use) ? a(0, 'Probably not for personal use or coursework.', "The AI Act's label duty falls on people using AI professionally. Platforms and universities may still ask for one.", 'EU AI Act, Article 50', ACT)
-    : x.made === 'text' ? (x.use === 'news'
-      ? a(2, 'Yes, unless a person has checked it.', 'AI text on matters of public interest must be labelled, unless someone has reviewed it and takes editorial responsibility.', 'EU AI Act, Article 50', ACT)
-      : a(0, 'Not usually for text.', "The AI Act's label duty for text covers news and other matters of public interest.", 'EU AI Act, Article 50', ACT))
-    : x.person !== 'no' ? a(2, 'Yes, if it could pass as real.', 'Since August 2026 deepfakes used professionally must be clearly disclosed. Artistic and satirical works can do so more discreetly.', 'EU AI Act, Article 50', ACT)
-    : a(1, 'Only if it could pass as real.', 'Realistic AI images, audio and video of existing places, objects or events count as deepfakes too, and must be disclosed when used professionally.', 'EU AI Act, Article 50', ACT) }
-];
-var REPORT = 'https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence';
-var REPLICA = 'https://ppc.land/uk-to-consult-on-ai-replicas-of-performers-voices-and-faces/';
+const POSTER = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100" viewBox="0 0 900 1100"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#16325c"/><stop offset="1" stop-color="#f08a4b"/></linearGradient></defs><rect width="900" height="1100" fill="url(#s)"/><circle cx="650" cy="380" r="120" fill="#ffd27a"/><g fill="#27436e"><path d="M0 660V420h90v-70h80v110h60V300h100v170h70V380h110v90h60V330h90v150h80V410h100v80h60v170z"/></g><g fill="#ffd98a"><path d="M30 460h16v24H30zM60 500h16v24H60zM110 390h16v24h-16zM255 340h16v24h-16zM290 400h16v24h-16zM430 420h16v24h-16zM590 370h16v24h-16zM620 440h16v24h-16zM770 450h16v24h-16z"/></g><rect y="650" width="900" height="450" fill="#10203c"/><text x="450" y="130" font-family="Arial,sans-serif" font-weight="800" font-size="92" text-anchor="middle" fill="#fff">MIDNIGHT TAILS</text><text x="450" y="185" font-family="Arial,sans-serif" font-size="34" text-anchor="middle" fill="#ffd98a">A student film</text><g transform="translate(90 560)"><path d="M250 330q90-40 60-150" fill="none" stroke="#e9e4da" stroke-width="28" stroke-linecap="round"/><ellipse cx="160" cy="330" rx="110" ry="120" fill="#e9e4da"/><path d="M60 130 50 20l75 55zM260 130 270 20l-75 55z" fill="#e9e4da"/><circle cx="160" cy="140" r="112" fill="#e9e4da"/><ellipse cx="118" cy="130" rx="26" ry="36" fill="#fff"/><ellipse cx="202" cy="130" rx="26" ry="36" fill="#fff"/><circle cx="126" cy="138" r="13"/><circle cx="194" cy="138" r="13"/><path d="M146 176h28l-14 16z" fill="#c4005c"/><path d="M110 200q50 46 100 0" fill="none" stroke="#111" stroke-width="7"/><path d="M85 252h150l-20 34H105z" fill="#c4005c"/></g><g transform="translate(520 540)"><path d="M20 420q10-150 140-150t140 150z" fill="#7a2f3f"/><rect x="128" y="210" width="64" height="80" fill="#a86a4b"/><ellipse cx="160" cy="150" rx="82" ry="104" fill="#c58560"/><path d="M72 150Q60 20 160 26t88 124q-20-70-70-76-60 10-106 76z" fill="#2a1a16"/><path d="M116 146h28M176 146h28" stroke="#2a1a16" stroke-width="10" stroke-linecap="round"/><path d="M130 206q30 20 60 0" fill="none" stroke="#7a2f3f" stroke-width="8" stroke-linecap="round"/></g><g transform="translate(620 1010)"><rect width="230" height="64" rx="32" fill="#fff"/><text x="115" y="47" font-family="Arial,sans-serif" font-weight="800" font-style="italic" font-size="44" text-anchor="middle" fill="#c4005c">fizzola</text></g></svg>`;
+const ARTICLE = `Council votes to close riverside cinema
 
-const CASES = [
-  ['Cartoon T-shirt', { made: 'image', author: 'ai', copy: 'work', person: 'no', use: 'sold' }],
-  ['Cloned singer', { made: 'audio', author: 'ai', copy: 'style', person: 'not', use: 'social' }],
-  ['AI news story', { made: 'text', author: 'ai', copy: 'no', person: 'no', use: 'news' }],
-  ['Student film', { made: 'video', author: 'me', copy: 'no', person: 'agreed', use: 'class' }]
-];
-// The question shown follows whichever answer is most serious.
-const DISCUSS = ['If nobody owns AI-made work, who gains and who loses?', 'Should an artist be able to own a style?', 'Should your face and voice belong to you, like property?', 'Does an AI label help the audience, or just protect the publisher?'];
+The council voted last night to close the riverside cinema after a debate lasting almost four hours.
 
-/* ---------- PAGE ---------- */
+"It is the last place in town where three generations sit in the same dark room," the Evening Courier wrote in its review of the building, "and nobody in the chamber seemed to know what they were giving away."
+
+Residents have expressed a range of views regarding the closure, highlighting the importance of community, heritage and economic considerations going forward.
+
+Actor Dana Marlowe, who grew up nearby, appears in our picture outside the building.`;
+</script>
+<script>
 {
   const $ = id => document.getElementById(id);
-  const el = (t, text, cls) => { const e = document.createElement(t); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
-  const choice = (name, value, text) => { const l = el('label'), i = el('input'); i.type = 'radio'; i.name = name; i.value = value; i.id = name + '-' + value; l.append(i, el('span', text)); return l; };
-  const open = new Set();
-  let url;
-  for (const [id, text, opts] of QUESTIONS) {
-    const f = el('fieldset'), o = el('div', '', 'opts');
-    o.append(...opts.map(([v, t]) => choice(id, v, t))); f.append(el('legend', text), o); $('form').append(f);
+  const el = (t, text, cls) => { const e = document.createElement(t); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+  const pick = (id, opts, val, name) => { const s = el('select'); s.id = id; if (name) s.setAttribute('aria-label', name); opts.forEach(([v, t]) => s.add(new Option(t, v))); if (val) s.value = val; return s; };
+  let mat = null, marks = [], sel = -1, law = null, url = null, turn = 0;
+
+  for (const [id, text, opts] of FACTS) { const l = el('label'); l.append(el('b', text), pick(id, opts)); $('facts').append(l); $(id).onchange = draw; }
+  const facts = () => ({ ...Object.fromEntries(FACTS.map(([id]) => [id, $(id).value])), made: mat.kind });
+  const both = m => { const x = facts(); return { UK: judge('UK', m, x), EU: judge('EU', m, x) }; };
+  const top = m => { const b = both(m); return Math.max(b.UK[0], b.EU[0]); };
+  const lawsOf = m => { const b = both(m); return [...new Set([...b.UK[3], ...b.EU[3]])]; };
+  const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  const player = () => $('content').querySelector('video,audio');
+  const say = t => $('say').textContent = t;
+
+  function material(m, list = []) {
+    if (!list.length) set({ use: 'social', purpose: 'plain', author: 'me', told: 'no' });
+    turn++; if (url && m.src !== url) { URL.revokeObjectURL(url); url = null; }
+    mat = m; marks = list; sel = list.length ? 0 : -1; law = null; arm(false); $('info').textContent = m.info || '';
+    const c = $('content'), stage = $('stage'); c.replaceChildren(); stage.insertBefore(c, $('pad'));
+    stage.querySelectorAll(':scope>img,:scope>video,:scope>audio,:scope>iframe').forEach(n => n.remove());
+    stage.className = m.kind === 'image' || m.kind === 'video' ? '' : 'wide';
+    let n;
+    if (m.kind === 'image') { n = el('img'); n.alt = m.name; n.src = m.src; n.draggable = false; n.style.cssText = 'display:block;max-width:100%;max-height:68vh'; }
+    else if (m.kind === 'video' || m.kind === 'audio') { n = el(m.kind); n.controls = true; n.src = m.src; n.style.cssText = m.kind === 'video' ? 'display:block;max-width:100%;max-height:68vh' : 'display:block;width:100%;padding:24px 12px'; n.ontimeupdate = boxes; }
+    else if (m.kind === 'text') { n = el('div'); n.id = 'text'; }
+    else {
+      n = el('div');
+      if (m.embed) { const f = el('iframe'); f.title = 'Video player'; f.allow = 'encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;border:0'; f.src = m.embed; n.append(f); }
+      const p = el('p', m.embed ? 'If it does not play here, ' : 'This site can’t be shown inside the page, so ', 'card'), a = el('a', m.embed ? 'open the video in a new tab' : 'open ' + m.name); a.href = m.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      p.append(a, m.embed ? '.' : ' and add highlights while you look at it.'); n.append(p);
+    }
+    c.append(n);
+    $('add').textContent = { image: 'Highlight a part', video: 'Highlight a part of this frame', text: 'Highlight selected text' }[m.kind] || 'Highlight this moment';
+    $('timebox').hidden = m.kind !== 'link';
+    say(list.length ? 'Select a highlight to read about it, or add your own.' : 'Now highlight anything that belongs to someone, or was made by AI.');
+    draw();
   }
-  CASES.forEach(([n], i) => $('cases').append(choice('case', i, n)));
-  const picked = () => Object.fromEntries(new FormData($('form')));
+
   function draw() {
-    const x = picked(); let top = 0, topLevel = -1;
-    $('board').replaceChildren(...ANSWERS.map((row, i) => {
-      const r = el('div', '', 'row'), pair = el('div', '', 'pair');
-      for (const p of ['UK', 'EU']) {
-        const v = row[p](x), d = el('details', '', 'l' + v.level), s = el('summary'), b = el('b', `${p}: ${LEVELS[v.level]}`), link = el('a', v.label), key = p + i;
-        if (v.level > topLevel) { topLevel = v.level; top = i; }
-        link.href = v.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
-        b.append(el('u', 'Why?')); s.append(b, v.short); d.append(s, el('p', v.why), link);
-        d.open = open.has(key); d.ontoggle = () => d.open ? open.add(key) : open.delete(key);
-        pair.append(d);
-      }
-      r.append(el('h2', row.q), pair); return r;
-    }));
-    $('ask').textContent = 'Discuss: ' + DISCUSS[top];
+    if (!mat) return;
+    boxes(); if (mat.kind === 'text') passages();
+    $('marks').replaceChildren(...marks.map((m, i) => { const b = el('button', `${i + 1} ${SHORT[m.type]}${m.t != null ? ' ' + clock(m.t) : ''}`, 'l' + top(m)); b.setAttribute('aria-pressed', i === sel); b.onclick = () => choose(i, true); return b; }));
+    detail();
+    const count = {}; marks.forEach((m, i) => lawsOf(m).forEach(k => (count[k] ??= []).push(i + 1)));
+    if (law && !count[law]) law = null;
+    $('laws').replaceChildren(...Object.keys(LAWS).filter(k => count[k]).map(k => { const b = el('button'); b.append(el('b', `${LAWS[k][0]}: ${LAWS[k][1]}`), el('small', `Highlight ${count[k].join(', ')}`)); b.setAttribute('aria-pressed', k === law); b.onclick = () => { law = law === k ? null : k; draw(); [...$('laws').children].find(n => n.getAttribute('aria-pressed') === 'true')?.focus({ preventScroll: true }); }; return b; }));
+    if (!marks.length) $('laws').append(el('p', 'The laws will appear here once something is highlighted.'));
+    $('out').hidden = true; $('copied').textContent = '';
   }
-  function load(i) { for (const [k, v] of Object.entries(CASES[i][1])) $(k + '-' + v).checked = true; open.clear(); draw(); }
-  $('cases').onchange = e => load(e.target.value);
-  $('form').onchange = () => { document.querySelectorAll('[name=case]').forEach(c => c.checked = false); draw(); };
-  $('file').onchange = () => {
-    if (url) URL.revokeObjectURL(url); $('show').replaceChildren();
-    const f = $('file').files[0]; if (!f) return;
-    url = URL.createObjectURL(f);
-    const k = f.type.split('/')[0], m = el(k === 'image' ? 'img' : k === 'video' ? 'video' : 'audio');
-    m.src = url; if (k === 'image') m.alt = 'Your work'; else m.controls = true; $('show').append(m);
+  const dim = m => law && !lawsOf(m).includes(law) ? ' dim' : '';
+  function boxes() {
+    const v = player(), pad = $('pad');
+    pad.replaceChildren(...marks.flatMap((m, i) => {
+      if (!m.box || (mat.kind === 'video' && m.t != null && Math.abs(v.currentTime - m.t) > 1)) return [];
+      const b = el('button', null, `box l${top(m)}${i === sel ? ' sel' : ''}${dim(m)}`); b.append(el('i', i + 1)); b.setAttribute('aria-label', `Highlight ${i + 1}, ${SHORT[m.type]}`);
+      ['left', 'top', 'width', 'height'].forEach((k, j) => b.style[k] = m.box[j] + '%'); b.onclick = () => choose(i); return [b];
+    }));
+  }
+  function passages() {
+    const n = $('text'), out = []; let at = 0;
+    for (const [m, i] of marks.map((m, i) => [m, i]).filter(([m]) => m.range).sort((p, q) => p[0].range[0] - q[0].range[0])) {
+      out.push(mat.text.slice(at, m.range[0])); const k = el('mark', mat.text.slice(...m.range), 'l' + top(m) + dim(m)); k.dataset.n = i + 1; k.onclick = () => { if (getSelection().isCollapsed) choose(i); }; out.push(k); at = m.range[1];
+    }
+    n.replaceChildren(...out, mat.text.slice(at));
+  }
+  function choose(i, seek) {
+    sel = i; const m = marks[i], p = player();
+    if (seek && m.t != null) { if (p) { p.pause(); p.currentTime = m.t; } else { const f = $('content').querySelector('iframe'); if (f) f.src = mat.site === 'yt' ? `${mat.embed}&start=${Math.floor(m.t)}` : `${mat.embed}#t=${Math.floor(m.t)}s`; } }
+    draw();
+  }
+  function detail() {
+    const d = $('detail'), m = marks[sel]; d.replaceChildren();
+    if (!m) { d.append(el('p', 'Nothing is highlighted yet.')); return; }
+    const e = el('div', null, 'edit'), type = pick('type', TYPES, m.type, 'What is this part?'), perm = pick('perm', m.type === 'ai' ? REAL : PERM, m.perm, m.type === 'ai' ? 'Could it pass as real?' : 'Permission');
+    type.onchange = () => { m.type = type.value; m.perm = 'no'; draw(); $('type').focus(); };
+    perm.onchange = () => { m.perm = perm.value; draw(); $('perm')?.focus(); };
+    e.append(type); if (m.type !== 'style') e.append(perm); d.append(e);
+    const b = both(m);
+    for (const p of ['UK', 'EU']) {
+      const [lv, head, why, ls] = b[p], f = el('div', null, 'find'), bd = el('div', null, 'bd'), ul = el('ul');
+      f.append(el('div', `${p}: ${LEVELS[lv]}`, 'hd l' + lv)); bd.append(el('h3', head), el('p', why));
+      ls.forEach(k => { const li = el('li'), a = el('a', LAWS[k][1]); a.href = LAWS[k][3]; a.target = '_blank'; a.rel = 'noopener noreferrer'; li.append(a, '. ' + LAWS[k][2]); ul.append(li); });
+      bd.append(ul); f.append(bd); d.append(f);
+    }
+    const rm = el('button', 'Remove this highlight'); rm.onclick = () => { marks.splice(sel, 1); sel = Math.min(sel, marks.length - 1); draw(); };
+    d.append(el('p', 'Discuss: ' + ASK[m.type], 'ask'), rm);
+  }
+  function put(m) { marks.push({ type: 'work', perm: 'no', ...m }); sel = marks.length - 1; law = null; arm(false); draw(); say('Added. Now say what this part is.'); }
+
+  /* Drawing a box: drag, or tap for a standard size. */
+  let from = null, ghost = null;
+  function arm(on) { $('pad').classList.toggle('on', on); from = null; ghost?.remove(); ghost = null; }
+  const spot = e => { const r = $('pad').getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100].map(v => Math.max(0, Math.min(100, v))); };
+  const span = (a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])];
+  $('pad').onpointerdown = e => { if (!$('pad').classList.contains('on')) return; e.preventDefault(); from = spot(e); $('pad').setPointerCapture(e.pointerId); ghost = el('div', null, 'box l1'); $('pad').append(ghost); };
+  $('pad').onpointermove = e => { if (from) span(from, spot(e)).forEach((v, i) => ghost.style[['left', 'top', 'width', 'height'][i]] = v + '%'); };
+  $('pad').onpointerup = e => { if (!from) return; let b = span(from, spot(e)); if (b[2] < 2 || b[3] < 2) b = [Math.max(0, Math.min(80, from[0] - 10)), Math.max(0, Math.min(80, from[1] - 10)), 20, 20]; put({ box: b, ...(player() ? { t: player().currentTime } : {}) }); };
+  $('pad').onpointercancel = () => arm(false);
+
+  $('add').onmousedown = e => e.preventDefault(); // keep the text selection
+  $('add').onclick = () => {
+    if (mat.kind === 'image' || mat.kind === 'video') { player()?.pause(); arm(true); say('Drag a box around the part, or tap it.'); return; }
+    if (mat.kind === 'audio') return put({ t: player().currentTime });
+    if (mat.kind === 'link') { const v = $('time').value.trim(); if (!/^(\d+:)?\d{1,3}:[0-5]?\d$/.test(v)) { say('Type the time first, for example 1:24.'); $('time').focus(); return; } $('time').value = ''; return put({ t: v.split(':').reduce((s, n) => s * 60 + +n, 0) }); }
+    const s = getSelection(), n = $('text'); if (!s.rangeCount || s.isCollapsed || !n.contains(s.anchorNode) || !n.contains(s.focusNode)) return say('Select some words in the text first.');
+    const r = s.getRangeAt(0), pre = document.createRange(); pre.selectNodeContents(n); pre.setEnd(r.startContainer, r.startOffset);
+    const a = pre.toString().length, b = a + r.toString().length;
+    if (marks.some(m => m.range && a < m.range[1] && b > m.range[0])) return say('That overlaps another highlight, so pick a different passage.');
+    s.removeAllRanges(); put({ range: [a, b] });
   };
-  $('case-0').checked = true; load(0);
+  $('whole').onclick = () => put({});
+
+  $('file').onchange = async () => {
+    const f = $('file').files[0]; $('file').value = ''; if (!f) return;
+    const kind = f.type.split('/')[0];
+    if (kind === 'text') return material({ kind: 'text', name: f.name, text: (await f.text()).replace(/\r\n?/g, '\n') });
+    if (!['image', 'audio', 'video'].includes(kind)) return say('That file type can’t be opened. Try an image, audio, video or plain text file.');
+    if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(f);
+    material({ kind, name: f.name, src: url }); const mine = turn;
+    // Provenance marks normally sit near the start or end of a file.
+    let s = ''; try { for (const p of f.size > 16e6 ? [f.slice(0, 8e6), f.slice(-8e6)] : [f]) s += new TextDecoder('latin1').decode(await p.arrayBuffer()); } catch { return; }
+    if (mine !== turn) return;
+    $('info').textContent = /trainedAlgorithmicMedia/i.test(s) ? 'This file carries a hidden tag saying it is AI-generated. The tag has not been verified.' : /c2pa\.(assert|claim|sign|action|hash)/.test(s) ? 'This file carries Content Credentials, a record of how it was made, which may or may not involve AI.' : 'No hidden AI tag was found. That proves little, because tags are often lost when files are shared.';
+  };
+  const HOST = 'Linking to or embedding a video that is lawfully online is usually treated differently from copying it. The platform has duties too: in the EU, Article 17 can make video-sharing sites liable for what users upload, while the UK relies more on takedown after a complaint.';
+  $('linkform').onsubmit = e => {
+    e.preventDefault(); let u; const raw = $('link').value.trim(); try { u = new URL(/^https?:/i.test(raw) ? raw : 'https://' + raw); } catch { return say('That does not look like a link.'); }
+    if (!/\./.test(u.hostname) || !/^https?:$/.test(u.protocol)) return say('That does not look like a link.');
+    const h = u.hostname.replace(/^(www|m|music)\./, ''); let id, m = { kind: 'link', name: h, href: u.href, info: HOST };
+    if (h === 'youtu.be') id = u.pathname.slice(1).split('/')[0]; else if (h === 'youtube.com') id = u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|live|embed)\/([^/]+)/) || [])[1];
+    if (/^[\w-]{11}$/.test(id || '')) m = { ...m, site: 'yt', embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0` };
+    else if (h === 'vimeo.com' && (id = (u.pathname.match(/^\/(\d+)/) || [])[1])) m = { ...m, site: 'vi', embed: `https://player.vimeo.com/video/${id}?dnt=1` };
+    $('link').value = ''; material(m);
+  };
+  $('linkform').noValidate = true;
+  $('textbtn').onclick = () => { const h = $('textform').hidden = !$('textform').hidden; $('textbtn').setAttribute('aria-expanded', !h); if (!h) $('textin').focus(); };
+  $('textform').onsubmit = e => { e.preventDefault(); const t = $('textin').value.trim(); if (!t) return; $('textin').value = ''; $('textbtn').click(); material({ kind: 'text', name: 'Pasted text', text: t }); };
+
+  function set(o) {  Object.entries(o).forEach(([k, v]) => $(k).value = v); }
+  $('ex1').onclick = () => { set({ use: 'sold', purpose: 'plain', author: 'ai', told: 'no' }); material({ kind: 'image', name: 'Example film poster', src: 'data:image/svg+xml,' + encodeURIComponent(POSTER), info: 'An invented poster. Imagine the cat is a famous cartoon and the face is a well-known actor.' },
+    [{ type: 'character', perm: 'no', box: [8, 51, 39, 41] }, { type: 'person', perm: 'no', box: [57, 50, 36, 38] }, { type: 'logo', perm: 'no', box: [67, 90.5, 29, 8] }, { type: 'ai', perm: 'no', box: [1.5, 26, 97, 22] }]); };
+  $('ex2').onclick = () => { const at = (a, b) => { const i = ARTICLE.indexOf(a); return [i, ARTICLE.indexOf(b, i) + b.length]; }; set({ use: 'news', purpose: 'review', author: 'me', told: 'no' }); material({ kind: 'text', name: 'Example news article', text: ARTICLE, info: 'An invented article, with an invented newspaper and actor.' },
+    [{ type: 'work', perm: 'no', range: at('"It is the last', 'giving away."') }, { type: 'ai', perm: 'no', range: at('Residents have', 'going forward.') }, { type: 'person', perm: 'unsure', range: at('Actor Dana', 'building.') }]); };
+
+  $('copy').onclick = async () => {
+    const out = ['AI RIGHTS WORKBENCH', 'Material: ' + mat.name + (mat.href ? ' ' + mat.href : ''), ...FACTS.map(([id, q]) => `${q} ${$(id).selectedOptions[0].textContent}`)];
+    marks.forEach((m, i) => { const b = both(m); out.push('', `${i + 1}. ${TYPES.find(t => t[0] === m.type)[1]}${m.t != null ? ' at ' + clock(m.t) : ''}${m.type === 'style' ? '' : ' (' + (m.type === 'ai' ? REAL : PERM).find(o => o[0] === m.perm)[1].toLowerCase() + ')'}`); if (m.range) out.push('   ' + mat.text.slice(...m.range)); for (const p of ['UK', 'EU']) out.push(`   ${p}, ${LEVELS[b[p][0]].toLowerCase()}: ${b[p][1]}. ${b[p][2]}`, ...b[p][3].map(k => `      ${LAWS[k][1]} ${LAWS[k][3]}`)); });
+    out.push('', 'Teaching aid, not legal advice. Law as reported on 26 December 2026.');
+    const o = $('out'); o.value = out.join('\n'); o.hidden = false;
+    try { await navigator.clipboard.writeText(o.value); $('copied').textContent = 'Copied, and shown below.'; } catch { o.select(); $('copied').textContent = 'Copying was blocked, so select the text below and copy it.'; }
+  };
+  $('ex1').click();
 }
 </script>
 </body>
