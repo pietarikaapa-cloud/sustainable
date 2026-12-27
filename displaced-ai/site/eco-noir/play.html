@@ -77,6 +77,7 @@
   .ch .more{display:none;font-size:13px;line-height:1.45;color:var(--muted);border-top:1px solid var(--line);padding-top:7px}
   .ch .more div+div{margin-top:5px} .ch .more .note-r{color:var(--amber)} .ch .more .ok{color:var(--green)}
   .over.open .ch .more{display:block}
+  .untracked{width:100%;max-width:1240px;margin-top:10px;font-size:14px;color:#d6d0c4}
   .foot{display:flex;gap:18px;align-items:center;justify-content:space-between;width:100%;max-width:1240px;margin-top:12px;font:400 13px var(--mono);color:#d6d0c4}
   .foot button{background:rgba(9,9,8,.55)}
 
@@ -1077,7 +1078,7 @@ function showFork(fid){
   (fresh.length ? fresh : f.opts).forEach(o=>{
     const {c,notes,locked} = costFor(o);
     const b = document.createElement("button"); b.className="ch"; b.disabled = locked;
-    const co2 = reveal ? `<span class="${c.co2<0.7?"low":c.co2>=2?"high":""}">Carbon +${c.co2}</span>` : `<span title="Hire a Sustainability Coordinator to see this">Carbon ?</span>`;
+    const co2 = reveal ? `<span class="${c.co2<0.7?"low":c.co2>=2?"high":""}">Carbon +${c.co2}</span>` : "Carbon not tracked";
     b.innerHTML = `<h3>${o.t}</h3><p>${story ? o.nar : o.prod}</p>
       <div class="costs">${o.ask ? o.prod : `${co2} · Budget ${fmt(c.bud)}`}</div>
       <div class="more">${o.ask?"":`<div>${story ? o.prod : o.nar}</div>`}${o.work?`<div>Work: ${o.work}</div>`:""}
@@ -1087,7 +1088,8 @@ function showFork(fid){
     grid.appendChild(b);
   });
   over.appendChild(grid);
-  over.insertAdjacentHTML("beforeend", `<div class="foot"><span>Carbon ${S.co2.toFixed(1)} · Budget ${Math.round(S.bud)}</span><button id="btnDetails" aria-pressed="${details}">${details?"Hide":"Show"} production details</button></div>`);
+  if (!reveal && f.opts.some(o=>!o.ask)) over.insertAdjacentHTML("beforeend", `<div class="untracked">Nobody on your crew is tracking carbon.</div>`);
+  over.insertAdjacentHTML("beforeend", `<div class="foot"><span>So far: carbon ${S.co2.toFixed(1)}, budget ${Math.round(S.bud)}</span><button id="btnDetails" aria-pressed="${details}">${details?"Hide":"Show"} production details</button></div>`);
   $("btnDetails").onclick = e => { details = over.classList.toggle("open"); e.target.textContent = (details?"Hide":"Show") + " production details"; e.target.setAttribute("aria-pressed", details); };
   focusOver();
 }
