@@ -298,7 +298,7 @@ const LINES = {
   "arrest-1":"They put Crail in the van with every camera in the city watching.",
   "arrest-ai":"All we had was what a hologram said. I hoped it would hold up.",
   "arrest-diesel":"He was charged with ordering the killing. Our generators ran the whole time.",
-  "arrest-2":"One of the drivers talked. Crail was charged with ordering the killing.",
+  "arrest-2":"He was charged with ordering the killing of Joss Vale.",
   "sunrise-1":"The city cut the power to Obsidian Tower the next morning. I went up on a roof with Ines and watched it go dark.",
   "backroom-1":"The back room was full of cards with the numbers ground off. He'd tied a date to every one.",
   "courier-1":"A man in a yellow raincoat came for the good ones. He paid cash, and he didn't ask what was wrong with them.",
@@ -318,10 +318,11 @@ const LINES = {
   "photo-1":"Ines got one last picture off Joss's phone.",
   "photo-2":"It was the last one he took.",
   "city-1":"That evening Joss's picture was up where Crail's advert used to be. The whole square stopped to look.",
+  "driver-1":"I found the man who ran Obsidian's trucks.",
   "coast-flew":"We'd flown twelve people out to hear that."
 };
 /* when each sentence of a line starts, and when the line ends, in seconds (timings.json from voice.py) */
-const LINE_TIMES = {"intro-1":[0.0,2.76,7.53],"intro-2":[0.0,3.94,6.8,8.98],"intro-3":[0.0,2.57,4.65],"evidence-1":[0.0,5.27,7.93],"market-1":[0.0,3.85,9.0],"sister-1":[0.0,3.11,5.26,7.61],"twin-1":[0.0,3.44,6.52],"trace-dirty":[0.0,3.97,6.6],"trace-green":[0.0,3.5,6.07],"stakeout-met":[0.0,2.78,7.05],"stakeout-new":[0.0,4.59,6.97],"reclaim-1":[0.0,3.01,4.66],"reclaim-high":[0.0,2.66],"reclaim-open":[0.0,3.05,5.14],"ghost-1":[0.0,5.08,8.3],"powerdown-1":[0.0,4.62,8.43],"workshop-1":[0.0,3.69,7.2],"vault-1":[0.0,2.64,6.34,8.6],"technician-1":[0.0,4.91,7.83],"rooftop-1":[0.0,2.93,7.91],"arrest-1":[0.0,3.47],"arrest-ai":[0.0,2.67,4.64],"arrest-diesel":[0.0,3.18,5.6],"arrest-2":[0.0,2.79,5.2],"sunrise-1":[0.0,4.1,7.21],"backroom-1":[0.0,4.66,6.6],"courier-1":[0.0,4.01,6.95],"tram-1":[0.0,2.53,6.15],"tramstop-1":[0.0,4.97,7.22],"arches-1":[0.0,4.26,6.47],"fires-new":[0.0,2.87,6.83],"fires-met":[0.0,2.65,5.44],"convoy-2":[0.0,6.25,8.12],"interview-1":[0.0,3.29],"interview-ghost":[0.0,3.32],"verdict-strong":[0.0,1.97],"verdict-weak":[0.0,2.59],"port-1":[0.0,4.19,7.47],"coast-1":[0.0,2.42],"coast-flew":[0.0,2.14],"square-1":[0.0,3.75,8.7],"photo-1":[0.0,2.81],"photo-2":[0.0,1.8],"city-1":[0.0,5.16,7.33]};
+const LINE_TIMES = {"intro-1":[0.0,2.76,7.53],"intro-2":[0.0,3.94,6.8,8.98],"intro-3":[0.0,2.57,4.65],"evidence-1":[0.0,5.27,7.93],"market-1":[0.0,3.85,9.0],"sister-1":[0.0,3.11,5.26,7.61],"twin-1":[0.0,3.44,6.52],"trace-dirty":[0.0,3.97,6.6],"trace-green":[0.0,3.5,6.07],"stakeout-met":[0.0,2.78,7.05],"stakeout-new":[0.0,4.59,6.97],"reclaim-1":[0.0,3.01,4.66],"reclaim-high":[0.0,2.66],"reclaim-open":[0.0,3.05,5.14],"ghost-1":[0.0,5.08,8.3],"powerdown-1":[0.0,4.62,8.43],"workshop-1":[0.0,3.69,7.2],"vault-1":[0.0,2.64,6.34,8.6],"technician-1":[0.0,4.91,7.83],"rooftop-1":[0.0,2.93,7.91],"arrest-1":[0.0,3.47],"arrest-ai":[0.0,2.67,4.64],"arrest-diesel":[0.0,3.18,5.6],"arrest-2":[0.0,3.53],"sunrise-1":[0.0,4.1,7.21],"backroom-1":[0.0,4.66,6.6],"courier-1":[0.0,4.01,6.95],"tram-1":[0.0,2.53,6.15],"tramstop-1":[0.0,4.97,7.22],"arches-1":[0.0,4.26,6.47],"fires-new":[0.0,2.87,6.83],"fires-met":[0.0,2.65,5.44],"convoy-2":[0.0,6.25,8.12],"interview-1":[0.0,3.29],"interview-ghost":[0.0,3.32],"verdict-strong":[0.0,1.97],"verdict-weak":[0.0,2.59],"port-1":[0.0,4.19,7.47],"coast-1":[0.0,2.42],"coast-flew":[0.0,2.14],"square-1":[0.0,3.75,8.7],"photo-1":[0.0,2.81],"photo-2":[0.0,1.8],"city-1":[0.0,5.16,7.33],"driver-1":[0.0,2.78]};
 const SCENES = {
   intro:{clip:"opening",start:0,end:23.5,act:"Shot 1",title:"Between the Idling Trucks",
     base:"Night, light rain. The camera glides over wet rooftops from a neon megacity down to a huge illegal e-waste dump with small fires and idling diesel trucks. In one long take a detective in a long black leather coat walks away from camera between two of the trucks, crouches beside a sheet of clear plastic and folds it back from the face of a young man.",
@@ -345,6 +346,11 @@ const SCENES = {
     vo:s=>[[.5,"photo-1"],[7.2,"photo-2"]],
     say:[[4.1,5.2,"Ines","That's Crail."],[5.6,7,"Ines","He was there that night."]],
     next:"F4"},
+  driver:{clip:"n_5",start:0,end:10,act:"Shot 6",bridge:true,power:()=>"none",title:"The Man in the Flat Cap",
+    base:"Grey rainy dawn in a truck yard beside heaps of scrapped computers. A man in a flat cap and a long dark coat sits on the open back of a parked truck with a paper cup of tea. The detective sits down beside him and shows him the photograph of the company head at the dump. The man looks at it for a long moment and tells him who it was.",
+    vo:s=>[[.4,"driver-1"]],
+    say:[[4.5,5.8,"The man in the flat cap","It was Crail."],[6.3,8.7,"The man in the flat cap","He didn't want anyone to see these pictures."]],
+    next:"F5"},
   city:{clip:"n_6",start:0,end:10,act:"Shot 6",bridge:true,power:()=>"none",title:"The City Finds Out",
     base:"The same city square at dusk after rain. The giant screen flickers and changes to a grainy night photograph of the company head standing in truck headlights at an e-waste dump. The old fixer and a woman in a red headscarf look up. People stop walking and hold up their phones, and a tram stops with its passengers at the windows.",
     vo:s=>[[1,"city-1"]],
@@ -967,7 +973,9 @@ function leadIn(to){
   const seen = x => S.visited.includes(x);
   if ((to==="market" || to==="twin") && !seen("square")) return "square";
   if (["vault","interview","arrest","verdict","rooftop"].includes(to) && !seen("photo") && !S.flags.aiOnly) return "photo";
+  if (!seen("driver") && (to==="arrest" && !S.flags.aiOnly || to==="verdict" && evidenceCount(S)>=3)) return "driver"; // he only talks once there is a case
 }
+function go(to){ const lead = leadIn(to); return lead ? playScene(lead, to) : playScene(to); }
 async function playScene(id, then){
   const sc = SCENES[id];
   S.scene = id; S.mode = "load"; S.visited.push(id);
@@ -991,7 +999,8 @@ async function playScene(id, then){
   entry.props = propsFor(id).map(p=>({...p})); entry.power = S.power; entry.co2 = S.co2; entry.cir = S.cir; if (sc.bridge) S.power = after;
   renderTimeline();
   if (sc.ending) return showEnding(id);
-  if (sc.cont || then) return playScene(sc.cont || then);
+  if (sc.cont) return playScene(sc.cont);
+  if (then) return go(then);
   refreshPower();
   showFork(sc.next);
 }
@@ -1097,7 +1106,7 @@ function choose(o, c){
   updateMeters(["co2","bud","ten","cir"]);
   logLine(`  > decision: ${o.t} (carbon +${c.co2} points, budget ${fmt(c.bud)})`);
   if (o.night && !S.lit) { S.lit = true; S.pending = to; return showFork("F1"); }
-  const lead = leadIn(to); lead ? playScene(lead, to) : playScene(to);
+  go(to);
 }
 /* move keyboard and screen-reader focus to the question, and bring it into view on small screens */
 function focusOver(){ const h=$("over").querySelector("h2"); h.tabIndex=-1; h.focus({preventScroll:true}); scrollTo(0,0); wake(); }
@@ -1140,10 +1149,10 @@ function rating(){
 }
 const CASE = { // what happened to the murder case, one line for every ending
   aiOnly:"The killing of Joss Vale goes back to an open file.",
-  arrest:"Crail is charged with ordering the killing of Joss Vale. Joss's last picture puts him at the dump that night, and one of the drivers has told the police who paid. The man who carried it out has not been found.",
+  arrest:"Crail is charged with ordering the killing of Joss Vale. Joss's last picture puts him at the dump that night, and the man who ran the trucks has told the police it was Crail. The man who carried it out has not been found.",
   reclaim:"Nobody has been charged with killing Joss Vale. His photographs are with Mina's lawyer, and she has asked for the case to stay open.",
   powerdown:"Regulators can fine the company for the power it hid, but they cannot charge anyone with murder. The killing of Joss Vale stays open, with the energy trace added to the police file.",
-  verdict:"The conviction covers the stolen electricity. The evidence was strong enough for a second trial, over who ordered the killing of Joss Vale, and his photographs will be part of it.",
+  verdict:"The conviction covers the stolen electricity. There will be a second trial, over the killing of Joss Vale. His photographs will be part of it, and so will the man who ran the trucks.",
   verdictWeak:"The conviction covers the stolen electricity and nothing else. Joss Vale's last picture puts Crail at the dump, but on its own it was too little to charge him with the killing. Mina has asked for the file to stay open.",
   sunrise:"The published files show that Crail ordered the night deliveries, and Joss Vale's last picture puts him at the dump that night. The police have reopened the case, and nobody has been charged yet."
 };

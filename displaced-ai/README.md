@@ -17,7 +17,7 @@ with three films (`films.html`: The Displaced Shoot, From Virtual Production to 
 
 ## The Eco Noir game
 
-The game lives in `src/eco-noir/` (`play.html`, its fonts and 29 video files in `eco-noir/videos/`, about 75 MB; `opening.mp4` and `convoy.mp4` are cut from A1 and the 40-second f_4 by `tools/noir-sound/join-long-take.sh`) with its page in
+The game lives in `src/eco-noir/` (`play.html`, its fonts and 30 video files in `eco-noir/videos/`, about 77 MB; `opening.mp4` and `convoy.mp4` are cut from A1 and the 40-second f_4 by `tools/noir-sound/join-long-take.sh`) with its page in
 `src/eco-noir.html`, and is rebuilt with the rest of the site. The encrypted backup leaves the clips out, so in a fresh
 checkout copy `site/eco-noir/videos/` back into `src/eco-noir/videos/` before rebuilding.
 The narration and score are in `eco-noir/audio/`. `tools/noir-sound/` holds what made them: `lines.json` (the narration, which must match
