@@ -259,6 +259,7 @@
 /* ==========================================================================
    DATA: abilities, scenes (mapped onto your clips), forks
    Clips are trimmed to the part each scene uses. "opening" is the city shot A1 running into the first 24 s of the long take f_4 (from 8.4 s); "convoy" is the rest of f_4.
+   cont is the scene that always follows. Scenes with bridge:true are played by leadIn() on the way to another scene and ask nothing themselves, unless next says so.
    vo is the narrator. say is dialogue recorded in the clip itself: [from, to, speaker, words], in seconds.
    ========================================================================== */
 const ABILITIES = {
@@ -288,16 +289,16 @@ const LINES = {
   "reclaim-1":"The chips went into school computers. Joss would have liked that.",
   "reclaim-high":"We'd burned a lot of diesel to get them there.",
   "reclaim-open":"Nobody has answered for him yet. Mina is keeping the case open.",
-  "ghost-1":"They built Edmund Crail out of his phone calls and gave him a voice. He ran Obsidian. I asked it about Joss.",
+  "ghost-1":"They built Crail out of his phone calls and gave him a voice. I asked it about Joss, and it had an answer for everything.",
   "powerdown-1":"She shut the wall down one panel at a time. We hadn't driven anywhere, and there was still a bill for the power.",
   "workshop-1":"The collective writes down everything it mends. Our two chips were in the book, and Obsidian had bought them back.",
-  "vault-1":"Joss's pass still opened the door. The old chips were all down there, running. So was Edmund Crail, who ran the place.",
+  "vault-1":"Joss's pass opened the door. Crail was waiting, and he walked me round himself. The old chips were all down there, running.",
   "technician-1":"Ines could read a chip after somebody had taken a grinder to it. Obsidian had told the city these were scrap.",
   "rooftop-1":"Twelve solar panels and a borrowed battery. By noon Ines had sent out all of it, Joss's pictures and Obsidian's own books.",
   "arrest-1":"They put Crail in the van with every camera in the city watching.",
   "arrest-ai":"All we had was what a hologram said. I hoped it would hold up.",
   "arrest-diesel":"He was charged with ordering the killing. Our generators ran the whole time.",
-  "arrest-2":"He was charged with ordering the killing of Joss Vale.",
+  "arrest-2":"One of the drivers talked. Crail was charged with ordering the killing.",
   "sunrise-1":"The city cut the power to Obsidian Tower the next morning. I went up on a roof with Ines and watched it go dark.",
   "backroom-1":"The back room was full of cards with the numbers ground off. He'd tied a date to every one.",
   "courier-1":"A man in a yellow raincoat came for the good ones. He paid cash, and he didn't ask what was wrong with them.",
@@ -313,10 +314,14 @@ const LINES = {
   "verdict-weak":"It wasn't the charge I'd come about.",
   "port-1":"Obsidian's paperwork said donated computers. The ship was booked before anybody checked.",
   "coast-1":"She had the whole story before I rang her.",
+  "square-1":"Edmund Crail was on every screen in the city. He ran Obsidian, and he told us every old chip was recycled.",
+  "photo-1":"Ines got one last picture off Joss's phone.",
+  "photo-2":"It was the last one he took.",
+  "city-1":"That evening Joss's picture was up where Crail's advert used to be. The whole square stopped to look.",
   "coast-flew":"We'd flown twelve people out to hear that."
 };
 /* when each sentence of a line starts, and when the line ends, in seconds (timings.json from voice.py) */
-const LINE_TIMES = {"intro-1":[0.0,2.76,7.53],"intro-2":[0.0,3.94,6.8,8.98],"intro-3":[0.0,2.57,4.65],"evidence-1":[0.0,5.27,7.93],"market-1":[0.0,3.85,9.0],"sister-1":[0.0,3.11,5.26,7.61],"twin-1":[0.0,3.44,6.52],"trace-dirty":[0.0,3.97,6.6],"trace-green":[0.0,3.5,6.07],"stakeout-met":[0.0,2.78,7.05],"stakeout-new":[0.0,4.59,6.97],"reclaim-1":[0.0,3.01,4.66],"reclaim-high":[0.0,2.66],"reclaim-open":[0.0,3.05,5.14],"ghost-1":[0.0,5.16,6.65,8.6],"powerdown-1":[0.0,4.62,8.43],"workshop-1":[0.0,3.69,7.2],"vault-1":[0.0,2.83,5.99,8.6],"technician-1":[0.0,4.91,7.83],"rooftop-1":[0.0,2.93,7.91],"arrest-1":[0.0,3.47],"arrest-ai":[0.0,2.67,4.64],"arrest-diesel":[0.0,3.18,5.6],"arrest-2":[0.0,3.53],"sunrise-1":[0.0,4.1,7.21],"backroom-1":[0.0,4.66,6.6],"courier-1":[0.0,4.01,6.95],"tram-1":[0.0,2.53,6.15],"tramstop-1":[0.0,4.97,7.22],"arches-1":[0.0,4.26,6.47],"fires-new":[0.0,2.87,6.83],"fires-met":[0.0,2.65,5.44],"convoy-2":[0.0,6.25,8.12],"interview-1":[0.0,3.29],"interview-ghost":[0.0,3.32],"verdict-strong":[0.0,1.97],"verdict-weak":[0.0,2.59],"port-1":[0.0,4.19,7.47],"coast-1":[0.0,2.42],"coast-flew":[0.0,2.14]};
+const LINE_TIMES = {"intro-1":[0.0,2.76,7.53],"intro-2":[0.0,3.94,6.8,8.98],"intro-3":[0.0,2.57,4.65],"evidence-1":[0.0,5.27,7.93],"market-1":[0.0,3.85,9.0],"sister-1":[0.0,3.11,5.26,7.61],"twin-1":[0.0,3.44,6.52],"trace-dirty":[0.0,3.97,6.6],"trace-green":[0.0,3.5,6.07],"stakeout-met":[0.0,2.78,7.05],"stakeout-new":[0.0,4.59,6.97],"reclaim-1":[0.0,3.01,4.66],"reclaim-high":[0.0,2.66],"reclaim-open":[0.0,3.05,5.14],"ghost-1":[0.0,5.08,8.3],"powerdown-1":[0.0,4.62,8.43],"workshop-1":[0.0,3.69,7.2],"vault-1":[0.0,2.64,6.34,8.6],"technician-1":[0.0,4.91,7.83],"rooftop-1":[0.0,2.93,7.91],"arrest-1":[0.0,3.47],"arrest-ai":[0.0,2.67,4.64],"arrest-diesel":[0.0,3.18,5.6],"arrest-2":[0.0,2.79,5.2],"sunrise-1":[0.0,4.1,7.21],"backroom-1":[0.0,4.66,6.6],"courier-1":[0.0,4.01,6.95],"tram-1":[0.0,2.53,6.15],"tramstop-1":[0.0,4.97,7.22],"arches-1":[0.0,4.26,6.47],"fires-new":[0.0,2.87,6.83],"fires-met":[0.0,2.65,5.44],"convoy-2":[0.0,6.25,8.12],"interview-1":[0.0,3.29],"interview-ghost":[0.0,3.32],"verdict-strong":[0.0,1.97],"verdict-weak":[0.0,2.59],"port-1":[0.0,4.19,7.47],"coast-1":[0.0,2.42],"coast-flew":[0.0,2.14],"square-1":[0.0,3.75,8.7],"photo-1":[0.0,2.81],"photo-2":[0.0,1.8],"city-1":[0.0,5.16,7.33]};
 const SCENES = {
   intro:{clip:"opening",start:0,end:23.5,act:"Shot 1",title:"Between the Idling Trucks",
     base:"Night, light rain. The camera glides over wet rooftops from a neon megacity down to a huge illegal e-waste dump with small fires and idling diesel trucks. In one long take a detective in a long black leather coat walks away from camera between two of the trucks, crouches beside a sheet of clear plastic and folds it back from the face of a young man.",
@@ -330,7 +335,20 @@ const SCENES = {
     base:"Still crouched beside the body, the detective raises a police radio and calls in a tactical unit as the camera pulls back over the dump. Dissolve to a wide, rain-slick boulevard at night with steam rising from the vents. A convoy of black armoured trucks drives towards camera, the lead truck brakes and officers in black tactical gear step out.",
     vo:s=>[[5.9,"convoy-2"]],
     say:[[2.2,4.8,"Detective, on the radio","Send a tactical unit. All of it."]],
+    cont:"square"},
+  square:{clip:"n_1",start:0,end:10,act:"Shot 3",bridge:true,power:()=>"none",title:"The Man on the Screen",
+    base:"Night, light rain, a crowded neon city square with wet paving and an old cream and dark green tram passing. The detective stops with his back to camera and looks up at a giant video screen, where the head of a technology company smiles beside a stack of clean recycled computers. He looks down at a plain grey access pass in his hand, then up at the face again.",
+    vo:s=>[[.9,"square-1"]],
     next:"F3A"},
+  photo:{clip:"n_2",start:0,end:10,act:"Shot 5",bridge:true,power:()=>"grid",title:"The Last Picture",
+    base:"Night in a small electronics repair workshop lit by one warm desk lamp. The technician has a badly cracked phone wired to a rugged laptop and the detective leans in beside her. A damaged photograph slowly sharpens on the screen: the company head standing in truck headlights at the e-waste dump, looking straight into the lens.",
+    vo:s=>[[.5,"photo-1"],[7.2,"photo-2"]],
+    say:[[4.1,5.2,"Ines","That's Crail."],[5.6,7,"Ines","He was there that night."]],
+    next:"F4"},
+  city:{clip:"n_6",start:0,end:10,act:"Shot 6",bridge:true,power:()=>"none",title:"The City Finds Out",
+    base:"The same city square at dusk after rain. The giant screen flickers and changes to a grainy night photograph of the company head standing in truck headlights at an e-waste dump. The old fixer and a woman in a red headscarf look up. People stop walking and hold up their phones, and a tram stops with its passengers at the windows.",
+    vo:s=>[[1,"city-1"]],
+    next:"F6"},
   market:{clip:"c_1",start:0,end:10,act:"Shot 3",power:()=>has("solar")?"solar":"none",title:"The Fixers' Market",
     base:"Night, light rain. A narrow covered street market of electronics repair stalls lit by warm battery LED string lights and paper lanterns. The detective steps off an old electric tram with a hard case and shows an elderly stallholder in magnifying loupes a GPU with its serial plate ground off.",
     vo:s=>[[.6,"market-1"]],
@@ -379,7 +397,7 @@ const SCENES = {
     base:"Bright morning in a busy community repair workshop. Volunteers pull high-end graphics cards out of seized crates, test them and sort them into reuse bins. The victim's sister installs one into an old school computer while children watch. The detective smiles in the doorway.",
     vo:s=>[[.3,"reclaim-1"],[5.2,s.co2>10?"reclaim-high":"reclaim-open"]],
     ending:true},
-  ghost:{clip:"v_3",start:0,end:10,act:"Shot 5",power:()=>"grid",capture:"LED-volume virtual production stage, AI-generated holographic performance",title:"The Ghost Interrogation",
+  ghost:{clip:"n_4",start:0,end:10,act:"Shot 5",power:()=>"grid",capture:"LED-volume virtual production stage, AI-generated holographic performance",title:"The Ghost Interrogation",
     base:"A dark virtual production studio. In the centre stands a flickering cyan hologram of the corporate executive, generated by an AI from call logs and metadata. The detective circles it, questioning it. The technician warns that it's a prediction, not a confession. The hologram glitches.",
     vo:s=>[[.9,"ghost-1"]],
     next:"FV3"},
@@ -391,8 +409,8 @@ const SCENES = {
     base:"Daylight. A warm community repair workshop full of salvaged electronics. The detective studies a hand-written intake ledger at a workbench.",
     vo:s=>[[.6,"workshop-1"]],
     next:"F3B"},
-  vault:{clip:"a_2",start:0,end:9.9,act:"Shot 4",power:()=>"grid",title:"The Server Vault",
-    base:"A cold underground server vault, blue rack lights and red warning glow. The detective confronts the corporate executive between the humming racks.",
+  vault:{clip:"n_3",start:0,end:10,act:"Shot 4",power:()=>"grid",title:"The Server Vault",
+    base:"A cold underground server vault, blue rack lights and red warning glow. The corporate executive walks the detective between the humming racks. The detective turns, opens a hard case and shows him a graphics card with its serial plate ground bare.",
     vo:s=>[[.8,"vault-1"]],
     next:"F5"},
   technician:{clip:"b_2",start:0,end:9.9,act:"Shot 4",power:()=>"grid",title:"The Technician",
@@ -402,7 +420,7 @@ const SCENES = {
   rooftop:{clip:"b_3",start:0,end:9.9,act:"Shot 5",power:()=>has("solar")?"solar":"grid",title:"The Rooftop Rig",
     base:"Bright day on a rooftop garden with solar panels and wind turbines. The technician decrypts the GPU on a rugged laptop while the detective watches the data appear.",
     vo:s=>[[.6,"rooftop-1"]],
-    next:"F6"},
+    cont:"city"},
   interview:{clip:"d_1",start:0,end:10,act:"Shot 5",power:()=>"grid",capture:s=>s.flags.virtualRoom?"LED-volume virtual production stage, interview room built as a virtual set":"",title:"The Interview Room",
     base:"A bare concrete police interview room at night, one hard overhead light, rain on a small high window. The corporate executive sits with his hands folded across from the detective. The technician puts a graphics card with a scraped serial plate on the table in an evidence bag, and the executive's composure slips.",
     vo:s=>[[.5,s.visited.includes("ghost")?"interview-ghost":"interview-1"]],
@@ -547,13 +565,13 @@ const FORKS = {
     ]},
   FV2:{kicker:"Story + logistics",q:"Forty megawatts are being taken from the city under Obsidian Tower, and nobody is billed for it. What next?",
     opts:[
-      {t:"Raid the server vault",work:"A night crew, with the site’s own engineers on call.",nar:"Use Joss's pass, go down there and see who is running it.",prod:"Rent a live data centre for a night.",
+      {t:"Raid the server vault",work:"A night crew, with the site’s own engineers on call.",nar:"Use Joss's pass, go down there and look for Crail.",prod:"Rent a live data centre for a night.",
         c:{co2:2.4,bud:-18,ten:22,cir:0},vpCheaper:true,to:"vault"},
       {t:"Publish the energy map from a solar rooftop",work:"A small unit working in daylight.",nar:"Show the whole city what the tower is burning.",prod:"Rooftop garden location, solar-powered playback, natural daylight.",
         c:{co2:0.2,bud:-8,ten:12,cir:15},req:"solar",alt:{bud:-23,note:"No kit: rent a solar trailer (+15)"},to:"rooftop"},
       {t:"Have the technician confirm the chips first",work:"One extra actor and a small unit.",nar:"An AI map isn't evidence. A chip on a workbench is.",prod:"Workshop location, small unit by tram.",
         c:{co2:0.2,bud:-4,ten:8,cir:12},travel:true,to:"technician"},
-      {t:"Question an AI copy of the man in charge",work:"No performer is hired. If the likeness were a real person’s, the production would need their consent and terms.",nar:"Feed Edmund Crail's calls and messages to a model and ask it about Joss.",prod:"LED-volume day, AI-generated holographic performance. No actor on set.",
+      {t:"Question an AI copy of Crail",work:"No performer is hired. If the likeness were a real person’s, the production would need their consent and terms.",nar:"Feed Crail's calls and messages to a model and ask it about Joss.",prod:"LED-volume day, AI-generated holographic performance. No actor on set.",
         c:{co2:0.6,bud:-12,ten:18,cir:0},req:"vp",alt:{bud:-26,note:"No stage: rent an LED volume (+14)"},virtual:true,to:"ghost"}
     ]},
   FV3:{kicker:"AI + ethics decision",q:"The hologram says Crail ordered the killing. Crail himself has said nothing. What do you do?",
@@ -570,7 +588,7 @@ const FORKS = {
     opts:[
       {t:"Storm the server vault",work:"A night crew, with the site’s own engineers on call.",nar:"Use Joss's pass and find out what is running below the tower.",prod:"Rent a live data centre for a night: power-hungry, cooling running.",
         c:{co2:2.4,bud:-18,ten:22,cir:0},vpCheaper:true,to:"vault"},
-      {t:"Public arrest on the plaza",work:"40 extras, drivers and a street crew before dawn.",nar:"Bring out Edmund Crail, who runs Obsidian, with every camera in the city watching.",prod:"40 extras, 6 police vehicles, a dawn street closure.",
+      {t:"Public arrest on the plaza",work:"40 extras, drivers and a street crew before dawn.",nar:"Bring Crail out with every camera in the city watching.",prod:"40 extras, 6 police vehicles, a dawn street closure.",
         c:{co2:2.0,bud:-16,ten:16,cir:0},vehCheaper:true,to:"arrest"},
       {t:"Change course: find a technician",work:"One extra actor. The truck drivers are released early.",nar:"You still can't prove whose chips these are. Ines at the repair collective might.",prod:"Send the trucks home. Small unit to a community workshop.",
         c:{co2:0.3,bud:-5,ten:-4,cir:15},travel:true,to:"technician"}
@@ -579,7 +597,7 @@ const FORKS = {
     opts:[
       {t:"Bring in the technician",work:"One extra actor.",nar:"Ines can get a number off a chip after somebody has ground it away.",prod:"Same location, one extra actor. Zero company moves.",
         c:{co2:0.2,bud:-4,ten:10,cir:12},to:"technician"},
-      {t:"Tip off the police, go to the tower",work:"Extras, drivers and a location crew.",nar:"Ask for a warrant for Edmund Crail, who runs Obsidian.",prod:"Company move across town, extras, police vehicles.",
+      {t:"Tip off the police, go to the tower",work:"Extras, drivers and a location crew.",nar:"Ask for a warrant for Crail.",prod:"Company move across town, extras, police vehicles.",
         c:{co2:2.2,bud:-16,ten:18,cir:0},vehCheaper:true,to:"arrest"},
       {t:"Stake out the depot where the chips are loaded",work:"A crew of 5 on a night shift.",nar:"The ledger names a depot. Watch it tonight.",prod:"Real depot at night: practical sodium lights, 5-person crew, one battery camera.",
         c:{co2:0.3,bud:-6,ten:16,cir:0},travel:true,to:"stakeout"},
@@ -589,9 +607,9 @@ const FORKS = {
     opts:[
       {t:"Decrypt on the rooftop solar rig",work:"A small unit working in daylight.",nar:"Put Joss's pictures and Obsidian's records out for everyone to read.",prod:"Rooftop garden location, solar-powered playback, natural daylight.",
         c:{co2:0.2,bud:-8,ten:12,cir:15},req:"solar",alt:{bud:-23,note:"No kit: rent a solar trailer (+15)"},to:"rooftop"},
-      {t:"Break into the server vault",work:"A night crew, with the site’s own engineers on call.",nar:"Use Joss's pass and find the man who runs it.",prod:"Rent a live data centre for a night.",
+      {t:"Break into the server vault",work:"A night crew, with the site’s own engineers on call.",nar:"Use Joss's pass and find Crail.",prod:"Rent a live data centre for a night.",
         c:{co2:2.4,bud:-18,ten:22,cir:0},vpCheaper:true,to:"vault"},
-      {t:"Bring Crail in for questioning",nar:"Put the chip on a table in front of Edmund Crail, who runs Obsidian.",prod:"You decide where to film the interview next.",ask:"FI",to:"interview"},
+      {t:"Bring Crail in for questioning",nar:"Put the chip on a table in front of him and see what he does.",prod:"You decide where to film the interview next.",ask:"FI",to:"interview"},
       {t:"Trace the chips that never came back",nar:"Some serials vanish from the data after a stop at the container port.",prod:"You decide how to film the port next.",ask:"FP",to:"port"}
     ]},
   F5:{kicker:"Story + logistics",q:"Crail is standing in front of the chips Joss died for. What do you do with him?",
@@ -913,7 +931,7 @@ vid.addEventListener("error", ()=>toast("This clip did not load. Check the conne
 /* ==========================================================================
    PLAYBACK ENGINE
    ========================================================================== */
-let segScene = null, segEnd = 0, segStart = 0, segDone = null, lastT = null, captionTimers = [];
+let segHold = false, segScene = null, segEnd = 0, segStart = 0, segDone = null, lastT = null, captionTimers = [];
 function loadSeg(clip, start){
   return new Promise(res=>{
     const src = "videos/" + clip + ".mp4";
@@ -935,26 +953,34 @@ function loadSeg(clip, start){
 function wait(ms){ return new Promise(r=>setTimeout(r,ms)); }
 
 async function titleCard(sc){
-  $("genTitle").textContent = sc.title; $("genH").textContent = "";
+  $("genTitle").textContent = sc.bridge ? "" : sc.title; // bridging shots only dip to black $("genH").textContent = "";
   $("gen").classList.remove("hidden");
   await wait(380); // let the card cover the old picture before the next clip loads
   const slow = setTimeout(()=>{ $("genH").textContent = "Loading"; }, 1500);
-  await Promise.all([loadSeg(sc.clip, sc.start), wait(850)]); clearTimeout(slow);
+  await Promise.all([loadSeg(sc.clip, sc.start), wait(sc.bridge ? 50 : 850)]); clearTimeout(slow);
   if (sc.clip!=="opening") $("dip").style.opacity = 1; // come up from black
   $("gen").classList.add("hidden");
 }
 
-async function playScene(id){
+/* shots that have to come before another one, so that every route tells who Crail is and what links him to Joss */
+function leadIn(to){
+  const seen = x => S.visited.includes(x);
+  if ((to==="market" || to==="twin") && !seen("square")) return "square";
+  if (["vault","interview","arrest","verdict","rooftop"].includes(to) && !seen("photo") && !S.flags.aiOnly) return "photo";
+}
+async function playScene(id, then){
   const sc = SCENES[id];
   S.scene = id; S.mode = "load"; S.visited.push(id);
   sc.act = sc.ending ? "Final shot" : "Shot " + (S.cut.length + 1);
   closeOver(); renderProps(id); dressCount();
   scrollTo(0,0); wake();
+  const after = S.power; if (sc.bridge) S.power = sc.power(); // a bridging shot has its own light, and the next scene keeps the one that was chosen
+  segHold = !sc.ending && !sc.cont && !then;
   if (!has("diesel") && S.power==="diesel" && S.cut.length) { S.bud -= 3; }
   updateMeters();
   const prompt = buildPrompt(id);
   logShot(id, prompt);
-  if (S.cut.length && SCENES[S.cut[S.cut.length-1].id].cont===id) await loadSeg(sc.clip, sc.start); // same sequence: no loading card
+  if (S.cut.length && runsOn(SCENES[S.cut[S.cut.length-1].id]) && id==="evidence") await loadSeg(sc.clip, sc.start); // same sequence: no loading card
   else await titleCard(sc);
   S.mode = "play"; S.base = S.co2; S.charge = POWER[S.power].setup;
   const entry = {id, power:S.power, flags:{...S.flags}, co2:S.co2, cir:S.cir, props:propsFor(id)};
@@ -962,18 +988,20 @@ async function playScene(id){
   await runSegment(sc, ()=>sc.vo(S));
   S.co2 = S.base + S.charge; if (isVirtualShot(id)) S.stageCo2 += S.charge; updateMeters(["co2"]); // the same charge however much of the shot was watched
   // capture storyboard frame (prop positions may have changed during the shot)
-  entry.props = propsFor(id).map(p=>({...p})); entry.power = S.power; entry.co2 = S.co2; entry.cir = S.cir;
+  entry.props = propsFor(id).map(p=>({...p})); entry.power = S.power; entry.co2 = S.co2; entry.cir = S.cir; if (sc.bridge) S.power = after;
   renderTimeline();
   if (sc.ending) return showEnding(id);
-  if (sc.cont) return playScene(sc.cont); // the opening runs on without a question
+  if (sc.cont || then) return playScene(sc.cont || then);
+  refreshPower();
   showFork(sc.next);
 }
 
+const runsOn = sc => !!sc.cont && SCENES[sc.cont].clip===sc.clip; // two scenes in one unbroken clip
 function runSegment(sc, voFn){
   return new Promise(res=>{
     segStart = sc.start; segEnd = sc.end; lastT = null; segScene = sc;
     if (sc!==SCENES.evidence || vid.paused) hush(); // a line may run over the join inside the opening
-    playCue(sc===SCENES.intro ? "opening" : sc.ending ? "ending" : sc===SCENES.evidence && cue==="opening" ? "opening" : "bed");
+    playCue(sc===SCENES.intro ? "opening" : sc.ending ? "ending" : (sc===SCENES.evidence || sc===SCENES.square) && cue==="opening" ? "opening" : "bed");
     captionTimers.forEach(clearTimeout); captionTimers = []; $("caption").textContent = "";
     voFn().forEach(([t,line])=>{
       captionTimers.push(setTimeout(()=>speak(line), t*1000));
@@ -986,7 +1014,7 @@ function runSegment(sc, voFn){
       captionTimers.push(setTimeout(()=>{ $("caption").style.opacity=1; $("caption").textContent = who + ": \u201c" + words + "\u201d"; }, a*1000));
       captionTimers.push(setTimeout(()=>{ $("caption").style.opacity=0; }, b*1000));
     });
-    segDone = () => { segDone = null; grabThumb(); captionTimers.forEach(clearTimeout); if (!sc.cont) vid.pause(); setTimeout(()=>$("caption").style.opacity=0, 300); res(); };
+    segDone = () => { segDone = null; grabThumb(); captionTimers.forEach(clearTimeout); if (!runsOn(sc)) vid.pause(); setTimeout(()=>$("caption").style.opacity=0, 300); res(); };
     if (sc.clip!=="opening") $("dip").style.opacity = 1; else $("dip").style.opacity = 0;
     if (vid.paused) vid.play().catch(()=>{ toast("Click the frame to start playback"); $("stage").addEventListener("click",()=>vid.play(),{once:true}); });
   });
@@ -1002,7 +1030,7 @@ function tick(){
     lastT = t;
     // each shot comes up from black. It holds its last frame for a decision, and goes down to black at an ending or in the final cut. The opening has its own fades.
     const own = segScene.clip==="opening", up = own ? 0 : Math.max(0, 1-(t-segStart)/.8), down = own ? 0 : Math.max(0, 1-(segEnd-t)/.7);
-    $("dip").style.opacity = Math.max(up, segScene.ending || S.mode==="replay" ? down : 0); clipFade = 1-Math.min(1,Math.max(up,down));
+    $("dip").style.opacity = Math.max(up, !segHold || S.mode==="replay" ? down : 0); clipFade = 1-Math.min(1,Math.max(up,down));
     if (t >= segEnd - 0.04 || vid.ended) segDone();
   }
 
@@ -1069,7 +1097,7 @@ function choose(o, c){
   updateMeters(["co2","bud","ten","cir"]);
   logLine(`  > decision: ${o.t} (carbon +${c.co2} points, budget ${fmt(c.bud)})`);
   if (o.night && !S.lit) { S.lit = true; S.pending = to; return showFork("F1"); }
-  playScene(to);
+  const lead = leadIn(to); lead ? playScene(lead, to) : playScene(to);
 }
 /* move keyboard and screen-reader focus to the question, and bring it into view on small screens */
 function focusOver(){ const h=$("over").querySelector("h2"); h.tabIndex=-1; h.focus({preventScroll:true}); scrollTo(0,0); wake(); }
@@ -1112,12 +1140,12 @@ function rating(){
 }
 const CASE = { // what happened to the murder case, one line for every ending
   aiOnly:"The killing of Joss Vale goes back to an open file.",
-  arrest:"Edmund Crail is charged with ordering the killing of Joss Vale, who had photographed Obsidian's trucks. The man who carried it out has not been found.",
+  arrest:"Crail is charged with ordering the killing of Joss Vale. Joss's last picture puts him at the dump that night, and one of the drivers has told the police who paid. The man who carried it out has not been found.",
   reclaim:"Nobody has been charged with killing Joss Vale. His photographs are with Mina's lawyer, and she has asked for the case to stay open.",
   powerdown:"Regulators can fine the company for the power it hid, but they cannot charge anyone with murder. The killing of Joss Vale stays open, with the energy trace added to the police file.",
   verdict:"The conviction covers the stolen electricity. The evidence was strong enough for a second trial, over who ordered the killing of Joss Vale, and his photographs will be part of it.",
-  verdictWeak:"The conviction covers the stolen electricity and nothing else. There was too little evidence to charge anyone with killing Joss Vale, and Mina has asked for the file to stay open.",
-  sunrise:"The published files show that Edmund Crail ordered the night deliveries Joss Vale was photographing when he was killed. The police have reopened the case, and nobody has been charged yet."
+  verdictWeak:"The conviction covers the stolen electricity and nothing else. Joss Vale's last picture puts Crail at the dump, but on its own it was too little to charge him with the killing. Mina has asked for the file to stay open.",
+  sunrise:"The published files show that Crail ordered the night deliveries, and Joss Vale's last picture puts him at the dump that night. The police have reopened the case, and nobody has been charged yet."
 };
 /* production practice that the two reuse endings describe */
 function reusePractice(){
