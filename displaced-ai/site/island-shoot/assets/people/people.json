@@ -1,0 +1,662 @@
+[
+ {
+  "name": "gorse",
+  "file": "gorse.glb",
+  "label": "Gorse",
+  "about": "Yellow and charcoal rain jacket",
+  "role": "avatar",
+  "avatar": true,
+  "height": 1.71,
+  "clips": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "pickup",
+   "putdown",
+   "use",
+   "talk",
+   "wave"
+  ],
+  "speeds": {
+   "walk": 1.396,
+   "run": 3.491,
+   "carry_walk": 1.396
+  },
+  "durations": {
+   "idle": 5.0,
+   "walk": 1.04,
+   "run": 0.7,
+   "carry_idle": 2.5,
+   "carry_walk": 1.04,
+   "pickup": 1.267,
+   "putdown": 1.267,
+   "use": 2.0,
+   "talk": 5.0,
+   "wave": 2.4
+  },
+  "loops": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "use",
+   "talk"
+  ],
+  "events": {
+   "pickup": {
+    "grab": 0.56
+   },
+   "putdown": {
+    "release": 0.71
+   }
+  },
+  "sockets": [
+   "socket_carry",
+   "socket_hand_L",
+   "socket_hand_R"
+  ]
+ },
+ {
+  "name": "slate",
+  "file": "slate.glb",
+  "label": "Slate",
+  "about": "Blue rain jacket, short dark hair",
+  "role": "avatar",
+  "avatar": true,
+  "height": 1.77,
+  "clips": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "pickup",
+   "putdown",
+   "use",
+   "talk",
+   "wave"
+  ],
+  "speeds": {
+   "walk": 1.436,
+   "run": 3.605,
+   "carry_walk": 1.436
+  },
+  "durations": {
+   "idle": 5.0,
+   "walk": 1.066,
+   "run": 0.717,
+   "carry_idle": 2.5,
+   "carry_walk": 1.066,
+   "pickup": 1.267,
+   "putdown": 1.267,
+   "use": 2.0,
+   "talk": 5.0,
+   "wave": 2.4
+  },
+  "loops": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "use",
+   "talk"
+  ],
+  "events": {
+   "pickup": {
+    "grab": 0.56
+   },
+   "putdown": {
+    "release": 0.71
+   }
+  },
+  "sockets": [
+   "socket_carry",
+   "socket_hand_L",
+   "socket_hand_R"
+  ]
+ },
+ {
+  "name": "bracken",
+  "file": "bracken.glb",
+  "label": "Bracken",
+  "about": "Rust rain jacket, red hair tied back",
+  "role": "avatar",
+  "avatar": true,
+  "height": 1.67,
+  "clips": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "pickup",
+   "putdown",
+   "use",
+   "talk",
+   "wave"
+  ],
+  "speeds": {
+   "walk": 1.399,
+   "run": 3.507,
+   "carry_walk": 1.399
+  },
+  "durations": {
+   "idle": 5.0,
+   "walk": 1.042,
+   "run": 0.701,
+   "carry_idle": 2.5,
+   "carry_walk": 1.042,
+   "pickup": 1.267,
+   "putdown": 1.267,
+   "use": 2.0,
+   "talk": 5.0,
+   "wave": 2.4
+  },
+  "loops": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "use",
+   "talk"
+  ],
+  "events": {
+   "pickup": {
+    "grab": 0.56
+   },
+   "putdown": {
+    "release": 0.71
+   }
+  },
+  "sockets": [
+   "socket_carry",
+   "socket_hand_L",
+   "socket_hand_R"
+  ]
+ },
+ {
+  "name": "kelp",
+  "file": "kelp.glb",
+  "label": "Kelp",
+  "about": "Green rain jacket, close crop and beard",
+  "role": "avatar",
+  "avatar": true,
+  "height": 1.84,
+  "clips": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "pickup",
+   "putdown",
+   "use",
+   "talk",
+   "wave"
+  ],
+  "speeds": {
+   "walk": 1.485,
+   "run": 3.712,
+   "carry_walk": 1.485
+  },
+  "durations": {
+   "idle": 5.0,
+   "walk": 1.084,
+   "run": 0.73,
+   "carry_idle": 2.5,
+   "carry_walk": 1.084,
+   "pickup": 1.267,
+   "putdown": 1.267,
+   "use": 2.0,
+   "talk": 5.0,
+   "wave": 2.4
+  },
+  "loops": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "use",
+   "talk"
+  ],
+  "events": {
+   "pickup": {
+    "grab": 0.56
+   },
+   "putdown": {
+    "release": 0.71
+   }
+  },
+  "sockets": [
+   "socket_carry",
+   "socket_hand_L",
+   "socket_hand_R"
+  ]
+ },
+ {
+  "name": "heather",
+  "file": "heather.glb",
+  "label": "Heather",
+  "about": "Purple rain jacket and headscarf",
+  "role": "avatar",
+  "avatar": true,
+  "height": 1.64,
+  "clips": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "pickup",
+   "putdown",
+   "use",
+   "talk",
+   "wave"
+  ],
+  "speeds": {
+   "walk": 1.386,
+   "run": 3.471,
+   "carry_walk": 1.386
+  },
+  "durations": {
+   "idle": 5.0,
+   "walk": 1.034,
+   "run": 0.696,
+   "carry_idle": 2.5,
+   "carry_walk": 1.034,
+   "pickup": 1.267,
+   "putdown": 1.267,
+   "use": 2.0,
+   "talk": 5.0,
+   "wave": 2.4
+  },
+  "loops": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "use",
+   "talk"
+  ],
+  "events": {
+   "pickup": {
+    "grab": 0.56
+   },
+   "putdown": {
+    "release": 0.71
+   }
+  },
+  "sockets": [
+   "socket_carry",
+   "socket_hand_L",
+   "socket_hand_R"
+  ]
+ },
+ {
+  "name": "gaffer",
+  "file": "gaffer.glb",
+  "label": "Gaffer",
+  "about": "Lighting",
+  "role": "crew",
+  "avatar": false,
+  "height": 1.83,
+  "clips": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "pickup",
+   "putdown",
+   "use",
+   "talk",
+   "wave"
+  ],
+  "speeds": {
+   "walk": 1.497,
+   "run": 3.749,
+   "carry_walk": 1.497
+  },
+  "durations": {
+   "idle": 5.0,
+   "walk": 1.064,
+   "run": 0.716,
+   "carry_idle": 2.5,
+   "carry_walk": 1.064,
+   "pickup": 1.267,
+   "putdown": 1.267,
+   "use": 2.0,
+   "talk": 5.0,
+   "wave": 2.4
+  },
+  "loops": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "use",
+   "talk"
+  ],
+  "events": {
+   "pickup": {
+    "grab": 0.56
+   },
+   "putdown": {
+    "release": 0.71
+   }
+  },
+  "sockets": [
+   "socket_carry",
+   "socket_hand_L",
+   "socket_hand_R"
+  ]
+ },
+ {
+  "name": "camera",
+  "file": "camera.glb",
+  "label": "Camera assistant",
+  "about": "Camera",
+  "role": "crew",
+  "avatar": false,
+  "height": 1.63,
+  "clips": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "pickup",
+   "putdown",
+   "use",
+   "talk",
+   "wave"
+  ],
+  "speeds": {
+   "walk": 1.39,
+   "run": 3.474,
+   "carry_walk": 1.39
+  },
+  "durations": {
+   "idle": 5.0,
+   "walk": 1.025,
+   "run": 0.69,
+   "carry_idle": 2.5,
+   "carry_walk": 1.025,
+   "pickup": 1.267,
+   "putdown": 1.267,
+   "use": 2.0,
+   "talk": 5.0,
+   "wave": 2.4
+  },
+  "loops": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "use",
+   "talk"
+  ],
+  "events": {
+   "pickup": {
+    "grab": 0.56
+   },
+   "putdown": {
+    "release": 0.71
+   }
+  },
+  "sockets": [
+   "socket_carry",
+   "socket_hand_L",
+   "socket_hand_R"
+  ]
+ },
+ {
+  "name": "cook",
+  "file": "cook.glb",
+  "label": "Cook",
+  "about": "Field kitchen",
+  "role": "crew",
+  "avatar": false,
+  "height": 1.62,
+  "clips": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "pickup",
+   "putdown",
+   "use",
+   "talk",
+   "wave"
+  ],
+  "speeds": {
+   "walk": 1.382,
+   "run": 3.454,
+   "carry_walk": 1.382
+  },
+  "durations": {
+   "idle": 5.0,
+   "walk": 1.011,
+   "run": 0.681,
+   "carry_idle": 2.5,
+   "carry_walk": 1.011,
+   "pickup": 1.267,
+   "putdown": 1.267,
+   "use": 2.0,
+   "talk": 5.0,
+   "wave": 2.4
+  },
+  "loops": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "use",
+   "talk"
+  ],
+  "events": {
+   "pickup": {
+    "grab": 0.56
+   },
+   "putdown": {
+    "release": 0.71
+   }
+  },
+  "sockets": [
+   "socket_carry",
+   "socket_hand_L",
+   "socket_hand_R"
+  ]
+ },
+ {
+  "name": "skipper",
+  "file": "skipper.glb",
+  "label": "Skipper",
+  "about": "Boat",
+  "role": "crew",
+  "avatar": false,
+  "height": 1.76,
+  "clips": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "pickup",
+   "putdown",
+   "use",
+   "talk",
+   "wave"
+  ],
+  "speeds": {
+   "walk": 1.449,
+   "run": 3.618,
+   "carry_walk": 1.449
+  },
+  "durations": {
+   "idle": 5.0,
+   "walk": 1.06,
+   "run": 0.713,
+   "carry_idle": 2.5,
+   "carry_walk": 1.06,
+   "pickup": 1.267,
+   "putdown": 1.267,
+   "use": 2.0,
+   "talk": 5.0,
+   "wave": 2.4
+  },
+  "loops": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "use",
+   "talk"
+  ],
+  "events": {
+   "pickup": {
+    "grab": 0.56
+   },
+   "putdown": {
+    "release": 0.71
+   }
+  },
+  "sockets": [
+   "socket_carry",
+   "socket_hand_L",
+   "socket_hand_R"
+  ]
+ },
+ {
+  "name": "director",
+  "file": "director.glb",
+  "label": "Director",
+  "about": "The scene",
+  "role": "crew",
+  "avatar": false,
+  "height": 1.7,
+  "clips": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "pickup",
+   "putdown",
+   "use",
+   "talk",
+   "wave"
+  ],
+  "speeds": {
+   "walk": 1.447,
+   "run": 3.607,
+   "carry_walk": 1.447
+  },
+  "durations": {
+   "idle": 5.0,
+   "walk": 1.022,
+   "run": 0.688,
+   "carry_idle": 2.5,
+   "carry_walk": 1.022,
+   "pickup": 1.267,
+   "putdown": 1.267,
+   "use": 2.0,
+   "talk": 5.0,
+   "wave": 2.4
+  },
+  "loops": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "use",
+   "talk"
+  ],
+  "events": {
+   "pickup": {
+    "grab": 0.56
+   },
+   "putdown": {
+    "release": 0.71
+   }
+  },
+  "sockets": [
+   "socket_carry",
+   "socket_hand_L",
+   "socket_hand_R"
+  ]
+ },
+ {
+  "name": "data",
+  "file": "data.glb",
+  "label": "Data technician",
+  "about": "Tech cabin",
+  "role": "crew",
+  "avatar": false,
+  "height": 1.79,
+  "clips": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "pickup",
+   "putdown",
+   "use",
+   "talk",
+   "wave"
+  ],
+  "speeds": {
+   "walk": 1.47,
+   "run": 3.679,
+   "carry_walk": 1.47
+  },
+  "durations": {
+   "idle": 5.0,
+   "walk": 1.062,
+   "run": 0.715,
+   "carry_idle": 2.5,
+   "carry_walk": 1.062,
+   "pickup": 1.267,
+   "putdown": 1.267,
+   "use": 2.0,
+   "talk": 5.0,
+   "wave": 2.4
+  },
+  "loops": [
+   "idle",
+   "walk",
+   "run",
+   "carry_idle",
+   "carry_walk",
+   "use",
+   "talk"
+  ],
+  "events": {
+   "pickup": {
+    "grab": 0.56
+   },
+   "putdown": {
+    "release": 0.71
+   }
+  },
+  "sockets": [
+   "socket_carry",
+   "socket_hand_L",
+   "socket_hand_R"
+  ]
+ }
+]
