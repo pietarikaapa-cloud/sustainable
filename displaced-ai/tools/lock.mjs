@@ -38,7 +38,10 @@ async function enc(text) {
 function walk(dir, out = []) {
   for (const n of readdirSync(dir)) {
     const p = join(dir, n);
-    if (n === '.DS_Store' || n === 'BRIEF.md' || /^ROUND\d*\.md$/.test(n)) continue;
+    if (n === '.DS_Store' || n === 'BRIEF.md' || n === 'ISLAND-GAME.md' || /^ROUND\d*\.md$/.test(n)) continue;
+    if (relative(SRC, p) === 'island-shoot' && !process.argv.includes('--island')) continue; // the 3D game stays out until it is ready to show
+    if (relative(SRC, p) === 'island-shoot/data/design.md') continue;
+    if (relative(SRC, p) === 'retired') continue; // pages taken down, kept only in the encrypted backup
     if (relative(SRC, p) === 'resources/sustainable-set') continue; // the 3D walkthrough is withdrawn; a redirect is written below
     if (dir === SRC && n === 'drafts') continue; // unpublished drafts stay in the encrypted source only
     statSync(p).isDirectory() ? walk(p, out) : out.push(p);
@@ -160,13 +163,23 @@ if (OPEN) {
 <style>body{margin:0;background:#0a0b0b;color:#ece6da;font:18px/1.5 system-ui,sans-serif;padding:40px 20px}a{color:inherit}</style></head>
 <body><p>The 3D walkthrough has been withdrawn. <a href="../../films.html#sustainable-set">Watch the film made from it</a></p></body></html>
 `);
+  // the 360° island tour was taken down on 28 December 2026; old links go to Going Green
+  for (const [f, up] of [['walkthroughs.html', ''], ['resources/desert-island/index.html', '../../']]) {
+    writeFileSync(join(OUT, f), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>The Displacement Machine</title>
+<meta http-equiv="refresh" content="0;url=${up}going-green.html">
+<style>body{margin:0;background:#0a0b0b;color:#ece6da;font:18px/1.5 system-ui,sans-serif;padding:40px 20px}a{color:inherit}</style></head>
+<body><p>The island tour has been taken down. <a href="${up}going-green.html">Go to Going Green</a></p></body></html>
+`);
+  }
   writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.sort().map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 }
 writeFileSync(join(OUT, 'robots.txt'), OPEN ? `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
 console.log(`site/: ${pages} ${OPEN ? 'open' : 'encrypted'} pages, ${files} other files`);
 
 if (process.argv.includes('--backup')) {
-  const tar = execFileSync('tar', ['-czf', '-', '--exclude=videos', '--exclude=resources/sustainable-set/assets', '--exclude=resources/sustainable-set/vendor', '-C', SRC, '.'], { maxBuffer: 1 << 30 });
+  const tar = execFileSync('tar', ['-czf', '-', '--exclude=videos', '--exclude=resources/sustainable-set/assets', '--exclude=resources/sustainable-set/vendor', '--exclude=island-shoot/assets', '--exclude=island-shoot/vendor', '-C', SRC, '.'], { maxBuffer: 1 << 30 });
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, tar));
   writeFileSync(join(ROOT, 'source.tar.gz.enc'), Buffer.concat([Buffer.from('DAI1'), Buffer.from(SALT), Buffer.from(iv), Buffer.from(ct)]));

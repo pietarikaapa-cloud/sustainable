@@ -14,7 +14,7 @@ The Displacement Machine is a project by Pietari Kääpä. How each part was mad
 
 ## Teaching tools
 
-- **Going Green** (`resources/going-green/`) and the **island tour** (`resources/desert-island/`): code by Claude under the author's direction. The 360° panoramas were made with ChatGPT.
+- **Going Green** (`resources/going-green/`): code by Claude under the author's direction. The 360° panoramas were made with ChatGPT.
 - The figures in the 3D game are MakeHuman bodies (CC0 1.0, via the ara3d-data npm package) with clips retargeted from the Mixamo animations in the three.js examples.
 - three.js r128, GLTFLoader and SkeletonUtils (`assets/vendor/`), MIT licence.
 

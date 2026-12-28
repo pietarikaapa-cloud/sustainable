@@ -859,7 +859,7 @@ function renderOnboard(){
   screen.innerHTML=`
     <div class="stage">
       <div class="truss"></div><div class="spot a"></div><div class="spot b"></div>
-      <div class="ledwall" role="img" aria-label="An LED wall showing the island's jetty at sunset, from the tour's 360° photo"></div>
+      <div class="ledwall" role="img" aria-label="An LED wall showing the island's jetty at sunset, from a 360° picture"></div>
       <div class="floor"></div>
       <div class="scontent">
         <span class="eyebrow">Studio sustainability field tool</span>
@@ -868,14 +868,14 @@ function renderOnboard(){
         <div><button type="button" class="signchip ${signedIn?'':'out'}" id="signChip"><span class="dot" aria-hidden="true"></span>${signedIn? esc(st.name)+(st.group?' · '+esc(st.group):'')+' (change)' : 'Sign in to begin'}</button></div>
         <div class="choices2">
           <button class="choiceCard loc" id="goLoc">
-            <span class="tag">Part 1 · 360° tour</span>
+            <span class="tag">Part 1 · 3D island</span>
             <div class="loc-stats">
               <div class="loc-stat"><span class="sv">10</span><span class="sl">locations</span></div>
               <div class="loc-stat"><span class="sv">10</span><span class="sl">decisions</span></div>
             </div>
-            <h3>Island location shoot</h3>
-            <p>Look around ten 360° locations on a remote island shoot and make one production decision at each. Some options use AI; you decide whether they are worth it.</p>
-            <span class="go">Start the tour →</span>
+            <h3>Island shoot</h3>
+            <p>Walk a character around a remote island shoot and make one production decision at each of ten stops. Some options use AI; you decide whether they are worth it.</p>
+            <span class="go">Open the island →</span>
           </button>
           <button class="choiceCard ar" id="goAR">
             <span class="tag">Part 2 · eight stations</span>
@@ -914,7 +914,7 @@ function renderOnboard(){
     save(); render(); };
   const enter=(r)=>{ if(S.student&&S.student.name) goRoute(r); else openSign(r); };
   $("#goAR").onclick=()=>enter("hub");
-  $("#goLoc").onclick=()=>{ window.location.href='../desert-island/index.html'; };
+  $("#goLoc").onclick=()=>{ enter("game"); };
   $("#signChip").onclick=()=>openSign(null);
   $("#signGo").onclick=()=>{ if(!capture()) return; closeSign(); if(pendingRoute) goRoute(pendingRoute); else render(); };
   wrap.onclick=(e)=>{ if(e.target===wrap) closeSign(); };

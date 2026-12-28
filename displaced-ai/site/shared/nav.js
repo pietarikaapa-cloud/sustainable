@@ -5,7 +5,6 @@
   const tabs = [
     ['home.html', 'The Displacement Machine', 'home', 'Home'],
     ['going-green.html', 'Going Green', 'teach-1', 'Going Green', 'Green'],
-    ['walkthroughs.html', 'Island location shoot', 'teach-2', 'Location', 'Island'],
     ['films.html', 'Films', 'films', 'Films'],
     ['eco-noir.html', 'Eco Noir', 'eco-noir', 'Eco Noir', 'Game'],
     ['ledger.html', 'Ledger', 'ledger', 'Ledger'],
