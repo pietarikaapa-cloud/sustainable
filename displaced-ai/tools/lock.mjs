@@ -40,7 +40,7 @@ function walk(dir, out = []) {
     const p = join(dir, n);
     if (n === '.DS_Store' || n === 'BRIEF.md' || n === 'ISLAND-GAME.md' || /^ROUND\d*\.md$/.test(n)) continue;
     if (relative(SRC, p) === 'island-shoot' && !process.argv.includes('--island')) continue; // the 3D game stays out until it is ready to show
-    if (relative(SRC, p) === 'island-shoot/data/design.md') continue;
+    if (/^island-shoot\/(data\/design\.md|engine\/(tools|API\.md|demo\.js)|ui\/bench\.(html|js))$/.test(relative(SRC, p))) continue; // working notes and test pages
     if (relative(SRC, p) === 'retired') continue; // pages taken down, kept only in the encrypted backup
     if (relative(SRC, p) === 'resources/sustainable-set') continue; // the 3D walkthrough is withdrawn; a redirect is written below
     if (dir === SRC && n === 'drafts') continue; // unpublished drafts stay in the encrypted source only

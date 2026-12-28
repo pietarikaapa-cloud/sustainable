@@ -45,7 +45,6 @@ All scans and surface textures here come from Poly Haven (https://polyhaven.com)
 | Coastal Cliff 02 | `coastal_cliff_02` | Rob Tuytel | world/coastal_cliff_02.glb |
 | Coastal Cliff 04 | `coastal_cliff_04` | Rico Cilliers, Rob Tuytel | world/coastal_cliff_04.glb |
 | Grass Medium 02 | `grass_medium_02` | Rico Cilliers | world/grass_tuft_a.glb |
-| Rock Face 01 | `rock_face_01` | Dario Barresi | world/rock_face_01.glb |
 | Didelta Spinosa | `didelta_spinosa` | Jenelle van Heerden | world/shrub_didelta.glb |
 | Othonna Cerarioides | `othonna_cerarioides` | James Ray Cock, Jenelle van Heerden | world/shrub_othonna.glb |
 | Wild Rooibos Bush | `wild_rooibos_bush` | James Ray Cock, Jenelle van Heerden | world/shrub_rooibos.glb |
@@ -153,3 +152,7 @@ All scans and surface textures here come from Poly Haven (https://polyhaven.com)
 - three.js r188, by the three.js authors. MIT.
 - three-mesh-bvh, by Garrett Johnson. MIT.
 - meshoptimizer decoder, by Arseny Kapoulkine. MIT.
+
+### Workstations (`stations/`)
+
+The working props in the eight areas (cameras, lamps, stands, reflector boards, dials, scene cards, crates, drives, the server rack, the small boats, the cottages and so on) were modelled in code for this project, in `stations/model.js`, `stations/props.js` and the file of each area. They use no outside models. Labels and screens are drawn at run time in Atkinson Hyperlegible. Wood, stone and other surfaces from the lists above are reused where a prop needs them.

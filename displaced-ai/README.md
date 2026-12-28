@@ -25,6 +25,14 @@ The narration and score are in `eco-noir/audio/`. `tools/noir-sound/` holds what
 The game was first published in commit 7e762eb. To bring in a new version made elsewhere, compare it with that commit's
 `play.html` and merge the differences, because the published copy has since had its phone layout, cut points and text revised.
 
+## The Island Shoot game
+
+A 3D game prototype in `src/island-shoot/` with its page in `src/island-shoot.html`. It is plain JavaScript modules on three.js, with no build
+step. `data/areas.js` holds the eight areas, the jobs, the methods and their figures; `stations/` builds each area; `game/` runs the day, the
+points and the debrief; `ui/` draws the interface; `engine/` is the island, the people and the controls, described in `engine/API.md`.
+The published copy leaves out the working notes and test pages. The encrypted backup leaves out `assets/` and `vendor/` (about 46 MB), so in a fresh checkout copy them back from
+`site/island-shoot/` before rebuilding. Build with `--island`, otherwise the game is left out of `site/`.
+
 ## Putting it online (GitHub Pages)
 
 1. On GitHub open the repository → **Settings → Pages**.
@@ -39,7 +47,7 @@ DAI_PASSWORD='…' node tools/unlock-src.mjs          # restores src/
 # the withdrawn 3D walkthrough is no longer published; its models and libraries are in this repository's history
 #   (commit 4311dc2, displaced-ai/site/resources/sustainable-set/)
 # edit src/…
-DAI_PASSWORD='…' node tools/lock.mjs --open --backup   # rebuild the open site/ and the encrypted backup
+DAI_PASSWORD='…' node tools/lock.mjs --open --backup --island   # rebuild the open site/ and the encrypted backup
 ```
 
 To change the password, run `lock.mjs --backup` with the new one; the old password stops working.

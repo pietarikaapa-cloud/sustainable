@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Island Shoot · The Displacement Machine</title>
+<link rel="canonical" href="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/island-shoot.html">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Displacement Machine">
+<meta property="og:title" content="Island Shoot · The Displacement Machine">
+<meta property="og:description" content="Island Shoot is a 3D game prototype. Students spend one shoot day on an island and decide how the film unit is powered, lit, moved, fed and protected from the weather.">
+<meta property="og:url" content="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/island-shoot.html">
+<meta property="og:image" content="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A power station beside a data centre, a frame from the project's film From Virtual Production to AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Island Shoot is a 3D game prototype. Students spend one shoot day on an island and decide how the film unit is powered, lit, moved, fed and protected from the weather.">
+<style>
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(assets/fonts/sofia-sans-extra-condensed/sofia-sans-extra-condensed-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(assets/fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(assets/fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#0f1c1f;--ink:#f4f1e6;--dim:#b4c0bb;--line:#2c4044;--sun:#ffc72b;--disp:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--text:"Atkinson Hyperlegible",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--text);overflow-x:hidden;padding-bottom:96px;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration-color:var(--sun);text-underline-offset:3px}
+img{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.hero{position:relative;min-height:min(84vh,760px);display:flex;align-items:flex-end;overflow:hidden}
+.hero>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:78% 0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,28,31,.95) 0,rgba(15,28,31,.45) 34%,rgba(15,28,31,0) 60%)}
+.hero .wrap{position:relative;z-index:1;padding:80px 0 44px}
+.back{margin:0 0 14px;color:var(--ink)}
+h1{display:inline-block;margin:0;background:var(--sun);color:#10201f;font:900 clamp(58px,11vw,132px)/.9 var(--disp);padding:.1em .42em .06em .16em;clip-path:polygon(0 0,calc(100% - .3em) 0,100% 50%,calc(100% - .3em) 100%,0 100%)}
+.hero p.lede{max-width:46ch;margin:18px 0 0;font-size:1.2rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:22px}
+.btn{display:inline-block;background:var(--sun);color:#10201f;font-weight:700;font-size:1.15rem;text-decoration:none;padding:.7em 1.4em;border-radius:5px}
+.btn:hover{background:#ffd85f}
+section{padding-top:clamp(52px,6vw,84px)}
+h2{margin:0 0 14px;font:900 clamp(36px,4.6vw,58px)/1 var(--disp)}
+section p,section li{max-width:68ch}section p{margin:0 0 14px}
+.note{color:var(--dim)}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.pics figure{margin:0}.pics img{aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+figcaption{margin-top:8px;color:var(--dim);font-size:15.5px}
+table{border-collapse:collapse;width:100%;max-width:860px;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--line)}th{width:11em;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
+ul{margin:0;padding-left:1.2em}li{margin:0 0 9px}li::marker{color:var(--sun)}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 28px}
+@media(max-width:760px){.hero::after{background:linear-gradient(0deg,rgba(15,28,31,.95) 0,rgba(15,28,31,.78) 46%,rgba(15,28,31,0) 74%)}.pics,.two{grid-template-columns:1fr}th{width:7.5em}}
+</style>
+</head>
+<body data-page="teach-1">
+<main>
+<header class="hero">
+  <img src="assets/island-shoot/hero.webp" alt="An avatar in a yellow jacket stands in the power compound of an island film shoot, looking at generators, a battery trailer and a distribution board." width="1440" height="810">
+  <div class="wrap">
+    <p class="back"><a href="going-green.html">Going Green</a></p>
+    <h1>Island Shoot</h1>
+    <p class="lede">A 3D game in which students spend one shoot day on an island and look after the film unit’s footprint.</p>
+    <div class="cta"><a class="btn" href="island-shoot/index.html">Play the game</a><span>About half an hour. A laptop with sound works best.</span></div>
+  </div>
+</header>
+<div class="wrap">
+  <section aria-labelledby="h1a"><h2 id="h1a">A practice day on location</h2>
+    <p>Students choose an avatar, arrive by boat at six in the morning and have until seven in the evening to get three scenes filmed at a villa. They walk or drive between eight parts of the shoot and do the work with their hands: carrying the main cable to a generator or a battery trailer, hanging lamps, filling food crates, packing camera cases, reading the wind.</p>
+    <p>The way each job is done stays with the unit. A power supply that is too small trips when the kitchen lamps go on. If the scenes stay in their first order, the afternoon storm stops the filming on the terrace. A job nobody gets to is done by the crew in their usual way.</p>
+    <p class="note">The game is a prototype and no class has used it yet. It has been tested by software, on one kind of machine, so it may run slowly on an older laptop. The settings menu has a lower picture quality for that.</p>
+    <div class="pics">
+      <figure><img src="assets/island-shoot/boat.webp" alt="The avatar steers a small boat towards the island at sunrise." width="1280" height="588" loading="lazy"><figcaption>The unit’s first crossing, at 06:00.</figcaption></figure>
+      <figure><img src="assets/island-shoot/villa.webp" alt="The villa set, with crew, lighting stands and stacked set walls in the yard." width="1440" height="810" loading="lazy"><figcaption>The villa set, where the kitchen still needs its walls.</figcaption></figure>
+      <figure><img src="assets/island-shoot/storm.webp" alt="Rain over the villa in the dark of a storm, with the crew sheltering under a lit porch." width="1440" height="662" loading="lazy"><figcaption>The afternoon storm on a day when the scenes were left in their first order.</figcaption></figure>
+      <figure><img src="assets/island-shoot/kitchen.webp" alt="Two actors play a scene in the kitchen set, seen through the camera." width="1440" height="662" loading="lazy"><figcaption>The kitchen scene, seen through the camera with the lamps the student chose.</figcaption></figure>
+    </div>
+  </section>
+  <section aria-labelledby="h2a"><h2 id="h2a">Eight parts of the shoot</h2>
+    <p>There are 24 jobs with 89 ways of doing them. Twelve jobs are needed to get through the day and the others can be left to the crew.</p>
+    <table><tbody>
+      <tr><th scope="row">Transport</th><td>Boats for the crew, fuel, and getting the kit from the jetty to the villa</td></tr>
+      <tr><th scope="row">Power</th><td>Measuring the load, choosing a generator or a battery, and the hours it runs</td></tr>
+      <tr><th scope="row">Lighting</th><td>Lamps for the kitchen, last light on the terrace, and what stays on between takes</td></tr>
+      <tr><th scope="row">Camera</th><td>What goes in the cases, how the camera moves, and charging</td></tr>
+      <tr><th scope="row">Set</th><td>Walls, dressing, and where it all goes afterwards</td></tr>
+      <tr><th scope="row">Catering</th><td>Where the food comes from, how many meals are cooked, and what they are served on</td></tr>
+      <tr><th scope="row">Weather</th><td>Reading the sky, changing the order of the scenes, and covering the camera</td></tr>
+      <tr><th scope="row">Data</th><td>Backing up the cards, sending pictures to the editor, and whether to use AI for a missing shot</td></tr>
+    </tbody></table>
+  </section>
+  <section aria-labelledby="h3a"><h2 id="h3a">Points and figures</h2>
+    <p>Students earn points for checking before they decide, for finishing jobs, for solving problems on the day and for giving their reasons. At the end they see the day’s carbon, money and time beside the crew’s usual day, with scores for the picture, the crew’s welfare, the island’s habitat and the risks taken. They then write a rule for their own practice and can play a second day by it.</p>
+    <p>One carbon point stands for about a kilogram of CO₂e in this invented shoot. A few ratios come from published studies, which the last screens of the game list. The other values were set by hand so that choices can be compared, and they should not be used to plan a real production.</p>
+  </section>
+  <section aria-labelledby="h4a"><h2 id="h4a">In class</h2>
+    <div class="two"><ul>
+      <li>Students can play alone or in pairs, with one at the controls and one at the tablet.</li>
+      <li>The crew ask questions during the day. An answer can be typed, spoken aloud or skipped.</li>
+    </ul><ul>
+      <li>At the end each student can save a notebook of the day as a file. Teachers can open a whole set of them on the <a href="island-shoot/game/teacher.html">notebook page</a>, which reads the files on their own computer.</li>
+      <li>The game sends nothing anywhere. Progress stays in the browser it was played in.</li>
+    </ul></div>
+  </section>
+  <section aria-labelledby="h5a"><h2 id="h5a">How it was made</h2>
+    <p>Claude designed and built the game on 28 December 2026 from Pietari Kääpä’s brief, with a different AI agent for each part of the work. The people in it were generated from settings in MakeHuman and none is a likeness of a real person. The rocks, plants and most of the props are openly licensed scans from Poly Haven, listed with their makers in the <a href="island-shoot/assets/CREDITS.md">credits</a>. It runs on three.js in the browser and loads about 42 MB.</p>
+    <p>The computing for those agents is estimated at about 4.7 kg CO₂e (2.2 to 11 kg), with the same method as the rest of the site. This comes on top of the total on <a href="project-design.html#virtual-sets">Project Design</a>, which stops at 23 December for agent work. The footprint of playing the game has not been estimated.</p>
+    <div class="cta"><a class="btn" href="island-shoot/index.html">Play the game</a></div>
+  </section>
+  <footer class="foot"><span>Island Shoot: Pietari Kääpä, with Claude.</span><a href="going-green.html">Going Green</a><a href="how-made.html">How this site was made</a></footer>
+</div>
+</main>
+<script src="shared/nav.js" defer data-root="./"></script>
+</body>
+</html>

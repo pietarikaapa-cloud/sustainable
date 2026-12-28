@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Island Shoot: read the notebooks</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(../assets/ui/fonts/sofia-sans-extra-condensed-latin-900-normal.woff2) format("woff2");font-weight:900}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(../assets/ui/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(../assets/ui/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700}
+body{margin:0;background:#f7f8f4;color:#10201f;font:17px/1.5 "Atkinson Hyperlegible","Trebuchet MS",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 70px}
+h1{font:900 clamp(38px,6vw,60px)/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;margin:0 0 .3em}
+h2{font-size:22px;margin:40px 0 8px;padding-bottom:5px;border-bottom:3px solid #ffc72b}
+p{max-width:44em;margin:.4em 0}.s{color:#4b5b58;font-size:15px}
+label.pick{display:inline-block;margin:14px 0;background:#ffc72b;padding:.6em 1.2em;border-radius:5px;font-weight:700;cursor:pointer}
+label.pick:focus-within{outline:3px solid #10201f;outline-offset:3px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;min-width:100%}th,td{text-align:left;vertical-align:top;padding:.5em 1em .5em 0;border-top:1px solid #d3dad3}thead th{border:0;color:#4b5b58;font-weight:400}td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+blockquote{margin:.2em 0;white-space:pre-wrap}code{background:#e6ebe3;padding:.1em .35em;border-radius:3px}
+@media print{label.pick,.how{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Read the notebooks</h1>
+<p>Choose the files your students saved at the end of the day. You can pick a whole class at once. They are read on this computer and are not sent anywhere.</p>
+<label class="pick">Choose notebooks<input type="file" id="files" accept=".html,text/html" multiple></label>
+<p id="msg" role="status" class="s"></p>
+<div id="out"></div>
+<section class="how">
+<h2>Setting up a lesson</h2>
+<p>Add these to the address of the game, for example <code>island-shoot/?day=full&amp;rule=money</code></p>
+<table>
+<tbody>
+<tr><th scope="row"><code>?day=short</code></th><td>About 30 minutes with twelve main jobs. This is the usual version.</td></tr>
+<tr><th scope="row"><code>?day=full</code></th><td>All 24 jobs, up to an hour.</td></tr>
+<tr><th scope="row"><code>?rule=</code></th><td>A rule for everyone: <code>diesel</code>, <code>shore</code>, <code>director</code>, <code>crew</code>, <code>money</code> or <code>ask</code>. You can also type your own words.</td></tr>
+<tr><th scope="row"><code>?pace=slow</code></th><td>Half as much time again for each job. <code>slower</code> gives more than double.</td></tr>
+<tr><th scope="row"><code>?questions=off</code></th><td>No questions during the day. The debrief still asks its five.</td></tr>
+<tr><th scope="row"><code>?opening=off</code></th><td>Starts on the jetty.</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+<script type="module" src="./teacher.js"></script>
+</body>
+</html>

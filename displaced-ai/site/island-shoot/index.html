@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Island Shoot</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;background:#0d1a1d;overflow:hidden;overscroll-behavior:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block}
+#ui{position:fixed;inset:0;pointer-events:none}
+#ui>*{pointer-events:auto}
+#boot{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#0d1a1d;color:#e9e3d3;font:400 17px/1.45 "Trebuchet MS",Verdana,sans-serif;transition:opacity .5s;text-align:center;padding:24px}
+#boot b{font-size:30px;font-weight:700}
+#boot i{display:block;width:min(280px,60vw);height:4px;background:#24383c;border-radius:2px;overflow:hidden}
+#boot i::after{content:"";display:block;height:100%;width:var(--p,3%);background:#e2a24a;transition:width .3s}
+#boot.off{opacity:0;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/","three-mesh-bvh":"./vendor/three-mesh-bvh.js"}}</script>
+<link rel="modulepreload" href="./vendor/three/three.module.js">
+<link rel="modulepreload" href="./vendor/three/three.core.js">
+<link rel="modulepreload" href="./vendor/three-mesh-bvh.js">
+<link rel="modulepreload" href="./vendor/three/addons/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="./vendor/three/addons/libs/meshopt_decoder.module.js">
+<link rel="modulepreload" href="./vendor/three/addons/utils/SkeletonUtils.js">
+<link rel="modulepreload" href="./vendor/three/addons/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="./engine/boot.js">
+<link rel="modulepreload" href="./engine/index.js">
+<link rel="modulepreload" href="./engine/chunks.js">
+<link rel="modulepreload" href="./engine/assets.js">
+<link rel="modulepreload" href="./engine/render.js">
+<link rel="modulepreload" href="./engine/quad.js">
+<link rel="modulepreload" href="./engine/weather.js">
+<link rel="modulepreload" href="./engine/world.js">
+<link rel="modulepreload" href="./engine/sky.js">
+<link rel="modulepreload" href="./engine/terrain.js">
+<link rel="modulepreload" href="./engine/sea.js">
+<link rel="modulepreload" href="./engine/scatter.js">
+<link rel="modulepreload" href="./engine/physics.js">
+<link rel="modulepreload" href="./engine/input.js">
+<link rel="modulepreload" href="./engine/player.js">
+<link rel="modulepreload" href="./engine/actor.js">
+<link rel="modulepreload" href="./engine/interact.js">
+<link rel="modulepreload" href="./engine/shot.js">
+<link rel="modulepreload" href="./engine/audio.js">
+<link rel="modulepreload" href="./engine/save.js">
+<link rel="modulepreload" href="./engine/lights.js">
+<link rel="modulepreload" href="./engine/mats.js">
+<link rel="modulepreload" href="./engine/kit.js">
+<link rel="modulepreload" href="./engine/areas.js">
+<link rel="modulepreload" href="./engine/vehicles.js">
+<link rel="modulepreload" href="./engine/plain-ui.js">
+</head>
+<body>
+<canvas id="view" aria-label="Island Shoot, a 3D game"></canvas>
+<div id="ui"></div>
+<div id="boot" role="status"><b>Island Shoot</b><span id="msg">Loading the island</span><i></i></div>
+<script>
+// Progress by bytes, from the very first file. FIRST is roughly what has to arrive before the title can show.
+(() => { const FIRST = 18.5e6, b = document.getElementById('boot'); let n = 0, top = 3; b.grow = f => { top = Math.max(top, Math.min(100, f * 100)); b.style.setProperty('--p', top.toFixed(1) + '%'); };
+  try { new PerformanceObserver(l => { for (const e of l.getEntries()) n += e.encodedBodySize || e.decodedBodySize || 0; b.grow(Math.min(.9, .03 + n / FIRST * .87)); }).observe({ type: 'resource', buffered: true }); } catch { /* the bar waits for the engine */ } })();
+</script>
+<noscript>Island Shoot needs JavaScript.</noscript>
+<script type="module" src="./engine/boot.js"></script>
+</body>
+</html>
