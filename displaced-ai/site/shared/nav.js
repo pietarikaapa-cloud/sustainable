@@ -4,7 +4,7 @@
   const s = document.currentScript; const root = (s && s.dataset.root) || './';
   const tabs = [
     ['home.html', 'The Displacement Machine', 'home', 'Home'],
-    ['going-green.html', 'Going Green', 'teach-1', 'Going Green', 'Green'],
+    ['going-green.html', 'Virtual Classroom', 'teach-1', 'Classroom', 'Class'],
     ['films.html', 'Films', 'films', 'Films'],
     ['eco-noir.html', 'Eco Noir', 'eco-noir', 'Eco Noir', 'Game'],
     ['ledger.html', 'Ledger', 'ledger', 'Ledger'],

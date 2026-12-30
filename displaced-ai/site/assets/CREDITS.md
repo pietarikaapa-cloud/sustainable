@@ -14,9 +14,8 @@ The Displacement Machine is a project by Pietari Kääpä. How each part was mad
 
 ## Teaching tools
 
-- **Going Green** (`resources/going-green/`): code by Claude under the author's direction. The 360° panoramas were made with ChatGPT.
-- The figures in the 3D game are MakeHuman bodies (CC0 1.0, via the ara3d-data npm package) with clips retargeted from the Mixamo animations in the three.js examples.
-- three.js r128, GLTFLoader and SkeletonUtils (`assets/vendor/`), MIT licence.
+- **Going Green** (`resources/going-green/`): code by Claude under the author's direction. The old 3D island and its 360° panoramas, made with ChatGPT, were taken out on 30 December 2026.
+- **Island Shoot** (`island-shoot/`): code by Claude under the author's direction. Its models, textures and fonts are listed in `island-shoot/assets/CREDITS.md`.
 
 ## Pictures
 

@@ -1,7 +1,7 @@
 # The Displacement Machine
 
 The site for The Displacement Machine project: a landing page (`index.html`), a home page (`home.html`) on how AI's footprint is
-displaced into data centres, grids, water and mines, a teaching resource (Going Green), a page
+displaced into data centres, grids, water and mines, a Virtual Classroom (`going-green.html`, with the Island Shoot game and the Going Green question tool), a page
 with three films (`films.html`: The Displaced Shoot, From Virtual Production to AI, The Sustainable Set), a detective game
 (Eco Noir), a Policy page, and Project Design with the Displacement Ledger and the ethics pages.
 

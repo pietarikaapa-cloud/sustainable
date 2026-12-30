@@ -163,14 +163,15 @@ if (OPEN) {
 <style>body{margin:0;background:#0a0b0b;color:#ece6da;font:18px/1.5 system-ui,sans-serif;padding:40px 20px}a{color:inherit}</style></head>
 <body><p>The 3D walkthrough has been withdrawn. <a href="../../films.html#sustainable-set">Watch the film made from it</a></p></body></html>
 `);
-  // the 360° island tour was taken down on 28 December 2026; old links go to Going Green
+  // the 360° island tour was taken down on 28 December 2026; old links go to the Virtual Classroom
   for (const [f, up] of [['walkthroughs.html', ''], ['resources/desert-island/index.html', '../../']]) {
+    mkdirSync(dirname(join(OUT, f)), { recursive: true });
     writeFileSync(join(OUT, f), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>The Displacement Machine</title>
 <meta http-equiv="refresh" content="0;url=${up}going-green.html">
 <style>body{margin:0;background:#0a0b0b;color:#ece6da;font:18px/1.5 system-ui,sans-serif;padding:40px 20px}a{color:inherit}</style></head>
-<body><p>The island tour has been taken down. <a href="${up}going-green.html">Go to Going Green</a></p></body></html>
+<body><p>The island tour has been taken down. <a href="${up}going-green.html">Go to the Virtual Classroom</a></p></body></html>
 `);
   }
   writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.sort().map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);

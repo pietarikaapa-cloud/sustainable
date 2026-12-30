@@ -100,7 +100,6 @@
   @keyframes blink{0%,60%{opacity:1}80%,100%{opacity:.25}}
   .hud .who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tungsten);font-weight:700}
   .hud .prog{color:var(--green-deep);font-weight:700}
-  .hud .tc{color:var(--dimmer)}
 
   /* ---------- Scroll body ---------- */
   .scroll{flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch}
@@ -109,30 +108,12 @@
   .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--key)}
   h1{font-family:var(--title);font-optical-sizing:auto;text-transform:uppercase;font-size:clamp(30px,7vw,46px);line-height:.98;margin:.35em 0 .25em;font-weight:800;letter-spacing:.005em}
   h2{font-size:22px;margin:.2em 0 .5em;font-weight:600;letter-spacing:-.01em}
-  p.lede{color:var(--dim);font-size:16px;line-height:1.55;max-width:56ch}
   .small{font-size:13px;color:var(--dim);line-height:1.5}
 
   /* ---------- Onboarding ---------- */
-  .brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-  .brand .meter-emblem{
-    font-family:var(--mono);font-size:12px;color:var(--green);
-    border:1px solid var(--green-deep);border-radius:999px;padding:5px 11px;letter-spacing:.12em;
-  }
+
   /* home hero */
-  .hero{position:relative;border-radius:18px;overflow:hidden;padding:26px 24px 24px;margin-bottom:18px;
-    background:
-      radial-gradient(120% 140% at 90% -25%, rgba(44,142,160,.18), transparent 55%),
-      radial-gradient(120% 150% at -5% 120%, rgba(58,162,86,.20), transparent 55%),
-      #ffffff;
-    border:1px solid var(--line); box-shadow:0 12px 30px -18px rgba(60,50,35,.45)}
-  .hero .gels{display:flex;gap:6px;margin-bottom:14px}
-  .hero .gels i{width:28px;height:9px;border-radius:3px}
-  .hero h1{font-size:clamp(34px,8.5vw,52px);margin:.1em 0 .18em;color:var(--tungsten)}
-  .hero .tagline{color:var(--dim);font-size:15.5px;line-height:1.55;max-width:52ch;margin:0}
-  .steps{display:flex;gap:10px;margin:2px 0 0;flex-wrap:wrap}
-  .steps .st{flex:1;min-width:150px;background:var(--stage-2);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
-  .steps .st .n{font-family:var(--mono);font-size:11px;color:var(--key);letter-spacing:.1em}
-  .steps .st .d{font-size:13px;color:var(--dim);line-height:1.4;margin-top:3px}
+
   .field{margin:16px 0}
   label.lab{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
   input[type=text]{
@@ -161,9 +142,6 @@
 
   /* ---------- Station hub ---------- */
   .toolbar{display:flex;gap:10px;align-items:center;margin:6px 0 18px;flex-wrap:wrap}
-  .toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-  .toggle button{background:transparent;border:0;color:var(--dim);padding:9px 16px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;cursor:pointer}
-  .toggle button[aria-pressed=true]{background:var(--tungsten);color:#fff}
   .codejump{margin-left:auto;display:flex;gap:8px;align-items:center}
   .codejump input{width:84px;text-align:center;font-family:var(--mono);background:var(--stage-2);border:1px solid var(--line);color:var(--tungsten);border-radius:9px;padding:9px}
 
@@ -187,9 +165,6 @@
   .slate .stripe i:nth-child(even){background:#efe7d6}
   .slate .body{padding:18px 18px 18px 20px}
   .slate .htop{display:flex;align-items:center;gap:13px}
-  .slate .ic{width:54px;height:54px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:28px;
-    background:#f6efe2;border:1px solid var(--line);
-    background:color-mix(in srgb, var(--ac,#cd7a26) 14%, #ffffff);border-color:color-mix(in srgb,var(--ac,#cd7a26) 35%, transparent)}
   .slate .code{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ac,var(--key))}
   .slate h3{margin:4px 0 0;font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.12}
   .slate .tag{font-size:14px;color:var(--dim);line-height:1.5;margin-top:12px}
@@ -289,131 +264,23 @@
   details.how p{font-size:13px;color:var(--dim);line-height:1.55;margin:6px 0 0}
   .privacy{font-size:13px;color:var(--dim);line-height:1.5}
 
-  /* ---------- Location Shoot game ---------- */
-  .gamehero{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:
-     linear-gradient(180deg, rgba(82,182,196,.14), rgba(20,17,15,.2)), var(--stage-2);padding:20px 18px;margin:8px 0 16px}
-  .gamehero .premise{font-size:15px;color:var(--tungsten);line-height:1.55}
-  .marker-rail{display:flex;gap:6px;margin:14px 0 2px}
-  .marker-rail i{flex:1;height:6px;border-radius:99px;background:var(--line)}
-  .marker-rail i.on{background:var(--green)}
-  .marker-rail i.cur{background:var(--key)}
-  .vs{display:grid;gap:12px;margin:14px 0}
-  .vbar{background:var(--stage-2);border:1px solid var(--line);border-radius:11px;padding:12px 13px}
-  .vbar .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim);margin-bottom:8px}
-  .vbar .top b{color:var(--tungsten)}
-  .vbar .track{position:relative;height:16px;border-radius:99px;background:#0c0a08;overflow:hidden}
-  .vbar .barfill{height:100%;border-radius:99px;transition:width .55s cubic-bezier(.2,.8,.2,1)}
-  .vbar.loc .barfill{background:linear-gradient(90deg,var(--green),#d9c25a 55%,var(--key))}
-  .vbar.vp .barfill{background:var(--fill)}
-  .vbar .vpline{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--tungsten);opacity:.8}
-  .pts{font-family:var(--mono);font-size:13px;color:var(--green)}
-  .feedback{margin-top:6px;padding:11px 13px;border-radius:10px;background:rgba(63,157,82,.1);border:1px solid var(--green-deep);font-size:13.5px;line-height:1.45;color:var(--tungsten)}
-  .feedback .p{font-family:var(--mono);color:var(--green);font-weight:700;margin-right:6px}
-  .opt .pe{flex:none;font-family:var(--mono);font-size:11px;color:var(--dim);align-self:center}
-  .verdict{font-size:15px;line-height:1.55;color:var(--tungsten);margin:6px 0}
-  .kicker{border-left:3px solid var(--fill);background:var(--stage-2);border:1px solid var(--line);border-left-width:3px;border-radius:11px;padding:14px 15px;margin:14px 0;font-size:14px;line-height:1.55;color:var(--dim)}
+
 
   /* avatar select */
-  .avgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:14px 0}
-  .avcard{cursor:pointer;text-align:center;background:var(--stage-2);border:1px solid var(--line);border-radius:13px;padding:16px 10px;transition:border-color .15s,transform .08s;color:var(--tungsten)}
-  .avcard:hover{border-color:var(--dimmer)} .avcard:active{transform:translateY(1px)}
-  .avcard[aria-pressed=true]{border-color:var(--green-deep);background:rgba(63,157,82,.1)}
-  .avcard .face{width:58px;height:58px;margin:0 auto 9px;border-radius:50%;display:grid;place-items:center;font-size:28px;border:2px solid var(--stage);overflow:hidden}
-  .avcard .face img{width:100%;height:100%;object-fit:cover;display:block}
-  .avcard .rn{font-weight:600;font-size:15px} .avcard .rd{font-size:12px;color:var(--dim);margin-top:3px;line-height:1.35}
 
-  /* explorable world */
-  .worldhud{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--dim);margin:2px 2px 8px}
-  .worldhud .sc{color:var(--green);font-weight:700} .worldhud .hint{margin-left:auto;color:var(--dimmer);font-size:11px;text-align:right}
-  .worldwrap{position:relative;margin:2px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b0f12}
-  /* 3D world overlays */
-  .w3d{position:relative;width:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#9ec7d6;touch-action:none}
-  .w3d canvas{display:block;width:100%;height:100%;touch-action:none}
-  .w3dload{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:var(--mono);font-size:13px;background:#173f2c;z-index:6}
-  .ovl{position:absolute;z-index:4;pointer-events:none}
-  .ovl.meter{left:12px;top:12px;background:rgba(20,17,15,.72);border-radius:12px;padding:10px 12px;color:#ede6d8;font-family:var(--mono);font-size:11px;width:178px}
-  .ovl.meter .bar{height:8px;border-radius:6px;background:#0c0a08;margin:7px 0 5px;position:relative;overflow:hidden}
-  .ovl.meter .fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#6fcf73,#d9c25a 55%,#f2a65a)}
-  .ovl.meter .vp{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff}
-  .ovl.meter .b{color:#fff} .ovl.meter .t{color:#52b6c4}
-  .ovl.mini{right:12px;top:12px;width:118px;height:118px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.22);background:rgba(20,17,15,.55)}
-  .ovl.prompt{left:50%;bottom:80px;transform:translateX(-50%);background:rgba(20,17,15,.82);color:#6fcf73;font-family:var(--mono);font-weight:700;font-size:13px;padding:9px 16px;border-radius:10px;white-space:nowrap;display:none}
-  .ovl.joy{left:18px;bottom:18px;width:104px;height:104px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.10)}
-  .ovl.joy .knob{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(111,207,115,.75);box-shadow:0 2px 8px rgba(0,0,0,.3)}
-  .ovl.hint{right:14px;bottom:16px;color:rgba(255,255,255,.72);font-family:var(--mono);font-size:10px;text-align:right;max-width:150px;line-height:1.4}
-  .guideBtn{position:absolute;right:12px;top:140px;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(20,17,15,.6);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
-  .zoomBox{position:absolute;right:12px;top:182px;z-index:5;display:flex;flex-direction:column;gap:6px}
-  .zoomBtn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(20,17,15,.6);color:#fff;font-weight:800;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-  .zoomBtn:active{background:rgba(47,145,72,.85)}
-  .guide{position:absolute;inset:0;z-index:8;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,20,15,.45);padding:0 14px 16px}
-  .guide.hide{display:none}
-  .guide .card{display:flex;gap:10px;align-items:flex-end;max-width:560px;width:100%;animation:guidein .35s ease}
+
+
+
   @keyframes guidein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-  .guide .host{flex:0 0 auto;width:92px;height:118px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
-  .guide .bub{position:relative;background:#fff;border-radius:16px;padding:13px 15px;box-shadow:0 10px 26px rgba(0,0,0,.32);flex:1}
-  .guide .bub:after{content:"";position:absolute;left:-9px;bottom:20px;border:9px solid transparent;border-right-color:#fff;border-left:0}
-  .guide .bub .who{font-family:var(--mono);font-size:10.5px;letter-spacing:1.5px;color:#2d6a4f;font-weight:700;margin-bottom:4px}
-  .guide .bub p{margin:0;font-size:15px;line-height:1.42;color:#1e2a22}
-  .guide .bub .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-  .guide .bub .dots{display:flex;gap:5px}
-  .guide .bub .dots i{width:7px;height:7px;border-radius:50%;background:#cdd8d0}
-  .guide .bub .dots i.on{background:#2d6a4f}
-  .guide .bub button{border:0;border-radius:9px;background:#2f9148;color:#fff;font-weight:700;font-size:14px;padding:8px 15px;cursor:pointer;font-family:inherit}
-  .guide .bub button.skip{background:none;color:#5b6b61;font-weight:600;padding:8px 8px;margin-right:2px}
-  .routes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
   @media(max-width:640px){.routes{grid-template-columns:1fr}}
   .route{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;display:flex;flex-direction:column}
   .route.primary{border-color:#2f9148;box-shadow:0 0 0 2px rgba(47,145,72,.16)}
   .route h3{margin:9px 0 6px;font-size:18px}
   .route p{margin:0 0 14px;font-size:13.5px;color:var(--dim);line-height:1.5;flex:1}
-  .rtag{align-self:flex-start;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:1px;padding:3px 9px;border-radius:999px;background:#eaf5ee;color:#2d6a4f}
-  .rtag.alt{background:#eef2f6;color:#46586a}
-  .locBtn{position:absolute;left:50%;transform:translateX(-50%);top:12px;z-index:5;background:rgba(20,17,15,.74);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:999px;font-weight:700;font-size:12.5px;padding:7px 16px;cursor:pointer;font-family:var(--mono)}
-  .locMenu{position:absolute;left:50%;transform:translateX(-50%);top:50px;z-index:9;width:min(330px,88%);max-height:74%;overflow:auto;background:#fff;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.38)}
-  .locMenu.hide,.locBtn.hide{display:none}
-  .lmHead{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;font-weight:700;font-size:14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
-  .lmHead button{border:0;background:none;font-size:17px;line-height:1;cursor:pointer;color:#5b6b61}
-  .lmList{padding:6px}
-  .lmItem{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;background:none;padding:11px 12px;border-radius:9px;cursor:pointer;font-size:14px;color:#1e2a22}
-  .lmItem:hover{background:#f3f7f4}
-  .lmItem .ck{font-family:var(--mono);font-size:11px;font-weight:700;color:#2d6a4f}
-  .lmItem .ck.todo{color:#b08a3a}
-  .lmItem.door{border-top:1px solid var(--line);margin-top:4px;color:#2c6f80;font-weight:600}
-  #gcanvas{display:block;width:100%;touch-action:none}
 
-  /* in-world decision modal */
-  .gmodal{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,7,6,.62);backdrop-filter:blur(3px)}
-  .gmodal .sheet{width:100%;max-width:560px;max-height:90vh;overflow-y:auto;background:var(--stage-2);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));animation:rise .25s ease}
+
   @keyframes rise{from{transform:translateY(20px);opacity:.6}to{transform:none;opacity:1}}
-  .gmodal .mh{display:flex;align-items:center;gap:11px;margin:0 0 4px}
-  .gmodal .mh .ic{font-size:26px}
-  .gmodal .mh .cd{font-family:var(--mono);font-size:11px;color:var(--key);letter-spacing:.1em}
-  .gmodal h3{margin:2px 0 6px;font-size:20px;font-weight:600}
-  .gmodal .mq{color:var(--dim);font-size:15px;line-height:1.5;margin:0 0 14px}
-  .gmodal .close{position:sticky;bottom:0;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:16px;border:none;border-radius:12px;background:#2f9148;color:#fff;font-weight:800;font-size:16px;letter-spacing:.3px;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(47,145,72,.45)}
-  .gmodal .close:hover{background:#37a755}
-  .gmodal .close:hover{border-color:var(--key);color:#fff}
-  .gmodal .xclose{margin-left:auto;flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--dim);font-size:16px;line-height:1;cursor:pointer}
-  .gmodal .xclose:hover{color:#fff;border-color:var(--key)}
-  .panoRoot{position:fixed;inset:0;z-index:60;background:#0c130f}
-  .panoRoot.hide{display:none}
-  #panoCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-  .panoTop{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:10px 12px;z-index:2;pointer-events:none}
-  .panoBack{pointer-events:auto;background:rgba(12,20,15,.72);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:8px 14px;cursor:pointer}
-  .panoName{pointer-events:none;font-family:var(--mono);font-size:11px;letter-spacing:1.4px;color:#fff;background:rgba(8,16,11,.5);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px}
-  .panoHint{position:absolute;top:54px;left:0;right:0;text-align:center;z-index:2;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.9);text-shadow:0 1px 3px #000;pointer-events:none}
-  .panoDec{position:absolute;left:14px;right:auto;bottom:14px;z-index:3;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 92px);overflow-y:auto;background:var(--stage-2);border:1px solid var(--line);border-left:4px solid #2f9148;border-radius:14px;padding:13px 14px;color:var(--tungsten);box-shadow:0 12px 34px rgba(0,0,0,.45)}
-  .panoDec .pdc{font-family:var(--mono);font-size:10px;color:#2f9148;letter-spacing:.1em;font-weight:700}
-  .panoDec h3{margin:2px 0 4px;font-size:15px;line-height:1.25}
-  .panoDec .pdq{color:var(--dim);font-size:12.5px;line-height:1.4;margin:0 0 10px}
-  .pdOpt{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;color:var(--tungsten);border-radius:10px;padding:9px 10px;margin-bottom:6px;cursor:pointer;font-size:12.5px;line-height:1.3}
-  .pdOpt b{margin-left:auto;font-family:var(--mono);color:var(--dim);font-weight:700;font-size:11px}
-  .pdOpt.sel{border-color:#2f9148;background:#f1f8f3}
-  .pdFb .fb{background:#f0f5f1;border:1px solid #e2ece5;border-radius:9px;padding:8px 10px;font-size:12px;line-height:1.45;color:#33433a;margin-top:4px}
-  .pdFb .fb b{color:#2f9148}
-  .pdLater{position:sticky;bottom:0;display:inline-flex;align-items:center;justify-content:center;width:auto;margin-top:8px;padding:7px 16px;border:none;border-radius:9px;background:#2f9148;color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.2px;cursor:pointer;box-shadow:0 3px 10px rgba(47,145,72,.4)}
-  .pdLater:hover{background:#37a755}
-  @media(min-width:560px){.gmodal{align-items:center}.gmodal .sheet{border-radius:18px}}
+  @media(min-width:560px){.gmodal{align-items:center}}
   /* ---- studio landing ---- */
   .stage{position:relative;border-radius:20px;overflow:hidden;margin-bottom:16px;padding:24px 22px 26px;
     background:linear-gradient(180deg,#11181d 0%,#0c1116 58%,#090d11 100%);
@@ -423,17 +290,9 @@
   .stage .spot{position:absolute;width:280px;height:280px;border-radius:50%;filter:blur(46px);opacity:.5;z-index:1;pointer-events:none}
   .stage .spot.a{top:-96px;left:4%;background:radial-gradient(circle,#e8a24a,transparent 60%)}
   .stage .spot.b{top:-104px;right:2%;background:radial-gradient(circle,#3aa9c4,transparent 60%)}
-  .stage .ledwall{position:absolute;left:50%;top:38px;transform:translateX(-50%);z-index:1;
-    width:min(560px,88%);height:120px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);
-    background:#86c8dd url(led-wall.jpg) center/cover no-repeat;
-    box-shadow:0 0 64px -8px rgba(120,200,230,.45),inset 0 0 30px rgba(0,0,0,.22)}
-  .stage .ledwall::after{content:"";position:absolute;inset:0;opacity:.5;
-    background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 4px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 3px,transparent 3px 6px)}
-  .stage .ledsun{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;
-    background:radial-gradient(circle,#fff6de,#ffd98a 62%,transparent);box-shadow:0 0 28px #ffdf97}
   .stage .floor{position:absolute;left:0;right:0;bottom:0;height:120px;z-index:1;border-top:1px solid rgba(120,170,190,.12);
     background:linear-gradient(180deg,transparent,rgba(60,90,110,.16) 36%,transparent)}
-  .stage .scontent{position:relative;z-index:2;text-align:center;padding-top:138px}
+  .stage .scontent{position:relative;z-index:2;text-align:center;padding-top:30px}
   .stage .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9fd3c2}
   .stage h1{font-family:var(--title);font-optical-sizing:auto;text-transform:uppercase;font-weight:900;letter-spacing:.01em;color:#fff;font-size:clamp(34px,8.4vw,58px);margin:.06em 0 .12em;text-shadow:0 2px 22px rgba(0,0,0,.55)}
   .stage .tagline{color:#c3d2d8;max-width:50ch;font-size:14.5px;line-height:1.55;margin:0 auto}
@@ -447,37 +306,14 @@
     background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;text-align:left;
     transition:transform .12s ease,border-color .2s,background .2s,box-shadow .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
   .choiceCard:hover{transform:translateY(-2px);background:rgba(255,255,255,.10)}
-  .choiceCard .ci{font-size:30px;margin-bottom:8px}
   .choiceCard h3{font-family:var(--title);font-optical-sizing:auto;text-transform:uppercase;font-weight:800;letter-spacing:.02em;margin:0 0 5px;font-size:21px;color:#fff}
   .choiceCard p{margin:0 0 13px;font-size:13px;line-height:1.45;color:#c3d2d8;flex:1}
   .choiceCard .go{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
   .choiceCard .tag{position:static;margin:0 0 10px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;padding:3px 8px;border-radius:20px;background:rgba(0,0,0,.32);color:#cfe0e6}
   .choiceCard.ar{border-color:rgba(58,169,196,.3)} .choiceCard.ar .go{color:#7fd3e6}
   /* ── Featured location hero card ── */
-  .choiceCard.loc{
-    border-color:rgba(0,200,100,.35);
-    background:linear-gradient(135deg,rgba(0,80,40,.55) 0%,rgba(5,25,15,.70) 55%,rgba(15,40,30,.60) 100%);
-    box-shadow:0 0 0 1px rgba(0,200,100,.2),0 18px 40px -16px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);
-    overflow:hidden;
-  }
-  .choiceCard.loc::before{
-    content:"";position:absolute;inset:0;z-index:0;
-    background:radial-gradient(ellipse 70% 55% at 80% 20%,rgba(0,220,100,.10) 0%,transparent 70%),
-               radial-gradient(ellipse 50% 40% at 10% 80%,rgba(0,160,80,.08) 0%,transparent 60%);
-    pointer-events:none;
-  }
+
   .choiceCard.loc>*{position:relative;z-index:1}
-  .choiceCard.loc:hover{background:linear-gradient(135deg,rgba(0,100,50,.6) 0%,rgba(5,30,18,.75) 55%,rgba(15,50,35,.65) 100%);
-    box-shadow:0 0 0 1px rgba(0,230,118,.4),0 22px 50px -18px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08);}
-  .choiceCard.loc .go{color:#00e676;font-size:14px;letter-spacing:.1em}
-  .choiceCard.loc h3{font-size:clamp(24px,6vw,34px);margin-bottom:7px;
-    background:linear-gradient(135deg,#fff 40%,rgba(255,255,255,.6));
-    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-  .choiceCard.loc p{font-size:14px;color:rgba(210,240,225,.75);max-width:42ch;line-height:1.55}
-  .choiceCard.loc .tag{background:rgba(0,60,30,.6);color:#00e676;border:1px solid rgba(0,200,100,.3)}
-  .choiceCard.loc .loc-stats{display:flex;gap:16px;margin-bottom:12px;margin-top:30px}
-  .choiceCard.loc .loc-stat .sv{font-family:var(--mono);font-size:22px;font-weight:700;color:#00e676;line-height:1;display:block}
-  .choiceCard.loc .loc-stat .sl{font-family:var(--mono);font-size:8.5px;letter-spacing:1.5px;color:rgba(180,230,200,.5);text-transform:uppercase;display:block;margin-top:2px}
   .signWrap{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,10,12,.66);backdrop-filter:blur(4px)}
   .signWrap .signCard{width:100%;max-width:420px;background:var(--stage-2);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 26px 64px -22px rgba(0,0,0,.6);animation:rise .22s ease}
   .signCard h3{margin:0 0 4px;font-size:21px;color:var(--tungsten)}
@@ -492,33 +328,22 @@
 
   /* ---- Round 3 type clean-up: no terminal/HUD labels. Small labels are sentence case, untracked. ---- */
   body{font-variant-numeric:tabular-nums}
-  .eyebrow,.stage .eyebrow,label.lab,.steps .st .n,.toggle button,.slate .code,.slate .foot,.slate .open,.chip,.back,
-  .panel h4,.q .qn,.meter .ends,.meter .read,.vbar .top,.pts,.feedback .p,.opt .pe,.worldhud,.w3dload,.ovl.meter,.ovl.prompt,.ovl.hint,
-  .guide .bub .who,.rtag,.locBtn,.lmItem .ck,.gmodal .mh .cd,.panoName,.panoHint,.panoDec .pdc,.pdOpt b,.choiceCard .tag,
-  .choiceCard.loc .loc-stat .sl,.choiceCard .go,.btn,details.setup summary,.bigscore .d,.ledger .lr .vv,.hud{
+  .eyebrow,.stage .eyebrow,label.lab,.slate .code,.slate .foot,.slate .open,.chip,.back,
+  .panel h4,.q .qn,.meter .ends,.meter .read,.choiceCard .tag,.choiceCard .go,.btn,details.setup summary,.bigscore .d,.ledger .lr .vv,.hud{
     text-transform:none!important;letter-spacing:0!important}
   .eyebrow,.stage .eyebrow{font-size:14px;font-weight:600}
-  .q .qn,.panel h4,.slate .code,.gmodal .mh .cd,.panoDec .pdc{font-size:13px;font-weight:700}
+  .q .qn,.panel h4,.slate .code{font-size:13px;font-weight:700}
   label.lab{font-size:14px;font-weight:600;color:var(--tungsten)}
   .chip{font-size:12.5px}.slate .open{font-size:14px}.back{font-size:14px}
-  .toggle button{font-size:14px}
   .btn{font-size:15px}
   .meter .ends{font-size:12.5px}
   .choiceCard .tag{font-size:12px}
-  .choiceCard.loc .loc-stat .sl{font-size:12px;color:rgba(210,240,225,.8)}
-  .ovl.meter{font-size:12.5px;width:200px}.ovl.hint{font-size:12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.6)}
-  .panoName{font-size:13px;font-weight:700}.panoHint{font-size:13px}
-  .guide .bub .who{font-size:12.5px}
-  h1,.stage h1,.choiceCard h3{font-family:var(--title);font-weight:900;letter-spacing:0}
-  .hero h1,.stage h1{font-size:clamp(46px,11vw,78px);line-height:.9}
+  h1,.stage h1,.choiceCard h3{font-family:var(--title);font-weight:900;letter-spacing:0}.stage h1{font-size:clamp(46px,11vw,78px);line-height:.9}
   .choiceCard h3{font-size:26px;line-height:1}
-  .choiceCard.loc h3{font-size:clamp(28px,7vw,40px)}
   h2{font-family:var(--title);font-weight:900;font-size:30px;line-height:1}
   .slate h3{font-family:var(--title);font-weight:900;font-size:26px;line-height:1}
-  .gmodal h3,.panoDec h3{font-family:var(--title);font-weight:900;font-size:24px;line-height:1.05}
   .slate .num{width:54px;height:54px;flex:none;border-radius:13px;display:grid;place-items:center;font:900 32px/1 var(--title);
     color:var(--ac,#cd7a26);background:color-mix(in srgb, var(--ac,#cd7a26) 12%, #ffffff);border:1px solid color-mix(in srgb,var(--ac,#cd7a26) 35%, transparent)}
-  .avcard .face{font:900 24px/1 var(--title);color:var(--tungsten)}
   .hud .prog{font-weight:600}
   .srcs{font-size:13px;color:var(--dim);line-height:1.5;margin:10px 0 0;padding-left:18px}
   .srcs li{margin:4px 0}
@@ -694,73 +519,6 @@ const STATIONS = [
   }
 ];
 
-/* ---- 2b. LOCATION SHOOT GAME ----------------------------------------
-   A 10-marker walk-through of taking a Love-Island-style reality format
-   to a remote island. At each marker the student picks a production
-   decision scored 1–5 (5 = lowest impact). Perfect minimisation = 50.
-   Each option carries an indicative impact value (teaching units, NOT
-   audited tCO2e). The running location footprint is compared live with
-   the virtual-production studio baseline. VP_BASELINE is the studio's
-   own footprint: real power draw, minimal travel, no location/diesel.  */
-const VP_BASELINE = 22; // indicative units — the LED-volume equivalent
-const LOCATION_GAME = {
-  title:"Island shoot: the 3D game",
-  premise:"A reality format wants to film on a remote tropical island for three weeks. Walk the production from green light to broadcast. At each of the ten stops, choose how you would do it. Lower-impact choices score more; the best choice at every stop gives 50 out of 50. The game assumes that a studio-based shoot is the most sustainable approach, because travelling to a location can cause more emissions than virtual production or AI, so many of the top answers move the show onto a stage. This is an assumption of the game and could not be recommended to the industry, since it would cut back the creativity of film and television and the work of location crews. At the end, ask whether it is still the same show. A bar compares your location footprint with the same show made in a virtual-production studio. The footprint is counted in teaching points, which are not measured tonnes of CO₂.",
-  markers:[
-    { code:"Stop 1", title:"Location & recce", q:"How do you find and lock the island?",
-      opts:[
-        {l:"Fly several scouting trips to shortlisted islands", p:1, impact:8,  why:"Every recce flight adds emissions before anything is filmed."},
-        {l:"One scout trip, then confirm remotely", p:3, impact:3,  why:"One trip cuts most recce travel while keeping a visit in person."},
-        {l:"Virtual recce from existing footage and 3D survey", p:5, impact:1,  why:"A virtual recce needs very little travel and brings virtual-production methods into the planning stage."} ]},
-    { code:"Stop 2", title:"Cast & crew travel", q:"How do people get to set?",
-      opts:[
-        {l:"Long-haul flights for a full 120-person unit", p:1, impact:40, why:"Screen New Deal (2020) puts transport at about half of a big film’s footprint."},
-        {l:"Trim the unit, fly core only, rail where possible", p:3, impact:18, why:"Fewer people and lower-carbon travel cut the biggest item."},
-        {l:"Shoot near base: crew travel locally, no flights", p:5, impact:4,  why:"Cutting flights removes one of the largest items."} ]},
-    { code:"Stop 3", title:"Kit transport", q:"How does the camera, sound and rigging gear arrive?",
-      opts:[
-        {l:"Air-freight everything to hit the schedule", p:1, impact:20, why:"Flying the kit in adds freight emissions on top of the people."},
-        {l:"Sea-freight non-urgent kit, hire the rest locally", p:3, impact:8,  why:"Sea freight needs earlier planning, and it means less flying."},
-        {l:"Use the stage's own kit, so almost nothing ships", p:5, impact:2,  why:"Using kit that is already there removes most of the freight."} ]},
-    { code:"Stop 4", title:"Power", q:"Where do the watts come from on a remote island?",
-      opts:[
-        {l:"Diesel generators running 24/7", p:1, impact:25, why:"Generators running all day burn fuel and pollute the air even when little is plugged in."},
-        {l:"Battery hybrid + HVO biofuel, load-managed", p:3, impact:10, why:"A hybrid burns less fuel, and cleaner fuel, but the shoot is still off-grid."},
-        {l:"Grid tie-in / stage mains", p:5, impact:3,  why:"Mains power avoids burning fuel on site. How clean it is depends on the grid behind the stage."} ]},
-    { code:"Stop 5", title:"The villa / set", q:"How do you create the iconic villa?",
-      opts:[
-        {l:"Build a full villa structure on the island", p:1, impact:15, why:"A new build needs materials and freight, and it leaves waste at strike."},
-        {l:"Dress an existing building, minimal new build", p:3, impact:6,  why:"Reuse avoids most of the material footprint."},
-        {l:"Recreate the villa as a virtual set on the LED volume", p:5, impact:2,  why:"A virtual set gives the villa its look with no build. A fixed-rig reality format, though, lives in a real house for weeks, and an LED volume suits short scripted scenes, so it is worth asking whether this is still the same show."} ]},
-    { code:"Stop 6", title:"Accommodation", q:"Where do cast and crew stay for three weeks?",
-      opts:[
-        {l:"Sprawling resort, full occupancy for the run", p:1, impact:12, why:"Weeks of resort energy and water use add up."},
-        {l:"Efficient local lodging, shared transport", p:3, impact:5,  why:"Smaller, shared lodging cuts the daily footprint."},
-        {l:"Shoot near base, so most crew sleep at home", p:5, impact:2,  why:"No production accommodation at all is the lowest option."} ]},
-    { code:"Stop 7", title:"Catering", q:"How do you feed the unit every day?",
-      opts:[
-        {l:"Fly in caterers and over-order to be safe", p:1, impact:8, why:"Imported food and over-ordering both add waste."},
-        {l:"Local, plant-forward menu, ordered to the call sheet", p:3, impact:4, why:"The call sheet already gives the headcount, so ordering to it cuts waste."},
-        {l:"Use the base canteen, with little extra catering", p:5, impact:1, why:"Using a canteen that already exists keeps the extra footprint very small."} ]},
-    { code:"Stop 8", title:"Water & ecosystem", q:"What's your footprint on the island itself?",
-      opts:[
-        {l:"Heavy water use, build into a sensitive shoreline", p:1, impact:6, why:"A carbon count leaves out damage to the local ecosystem, which is real harm all the same."},
-        {l:"Managed water + leave-no-trace site rules", p:3, impact:3, why:"Water management and leave-no-trace rules limit the damage the shoot does cause on site."},
-        {l:"No location footprint: it's a stage", p:5, impact:1, why:"Filming on a stage leaves the island's ecosystem undisturbed, and the footprint moves to the stage's power and hardware."} ]},
-    { code:"Stop 9", title:"Lighting the 'sun'", q:"How do you light for that golden-hour look?",
-      opts:[
-        {l:"Big HMI rigs to fake sun, plus AC to fight the heat", p:1, impact:10, why:"Hot lamps add cooling load on top of their own power draw."},
-        {l:"LED fixtures topped up with natural light", p:3, impact:4, why:"Cool, efficient lighting cuts power and cooling."},
-        {l:"Controlled LED-volume lighting", p:5, impact:2, why:"The volume gives repeatable light, though the wall and its computers still draw tens of kilowatts and turn it into heat that the stage has to cool."} ]},
-    { code:"Stop 10", title:"Post & transmission", q:"How do rushes become a broadcast episode?",
-      opts:[
-        {l:"Ship duplicate drives, edit on the island, archive everything", p:1, impact:6, why:"Shipping duplicate drives uses energy, and so does archiving everything."},
-        {l:"Upload to a low-carbon cloud region, cull duplicates", p:3, impact:3, why:"A low-carbon region and deleting duplicates shrink the data footprint."},
-        {l:"Edit at base from the stage feed, with little data moved", p:5, impact:1, why:"Editing close to the source avoids most of the shipping and data movement."} ]}
-  ]
-};
-const LOC_MAX = LOCATION_GAME.markers.reduce((a,m)=>a+Math.max(...m.opts.map(o=>o.impact)),0);
-
 /* ---- 3. STATE & STORAGE (localStorage with safe in-memory fallback) -- */
 const KEY="goinggreen.v1";
 let mem={};
@@ -780,7 +538,6 @@ let S = store.get() || { student:null, started:null, answers:{}, view:"list", ro
   const rnd=()=>{ x=(x*16807)%2147483647; return (x-1)/2147483646; };
   const sh=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } };
   STATIONS.forEach(st=>{ if(st.q1) sh(st.q1.opts); if(st.q2) sh(st.q2.opts); });
-  LOCATION_GAME.markers.forEach(m=>sh(m.opts));
 })();
 function save(){ store.set(S); }
 
@@ -844,11 +601,9 @@ function go(route, opt){
 }
 function render(){
   syncHud();
-  if(S.route!=="game") stopWorld();
   if(S.route==="onboard"){ stopAR(); renderOnboard(); }
   else if(S.route==="hub"){ S.view==="ar"?startAR():stopAR(); renderHub(); }
   else if(S.route==="station"){ S.view==="ar"?startAR():stopAR(); renderStation(S.current); }
-  else if(S.route==="game"){ stopAR(); renderGame(); }
   else if(S.route==="summary"){ stopAR(); renderSummary(); }
 }
 
@@ -859,26 +614,15 @@ function renderOnboard(){
   screen.innerHTML=`
     <div class="stage">
       <div class="truss"></div><div class="spot a"></div><div class="spot b"></div>
-      <div class="ledwall" role="img" aria-label="An LED wall showing the island's jetty at sunset, from a 360° picture"></div>
       <div class="floor"></div>
       <div class="scontent">
         <span class="eyebrow">Studio sustainability field tool</span>
         <h1>Going&nbsp;Green</h1>
-        <p class="tagline">Find out where the carbon and waste of a film shoot come from, on location and in the studio, and decide what to do about them, including the places where AI can help.</p>
+        <p class="tagline">Find out where the carbon and waste of a film shoot come from, department by department, and decide what to do about it, including the places where AI can help.</p>
         <div><button type="button" class="signchip ${signedIn?'':'out'}" id="signChip"><span class="dot" aria-hidden="true"></span>${signedIn? esc(st.name)+(st.group?' · '+esc(st.group):'')+' (change)' : 'Sign in to begin'}</button></div>
         <div class="choices2">
-          <button class="choiceCard loc" id="goLoc">
-            <span class="tag">Part 1 · 3D island</span>
-            <div class="loc-stats">
-              <div class="loc-stat"><span class="sv">10</span><span class="sl">locations</span></div>
-              <div class="loc-stat"><span class="sv">10</span><span class="sl">decisions</span></div>
-            </div>
-            <h3>Island shoot</h3>
-            <p>Walk a character around a remote island shoot and make one production decision at each of ten stops. Some options use AI; you decide whether they are worth it.</p>
-            <span class="go">Open the island →</span>
-          </button>
           <button class="choiceCard ar" id="goAR">
-            <span class="tag">Part 2 · eight stations</span>
+            <span class="tag">Eight stations</span>
             <h3>Studio stations</h3>
             <p>Work through eight production departments, from lighting to generative AI. At each one you name the impact, choose a fix, estimate the saving and note what stands in the way.</p>
             <span class="go">Open the stations →</span>
@@ -910,11 +654,9 @@ function renderOnboard(){
     S.student={ name, id:$("#sid").value.trim(), group:$("#grp").value.trim() }; if(!S.started) S.started=Date.now(); save(); return true; };
   const goRoute=(r)=>{
     if(r==="hub"){ S.route="hub"; S.view="list"; }
-    else if(r==="game"){ S.game={ choices:Array(LOCATION_GAME.markers.length).fill(null), finished:false, done:false, score:(S.game&&S.game.done?S.game.score:0), avatar:(S.game&&S.game.avatar)||null }; S.route="game"; }
     save(); render(); };
   const enter=(r)=>{ if(S.student&&S.student.name) goRoute(r); else openSign(r); };
   $("#goAR").onclick=()=>enter("hub");
-  $("#goLoc").onclick=()=>{ enter("game"); };
   $("#signChip").onclick=()=>openSign(null);
   $("#signGo").onclick=()=>{ if(!capture()) return; closeSign(); if(pendingRoute) goRoute(pendingRoute); else render(); };
   wrap.onclick=(e)=>{ if(e.target===wrap) closeSign(); };
@@ -949,7 +691,6 @@ function renderHub(){
     <h2 style="margin:6px 0 4px">Choose a station</h2>
     <p class="small" style="margin:0 0 12px">There are eight production areas. Open each one to identify its main impact and choose how to reduce it.</p>
     ${ruleBlock()}
-    <button class="btn key block" id="hubWalk" style="margin:0 0 14px">Optional: walk the 3D island game (10 stops, scored out of 50)</button>
     <div class="toolbar">
       <div class="codejump">
         <label class="small" for="codeIn" style="margin:0">Station number</label>
@@ -962,7 +703,6 @@ function renderHub(){
   `;
   $("#hubBack").onclick=()=>{ S.route="onboard"; save(); render(); };
   bindRule(renderHub);
-  $("#hubWalk").onclick=()=>{ S.game={ choices:Array(LOCATION_GAME.markers.length).fill(null), finished:false, done:false, score:(S.game&&S.game.done?S.game.score:0), avatar:(S.game&&S.game.avatar)||null }; S.route="game"; save(); render(); };
   screen.querySelectorAll(".slate").forEach(b=> b.onclick=()=>{ S.route="station"; S.current=+b.dataset.st; save(); render(); });
   const jump=()=>{ const n=+$("#codeIn").value; const s=STATIONS.find(x=>x.id===n); if(s){ S.route="station"; S.current=n; save(); render(); } else toast("No station with that number. Try 1 to 8.",true); };
   $("#codeGo").onclick=jump; $("#codeIn").onkeydown=e=>{ if(e.key==="Enter") jump(); };
@@ -996,8 +736,6 @@ function renderStation(id){
       <p>${esc(s.lever)}</p>
       ${s.src&&s.src.length?`<span class="cite">Sources: ${s.src.map(k=>`<a href="${SOURCES[k].u}" target="_blank" rel="noopener">${esc(SOURCES[k].s)}</a>`).join("; ")}</span>`:""}
     </div>
-    ${s.id===2?`<button class="btn key block" id="playGame" style="margin:4px 0 4px">Play the island game${S.game&&S.game.done?` (best so far ${S.game.score} out of 50)`:""}</button>
-    <p class="small" style="margin:8px 0 2px">Take a reality format to a remote island and compare its footprint with this studio. Ten stops, each scored 1 to 5.</p>`:""}
 
     <div class="q">
       <div class="qn">Task 1: identify the impact</div>
@@ -1036,7 +774,6 @@ function renderStation(id){
 
   $("#back").onclick=()=>{ S.route="hub"; save(); render(); };
   bindRule(()=>renderStation(id));
-  const pg=$("#playGame"); if(pg) pg.onclick=()=>{ S.game={ choices:Array(LOCATION_GAME.markers.length).fill(null), finished:false, done:false, score:(S.game&&S.game.done?S.game.score:0), avatar:(S.game&&S.game.avatar)||null }; S.route="game"; save(); render(); };
 
   function paintMeter(){
     const why=!!(a.why&&a.why.trim());
@@ -1076,1127 +813,6 @@ function renderStation(id){
   };
 }
 function nextStation(id){ const i=STATIONS.findIndex(s=>s.id===id); return STATIONS[i+1]||null; }
-
-/* ---- 9b. LOCATION SHOOT GAME screen --------------------------------- */
-function locFootprint(){
-  // sum chosen impacts; unanswered markers count as worst-case (not yet decided)
-  return LOCATION_GAME.markers.reduce((a,m,i)=>{
-    const c=S.game.choices[i];
-    return a + (c==null ? Math.max(...m.opts.map(o=>o.impact)) : m.opts[c].impact);
-  },0);
-}
-function gameScore(){ return S.game.choices.reduce((a,c,i)=> a + (c==null?0:LOCATION_GAME.markers[i].opts[c].p), 0); }
-
-function compareBars(){
-  const loc=locFootprint();
-  const locPct=Math.round(loc/LOC_MAX*100);
-  const vpPct=Math.round(VP_BASELINE/LOC_MAX*100);
-  return `<div class="vs">
-    <div class="vbar loc">
-      <div class="top"><span>Location shoot</span><b>${loc} points</b></div>
-      <div class="track"><div class="barfill" style="width:${locPct}%"></div><div class="vpline" style="left:${vpPct}%"></div></div>
-    </div>
-    <div class="vbar vp">
-      <div class="top"><span>Virtual-production studio</span><b>${VP_BASELINE} points</b></div>
-      <div class="track"><div class="barfill" style="width:${vpPct}%"></div></div>
-    </div>
-  </div>
-  <p class="small">Both bars are in teaching points, which are not measured tonnes of CO₂. The dark line marks the studio baseline, and it was set by hand. The lowest-impact option at every stop takes the location bar slightly below it, because those options move most of the show to a stage or home base.</p>`;
-}
-
-/* avatars the player can take up (production roles) */
-const AVATARS=[
-  {id:"prod", name:"Priya",  role:"Producer",            color:"#f2a65a"},
-  {id:"dir",  name:"Marco",  role:"Director",            color:"#52b6c4"},
-  {id:"sus",  name:"Aïsha",  role:"Sustainability lead", color:"#6fcf73"},
-  {id:"run",  name:"Kai",    role:"Runner",              color:"#c98ad6"}
-];
-/* where each point of contact physically sits in the virtual island (world 1000x680) */
-const MARK_POS=[
-  {x:255,y:175},{x:215,y:470},{x:360,y:545},{x:795,y:300},
-  {x:500,y:330},{x:255,y:360},{x:700,y:520},{x:905,y:415},
-  {x:610,y:245},{x:770,y:165}
-];
-const ISLAND={cx:500,cy:360,rx:432,ry:292};
-const PORTAL={x:825,y:560};            // island → studio
-const STUDIO_PORTAL={x:150,y:560};     // studio → island
-
-let world=null;
-function stopWorld(){
-  if(!world) return;
-  world.alive=false;
-  if(world.raf) cancelAnimationFrame(world.raf);
-  window.removeEventListener("keydown",world.kd); window.removeEventListener("keyup",world.ku);
-  window.removeEventListener("resize",world.rz);
-  if(world.pm) window.removeEventListener("pointermove",world.pm);
-  if(world.pu) window.removeEventListener("pointerup",world.pu);
-  if(world.three){ try{ world.three.renderer.dispose(); world.three.renderer.forceContextLoss(); }catch(e){} world.three=null; }
-  const gm=document.getElementById("gmodal"); if(gm) gm.remove();
-  world=null;
-}
-
-function renderGame(){
-  if(!S.game){ S.game={ choices:Array(LOCATION_GAME.markers.length).fill(null), finished:false, done:false, score:0, avatar:null }; }
-  const G=LOCATION_GAME, total=G.markers.length;
-
-  // ---------- result ----------
-  if(S.game.finished){
-    stopWorld();
-    const score=gameScore(); S.game.score=Math.max(S.game.score||0,score); S.game.done=true; save();
-    const loc=locFootprint(), beatVP=loc<=VP_BASELINE;
-    const verdict = score>=46 ? "Very low impact. You chose the lowest-impact option almost everywhere."
-                  : score>=36 ? "Good. A few decisions still cost more than they needed to."
-                  : score>=26 ? "Mixed. Most of your footprint points went on the big items of travel, freight and power."
-                  : "High impact. Walk it again and start with travel, freight and power.";
-    dock.classList.remove("hide");
-    dock.innerHTML=`<button class="btn" id="gBack">Stations</button><span class="grow"></span><button class="btn primary" id="gReplay">Walk it again</button>`;
-    screen.innerHTML=`
-      <span class="eyebrow">${esc(G.title)}: your results</span>
-      <h2 style="margin-top:8px">Your shoot scored ${score} out of 50</h2>
-      <div class="bigscore"><span class="n">${score}</span><span class="d">out of 50. Lower impact gives a higher score.</span></div>
-      <p class="verdict">${verdict}</p>
-      ${compareBars()}
-      <div class="kicker"><b>For discussion:</b> ${beatVP
-        ? "your location footprint reached the studio baseline, mostly through studio-style decisions such as a stage set, crew living near base and mains power. In this game, cutting a location shoot to the minimum ends up looking like a studio shoot. Discuss whether that holds for real productions, and what the studio's own footprint would include."
-        : "your location shoot is still above the studio baseline. In this game a studio version of a fixed-set format starts low even if some decisions go wrong. Consider what the studio's own footprint leaves out, and where that energy goes."}</div>
-      <div class="ledger">${G.markers.map((m,i)=>{ const c=S.game.choices[i]; const o=c==null?null:m.opts[c];
-        return `<div class="lr"><span class="nm">${esc(m.code)} · ${esc(m.title)}</span><span class="vv ${o?'':'miss'}">${o?o.p+' of 5':'not chosen'}</span></div>`; }).join("")}</div>
-      <p class="small">Your game score is included in the results file you download from the Results screen.</p>
-    `;
-    $("#gBack").onclick=()=>{ S.route="hub"; save(); render(); };
-    $("#gReplay").onclick=()=>{ S.game={ choices:Array(total).fill(null), finished:false, done:false, score:S.game.score, avatar:S.game.avatar }; save(); render(); };
-    return;
-  }
-
-  // ---------- intro + avatar select ----------
-  if(!S.game.avatar){
-    stopWorld();
-    dock.classList.add("hide");
-    screen.innerHTML=`
-      <button class="back" id="back">← Back to the start</button>
-      <span class="eyebrow">3D island game</span>
-      <h1 style="font-size:clamp(26px,6vw,40px)">${esc(G.title)}</h1>
-      <div class="gamehero"><p class="premise">${esc(G.premise)}</p></div>
-      <h2 style="font-size:26px;margin-top:18px">Choose your role</h2>
-      <p class="small" style="margin-top:-2px">You walk this character around the island and stop at each of the ten gateways to make a decision.</p>
-      <div class="avgrid">
-        ${AVATARS.map(a=>`<button class="avcard" data-av="${a.id}" aria-pressed="false">
-          <div class="face" aria-hidden="true" style="background:${a.color}33;border-color:${a.color}"><img src="people/face-${a.id}.webp" alt="" width="58" height="58"></div>
-          <div class="rn">${esc(a.name)}</div><div class="rd">${esc(a.role)}</div>
-        </button>`).join("")}
-      </div>
-    `;
-    $("#back").onclick=()=>{ S.route="onboard"; save(); render(); };
-    screen.querySelectorAll(".avcard").forEach(b=> b.onclick=()=>{
-      S.game.avatar=b.dataset.av; save(); render();
-    });
-    return;
-  }
-
-  // ---------- the explorable world ----------
-  renderWorld();
-}
-
-/* ---- 9c. 3D WORLD (Three.js) with 2D fallback ----------------------- */
-const MARKER_COL=["52b6c4","f2a65a","e08a5a","3f76d6","c2971e","6fcf73","8fb43a","2fa3b8","f2c14e","9b8cff"];
-const MARKER_NAME=["Lookout","Jetty","Cargo","Power","Villa set","Crew camp","Catering","Shoreline","Lighting","Tech cabin"];
-// Gateway pictures: straight views cut from the project's own 360° location photos (../desert-island/p_*.jpg).
-const LOC_IMG=["g_lookout.jpg","g_jetty.jpg","g_cargo.jpg","g_power.jpg","g_villa.jpg","g_crew.jpg","g_catering.jpg","g_shoreline.jpg","g_lighting.jpg","g_tech.jpg"];
-
-function webglOK(){ try{ const c=document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl")||c.getContext("experimental-webgl")||c.getContext("webgl2"))); }catch(e){ return false; } }
-function loadThree(ok,fail){
-  if(window.THREE){ ok(); return; }
-  const srcs=[ "../../assets/vendor/three-r128.min.js" ];
-  let i=0, done=false;
-  const finish=fn=>{ if(done) return; done=true; fn(); };
-  function tryNext(){
-    if(window.THREE){ finish(ok); return; }
-    if(i>=srcs.length){ finish(fail); return; }
-    const sc=document.createElement("script"); sc.className="threejs"; sc.src=srcs[i++];
-    sc.onload=()=>{ if(window.THREE) finish(ok); else tryNext(); };
-    sc.onerror=tryNext;
-    document.head.appendChild(sc);
-  }
-  tryNext();
-  setTimeout(()=>{ if(!window.THREE) finish(fail); }, 12000);
-}
-/* ---- people: rigged MakeHuman bodies (CC0) with retargeted walk/idle clips, built by the walkthrough's
-   people pipeline (see CREDITS). They replace the block figures once loaded; the block figures stay as a fallback. */
-let PEOPLE=null;
-function loadPeople(){
-  if(PEOPLE) return PEOPLE;
-  PEOPLE=new Promise((res,rej)=>{
-    const T=window.THREE; if(!T) return rej(new Error("no three"));
-    const addons=["../../assets/vendor/three-r128-GLTFLoader.js","../../assets/vendor/three-r128-SkeletonUtils.js"];
-    let i=0;
-    (function next(){
-      if(i>=addons.length){
-        if(!T.GLTFLoader||!T.SkeletonUtils) return rej(new Error("no loader"));
-        new T.GLTFLoader().load("people/people.glb", g=>{
-          const roots={}; g.scene.children.forEach(c=>roots[c.name]=c);
-          g.scene.traverse(o=>{ if(!o.isMesh) return; o.material=lifelikeMat(T,o.material); });
-          res({roots,clips:g.animations});
-        }, undefined, rej);
-        return;
-      }
-      const sc=document.createElement("script"); sc.src=addons[i++]; sc.onload=next; sc.onerror=()=>rej(new Error("addon")); document.head.appendChild(sc);
-    })();
-  });
-  PEOPLE.catch(()=>{});
-  return PEOPLE;
-}
-function lifelikeMat(T,m){
-  const P=new T.MeshPhysicalMaterial(); T.MeshStandardMaterial.prototype.copy.call(P,m); P.name=m.name;
-  if(m.name==="body"){ P.roughness=0.55; P.clearcoat=0.06; P.clearcoatRoughness=0.45; }
-  else if(m.name==="outfit"){ P.roughness=Math.max(0.78,m.roughness); }
-  else if(m.name==="hair"){ P.roughness=0.55; }
-  else if(m.name==="eyes"){ P.roughness=0.2; P.clearcoat=1; P.clearcoatRoughness=0.03; }
-  else if(m.name==="shoes"){ P.clearcoat=0.25; P.clearcoatRoughness=0.35; }
-  return P;
-}
-/* the retargeted idle stands wide with arms out: pull the legs in, drop the arms, add breathing and a glance */
-function naturalPose(T,root,name,clip,t,seed){
-  const B=n=>root.getObjectByName(name+"_"+n)||root.getObjectByName((name+"_"+n).replace(/\./g,""));
-  const v1=new T.Vector3(), v2=new T.Vector3(), q=new T.Quaternion(), qp=new T.Quaternion(), qr=new T.Quaternion(), ax=new T.Vector3();
-  const AZ=new T.Vector3(0,0,1), AX=new T.Vector3(1,0,0), AY=new T.Vector3(0,1,0);
-  const rot=(bone,axis,ang)=>{ if(!bone||!ang) return; root.updateMatrixWorld(true); root.getWorldQuaternion(qr); bone.parent.getWorldQuaternion(qp);
-    ax.copy(axis).applyQuaternion(qr); q.setFromAxisAngle(ax,ang); const pinv=qp.clone().invert(); bone.quaternion.premultiply(pinv.multiply(q).multiply(qp)); bone.updateMatrixWorld(true); };
-  const inRoot=(o,out)=>{ o.getWorldPosition(out); return root.worldToLocal(out); };
-  const idle=clip==="idle", ph=seed*2.399;
-  if(idle) for(const [side,sg] of [["L",1],["R",-1]]){ const hip=B("upperleg01."+side), ank=B("foot."+side); if(!hip||!ank) continue;
-    const h=inRoot(hip,v1).clone(), a=inRoot(ank,v2).clone(); const cur=Math.atan2(a.x-h.x,h.y-a.y);
-    const d=Math.atan2(sg*0.11-h.x,h.y-a.y)+sg*0.015*Math.sin(t*0.35+ph)-cur; rot(hip,AZ,d); rot(ank,AZ,-d); }
-  for(const [side,sg] of [["L",1],["R",-1]]){ const sh=B("upperarm01."+side), el=B("lowerarm01."+side), wr=B("wrist."+side); if(!sh||!el||!wr) continue;
-    const a=inRoot(sh,v1).clone(), w=inRoot(wr,v2).clone(); const cur=Math.atan2(w.x-a.x,a.y-w.y);
-    rot(sh,AZ,(sg*(idle?0.10:0.13)-cur)*(idle?1:0.7)); if(idle) rot(el,AX,-0.22-0.03*Math.sin(t*0.5+ph)); }
-  const sp=B("spine03"), hd=B("head"), pel=B("root");
-  if(sp) rot(sp,AX,0.012*Math.sin(t*1.6+ph));
-  if(hd){ rot(hd,AY,0.10*Math.sin(t*0.23+ph)); rot(hd,AX,0.03*Math.sin(t*0.31+ph*2)); }
-  if(idle&&pel) rot(pel,AZ,0.012*Math.sin(t*0.35+ph));
-}
-function makePerson(P,name,opts){ opts=opts||{}; const T=window.THREE;
-  const inner=T.SkeletonUtils.clone(P.roots[name]); inner.position.set(0,0,0); inner.rotation.set(0,0,0);
-  inner.traverse(o=>{ if(!o.isMesh) return; o.castShadow=true; o.receiveShadow=false; o.frustumCulled=false; });
-  const mixer=new T.AnimationMixer(inner), acts={}; let cur=null;
-  P.clips.forEach(c=>{ if(c.name.indexOf(name+"|")===0) acts[c.name.split("|")[1]]=mixer.clipAction(c); });
-  const api={ root:inner, clip:null,
-    set(c){ if(api.clip===c||!acts[c]) return; if(cur) cur.stop(); cur=acts[c]; cur.play(); api.clip=c; },
-    update(t){ if(!cur) return; const d=cur.getClip().duration, tt=t*(api.clip==="walk"?(opts.walkRate||1):1)+(opts.offset||0);
-      mixer.setTime(((tt%d)+d)%d); naturalPose(T,inner,name,api.clip,tt,opts.seed||0); } };
-  api.set(opts.clip||"idle"); api.update(0); return api;
-}
-function showHost(lines,opts){ opts=opts||{}; const g=document.getElementById("guide"); if(!g) return; if(world) world.paused=true;
-  const bub=g.querySelector(".bub"), who=bub.querySelector(".who"), p=bub.querySelector("p"), next=bub.querySelector(".next"), skip=bub.querySelector(".skip"), dotwrap=bub.querySelector(".dots");
-  dotwrap.innerHTML=lines.map(()=>"<i></i>").join(""); const dots=dotwrap.querySelectorAll("i"); let i=0;
-  function paint(){ who.textContent=opts.who||"Floor manager"; p.innerHTML=(lines[i].t!==undefined?lines[i].t:lines[i]); dots.forEach((d,k)=>d.classList.toggle("on",k===i)); next.textContent=i<lines.length-1?"Next":(opts.button||"Start"); }
-  function done(){ g.classList.add("hide"); if(world) world.paused=false; if(opts.onClose) opts.onClose(); }
-  next.onclick=()=>{ if(i<lines.length-1){ i++; paint(); } else done(); };
-  skip.style.display=lines.length>1?"":"none"; skip.onclick=done;
-  paint(); g.classList.remove("hide");
-}
-function showGuide(){ showHost([
-    {t:"This is the <b>island shoot game</b>. Each set has a numbered <b>gateway</b>. Walking them in order, 1 to 10, follows a production from the recce to broadcast."},
-    {t:"You can also visit them in any order. Your choices are saved as you go. The glowing gateway is the suggested next stop."},
-    {t:"Use the <b>joystick</b> or arrow keys to walk, <b>drag</b> to look, tap the ground to walk there, or use the <b>Where to?</b> menu. At each gateway, choose an option, then press <b>Finish</b> when you are done."}
-  ],{onClose:()=>{ S.game.guideSeen2=true; save(); }}); }
-function renderWorld(){
-  if(!webglOK()){ renderWorld2D(); return; }
-  const av=AVATARS.find(a=>a.id===S.game.avatar)||AVATARS[0];
-  dock.classList.remove("hide");
-  dock.innerHTML=`<button class="btn" id="wExit">Leave</button><button class="btn" id="wCam"></button><span class="grow"></span><button class="btn primary" id="wFinish">Finish</button>`;
-  screen.innerHTML=`
-    <div class="worldhud">
-      <span>${esc(av.name)} · ${esc(av.role)}</span>
-      <span class="sc" id="wScore">${gameScore()} of 50</span>
-      <span class="hint">Joystick or arrow keys to move, drag to look, or tap the ground</span>
-    </div>
-    <div class="w3d" id="w3d">
-      <div class="w3dload" id="w3dload">Loading the 3D island…</div>
-      <div class="ovl meter" id="oMeter"><div><b class="b">Location</b> <span id="mLoc">64</span> points</div>
-        <div class="bar"><div class="fill" id="mFill"></div><div class="vp" id="mVp"></div></div>
-        <div><span class="t">Studio baseline</span> ${VP_BASELINE} points</div></div>
-      <canvas class="ovl mini" id="mini" width="118" height="118"></canvas>
-      <div class="ovl prompt" id="oPrompt"></div>
-      <div class="ovl joy" id="oJoy"><div class="knob" id="oKnob"></div></div>
-      <div class="ovl hint">WASD or arrow keys also work.<br>Walk to the blue door to enter the studio.</div>
-      <button class="guideBtn" id="guideBtn" title="How to play" aria-label="How to play">?</button>
-      <div class="zoomBox"><button class="zoomBtn" id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button><button class="zoomBtn" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button></div>
-      <button class="locBtn" id="locBtn">Where to?</button>
-      <div class="locMenu hide" id="locMenu">
-        <div class="lmHead"><span>Walk to</span><button id="lmClose" aria-label="Close">✕</button></div>
-        <div class="lmList" id="lmList"></div>
-      </div>
-      <div class="guide hide" id="guide"><div class="card">
-        <img class="host" src="people/host.webp" alt="" width="92" height="118">
-        <div class="bub"><div class="who"></div><p></p>
-          <div class="row"><span class="dots"><i></i><i></i></span>
-          <span><button class="skip">Skip</button><button class="next"></button></span></div>
-        </div>
-      </div></div>
-    </div>
-    <p class="small" style="margin-top:8px">Visit all ten gateways, then press <b>Finish</b>. The blue door takes you into an LED-volume stage showing the same island on its wall.</p>
-  `;
-  $("#wExit").onclick=()=>{ stopWorld(); S.route="onboard"; save(); render(); };
-  $("#wFinish").onclick=()=>{ showHost([{t:"That's a wrap. Let's see how your choices add up."}],
-    {button:"See my results", onClose:()=>{ S.game.finished=true; stopWorld(); save(); render(); }}); };
-  function camLabel(){ const b=$("#wCam"); if(b) b.textContent=(world&&world.cam==="follow")?"Camera: behind":"Camera: first person"; }
-  $("#wCam").onclick=()=>{ if(!world) return; world.cam=world.cam==="follow"?"fp":"follow"; S.game.cam=world.cam; save(); camLabel(); };
-  { const zi=$("#zoomIn"), zo=$("#zoomOut"); const setZoom=d=>{ if(!world) return; world.zoom=Math.round(Math.max(0.7,Math.min(6,(world.zoom||1)+d))*100)/100; S.game.zoom=world.zoom; save(); if(typeof toast==="function") toast("Camera "+(d<0?"closer":"further away")); };
-    if(zi) zi.onclick=()=>setZoom(-0.5); if(zo) zo.onclick=()=>setZoom(0.5); }
-  { const gb=$("#guideBtn"); if(gb) gb.onclick=showGuide; }
-  { const lmList=$("#lmList"), locMenu=$("#locMenu"), locBtn=$("#locBtn");
-    if(lmList){ lmList.innerHTML=MARKER_NAME.map((n,i)=>`<button class="lmItem" data-i="${i}"><span>${i+1}. ${esc(n)}</span><span class="ck" data-ck="${i}"></span></button>`).join("")
-      +`<button class="lmItem door" data-i="door"><span>Studio door (LED stage)</span><span class="ck"></span></button>`;
-      const refreshLM=()=>{ MARKER_NAME.forEach((n,i)=>{ const c=lmList.querySelector(`[data-ck="${i}"]`); if(c){ const done=S.game.choices&&S.game.choices[i]!=null; c.textContent=done?"✓ done":"go"; c.className="ck"+(done?"":" todo"); } }); };
-      locBtn.onclick=()=>{ refreshLM(); locMenu.classList.toggle("hide"); };
-      $("#lmClose").onclick=()=>locMenu.classList.add("hide");
-      lmList.onclick=(e)=>{ const b=e.target.closest(".lmItem"); if(!b) return; const v=b.dataset.i; locMenu.classList.add("hide");
-        if(v==="door"){ if(world&&world.goDoor) world.goDoor(); } else if(world&&world.goTo){ world.goTo(+v); toast("Walking to "+MARKER_NAME[+v]); } }; } }
-  loadThree(()=>{ if(S.route!=="game"||!document.getElementById("w3d")) return; try{ initWorld3D(av); camLabel(); }catch(e){ console.error("3D init failed",e); stopWorld(); if(S.route==="game") renderWorld2D(); } },
-            ()=>{ if(S.route!=="game") return; renderWorld2D(); });
-}
-
-/* canvas-texture helpers */
-function rrectp(x,X,Y,W,H,r){ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+W,Y,X+W,Y+H,r); x.arcTo(X+W,Y+H,X,Y+H,r); x.arcTo(X,Y+H,X,Y,r); x.arcTo(X,Y,X+W,Y,r); x.closePath(); }
-function texSand(){ const c=document.createElement("canvas"); c.width=c.height=256; const x=c.getContext("2d");
-  x.fillStyle="#d8c197"; x.fillRect(0,0,256,256);
-  for(let i=0;i<4200;i++){ const v=200+(Math.random()*40|0); x.fillStyle=`rgba(${v-30},${v-50},${v-90},${Math.random()*0.5})`; x.fillRect(Math.random()*256,Math.random()*256,2,2); }
-  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(34,34); return t; }
-function texWater(){ const c=document.createElement("canvas"); c.width=c.height=256; const x=c.getContext("2d");
-  const g=x.createLinearGradient(0,0,0,256); g.addColorStop(0,"#2f8aa0"); g.addColorStop(1,"#1d6b80"); x.fillStyle=g; x.fillRect(0,0,256,256);
-  x.globalAlpha=.25; x.strokeStyle="#bfeef5"; x.lineWidth=2;
-  for(let i=0;i<40;i++){ const y=Math.random()*256; x.beginPath(); x.moveTo(0,y); x.lineTo(256,y+(Math.random()*8-4)); x.stroke(); }
-  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(14,14); return t; }
-function texSky(){ const c=document.createElement("canvas"); c.width=16; c.height=256; const x=c.getContext("2d");
-  const g=x.createLinearGradient(0,0,0,256); g.addColorStop(0,"#3f7fc4"); g.addColorStop(.55,"#88b9d8"); g.addColorStop(1,"#dfeee9"); x.fillStyle=g; x.fillRect(0,0,16,256);
-  return new THREE.CanvasTexture(c); }
-function texSign(name,code,col,done){ const c=document.createElement("canvas"); c.width=340; c.height=180; const x=c.getContext("2d");
-  const cc=done?"#3aa256":col; x.fillStyle="rgba(22,18,15,.94)"; rrectp(x,8,8,324,164,22); x.fill();
-  x.lineWidth=9; x.strokeStyle=cc; rrectp(x,8,8,324,164,22); x.stroke();
-  let fs=38; x.textAlign="center"; x.textBaseline="middle"; do{ x.font="bold "+fs+"px sans-serif"; fs-=2; }while(x.measureText(name).width>290&&fs>16);
-  x.fillStyle="#fff"; x.fillText(name,170,72);
-  x.fillStyle=cc; x.font="bold 26px "+CF; x.fillText(code,170,138);
-  if(done){ x.fillStyle="#3aa256"; x.beginPath(); x.arc(298,40,19,0,7); x.fill(); x.fillStyle="#fff"; x.font="bold 24px sans-serif"; x.fillText("✓",298,42); }
-  const t=new THREE.CanvasTexture(c); return t; }
-function texGate(num,col,state){ const c=document.createElement("canvas"); c.width=256; c.height=256; const x=c.getContext("2d");
-  const done=state==="done"; const cc=done?"#3aa256":col;
-  x.beginPath(); x.arc(128,128,118,0,7); x.fillStyle="rgba(22,18,15,.95)"; x.fill();
-  x.lineWidth=15; x.strokeStyle=cc; x.beginPath(); x.arc(128,128,111,0,7); x.stroke();
-  x.fillStyle="#fff"; x.textAlign="center"; x.textBaseline="middle";
-  x.font="bold 118px "+CF; x.fillText(String(num),128,116);
-  x.fillStyle=cc; x.font="bold 30px "+CF; x.fillText(done?"✓ Done":"Enter",128,206);
-  const t=new THREE.CanvasTexture(c); return t; }
-function texArrow(name){ const c=document.createElement("canvas"); c.width=256; c.height=58; const x=c.getContext("2d");
-  x.fillStyle="#b9905a"; rrectp(x,0,0,256,58,8); x.fill(); x.fillStyle="#8a6239"; x.fillRect(0,0,256,4);
-  x.fillStyle="#2c2014"; x.beginPath(); x.moveTo(214,8); x.lineTo(248,29); x.lineTo(214,50); x.closePath(); x.fill();
-  x.fillStyle="#2c2014"; x.font="bold 26px sans-serif"; x.textAlign="left"; x.textBaseline="middle"; x.fillText(name,16,31);
-  const t=new THREE.CanvasTexture(c); return t; }
-function texPlank(){ const c=document.createElement("canvas"); c.width=128; c.height=128; const x=c.getContext("2d");
-  x.fillStyle="#a9824f"; x.fillRect(0,0,128,128);
-  for(let i=0;i<6;i++){ const y=i*22; x.fillStyle=i%2?"#9c763f":"#b08a55"; x.fillRect(0,y,128,21); x.strokeStyle="#6f5128"; x.lineWidth=2; x.beginPath(); x.moveTo(0,y); x.lineTo(128,y); x.stroke(); }
-  x.globalAlpha=.12; x.strokeStyle="#5e431f"; for(let i=0;i<40;i++){ const y=Math.random()*128; x.beginPath(); x.moveTo(0,y); x.lineTo(128,y+(Math.random()*4-2)); x.stroke(); } x.globalAlpha=1;
-  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; return t; }
-function texBanner(){ const c=document.createElement("canvas"); c.width=1024; c.height=320; const x=c.getContext("2d");
-  const g=x.createLinearGradient(0,0,0,320); g.addColorStop(0,"#b6402f"); g.addColorStop(1,"#8f2d20"); x.fillStyle=g; rrectp(x,6,6,1012,308,26); x.fill();
-  x.lineWidth=10; x.strokeStyle="#f3d27a"; rrectp(x,6,6,1012,308,26); x.stroke();
-  x.textAlign="center"; x.fillStyle="#ffe9b0"; x.font="600 34px sans-serif"; x.textBaseline="middle";
-  x.fillText("Welcome to",512,52);
-  x.fillStyle="#fff"; x.font="900 104px "+CD; x.fillText("THE DESERT ISLAND",512,140);
-  x.fillStyle="#fff"; x.font="900 88px "+CD; x.fillText("FILM SHOOT",512,222);
-  x.fillStyle="#f3d27a"; x.font="500 30px "+CF; x.fillText("ten stops, ten decisions",512,284);
-  x.fillStyle="#f3d27a"; [[60,60],[964,60],[60,260],[964,260]].forEach(p=>{ star(x,p[0],p[1],14,5); });
-  const t=new THREE.CanvasTexture(c); return t; }
-function star(x,cx,cy,r,n){ x.beginPath(); for(let i=0;i<n*2;i++){ const ang=Math.PI/n*i-Math.PI/2, rr=i%2?r:r*0.45; const px=cx+Math.cos(ang)*rr, py=cy+Math.sin(ang)*rr; i?x.lineTo(px,py):x.moveTo(px,py); } x.closePath(); x.fill(); }
-function texBeach(){ // the LED wall shows a view cut from the project's own 360° jetty photo
-  const t=new THREE.TextureLoader().load("led-wall.jpg"); if(THREE.sRGBEncoding) t.encoding=THREE.sRGBEncoding; return t; }
-const CF='"Libre Franklin", system-ui, sans-serif', CD='"Sofia Sans Extra Condensed", "Arial Narrow", sans-serif';
-function initWorld3D(av){
-  const T=THREE, S2W=0.18;
-  const to3=(px,py)=>({x:(px-500)*S2W, z:(py-340)*S2W});
-  const IA={x:432*S2W, z:292*S2W};
-  const cont=$("#w3d"); if(!cont) return;
-  const wbox=cont.getBoundingClientRect();
-  const cw=Math.max(280,wbox.width||320), ch=Math.max(340,Math.min(cw*0.74,(window.innerHeight||640)-230));
-  cont.style.height=ch+"px";
-  const renderer=new T.WebGLRenderer({antialias:true});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); renderer.setSize(cw,ch);
-  renderer.shadowMap.enabled=true; renderer.shadowMap.type=T.PCFSoftShadowMap;
-  renderer.outputEncoding=T.sRGBEncoding; renderer.toneMapping=T.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
-  cont.appendChild(renderer.domElement);
-  const ld=$("#w3dload"); if(ld) ld.remove();
-
-  const scene=new T.Scene(); scene.fog=new T.FogExp2(0xbfd8de,0.006);
-  const camera=new T.PerspectiveCamera(62,cw/ch,0.1,600);
-  const sky=new T.Mesh(new T.SphereGeometry(300,24,16), new T.MeshBasicMaterial({map:texSky(),side:T.BackSide,fog:false})); scene.add(sky);
-  const sun=new T.DirectionalLight(0xfff1d6,1.5); sun.position.set(60,90,30); sun.castShadow=true;
-  sun.shadow.mapSize.set(2048,2048); sun.shadow.camera.near=10; sun.shadow.camera.far=340;
-  sun.shadow.camera.left=sun.shadow.camera.bottom=-105; sun.shadow.camera.right=sun.shadow.camera.top=105; scene.add(sun);
-  scene.add(new T.HemisphereLight(0xcfe6ee,0xb59a6e,0.85));
-  const sunDisc=new T.Mesh(new T.SphereGeometry(8,16,16), new T.MeshBasicMaterial({color:0xffe9a8,fog:false})); sunDisc.position.set(120,140,60); scene.add(sunDisc);
-
-  const islandG=new T.Group(), studioG=new T.Group(); studioG.visible=false; scene.add(islandG,studioG);
-  const water=new T.Mesh(new T.PlaneGeometry(600,600), new T.MeshStandardMaterial({map:texWater(),transparent:true,opacity:0.92,roughness:0.25}));
-  water.rotation.x=-Math.PI/2; water.position.y=-0.35; islandG.add(water);
-  const sand=new T.Mesh(new T.CircleGeometry(1,48), new T.MeshStandardMaterial({map:texSand(),roughness:1}));
-  sand.rotation.x=-Math.PI/2; sand.scale.set(IA.x+6,IA.z+6,1); sand.receiveShadow=true; islandG.add(sand);
-  const grass=new T.Mesh(new T.CircleGeometry(1,40), new T.MeshStandardMaterial({color:0x8fae5e,roughness:1}));
-  grass.rotation.x=-Math.PI/2; grass.scale.set(IA.x*0.55,IA.z*0.55,1); grass.position.y=0.02; grass.receiveShadow=true; islandG.add(grass);
-
-  // ---- mesh helpers + shared materials ----
-  const MAT={ wood:new T.MeshStandardMaterial({color:0x8a6239,roughness:1}), wood2:new T.MeshStandardMaterial({color:0xb9905a,roughness:1}),
-    dark:new T.MeshStandardMaterial({color:0x2b2f38,roughness:0.7}), metal:new T.MeshStandardMaterial({color:0x747a82,roughness:0.5,metalness:0.3}),
-    white:new T.MeshStandardMaterial({color:0xf1ebde,roughness:0.9}), canv:new T.MeshStandardMaterial({color:0xe9e1cf,roughness:1,side:T.DoubleSide}),
-    rock:new T.MeshStandardMaterial({color:0x8d8576,roughness:1}), foliage:new T.MeshStandardMaterial({color:0x4f9d4a,roughness:1,side:T.DoubleSide}),
-    red:new T.MeshStandardMaterial({color:0xb24a3a,roughness:0.8}), pool:new T.MeshStandardMaterial({color:0x2f8aa0,roughness:0.2,transparent:true,opacity:0.85}),
-    green:new T.MeshStandardMaterial({color:0x3aa256,roughness:0.6}),
-    lamp:new T.MeshStandardMaterial({color:0xfff4d6,emissive:0xfff0c0,emissiveIntensity:0.7}) };
-  const BG=(w,h,d)=>new T.BoxGeometry(w,h,d), CY=(a,b,h,s)=>new T.CylinderGeometry(a,b,h,s||10), CO=(r,h,s)=>new T.ConeGeometry(r,h,s||8), SPH=(r)=>new T.SphereGeometry(r,12,10);
-  function MB(geo,mat,x,y,z,rx,ry,rz){ const m=new T.Mesh(geo,mat); m.position.set(x||0,y||0,z||0); if(rx)m.rotation.x=rx; if(ry)m.rotation.y=ry; if(rz)m.rotation.z=rz; m.castShadow=true; m.receiveShadow=true; return m; }
-  function palm(s){ const g=new T.Group(); g.add(MB(CY(0.18*s,0.34*s,5*s,7),MAT.wood,0,2.5*s,0));
-    for(let i=0;i<7;i++){ const pv=new T.Group(); const leaf=MB(CO(0.5*s,3.2*s,4),MAT.foliage,1.4*s,5*s,0,0,0,Math.PI/2.3); pv.add(leaf); pv.rotation.y=i*(Math.PI*2/7); g.add(pv); } return g; }
-
-  // ---- bespoke filming-location set pieces (one per contact point) ----
-  function locLookout(){ const g=new T.Group(); g.add(MB(BG(3,0.25,3),MAT.wood,0,0.13,0));
-    for(let a=0;a<3;a++){ const lx=Math.cos(a*2.09)*0.55, lz=Math.sin(a*2.09)*0.55; g.add(MB(CY(0.05,0.05,2.4,6),MAT.dark,lx,1.3,lz,lz*0.2,0,-lx*0.2)); }
-    g.add(MB(BG(0.85,0.55,0.6),MAT.dark,0,2.5,0)); g.add(MB(CY(0.16,0.16,0.6,12),MAT.metal,0,2.55,0.45,Math.PI/2)); return g; }
-  function locJetty(){ const g=new T.Group(); for(let i=0;i<5;i++) g.add(MB(BG(1.8,0.18,1.1),MAT.wood,0,0.3,1.6+i*1.15));
-    g.add(MB(CY(0.12,0.12,1.2,6),MAT.wood,0.8,0.6,1.6)); g.add(MB(CY(0.12,0.12,1.2,6),MAT.wood,-0.8,0.6,1.6));
-    const boat=new T.Group(); boat.add(MB(BG(1.5,0.6,3.6),MAT.white,0,0,0)); boat.add(MB(CO(1.0,1.2,4),MAT.white,0,0,2.4,Math.PI/2,0,0)); boat.add(MB(BG(1.2,0.4,2.6),MAT.red,0,0.35,-0.2)); boat.position.set(0,0.5,7.4); boat.rotation.y=Math.PI; g.add(boat); return g; }
-  function locCargo(){ const g=new T.Group(); const sizes=[[1.6,1.4,1.2,0,0.7,0],[1.4,1.2,1.1,1.7,0.6,0.3],[1.2,1.0,1.0,-1.6,0.5,0.4],[1.5,1.3,1.2,0.2,2.0,0.1]];
-    sizes.forEach((s,i)=>{ const b=MB(BG(s[0],s[1],s[2]),i%2?MAT.metal:MAT.dark,s[3],s[4],s[5]); g.add(b); }); g.add(MB(BG(4,0.2,2.6),MAT.wood,0.2,0.1,0.4)); return g; }
-  function locPower(){ const g=new T.Group(); g.add(MB(BG(2.4,1.4,1.4),MAT.dark,-1.2,0.7,0)); g.add(MB(BG(2.4,1.4,1.4),MAT.dark,1.2,0.7,0));
-    g.add(MB(CY(0.12,0.12,1.4,8),MAT.metal,-1.2,2.0,-0.5)); g.add(MB(CY(0.12,0.12,1.4,8),MAT.metal,1.2,2.0,-0.5));
-    g.add(MB(BG(1.0,1.0,1.0),MAT.green,0,0.5,1.6)); g.add(MB(CY(0.5,0.5,0.4,16),MAT.dark,2.6,0.45,1.4,Math.PI/2)); return g; }
-  function locVilla(){ const g=new T.Group(); g.add(MB(BG(6,3,5),MAT.white,0,1.5,0)); g.add(MB(CO(5,2,4),MAT.red,0,4,0,0,Math.PI/4,0));
-    g.add(MB(BG(1.2,2,0.2),MAT.wood,0,1,2.5)); g.add(MB(BG(0.1,1.4,0.05),MAT.dark,1.6,3.2,2.3)); g.add(MB(BG(1.0,0.7,0.05),MAT.dark,1.6,4.2,2.3)); return g; }
-  function locCamp(){ const g=new T.Group(); g.add(MB(BG(3,2,2.4),MAT.wood2,-1.6,1,0)); g.add(MB(CO(2.2,1.1,4),MAT.wood,-1.6,2.55,0,0,Math.PI/4,0));
-    [[1.8,0.6],[3.0,-0.4]].forEach(t=>{ g.add(MB(CO(1.1,1.6,4),MAT.canv,t[0],0.8,t[1],0,Math.PI/4,0)); }); return g; }
-  function locCatering(){ const g=new T.Group(); [[-2,-1.3],[2,-1.3],[-2,1.3],[2,1.3]].forEach(p=>g.add(MB(CY(0.08,0.08,2.4,6),MAT.metal,p[0],1.2,p[1])));
-    g.add(MB(BG(4.6,0.2,3.0),MAT.canv,0,2.5,0)); g.add(MB(CO(3.4,0.9,4),MAT.canv,0,3.1,0,0,Math.PI/4,0));
-    g.add(MB(BG(2.6,0.12,1.0),MAT.wood,0,0.9,0)); g.add(MB(CY(0.07,0.07,0.9,6),MAT.wood,-1.1,0.45,0)); g.add(MB(CY(0.07,0.07,0.9,6),MAT.wood,1.1,0.45,0)); return g; }
-  function locShore(){ const g=new T.Group(); [[0,0.6,1.4],[1.6,0.5,0.6],[-1.4,0.45,1.0],[0.8,0.35,2.4],[-0.6,0.3,2.2]].forEach(r=>{ const rk=MB(SPH(r[1]),MAT.rock,r[0],r[1]*0.6,r[2]); rk.scale.set(1.3,0.8,1.1); g.add(rk); });
-    for(let i=0;i<9;i++){ g.add(MB(CY(0.03,0.05,1.0+Math.random()*0.6,4),MAT.foliage,(Math.random()*2-1)*1.8,0.5,2.6+Math.random()*1.2)); }
-    const pool=MB(CY(1.3,1.3,0.1,18),MAT.pool,0.4,0.06,2.0); g.add(pool); const pl=palm(1.1); pl.position.set(-2.2,0,-0.6); g.add(pl); return g; }
-  function locLighting(){ const g=new T.Group(); [[-1.4,0],[1.4,0.4]].forEach(p=>{ g.add(MB(CY(0.06,0.06,3.0,6),MAT.metal,p[0],1.5,p[1]));
-    for(let a=0;a<3;a++){ g.add(MB(CY(0.04,0.04,1.0,5),MAT.metal,p[0]+Math.cos(a*2.1)*0.3,0.5,p[1]+Math.sin(a*2.1)*0.3,Math.sin(a*2.1)*0.4,0,-Math.cos(a*2.1)*0.4)); }
-    g.add(MB(BG(0.9,0.7,0.4),MAT.dark,p[0],3.1,p[1])); g.add(MB(BG(0.7,0.5,0.05),MAT.lamp,p[0],3.1,p[1]+0.23)); });
-    g.add(MB(BG(0.05,1.8,1.4),MAT.white,2.6,1.6,-0.6)); return g; }
-  function locTech(){ const g=new T.Group(); g.add(MB(BG(3.4,2.4,2.4),MAT.metal,0,1.2,0)); g.add(MB(BG(1.0,1.4,0.1),MAT.dark,0,1.4,1.25));
-    const dish=MB(SPH(1.1),MAT.white,1.6,2.8,-0.4); dish.scale.set(1,1,0.4); g.add(dish); g.add(MB(CY(0.05,0.05,1.0,6),MAT.metal,1.6,2.3,-0.1));
-    g.add(MB(CY(0.06,0.06,2.6,6),MAT.metal,-1.4,2.6,-0.6)); return g; }
-  const LOC=[locLookout,locJetty,locCargo,locPower,locVilla,locCamp,locCatering,locShore,locLighting,locTech];
-
-  // a little ambient greenery in the grassy centre (not at contact points)
-  [[480,300,1.0],[540,360,0.85],[460,380,0.7]].forEach(p=>{ const q=to3(p[0],p[1]); const pl=palm(p[2]); pl.position.set(q.x,0,q.z); islandG.add(pl); });
-
-  // ---- winding pathways + coastal perimeter trail ----
-  const Mpath=new T.MeshStandardMaterial({color:0xc3a878,roughness:1});
-  let _sd=20260619; const rnd=()=>{ _sd=(_sd*1664525+1013904223)>>>0; return _sd/4294967296; };
-  function ribbonMesh(pts,w,closed,mat,period){ const n=pts.length,half=w/2,pos=[],idx=[],uv=[]; let dist=0;
-    for(let i=0;i<n;i++){ const p=pts[i]; const a=closed?pts[(i-1+n)%n]:pts[Math.max(0,i-1)], b=closed?pts[(i+1)%n]:pts[Math.min(n-1,i+1)];
-      let dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz)||1; dx/=L; dz/=L; const px=-dz,pz=dx;
-      if(i>0){ const pr=pts[i-1]; dist+=Math.hypot(p.x-pr.x,p.z-pr.z); }
-      const v=period?dist/period:0;
-      pos.push(p.x+px*half,0,p.z+pz*half, p.x-px*half,0,p.z-pz*half); uv.push(0,v,1,v); }
-    const segs=closed?n:n-1; for(let i=0;i<segs;i++){ const j=(i+1)%n,a=i*2,b=i*2+1,c=j*2,d=j*2+1; idx.push(a,b,c,b,d,c); }
-    const g=new T.BufferGeometry(); g.setAttribute("position",new T.Float32BufferAttribute(pos,3)); g.setAttribute("uv",new T.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals();
-    const m=new T.Mesh(g,mat||Mpath); m.position.y=0.03; m.receiveShadow=true; return m; }
-  function windy(ax,az,bx,bz){ const dx=bx-ax,dz=bz-az,L=Math.hypot(dx,dz)||1,ux=dx/L,uz=dz/L,px=-uz,pz=ux;
-    const o1=(rnd()-0.5)*L*0.12, o2=(rnd()-0.5)*L*0.12;
-    const curve=new T.CatmullRomCurve3([ new T.Vector3(ax,0,az),
-      new T.Vector3(ax+ux*L*0.34+px*o1,0,az+uz*L*0.34+pz*o1),
-      new T.Vector3(ax+ux*L*0.66+px*o2,0,az+uz*L*0.66+pz*o2),
-      new T.Vector3(bx,0,bz) ]);
-    return curve.getPoints(Math.max(10,Math.floor(L/3))).map(v=>({x:v.x,z:v.z})); }
-  const hub=to3(500,340);
-  const ARR={ x:0, edgeZ:IA.z-0.5, endZ:IA.z+13, hw:2.9 };          // arrival jetty corridor (south, over water)
-  // main spine: arrival dock → base camp, then tidy branches out to each set
-  islandG.add(ribbonMesh([{x:0,z:IA.z+1},{x:0,z:IA.z*0.6},{x:0,z:IA.z*0.28},{x:0,z:0}],4.6,false));
-  MARK_POS.forEach(mp=>{ const q=to3(mp.x,mp.y); islandG.add(ribbonMesh(windy(hub.x,hub.z,q.x,q.z),2.6,false)); });
-  const clearing=new T.Mesh(new T.CircleGeometry(7.5,30),Mpath); clearing.rotation.x=-Math.PI/2; clearing.position.set(hub.x,0.025,hub.z); clearing.receiveShadow=true; islandG.add(clearing);
-  // coastal boardwalk (raised planks, closed loop just inside the shore)
-  const Mwood=new T.MeshStandardMaterial({map:texPlank(),roughness:0.85});
-  const coast=[],N=84; for(let i=0;i<N;i++){ const a=i/N*Math.PI*2, wob=1+Math.sin(a*5)*0.018;
-    const px=500+Math.cos(a)*432*0.9*wob, py=340+Math.sin(a)*292*0.9*wob; const q=to3(px,py); coast.push({x:q.x,z:q.z}); }
-  const bw=ribbonMesh(coast,5.2,true,Mwood,2.2); bw.position.y=0.12; islandG.add(bw);
-  // railings (posts + top rail) on the seaward edge
-  const Mrail=new T.MeshStandardMaterial({color:0x8a6239,roughness:1});
-  const edge=coast.map(p=>{ const L=Math.hypot(p.x,p.z)||1; return {x:p.x+(p.x/L)*2.5, z:p.z+(p.z/L)*2.5}; });
-  for(let i=0;i<N;i+=7){ islandG.add(MB(CY(0.09,0.11,1.2,6),Mrail,edge[i].x,0.6,edge[i].z));
-    const j=(i+7)%N, mx=(edge[i].x+edge[j].x)/2, mz=(edge[i].z+edge[j].z)/2, len=Math.hypot(edge[j].x-edge[i].x,edge[j].z-edge[i].z);
-    const rail=MB(BG(0.08,0.1,len),Mrail,mx,1.05,mz,0,Math.atan2(edge[j].x-edge[i].x,edge[j].z-edge[i].z),0); islandG.add(rail); }
-  // benches facing the sea + a few signposts, spaced around the boardwalk
-  function bench(x,z,ang){ const g=new T.Group(); g.position.set(x,0,z); g.rotation.y=ang;
-    g.add(MB(BG(1.8,0.12,0.55),Mrail,0,0.5,0)); g.add(MB(BG(1.8,0.5,0.1),Mrail,0,0.78,-0.24));
-    [-0.75,0.75].forEach(s=>{ g.add(MB(BG(0.1,0.5,0.5),Mrail,s,0.25,0)); }); islandG.add(g); }
-  for(let i=3;i<N;i+=18){ const p=coast[i], a=Math.atan2(p.x,p.z); bench(p.x*0.92,p.z*0.92,a+Math.PI); }
-  // (directional fingerposts removed — use the on-screen "Where to?" menu)
-
-  // ---- scattered environment detail for variety (seeded, avoids locations) ----
-  const inIsland=(px,py,k)=>{ const dx=(px-500)/432, dy=(py-340)/292; return dx*dx+dy*dy<(k||0.95); };
-  const clearOf=(px,py,min)=>{ for(const mp of MARK_POS){ if(Math.hypot(px-mp.x,py-mp.y)<min) return false; } return Math.hypot(px-500,py-330)>34; };
-  function scatter(n,guardMax,minD,kEll,build){ let placed=0,guard=0; while(placed<n&&guard++<guardMax){ const px=60+rnd()*880, py=60+rnd()*560;
-    if(!inIsland(px,py,kEll)||!clearOf(px,py,minD)) continue; const q=to3(px,py); build(q.x,q.z); placed++; } }
-  const Mbush=new T.MeshStandardMaterial({color:0x5b9a48,roughness:1}), Mpatch=new T.MeshStandardMaterial({color:0x7c9a4e,roughness:1});
-  scatter(13,400,64,0.9,(x,z)=>{ const pl=palm(0.7+rnd()*0.9); pl.position.set(x,0,z); islandG.add(pl); });
-  scatter(20,500,26,0.95,(x,z)=>{ const b=MB(SPH(0.5+rnd()*0.5),Mbush,x,0.3,z); b.scale.set(1.3,0.8,1.3); islandG.add(b); });
-  scatter(9,400,30,0.97,(x,z)=>{ const r=MB(SPH(0.5+rnd()*0.7),MAT.rock,x,0.2,z); r.scale.set(1.4,0.7,1.2); islandG.add(r); });
-  scatter(8,300,8,0.8,(x,z)=>{ const p=new T.Mesh(new T.CircleGeometry(4+rnd()*5,18),Mpatch); p.rotation.x=-Math.PI/2; p.position.set(x,0.022,z); p.receiveShadow=true; islandG.add(p); });
-  { const q=to3(345,235); const pond=new T.Mesh(new T.CircleGeometry(6,26),MAT.pool); pond.rotation.x=-Math.PI/2; pond.position.set(q.x,0.024,q.z); islandG.add(pond);
-    for(let i=0;i<7;i++){ const a=i/7*Math.PI*2; islandG.add(MB(CY(0.03,0.05,0.9,4),MAT.foliage,q.x+Math.cos(a)*6.2,0.45,q.z+Math.sin(a)*6.2)); } }
-
-  // ---- liveliness: crew, beach kit, bunting, birds, entrance arch ----
-  const crews=[], bulbs=[];
-  const Mskin2=new T.MeshStandardMaterial({color:0xe8b48c,roughness:0.85}), Mjean2=new T.MeshStandardMaterial({color:0x3a4a63,roughness:0.85}), Mcap2=new T.MeshStandardMaterial({color:0x24262b,roughness:0.6});
-  function crewFig(x,z,ang,col){ const g=new T.Group(); g.position.set(x,0,z); g.rotation.y=ang; const shirt=new T.MeshStandardMaterial({color:col,roughness:0.7});
-    g.add(MB(CY(0.12,0.14,0.95,7),Mjean2,-0.13,0.48,0)); g.add(MB(CY(0.12,0.14,0.95,7),Mjean2,0.13,0.48,0));
-    g.add(MB(CY(0.34,0.28,0.9,10),shirt,0,1.2,0)); g.add(MB(SPH(0.26),Mskin2,0,1.8,0)); g.add(MB(CY(0.27,0.25,0.14,10),Mcap2,0,1.96,0)); islandG.add(g);
-    crews.push({g,br:ang,ph:rnd()*6.28,sp:0.5+rnd()*0.6,hum:null}); }
-  const crewCols=[0xd9534f,0x4f86d9,0xe0a93f,0x5fae6a,0x9b6fd0];
-  [[6,3,2],[4,-3,1],[1,2,-2],[8,2,2],[9,-2,1],[5,2,-1]].forEach((c,i)=>{ const q=to3(MARK_POS[c[0]].x,MARK_POS[c[0]].y); crewFig(q.x+c[1],q.z+c[2],rnd()*6.28,crewCols[i%5]); });
-  loadPeople().then(P=>{ if(!world||!world.three||world.three.scene!==scene) return;
-    crews.forEach((c,i)=>{ const p=makePerson(P,i%2?"crew_f":"crew_m",{seed:i*1.7+0.4,offset:i*2.3}); p.root.scale.setScalar(1.4);
-      c.g.children.forEach(ch=>ch.visible=false); c.g.add(p.root); c.hum=p; }); }).catch(()=>{});
-  function umbrella(x,z,col){ islandG.add(MB(CY(0.05,0.05,2.4,6),Mrail,x,1.2,z)); islandG.add(MB(CO(1.6,0.7,14),new T.MeshStandardMaterial({color:col,roughness:0.8}),x,2.5,z)); }
-  function deckchair(x,z,ang,col){ const g=new T.Group(); g.position.set(x,0,z); g.rotation.y=ang; const m=new T.MeshStandardMaterial({color:col,roughness:0.85});
-    g.add(MB(BG(0.7,0.06,0.7),m,0,0.36,0,0.14,0,0)); g.add(MB(BG(0.7,0.7,0.06),m,0,0.62,-0.32,0.4,0,0)); islandG.add(g); }
-  const hubp=to3(500,330);
-  umbrella(hubp.x+5,hubp.z+4,0xe28b6b); deckchair(hubp.x+5,hubp.z+5.4,0.4,0xeae3d2); deckchair(hubp.x+6.3,hubp.z+5.0,0.2,0xeae3d2);
-  { const q=to3(MARK_POS[7].x,MARK_POS[7].y); umbrella(q.x+3,q.z+3,0x6bb0c9); deckchair(q.x+3,q.z+4.2,0.5,0xeae3d2); }
-  function bunting(ax,az,bx,bz,h){ const cols=[0xd9534f,0xf0c14b,0x4f86d9,0x5fae6a],seg=8,sx=(bx-ax)/seg,sz=(bz-az)/seg;
-    islandG.add(MB(BG(0.03,0.03,Math.hypot(bx-ax,bz-az)),Mrail,(ax+bx)/2,h,(az+bz)/2,0,Math.atan2(bx-ax,bz-az),0));
-    for(let i=0;i<=seg;i++){ islandG.add(MB(CO(0.15,0.32,3),new T.MeshStandardMaterial({color:cols[i%4],roughness:0.7}),ax+sx*i,h-0.26,az+sz*i,Math.PI,0,0)); } }
-  bunting(hubp.x-6,hubp.z-5,hubp.x+6,hubp.z-5,3.5);
-  // circling seabirds (animated in the loop)
-  const birds=[]; const Mbird=new T.MeshStandardMaterial({color:0x33363b,roughness:0.8});
-  function makeBird(cx,cz,r,h,sp,ph){ const g=new T.Group(); g.add(MB(BG(0.7,0.04,0.16),Mbird,-0.32,0,0,0,0,0.32)); g.add(MB(BG(0.7,0.04,0.16),Mbird,0.32,0,0,0,0,-0.32)); g.add(MB(BG(0.18,0.07,0.34),Mbird,0,0,0)); islandG.add(g); birds.push({g,cx,cz,r,h,sp,ph}); }
-  makeBird(hubp.x,hubp.z,22,16,0.18,0); makeBird(hubp.x+10,hubp.z-8,16,18,0.22,2); makeBird(hubp.x-14,hubp.z+6,19,14,0.15,4); makeBird(hubp.x-4,hubp.z-12,13,20,0.26,1);
-  // ARRIVAL — a jetty out over the water with the portal arch where the game begins
-  { const z0=IA.z-1.5, z1=ARR.endZ, midZ=(z0+z1)/2, len=z1-z0;
-    islandG.add(MB(BG(5.4,0.28,len),Mwood,0,0.09,midZ));                                              // plank deck over water
-    for(let zz=z0+1; zz<z1; zz+=3){ islandG.add(MB(CY(0.16,0.16,2.0,6),Mrail,-2.3,-0.8,zz)); islandG.add(MB(CY(0.16,0.16,2.0,6),Mrail,2.3,-0.8,zz)); }
-    for(let zz=z0+1; zz<=z1-1; zz+=2.4){ islandG.add(MB(CY(0.09,0.1,1.0,6),Mrail,-2.5,0.6,zz)); islandG.add(MB(CY(0.09,0.1,1.0,6),Mrail,2.5,0.6,zz)); }
-    const az=z1-3.4;                                                                                   // portal arch, over the water
-    islandG.add(MB(CY(0.26,0.3,6.4,10),Mrail,-2.9,3.3,az)); islandG.add(MB(CY(0.26,0.3,6.4,10),Mrail,2.9,3.3,az));
-    islandG.add(MB(BG(6.7,0.5,0.42),Mrail,0,6.4,az));
-    const banner=new T.Mesh(new T.PlaneGeometry(6.4,2.0),new T.MeshBasicMaterial({map:texBanner(),transparent:true,side:T.DoubleSide}));
-    banner.position.set(0,5.0,az+0.26); islandG.add(banner);                                          // faces the arriving player
-    for(let i=-3;i<=3;i++){ const bm=new T.MeshStandardMaterial({color:0xfff0c0,emissive:0xffe08a,emissiveIntensity:0.9}); islandG.add(MB(SPH(0.13),bm,i*0.98,6.7,az)); bulbs.push({mat:bm,ph:i*0.7,sp:2.4+Math.abs(i)*0.25}); } }
-
-
-  // ---- contact points: bespoke set + tall name sign + interact ring ----
-  const markers=[];
-  LOCATION_GAME.markers.forEach((m,i)=>{ const q=to3(MARK_POS[i].x,MARK_POS[i].y);
-    const set=LOC[i](); set.position.set(q.x,0,q.z); set.rotation.y=Math.atan2(q.x,q.z); islandG.add(set);
-    const col=parseInt(MARKER_COL[i]||"f2a65a",16);
-    const signMat=new T.MeshBasicMaterial({map:texSign(MARKER_NAME[i],m.code,"#"+(MARKER_COL[i]||"f2a65a"),false),transparent:true,side:T.DoubleSide});
-    const sign=new T.Mesh(new T.PlaneGeometry(4.6,2.43),signMat);
-    const g=new T.Group(); g.position.set(q.x,0,q.z);
-    const ring=new T.Mesh(new T.RingGeometry(1.5,2.0,30), new T.MeshBasicMaterial({color:col,transparent:true,opacity:0.5,side:T.DoubleSide})); ring.rotation.x=-Math.PI/2; ring.position.y=0.06; g.add(ring); islandG.add(g);
-    let med=null;
-    if(typeof LOC_IMG!=="undefined" && LOC_IMG[i]){ const tx=new T.TextureLoader().load(LOC_IMG[i]); tx.encoding=T.sRGBEncoding;
-      const bd=new T.Group(); bd.position.set(q.x,0,q.z); bd.rotation.y=Math.atan2(-q.x,-q.z);
-      bd.add(MB(CY(0.13,0.13,7.4,8),MAT.wood,-2.55,3.7,-3.3)); bd.add(MB(CY(0.13,0.13,7.4,8),MAT.wood,2.55,3.7,-3.3)); // gateway posts
-      bd.add(MB(BG(5.8,0.46,0.36),MAT.wood,0,7.35,-3.3));                                                            // lintel
-      bd.add(MB(BG(5.1,6.3,0.12),MAT.dark,0,3.85,-3.34));                                                            // frame
-      const photo=new T.Mesh(new T.PlaneGeometry(4.75,5.95), new T.MeshBasicMaterial({map:tx,side:T.DoubleSide})); photo.position.set(0,3.85,-3.26); bd.add(photo);
-      const photoB=new T.Mesh(new T.PlaneGeometry(4.75,5.95), new T.MeshBasicMaterial({map:tx,side:T.DoubleSide})); photoB.position.set(0,3.85,-3.42); bd.add(photoB);
-      sign.position.set(0,8.5,-3.18); bd.add(sign);                                                                  // name sign = gateway header
-      const medMat=new T.MeshBasicMaterial({map:texGate(i+1,"#"+(MARKER_COL[i]||"f2a65a"),"todo"),transparent:true,side:T.DoubleSide});
-      med=new T.Mesh(new T.PlaneGeometry(1.6,1.6),medMat); med.position.set(0,9.55,-3.18); med.userData.medMat=medMat; bd.add(med);  // big STEP NUMBER on top = order cue
-      const pad=new T.Mesh(new T.CircleGeometry(2.6,30), new T.MeshBasicMaterial({color:parseInt((MARKER_COL[i]||"f2a65a"),16),transparent:true,opacity:0.16,side:T.DoubleSide})); pad.rotation.x=-Math.PI/2; pad.position.set(0,0.045,-1.0); bd.add(pad);  // entrance threshold pad
-      islandG.add(bd);
-    } else { sign.position.set(0,4.4,0); g.add(MB(BG(0.16,4.0,0.16),MAT.wood2,0,2.0,0)); g.add(sign); }
-    markers.push({sign,signMat,ring,med,i,code:m.code}); });
-
-  // ---- directional fingerposts for wayfinding ----
-  function fingerpost(px,pz){ const g=new T.Group(); g.position.set(px,0,pz); g.add(MB(CY(0.13,0.16,4.6,8),MAT.wood,0,2.3,0));
-    MARK_POS.forEach((mp,i)=>{ const q=to3(mp.x,mp.y); const dx=q.x-px, dz=q.z-pz; if(Math.hypot(dx,dz)<3) return;
-      const board=new T.Group(); board.position.y=3.9-i*0.34; board.rotation.y=Math.atan2(-dz,dx);
-      const b=MB(BG(2.0,0.34,0.07),new T.MeshBasicMaterial({map:texArrow(MARKER_NAME[i]),side:T.DoubleSide}),1.05,0,0); b.castShadow=false; board.add(b);
-      board.add(MB(CO(0.2,0.4,3),MAT.wood2,2.15,0,0,0,0,-Math.PI/2)); g.add(board); }); return g; }
-
-
-
-
-  const dp=to3(825,560);
-  const door=new T.Mesh(new T.BoxGeometry(2.4,3.4,0.4), new T.MeshStandardMaterial({color:0x2c8ea0,emissive:0x113b44,roughness:0.6})); door.position.set(dp.x,1.7,dp.z); door.castShadow=true; islandG.add(door);
-  const doorR=new T.Mesh(new T.RingGeometry(1.4,1.9,24), new T.MeshBasicMaterial({color:0x2c8ea0,transparent:true,opacity:0.55,side:T.DoubleSide})); doorR.rotation.x=-Math.PI/2; doorR.position.set(dp.x,0.05,dp.z); islandG.add(doorR);
-
-  const sFloor=new T.Mesh(new T.PlaneGeometry(120,120), new T.MeshStandardMaterial({color:0x14171c,roughness:0.7})); sFloor.rotation.x=-Math.PI/2; sFloor.receiveShadow=true; studioG.add(sFloor);
-  const wall=new T.Mesh(new T.PlaneGeometry(46,14), new T.MeshBasicMaterial({map:texBeach()})); wall.position.set(0,7,-22); studioG.add(wall);
-  studioG.add(new T.HemisphereLight(0x6f8fa0,0x111317,0.55));
-  const wallGlow=new T.PointLight(0x9fe0e8,1.1,80); wallGlow.position.set(0,8,-14); studioG.add(wallGlow);
-  for(let i=0;i<5;i++){ const box=new T.Mesh(new T.BoxGeometry(1.6,1.4,1.0), new T.MeshStandardMaterial({color:0x2b2f38,roughness:0.6})); box.position.set(-16+i*7,0.7,8); box.castShadow=true; box.receiveShadow=true; studioG.add(box); }
-  const sDoor=new T.Mesh(new T.BoxGeometry(2.4,3.4,0.4), new T.MeshStandardMaterial({color:0xf2a65a,emissive:0x3a2410,roughness:0.6})); sDoor.position.set(0,1.7,16); studioG.add(sDoor);
-
-  const avatar=new T.Group(); const acol=parseInt(av.color.replace("#",""),16);
-  const Mskin=new T.MeshStandardMaterial({color:0xe8b48c,roughness:0.85});
-  const Mshirt=new T.MeshStandardMaterial({color:acol,roughness:0.7});
-  const Mjeans=new T.MeshStandardMaterial({color:0x3a4a63,roughness:0.85});
-  const Mkit=new T.MeshStandardMaterial({color:0x24262b,roughness:0.55});
-  const Mhair=new T.MeshStandardMaterial({color:0x2b1d12,roughness:0.9});
-  const Mpack=new T.MeshStandardMaterial({color:0x7d6f4a,roughness:0.8});
-  const A=(geo,mat,x,y,z,rx,ry,rz)=>{ const m=MB(geo,mat,x,y,z,rx,ry,rz); avatar.add(m); return m; };
-  // legs + shoes
-  A(BG(0.34,0.16,0.64),Mkit,-0.2,0.1,0.08); A(BG(0.34,0.16,0.64),Mkit,0.2,0.1,0.08);
-  A(CY(0.13,0.16,1.0,8),Mjeans,-0.2,0.62,0); A(CY(0.13,0.16,1.0,8),Mjeans,0.2,0.62,0);
-  A(BG(0.74,0.44,0.46),Mjeans,0,1.2,0);
-  // torso (hoodie) + shoulders + hood
-  A(CY(0.46,0.4,0.92,14),Mshirt,0,1.66,0);
-  A(BG(1.04,0.32,0.48),Mshirt,0,2.0,0);
-  A(SPH(0.24),Mshirt,0,2.12,-0.2).scale.set(1.1,0.7,0.8);
-  // backpack + straps
-  A(BG(0.54,0.68,0.28),Mpack,0,1.6,-0.36); A(BG(0.42,0.2,0.06),Mkit,0,1.74,-0.5);
-  A(BG(0.1,0.78,0.07),Mpack,-0.26,1.7,0.32,0.18,0,0); A(BG(0.1,0.78,0.07),Mpack,0.26,1.7,0.32,0.18,0,0);
-  // neck + head + hair + backwards cap
-  A(CY(0.1,0.11,0.18,8),Mskin,0,2.2,0);
-  A(SPH(0.3,),Mskin,0,2.43,0);
-  A(SPH(0.31),Mhair,0,2.46,-0.04).scale.set(1.02,0.92,1.04);
-  A(SPH(0.31,),Mkit,0,2.55,0.02).scale.set(1,0.62,1);           // cap dome
-  A(BG(0.4,0.06,0.26),Mkit,0,2.5,-0.3);                          // cap brim (backwards)
-  // arms posed up holding a camera
-  A(CY(0.12,0.11,0.5,8),Mshirt,-0.52,1.85,0.06,-0.7,0,0.12);     // upper arms
-  A(CY(0.12,0.11,0.5,8),Mshirt,0.52,1.85,0.06,-0.7,0,-0.12);
-  A(CY(0.1,0.09,0.46,8),Mskin,-0.4,1.66,0.46,-1.25,0,0.05);      // forearms
-  A(CY(0.1,0.09,0.46,8),Mskin,0.4,1.66,0.46,-1.25,0,-0.05);
-  A(SPH(0.1),Mskin,-0.26,1.68,0.62); A(SPH(0.1),Mskin,0.26,1.68,0.62); // hands
-  // handheld camera at the eye-line
-  A(BG(0.36,0.27,0.22),Mkit,0,1.74,0.6); A(BG(0.13,0.1,0.1),Mkit,0,1.9,0.55);
-  A(CY(0.11,0.13,0.22,12),MAT.metal,0,1.76,0.78,Math.PI/2);
-  A(SPH(0.03),MAT.red,0.13,1.82,0.71);
-  islandG.add(avatar);
-  let hum=null;   // the role's real figure replaces the block avatar once the people file has loaded
-  loadPeople().then(P=>{ if(!world||!world.three||world.three.scene!==scene) return;
-    hum=makePerson(P,av.id,{walkRate:2.2,seed:3.1}); hum.root.scale.setScalar(1.5);
-    avatar.children.forEach(ch=>ch.visible=false); avatar.add(hum.root); }).catch(()=>{});
-
-  const start={x:ARR.x,z:ARR.endZ-1};
-  const player={ pos:new T.Vector3(start.x,0,start.z), h:Math.PI, tgt:null, goM:null, moving:false, walk:0 };
-  world={ alive:true, paused:false, scene:"island", cam:(S.game.cam==="fp"?"fp":"follow"), is3d:true, zoom:(S.game.zoom||1),
-          three:{renderer,scene,camera}, lock:-1, portalLock:true, allDone:false, keys:{}, joy:null, ptr:{} };
-  const clock=new T.Clock();
-  const fwdVec=()=>new T.Vector3(Math.sin(player.h),0,Math.cos(player.h));
-  const rightVec=()=>new T.Vector3(Math.cos(player.h),0,-Math.sin(player.h));
-  function clampIsland(){ if(world.scene==="island"){
-      const onJetty=(Math.abs(player.pos.x-ARR.x)<ARR.hw && player.pos.z>IA.z-2 && player.pos.z<ARR.endZ+0.5);
-      const dx=player.pos.x/IA.x, dz=player.pos.z/IA.z, d=dx*dx+dz*dz;
-      if(d>1 && !onJetty){ const f=Math.sqrt(d); player.pos.x/=f; player.pos.z/=f; }
-      else if(d>1 && onJetty){ player.pos.x=Math.max(ARR.x-ARR.hw,Math.min(ARR.x+ARR.hw,player.pos.x)); player.pos.z=Math.min(ARR.endZ,player.pos.z); } }
-    else { player.pos.x=Math.max(-22,Math.min(22,player.pos.x)); player.pos.z=Math.max(-18,Math.min(18,player.pos.z)); } }
-
-  const dom=renderer.domElement, knob=$("#oKnob");
-  function half(cx){ const r=dom.getBoundingClientRect(); return (cx-r.left)<r.width/2?"move":"look"; }
-  dom.addEventListener("pointerdown",e=>{ if(world.paused) return; const role=half(e.clientX);
-    world.ptr[e.pointerId]={role,sx:e.clientX,sy:e.clientY,cx:e.clientX,cy:e.clientY,lastX:e.clientX,moved:false};
-    if(role==="move"){ world.joy=e.pointerId; player.tgt=null; } try{dom.setPointerCapture(e.pointerId);}catch(_){} });
-  world.pm=e=>{ const pt=world.ptr[e.pointerId]; if(!pt) return; if(Math.hypot(e.clientX-pt.sx,e.clientY-pt.sy)>7) pt.moved=true; pt.cx=e.clientX; pt.cy=e.clientY;
-    if(pt.role==="look"){ player.h-=(e.clientX-pt.lastX)*0.005; pt.lastX=e.clientX; } };
-  world.pu=e=>{ const pt=world.ptr[e.pointerId]; if(!pt) return; if(!pt.moved && world.scene==="island") tapPick(e.clientX,e.clientY);
-    if(world.joy===e.pointerId){ world.joy=null; knob.style.transform=""; } delete world.ptr[e.pointerId]; };
-  window.addEventListener("pointermove",world.pm); window.addEventListener("pointerup",world.pu);
-  world.kd=e=>{ const k=e.key.toLowerCase(); if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(k)){ world.keys[k]=true; player.tgt=null; e.preventDefault(); } };
-  world.ku=e=>{ world.keys[e.key.toLowerCase()]=false; };
-  window.addEventListener("keydown",world.kd); window.addEventListener("keyup",world.ku);
-  world.rz=()=>{ if(!world||!world.three) return; const b=cont.getBoundingClientRect(); const w=Math.max(280,b.width), h=Math.max(340,Math.min(w*0.74,(window.innerHeight||640)-230)); cont.style.height=h+"px"; camera.aspect=w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h); };
-  window.addEventListener("resize",world.rz);
-
-  const ray=new T.Raycaster(), ndc=new T.Vector2();
-  function tapPick(cx,cy){ const r=dom.getBoundingClientRect(); ndc.x=((cx-r.left)/r.width)*2-1; ndc.y=-((cy-r.top)/r.height)*2+1; ray.setFromCamera(ndc,camera);
-    const hit=ray.intersectObjects(markers.map(m=>m.sign),false)[0];
-    if(hit){ const mk=markers.find(m=>m.sign===hit.object); if(mk && S.game.choices[mk.i]==null){ const q=to3(MARK_POS[mk.i].x,MARK_POS[mk.i].y); player.goM=mk.i; player.tgt=new T.Vector3(q.x,0,q.z); return; } }
-    const gh=ray.intersectObject(sand,false)[0]; if(gh){ player.tgt=gh.point.clone(); player.tgt.y=0; player.goM=null; } }
-
-  const mini=$("#mini"), mxc=mini.getContext("2d"), oPrompt=$("#oPrompt"), mFill=$("#mFill"), mVp=$("#mVp"), mLoc=$("#mLoc");
-  mVp.style.left=(VP_BASELINE/LOC_MAX*100)+"%";
-  function paintOverlays(){ const loc=locFootprint(); mFill.style.width=(loc/LOC_MAX*100)+"%"; mLoc.textContent=loc;
-    const sc=$("#wScore"); if(sc) sc.textContent=gameScore()+" of 50";
-    mxc.clearRect(0,0,118,118); mxc.fillStyle="rgba(20,17,15,.4)"; mxc.fillRect(0,0,118,118);
-    const MX=v=>9+(v/1000)*100, MY=v=>9+(v/680)*100;
-    mxc.strokeStyle="rgba(159,191,106,.7)"; mxc.lineWidth=1.5; mxc.beginPath(); mxc.ellipse(MX(500),MY(340),(432/1000)*100,(292/680)*100,0,0,7); mxc.stroke();
-    MARK_POS.forEach((p,i)=>{ mxc.fillStyle=S.game.choices[i]!=null?"#6fcf73":"#f2d27a"; mxc.beginPath(); mxc.arc(MX(p.x),MY(p.y),2.4,0,7); mxc.fill(); });
-    mxc.fillStyle="#52b6c4"; mxc.beginPath(); mxc.arc(MX(825),MY(560),2.6,0,7); mxc.fill();
-    const p2=player.pos.x/S2W+500, p2y=player.pos.z/S2W+340, px=MX(p2),py=MY(p2y),a=player.h;
-    mxc.fillStyle="#fff"; mxc.beginPath(); mxc.moveTo(px+Math.sin(a)*6,py+Math.cos(a)*6); mxc.lineTo(px+Math.sin(a+2.5)*4,py+Math.cos(a+2.5)*4); mxc.lineTo(px+Math.sin(a-2.5)*4,py+Math.cos(a-2.5)*4); mxc.closePath(); mxc.fill(); }
-
-  function applyScene(){ islandG.visible=world.scene==="island"; studioG.visible=world.scene==="studio";
-    if(world.scene==="island"){ scene.fog=new T.FogExp2(0xbfd8de,0.006); sky.visible=true; sunDisc.visible=true; }
-    else { scene.fog=new T.FogExp2(0x0e1116,0.02); sky.visible=false; sunDisc.visible=false; } }
-
-  const _tmp=new T.Vector3();
-  function update(dt){ const SP=23, k=world.keys; let fwd=0,strafe=0;
-    if(k["w"]||k["arrowup"])fwd+=1; if(k["s"]||k["arrowdown"])fwd-=1;
-    if(k["a"]||k["arrowleft"])player.h+=2.2*dt; if(k["d"]||k["arrowright"])player.h-=2.2*dt;
-    if(world.joy!=null){ const pt=world.ptr[world.joy]; if(pt){ const ddx=pt.cx-pt.sx, ddy=pt.cy-pt.sy;
-      fwd+=Math.max(-1,Math.min(1,-ddy/42)); strafe+=Math.max(-1,Math.min(1,ddx/42));
-      knob.style.transform=`translate(${Math.max(-30,Math.min(30,ddx))}px,${Math.max(-30,Math.min(30,ddy))}px)`; } }
-    let moved=false;
-    if(player.tgt && fwd===0 && strafe===0){ const d=new T.Vector3(player.tgt.x-player.pos.x,0,player.tgt.z-player.pos.z); const dist=d.length();
-      if(dist>1.4){ d.normalize(); player.h=Math.atan2(d.x,d.z); player.pos.addScaledVector(d,Math.min(dist,SP*dt)); moved=true; }
-      else { if(player.goM!=null && S.game.choices[player.goM]==null) openMarker(player.goM); player.tgt=null; player.goM=null; } }
-    if(fwd||strafe){ player.tgt=null; const mv=new T.Vector3(); mv.addScaledVector(fwdVec(),fwd).addScaledVector(rightVec(),strafe);
-      if(mv.lengthSq()>0){ mv.normalize(); player.pos.addScaledVector(mv,SP*dt); moved=true; } }
-    player.moving=moved; if(moved) player.walk+=dt*9; clampIsland();
-    avatar.position.copy(player.pos); avatar.rotation.y=player.h; avatar.visible=world.cam==="follow"; avatar.position.y=(moved&&!hum)?Math.sin(player.walk)*0.06:0;
-    if(hum){ hum.set(moved?"walk":"idle"); hum.update(clock.elapsedTime); }
-    const f=fwdVec(), head=player.pos.clone().add(_tmp.set(0,2.3,0));
-    if(world.cam==="follow"){ const z=world.zoom||1; const want=player.pos.clone().addScaledVector(f,-14*z).add(new T.Vector3(0,8.5*z,0)); camera.position.lerp(want,0.18); camera.lookAt(head.clone().addScaledVector(f,3.5)); }
-    else { camera.position.copy(head); camera.lookAt(head.clone().addScaledVector(f,6)); }
-    { const wantFov=Math.max(58,Math.min(96,62+((world.zoom||1)-1)*10)); if(Math.abs(camera.fov-wantFov)>0.05){ camera.fov=wantFov; camera.updateProjectionMatrix(); } }
-    oPrompt.style.display="none"; let best=-1,bestd=1e9;
-    let nextI=-1; for(let n=0;n<S.game.choices.length;n++){ if(S.game.choices[n]==null){ nextI=n; break; } }
-    markers.forEach(mk=>{
-      const done=S.game.choices[mk.i]!=null; mk.ring.visible=!done; const isNext=mk.i===nextI;
-      if(!done){ const s=1+Math.sin(clock.elapsedTime*3)*(isNext?0.16:0.08); mk.ring.scale.set(s,s,s); mk.ring.material.opacity=isNext?0.45+0.4*(0.5+0.5*Math.sin(clock.elapsedTime*3)):0.3; }
-      if(mk.med){ const ms=isNext?1+Math.sin(clock.elapsedTime*3)*0.11:1; mk.med.scale.set(ms,ms,ms); }
-      if(world.scene==="island" && !done){ const q=to3(MARK_POS[mk.i].x,MARK_POS[mk.i].y); const dd=Math.hypot(player.pos.x-q.x,player.pos.z-q.z); if(dd<bestd){bestd=dd;best=mk.i;} } });
-    if(world.lock>=0){ const q=to3(MARK_POS[world.lock].x,MARK_POS[world.lock].y); if(Math.hypot(player.pos.x-q.x,player.pos.z-q.z)>7) world.lock=-1; }
-    if(world.scene==="island" && best>=0 && bestd<6.5){ const mk=markers.find(m=>m.i===best); oPrompt.style.display="block"; oPrompt.textContent="Walk closer to open "+mk.code+": "+MARKER_NAME[mk.i];
-      if(bestd<3.4 && best!==world.lock && !world.paused) openMarker(best); }
-    const isle=world.scene==="island"; const pPos=isle?to3(825,560):{x:0,z:16}; const pd=Math.hypot(player.pos.x-pPos.x,player.pos.z-pPos.z);
-    if(pd<3.2){ if(!world.portalLock){ world.scene=isle?"studio":"island"; applyScene();
-      if(world.scene==="studio"){ player.pos.set(0,0,8); player.h=Math.PI; } else { const s2=to3(825,560); player.pos.set(s2.x*0.9,0,s2.z*0.9); player.h=Math.atan2(-s2.x,-s2.z); }
-      world.portalLock=true; world.joy=null; toast(world.scene==="studio"?"Inside the LED-volume studio. Walk back through the orange door to return.":"Back on the island"); } }
-    else world.portalLock=false;
-    if(!world.allDone && S.game.choices.every(c=>c!=null)){ world.allDone=true; toast("All ten stops done. Press Finish to see your results."); }
-    if(water.material.map){ water.material.map.offset.x+=dt*0.02; water.material.map.offset.y+=dt*0.012; }
-    for(const b of birds){ const a=clock.elapsedTime*b.sp+b.ph; b.g.position.set(b.cx+Math.cos(a)*b.r, b.h+Math.sin(a*2)*1.2, b.cz+Math.sin(a)*b.r); b.g.rotation.y=-a; }
-    for(const c of crews){ const t=clock.elapsedTime;
-      if(c.hum){ c.g.rotation.y=c.br+Math.sin(t*c.sp*0.18+c.ph)*0.35; c.g.position.y=0; if(c.g.parent&&c.g.parent.visible) c.hum.update(t+c.ph); }
-      else { c.g.rotation.y=c.br+Math.sin(t*c.sp+c.ph)*0.55; c.g.position.y=Math.abs(Math.sin(t*c.sp*1.7+c.ph))*0.05; } }
-    for(const bl of bulbs){ bl.mat.emissiveIntensity=0.22+0.85*(0.5+0.5*Math.sin(clock.elapsedTime*bl.sp+bl.ph)); }
-    paintOverlays();
-  }
-  function loop(){ if(!world||!world.alive) return;
-    try{ const dt=Math.min(0.05,clock.getDelta()); if(!world.paused) update(dt); else paintOverlays(); renderer.render(scene,camera); }
-    catch(e){ console.error("3D loop error",e); stopWorld(); if(S.route==="game") renderWorld2D(); return; }
-    world.raf=requestAnimationFrame(loop); }
-  applyScene();
-  { const z=world.zoom||1; camera.position.copy(player.pos.clone().addScaledVector(fwdVec(),-14*z).add(new T.Vector3(0,8.5*z,0))); } camera.lookAt(player.pos.clone().add(new T.Vector3(0,2.3,0)));
-  paintOverlays(); world.raf=requestAnimationFrame(loop);
-  world.refreshMarker=(i)=>{ const mk=markers.find(m=>m.i===i); if(mk){ mk.signMat.map=texSign(MARKER_NAME[i],mk.code,"#"+(MARKER_COL[i]||"f2a65a"),true); mk.signMat.needsUpdate=true;
-    if(mk.med&&mk.med.userData.medMat){ mk.med.userData.medMat.map=texGate(i+1,"#"+(MARKER_COL[i]||"f2a65a"),"done"); mk.med.userData.medMat.needsUpdate=true; } } };
-  world.goTo=(i)=>{ if(world.scene!=="island"){ world.scene="island"; applyScene(); } const q=to3(MARK_POS[i].x,MARK_POS[i].y); player.goM=(S.game.choices[i]==null)?i:null; player.tgt=new T.Vector3(q.x,0,q.z); world.paused=false; };
-  world.goDoor=()=>{ if(world.scene!=="island") return; const d=to3(825,560); player.goM=null; player.tgt=new T.Vector3(d.x,0,d.z); world.paused=false; };
-  if(!S.game.guideSeen2) setTimeout(showGuide,350);
-}
-
-function renderWorld2D(){
-  const G=LOCATION_GAME, av=AVATARS.find(a=>a.id===S.game.avatar)||AVATARS[0];
-  dock.classList.remove("hide");
-  dock.innerHTML=`<button class="btn" id="wExit">Leave</button><button class="btn" id="wCam"></button><button class="btn" id="zOut" title="Wider view" aria-label="Wider view">−</button><button class="btn" id="zIn" title="Closer view" aria-label="Closer view">+</button><span class="grow"></span><button class="btn primary" id="wFinish">Finish</button>`;
-  screen.innerHTML=`
-    <div class="worldhud">
-      <span>${esc(av.name)} · ${esc(av.role)}</span>
-      <span class="sc" id="wScore">${gameScore()}/50</span>
-      <span class="hint">Drag on the left half to move, on the right half to look</span>
-    </div>
-    <div class="worldwrap"><canvas id="gcanvas"></canvas></div>
-    <p class="small" style="margin-top:8px">Walk the island in first person, visit all ten stops, then select <b>Finish</b>. The studio door takes you into the LED stage to see the same beach made virtually. On a laptop: <b>W/S</b> move, <b>A/D</b> or <b>←/→</b> turn.</p>
-  `;
-  $("#wExit").onclick=()=>{ stopWorld(); S.route="onboard"; save(); render(); };
-  $("#wFinish").onclick=()=>{ S.game.finished=true; stopWorld(); save(); render(); };
-  function camLabel(){ $("#wCam").textContent = world.cam==="follow" ? "Camera: behind" : "Camera: first person"; }
-  $("#wCam").onclick=()=>{ if(!world) return; world.cam = world.cam==="follow"?"fp":"follow"; S.game.cam=world.cam; save(); camLabel(); };
-  function setZoom2d(out){ world.back2d=Math.round(Math.max(150,Math.min(950,(world.back2d||S.game.back2d||360)+(out?120:-120))));
-    FOV=Math.round(Math.max(1.0,Math.min(2.2,FOV+(out?0.10:-0.10)))*100)/100; CULL=FOV/2+0.4;
-    S.game.back2d=world.back2d; S.game.fov2d=FOV; save(); if(typeof fit==="function") fit();
-    if(typeof toast==="function") toast((out?"Pulled back":"Closer")+" · dist "+world.back2d); }
-  { const zo=$("#zOut"), zi=$("#zIn"); if(zo) zo.onclick=()=>setZoom2d(true); if(zi) zi.onclick=()=>setZoom2d(false); }
-
-  const cv=$("#gcanvas"), ctx=cv.getContext("2d");
-  let FOV=1.5, CULL=FOV/2+0.4; const CAMH=42;
-  const player={ x:PORTAL.x-120, y:PORTAL.y-150, a:-Math.PI/2, bob:0, moving:false };
-  // face island centre on spawn
-  player.a=Math.atan2(ISLAND.cy-player.y, ISLAND.cx-player.x);
-  world={ alive:true, paused:false, scene:"island", lock:-1, portalLock:true, allDone:false,
-          t:0, dpr:1, cssW:0, cssH:0, keys:{}, ptr:{}, movePtr:null, hits:[], prompt:null,
-          cam:(S.game.cam==="fp"?"fp":"follow") };
-  camLabel();
-
-  function fit(){
-    const rect=cv.parentElement.getBoundingClientRect();
-    const cssW=Math.max(280, rect.width||320);
-    const cssH=Math.max(320, Math.min(cssW*0.74, (window.innerHeight||640)-230));
-    const dpr=Math.min(window.devicePixelRatio||1,2);
-    cv.style.height=cssH+"px";
-    cv.width=Math.round(cssW*dpr); cv.height=Math.round(cssH*dpr);
-    world.dpr=dpr; world.cssW=cssW; world.cssH=cssH;
-    world.focal=(cssW*0.5)/Math.tan(FOV/2);
-  }
-  fit();
-  world.rz=()=>{ if(world) fit(); };
-  window.addEventListener("resize",world.rz);
-
-  // ---------- scene objects ----------
-  function islandObjects(){
-    const o=[];
-    [[150,250],[850,300],[420,560],[680,150],[180,470],[760,470],[560,560],[330,200],[120,360]]
-      .forEach(p=>o.push({x:p[0],y:p[1],kind:"emoji",glyph:"🌴",h:172}));
-    [[640,440],[300,470]].forEach(p=>o.push({x:p[0],y:p[1],kind:"emoji",glyph:"🪨",h:64}));
-    o.push({x:500,y:330,kind:"emoji",glyph:"🏠",h:214});
-    o.push({x:PORTAL.x,y:PORTAL.y,kind:"portal",glyph:"S",label:"Studio",col:"#52b6c4",h:188});
-    LOCATION_GAME.markers.forEach((m,i)=>o.push({x:MARK_POS[i].x,y:MARK_POS[i].y,kind:"marker",i:i,glyph:String(i+1),label:m.code,h:150}));
-    return o;
-  }
-  function studioObjects(){
-    const o=[];
-    o.push({x:500,y:110,kind:"ledwall",w:540,h:250});
-    o.push({x:420,y:470,kind:"emoji",glyph:"🎥",h:120});
-    o.push({x:650,y:480,kind:"emoji",glyph:"📦",h:84});
-    o.push({x:500,y:330,kind:"sign",glyph:"=",label:"Baseline "+VP_BASELINE,col:"#6fcf73",h:150});
-    o.push({x:STUDIO_PORTAL.x,y:STUDIO_PORTAL.y,kind:"portal",glyph:"I",label:"To the island",col:"#f2a65a",h:196});
-    return o;
-  }
-
-  function clampScene(p){
-    if(world.scene==="island"){
-      const dx=(p.x-ISLAND.cx)/ISLAND.rx, dy=(p.y-ISLAND.cy)/ISLAND.ry, d=dx*dx+dy*dy;
-      if(d>1){ const f=Math.sqrt(d); p.x=ISLAND.cx+(p.x-ISLAND.cx)/f; p.y=ISLAND.cy+(p.y-ISLAND.cy)/f; }
-    } else { p.x=Math.max(110,Math.min(890,p.x)); p.y=Math.max(190,Math.min(600,p.y)); }
-  }
-  function norm(x){ while(x>Math.PI)x-=2*Math.PI; while(x<-Math.PI)x+=2*Math.PI; return x; }
-
-  // ---------- input ----------
-  function half(clientX){ const r=cv.getBoundingClientRect(); return (clientX-r.left) < world.cssW/2 ? "move":"look"; }
-  cv.addEventListener("pointerdown",e=>{
-    if(world.paused) return;
-    const role=half(e.clientX);
-    world.ptr[e.pointerId]={ role, sx:e.clientX, sy:e.clientY, cx:e.clientX, cy:e.clientY, lastX:e.clientX, moved:false };
-    if(role==="move") world.movePtr=e.pointerId;
-    try{ cv.setPointerCapture(e.pointerId); }catch(_){}
-  });
-  world.pm=e=>{
-    const p=world.ptr[e.pointerId]; if(!p) return;
-    if(Math.hypot(e.clientX-p.sx,e.clientY-p.sy)>8) p.moved=true;
-    p.cx=e.clientX; p.cy=e.clientY;
-    if(p.role==="look"){ player.a=norm(player.a + (e.clientX-p.lastX)*0.0052); p.lastX=e.clientX; }
-  };
-  world.pu=e=>{
-    const p=world.ptr[e.pointerId]; if(!p) return;
-    if(!p.moved){ // tap → examine a signpost under the finger
-      const r=cv.getBoundingClientRect(), hx=e.clientX-r.left, hy=e.clientY-r.top;
-      for(const h of world.hits){ if(h.i!=null && S.game.choices[h.i]==null && hx>=h.x&&hx<=h.x+h.w&&hy>=h.y&&hy<=h.y+h.hh){
-        const d=Math.hypot(player.x-MARK_POS[h.i].x, player.y-MARK_POS[h.i].y); if(d<200){ openMarker(h.i); break; } } }
-    }
-    if(world.movePtr===e.pointerId) world.movePtr=null;
-    delete world.ptr[e.pointerId];
-  };
-  window.addEventListener("pointermove",world.pm);
-  window.addEventListener("pointerup",world.pu);
-  world.kd=e=>{ const k=e.key.toLowerCase();
-    if(["w","s","a","d","arrowup","arrowdown","arrowleft","arrowright","q","e"].includes(k)){ world.keys[k]=true; e.preventDefault(); } };
-  world.ku=e=>{ world.keys[e.key.toLowerCase()]=false; };
-  window.addEventListener("keydown",world.kd); window.addEventListener("keyup",world.ku);
-
-  // ---------- update ----------
-  function update(dt){
-    const k=world.keys, SP=158, TURN=2.3;
-    let fwd=0, strafe=0;
-    if(k["w"]||k["arrowup"])fwd+=1; if(k["s"]||k["arrowdown"])fwd-=1;
-    if(k["arrowleft"]||k["a"]) player.a=norm(player.a-TURN*dt);
-    if(k["arrowright"]||k["d"]) player.a=norm(player.a+TURN*dt);
-    if(k["q"])strafe-=1; if(k["e"])strafe+=1;
-    if(world.movePtr!=null){ const p=world.ptr[world.movePtr]; if(p){
-      fwd += Math.max(-1,Math.min(1,(p.sy-p.cy)/46));
-      strafe += Math.max(-1,Math.min(1,(p.cx-p.sx)/46)); } }
-    const mag=Math.hypot(fwd,strafe);
-    if(mag>0.02){
-      const fx=Math.cos(player.a), fy=Math.sin(player.a), rx=Math.cos(player.a+Math.PI/2), ry=Math.sin(player.a+Math.PI/2);
-      player.x += (fx*fwd + rx*strafe)*SP*dt;
-      player.y += (fy*fwd + ry*strafe)*SP*dt;
-      player.moving=true; player.bob+=dt*7;
-    } else player.moving=false;
-    clampScene(player);
-
-    // portal
-    const portal = world.scene==="island"?PORTAL:STUDIO_PORTAL;
-    const pd=Math.hypot(player.x-portal.x, player.y-portal.y);
-    if(pd<48){ if(!world.portalLock){
-      world.scene = world.scene==="island"?"studio":"island";
-      if(world.scene==="studio"){ player.x=500; player.y=560; }
-      else { player.x=PORTAL.x-120; player.y=PORTAL.y-150; }
-      player.a=Math.atan2((world.scene==="studio"?160:ISLAND.cy)-player.y,(world.scene==="studio"?500:ISLAND.cx)-player.x);
-      world.portalLock=true; world.keys={}; world.movePtr=null;
-      toast(world.scene==="studio"?"Inside the LED-volume studio. Walk back through the orange door to return.":"Back on the island");
-    }} else world.portalLock=false;
-
-    // nearest undone marker (island), with facing
-    world.prompt=null;
-    if(world.scene==="island" && !world.paused){
-      let best=-1,bestd=1e9;
-      LOCATION_GAME.markers.forEach((m,i)=>{ if(S.game.choices[i]!=null) return;
-        const dx=MARK_POS[i].x-player.x, dy=MARK_POS[i].y-player.y, d=Math.hypot(dx,dy);
-        const ang=Math.abs(norm(Math.atan2(dy,dx)-player.a));
-        if(d<78 && ang<0.7 && d<bestd){ best=i; bestd=d; } });
-      if(world.lock>=0){ const d=Math.hypot(player.x-MARK_POS[world.lock].x, player.y-MARK_POS[world.lock].y); if(d>92) world.lock=-1; }
-      if(best>=0){ world.prompt=LOCATION_GAME.markers[best].code; if(bestd<40 && best!==world.lock) openMarker(best); }
-    }
-    if(!world.allDone && S.game.choices.every(c=>c!=null)){ world.allDone=true; toast("All ten stops done. Press Finish to see your results."); }
-    const sc=$("#wScore"); if(sc) sc.textContent=gameScore()+" of 50";
-  }
-
-  // ---------- draw ----------
-  function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
-
-  function draw(){
-    const c=ctx, W=world.cssW, H=world.cssH;
-    c.save(); c.scale(world.dpr,world.dpr);
-    const bob=player.moving?Math.sin(player.bob)*2.2:0;
-    const hz=H*0.52+bob;
-    const isle=world.scene==="island";
-
-    // camera: first-person (POV) or follow-cam (trailing the visible avatar)
-    const follow=world.cam==="follow";
-    const fxh=Math.cos(player.a), fyh=Math.sin(player.a), rxh=Math.cos(player.a+Math.PI/2), ryh=Math.sin(player.a+Math.PI/2);
-    const BACK=(world.back2d||180), SIDE=22, camA=player.a;
-    const camX=follow? player.x-fxh*BACK+rxh*SIDE : player.x;
-    const camY=follow? player.y-fyh*BACK+ryh*SIDE : player.y;
-    const camH=follow? 74 : CAMH;
-
-    // sky
-    const sky=c.createLinearGradient(0,0,0,hz);
-    if(isle){ sky.addColorStop(0,"#7fc7d6"); sky.addColorStop(1,"#cfe9e4"); }
-    else { sky.addColorStop(0,"#0c0e13"); sky.addColorStop(1,"#1a1e26"); }
-    c.fillStyle=sky; c.fillRect(0,0,W,hz);
-    // sun (island)
-    if(isle){ const sa=norm(-2.2-camA); if(Math.abs(sa)<1.0){ const sx=W/2+Math.tan(sa)*world.focal;
-      c.fillStyle="rgba(255,226,150,.95)"; c.beginPath(); c.arc(sx,hz-H*0.26,H*0.05,0,7); c.fill();
-      c.globalAlpha=.18; c.beginPath(); c.arc(sx,hz-H*0.26,H*0.1,0,7); c.fill(); c.globalAlpha=1; } }
-    // sea strip
-    c.fillStyle=isle?"#2f8aa0":"#11151c"; c.fillRect(0,hz-5,W,6);
-    // ground
-    const gr=c.createLinearGradient(0,hz,0,H);
-    if(isle){ gr.addColorStop(0,"#e3cd9f"); gr.addColorStop(1,"#c8ab73"); }
-    else { gr.addColorStop(0,"#1c2029"); gr.addColorStop(1,"#0e1116"); }
-    c.fillStyle=gr; c.fillRect(0,hz,W,H-hz);
-    if(!isle){ c.strokeStyle="rgba(120,160,200,.10)"; c.lineWidth=1;
-      for(let i=1;i<8;i++){ const yy=hz+(H-hz)*(i/8)*(i/8); c.beginPath(); c.moveTo(0,yy); c.lineTo(W,yy); c.stroke(); } }
-
-    // collect + sort billboards (avatar added in follow-cam)
-    const list=isle?islandObjects():studioObjects();
-    if(follow) list.push({x:player.x,y:player.y,kind:"avatar",h:88});
-    const objs=list.map(o=>{
-      const dx=o.x-camX, dy=o.y-camY, dist=Math.max(1,Math.hypot(dx,dy));
-      const ang=norm(Math.atan2(dy,dx)-camA);
-      return {o,dist,ang};
-    }).filter(p=>Math.abs(p.ang)<CULL).sort((a,b)=>b.dist-a.dist);
-
-    world.hits=[];
-    for(const p of objs){
-      const sx=W/2+Math.tan(p.ang)*world.focal;
-      const baseY=hz+(camH*world.focal)/p.dist;
-      const sh=(p.o.h*world.focal)/p.dist;
-      drawObject(c,p.o,sx,baseY,sh,p.dist);
-    }
-
-    // reticle + prompt
-    c.fillStyle="rgba(237,230,216,.5)"; c.beginPath(); c.arc(W/2,hz+ (H-hz)*0.05,2.5,0,7); c.fill();
-    if(world.prompt){ const t="Walk closer to open "+world.prompt; c.font="700 14px "+CF; const tw=c.measureText(t).width;
-      c.fillStyle="rgba(20,17,15,.82)"; rr(c,W/2-tw/2-12,H-58,tw+24,28,8); c.fill();
-      c.fillStyle="#6fcf73"; c.textAlign="center"; c.textBaseline="middle"; c.fillText(t,W/2,H-44); }
-
-    drawMeter(c); drawMinimap(c);
-    // left move-stick feedback
-    if(world.movePtr!=null){ const pt=world.ptr[world.movePtr]; if(pt){ const r=cv.getBoundingClientRect();
-      const ox=pt.sx-r.left, oy=pt.sy-r.top, kx=pt.cx-r.left, ky=pt.cy-r.top;
-      c.strokeStyle="rgba(237,230,216,.4)"; c.lineWidth=2; c.beginPath(); c.arc(ox,oy,30,0,7); c.stroke();
-      c.fillStyle="rgba(111,207,115,.65)"; c.beginPath();
-      c.arc(ox+Math.max(-30,Math.min(30,kx-ox)),oy+Math.max(-30,Math.min(30,ky-oy)),14,0,7); c.fill(); } }
-    c.restore();
-  }
-
-  function icon(c,glyph,x,y,size){ // letters and numbers as text; scenery as simple shapes (no emoji)
-    if(/^[0-9A-Za-z=✓]/.test(glyph)){ c.font="700 "+size+"px "+CF; c.textAlign="center"; c.textBaseline="alphabetic"; c.fillStyle="#1d201b"; c.fillText(glyph,x,y); return; }
-    c.fillStyle=glyph==="🌴"?"rgba(44,122,69,.85)":"rgba(90,80,64,.8)"; c.beginPath(); c.ellipse(x,y-size*0.45,size*0.32,size*0.42,0,0,7); c.fill(); }
-
-  function drawObject(c,o,sx,baseY,sh,dist){
-    // shadow
-    c.save(); c.globalAlpha=.22; c.fillStyle="#000"; c.beginPath(); c.ellipse(sx,baseY,Math.max(6,sh*0.22),Math.max(3,sh*0.08),0,0,7); c.fill(); c.restore();
-    if(o.kind==="avatar"){
-      const w=sh*0.4, top=baseY-sh*0.88, bobv=player.moving?Math.sin(player.bob)*sh*0.03:0;
-      const swing=player.moving?Math.sin(player.bob)*w*0.22:0, lw=w*0.32, lh=sh*0.4;
-      c.fillStyle="#2c2620";
-      rr(c,sx-lw-w*0.04+swing, baseY-lh, lw, lh, lw*0.35); c.fill();
-      rr(c,sx+w*0.04-swing, baseY-lh, lw, lh, lw*0.35); c.fill();
-      c.fillStyle=av.color; rr(c,sx-w/2,top+bobv,w,sh*0.5,w*0.3); c.fill();           // back of body
-      c.fillStyle="rgba(0,0,0,.16)"; rr(c,sx-w*0.24,top+sh*0.12+bobv,w*0.48,sh*0.26,5); c.fill(); // pack
-      c.fillStyle="#e8c39a"; c.beginPath(); c.arc(sx,top-sh*0.02+bobv,w*0.33,0,7); c.fill(); // head
-      c.fillStyle="#3a2c1d"; c.beginPath(); c.arc(sx,top-sh*0.05+bobv,w*0.35,Math.PI*0.85,Math.PI*2.15); c.fill(); // hair
-      return;
-    }
-    if(o.kind==="emoji"){ icon(c,o.glyph,sx,baseY,Math.max(10,sh)); return; }
-    if(o.kind==="ledwall"){ const w=(o.w*world.focal)/dist, x=sx-w/2, y=baseY-sh, h=sh;
-      const g=c.createLinearGradient(0,y,0,y+h*0.82); g.addColorStop(0,"#6fd0e0"); g.addColorStop(.6,"#bfe6c8"); g.addColorStop(1,"#e9d4a8");
-      c.fillStyle=g; rr(c,x,y,w,h*0.82,6); c.fill();
-      c.fillStyle="#ffd98a"; c.beginPath(); c.arc(sx,y+h*0.3,Math.max(5,w*0.05),0,7); c.fill();
-      c.fillStyle="#0e1116"; c.fillRect(x,y+h*0.82,w,h*0.18);
-      c.strokeStyle="#2a2f3a"; c.lineWidth=Math.max(2,w*0.012); rr(c,x,y,w,h*0.82,6); c.stroke();
-      c.fillStyle="rgba(20,17,15,.7)"; c.font="700 "+Math.max(8,sh*0.06)+"px "+CF; c.textAlign="center"; c.textBaseline="middle";
-      c.fillStyle="#1a2230"; c.fillText("LED volume: virtual beach",sx,y+h*0.9); return; }
-    // marker signpost / sign / portal: post + panel
-    const done=o.kind==="marker" && S.game.choices[o.i]!=null;
-    const col=done?"#6fcf73":(o.col||"#f2d27a");
-    const postW=Math.max(2,sh*0.05), panelW=Math.max(28,sh*0.62), panelH=Math.max(20,sh*0.34);
-    const postTop=baseY-sh*0.55;
-    c.fillStyle="#6b563c"; c.fillRect(sx-postW/2,postTop,postW,baseY-postTop);
-    const px=sx-panelW/2, py=postTop-panelH*0.72;
-    c.fillStyle="rgba(20,17,15,.78)"; rr(c,px,py,panelW,panelH,7); c.fill();
-    c.strokeStyle=col; c.lineWidth=Math.max(1.5,sh*0.018); rr(c,px,py,panelW,panelH,7); c.stroke();
-    icon(c,done?"✓":o.glyph,sx,py+panelH*0.62,Math.max(12,panelH*0.5));
-    c.fillStyle=col; c.font="700 "+Math.max(7,panelH*0.2)+"px "+CF; c.textAlign="center"; c.textBaseline="alphabetic";
-    c.fillText(o.label,sx,py+panelH-4);
-    if(o.kind==="marker"){ world.hits.push({x:px,y:py,w:panelW,hh:panelH+(baseY-postTop),i:o.i}); }
-    if(o.kind==="portal"){ c.globalAlpha=.5; c.fillStyle=col; rr(c,px-3,py-3,panelW+6,panelH+6,9); c.globalAlpha=1; }
-  }
-
-  function drawMeter(c){
-    const loc=locFootprint(), w=150, x=12, y=12;
-    c.save();
-    c.fillStyle="rgba(20,17,15,.78)"; rr(c,x,y,w+16,52,9); c.fill();
-    c.strokeStyle="#3a3128"; c.lineWidth=1; c.stroke();
-    c.fillStyle="#a89a86"; c.font="700 9px "+CF; c.textAlign="left"; c.textBaseline="alphabetic";
-    c.fillText("Location "+loc+" points",x+8,y+15);
-    const bx=x+8,bw=w;
-    c.fillStyle="#0c0a08"; rr(c,bx,y+19,bw,8,4); c.fill();
-    const grd=c.createLinearGradient(bx,0,bx+bw,0); grd.addColorStop(0,"#6fcf73"); grd.addColorStop(.55,"#d9c25a"); grd.addColorStop(1,"#f2a65a");
-    c.fillStyle=grd; rr(c,bx,y+19,Math.max(4,bw*loc/LOC_MAX),8,4); c.fill();
-    const vpx=bx+bw*VP_BASELINE/LOC_MAX; c.fillStyle="#ede6d8"; c.fillRect(vpx-1,y+17,2,12);
-    c.fillStyle="#52b6c4"; c.font="700 9px "+CF; c.fillText("Studio baseline "+VP_BASELINE+" points",x+8,y+44);
-    c.restore();
-  }
-  function drawMinimap(c){
-    if(world.scene!=="island") return;
-    const W=world.cssW, S0=Math.min(118,W*0.32), x=W-S0-12, y=12, pad=10;
-    c.save();
-    c.fillStyle="rgba(20,17,15,.72)"; rr(c,x,y,S0,S0,10); c.fill(); c.strokeStyle="#3a3128"; c.lineWidth=1; c.stroke();
-    const mx=v=>x+pad+(v/1000)*(S0-2*pad), my=v=>y+pad+(v/680)*(S0-2*pad);
-    c.strokeStyle="rgba(159,191,106,.6)"; c.lineWidth=1.5; c.beginPath();
-    c.ellipse(mx(ISLAND.cx),my(ISLAND.cy),(ISLAND.rx/1000)*(S0-2*pad),(ISLAND.ry/680)*(S0-2*pad),0,0,7); c.stroke();
-    MARK_POS.forEach((p,i)=>{ c.fillStyle=S.game.choices[i]!=null?"#6fcf73":"#f2d27a"; c.beginPath(); c.arc(mx(p.x),my(p.y),2.4,0,7); c.fill(); });
-    c.fillStyle="#52b6c4"; c.beginPath(); c.arc(mx(PORTAL.x),my(PORTAL.y),2.6,0,7); c.fill();
-    // player triangle
-    const px=mx(player.x), py=my(player.y), a=player.a;
-    c.fillStyle="#ede6d8"; c.beginPath();
-    c.moveTo(px+Math.cos(a)*6,py+Math.sin(a)*6);
-    c.lineTo(px+Math.cos(a+2.5)*4,py+Math.sin(a+2.5)*4);
-    c.lineTo(px+Math.cos(a-2.5)*4,py+Math.sin(a-2.5)*4);
-    c.closePath(); c.fill();
-    c.restore();
-  }
-
-  // ---------- loop ----------
-  let last=performance.now();
-  function loop(now){
-    if(!world||!world.alive) return;
-    const dt=Math.min(0.05,(now-last)/1000); last=now; world.t+=dt;
-    if(!world.paused) update(dt);
-    draw();
-    world.raf=requestAnimationFrame(loop);
-  }
-  world.raf=requestAnimationFrame(loop);
-}
-/* in-world decision modal for a point of contact */
-function openMarker(i){
-  if(!world) return;
-  if(world.is3d && !S.game.tipSeen && document.getElementById("guide")){ S.game.tipSeen=true; save();
-    showHost([{t:"This is your first stop. Read the question, compare the options (some use AI), then choose one. Do the same at all ten."}],
-      {button:"Got it", onClose:()=>openMarker(i)}); return; }
-  world.paused=true; world.lock=i; world.keys={}; world.movePtr=null; world.ptr={};
-  if(world.is3d && openPano(i)) return;
-  const m=LOCATION_GAME.markers[i], pos=MARK_POS[i];
-  const host=document.getElementById("app");
-  const wrap=document.createElement("div"); wrap.className="gmodal"; wrap.id="gmodal";
-  wrap.innerHTML=`<div class="sheet">
-    <div class="mh"><div><div class="cd">${esc(m.code)} of 10 · ${esc(MARKER_NAME[i])}</div></div><button class="xclose" id="mX" title="Keep exploring" aria-label="Keep exploring">✕</button></div>
-    <h3>${esc(m.title)}</h3>
-    <p class="mq">${esc(m.q)}</p>
-    <div id="mopts">${m.opts.map((o,k)=>`<button class="opt" data-k="${k}">
-      <span class="mk"></span><span class="ot">${esc(o.l)}</span><span class="pe">${o.p} of 5</span></button>`).join("")}</div>
-    <div id="mfb"></div>
-    <button class="close" id="mClose">Decide later</button>
-  </div>`;
-  host.appendChild(wrap);
-  const finish=()=>{ wrap.remove(); world.paused=false; };
-  $("#mClose",wrap).onclick=finish;
-  $("#mX",wrap).onclick=finish;
-  wrap.addEventListener("click",(e)=>{ if(e.target===wrap) finish(); });   // click/tap outside the sheet closes it
-  wrap.querySelectorAll(".opt").forEach(b=> b.onclick=()=>{
-    const k=+b.dataset.k, o=m.opts[k];
-    S.game.choices[i]=k; save();
-    if(world&&world.refreshMarker) world.refreshMarker(i);
-    wrap.querySelectorAll(".opt").forEach(x=>{ x.setAttribute("aria-pressed", x===b); x.disabled=true; });
-    $("#mfb",wrap).innerHTML=`<div class="feedback"><span class="p">+${o.p} points.</span> ${esc(o.why)}</div>
-      <button class="btn primary block" id="mGo" style="margin-top:12px">Keep exploring</button>`;
-    $("#mGo",wrap).onclick=finish;
-    $("#mClose",wrap).style.display="none";
-  });
-}
-
-
-// ---- immersive 360° photo at each location door ----
-const PANO_SLUG=["lookout","jetty","cargo","power","villa","crew","catering","shoreline","lighting","tech"];
-let PANO=null;
-function panoInit(){
-  if(PANO) return PANO;
-  const T=window.THREE;
-  const root=document.createElement("div"); root.id="panoRoot"; root.className="panoRoot hide";
-  root.innerHTML=`<canvas id="panoCanvas"></canvas>
-    <div class="panoTop"><button class="panoBack" id="panoBack">← Back to the island</button><div class="panoName" id="panoName"></div></div>
-    <div class="panoHint" id="panoHint">Drag to look around</div>
-    <div class="panoDec" id="panoDec"></div>`;
-  document.body.appendChild(root);
-  const canvas=root.querySelector("#panoCanvas");
-  const r=new T.WebGLRenderer({canvas,antialias:true}); r.setClearColor(0x0c130f,1); r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  if('outputEncoding' in r) r.outputEncoding=T.sRGBEncoding;
-  const sc=new T.Scene(); const cam=new T.PerspectiveCamera(74,1,0.1,1100);
-  const geo=new T.SphereGeometry(500,60,40); geo.scale(-1,1,1);
-  const mat=new T.MeshBasicMaterial({color:0x16201a}); sc.add(new T.Mesh(geo,mat));
-  const st={root,r,sc,cam,mat,loader:new T.TextureLoader(),lon:90,lat:0,down:false,px:0,py:0,lon0:0,lat0:0,raf:0,run:false};
-  st.size=()=>{ const w=root.clientWidth||window.innerWidth, h=root.clientHeight||window.innerHeight; cam.aspect=w/h; cam.updateProjectionMatrix(); r.setSize(w,h); };
-  canvas.addEventListener("pointerdown",e=>{ st.down=true; st.px=e.clientX; st.py=e.clientY; st.lon0=st.lon; st.lat0=st.lat; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener("pointermove",e=>{ if(!st.down) return; st.lon=st.lon0-(e.clientX-st.px)*0.16; st.lat=Math.max(-85,Math.min(85,st.lat0+(e.clientY-st.py)*0.16)); });
-  canvas.addEventListener("pointerup",()=>st.down=false); canvas.addEventListener("pointercancel",()=>st.down=false);
-  window.addEventListener("resize",()=>{ if(st.run) st.size(); });
-  root.querySelector("#panoBack").onclick=hidePano;
-  st.loop=function(){ if(!st.run) return; st.raf=requestAnimationFrame(st.loop);
-    const phi=(90-st.lat)*Math.PI/180, th=st.lon*Math.PI/180;
-    cam.lookAt(new T.Vector3(Math.sin(phi)*Math.cos(th),Math.cos(phi),Math.sin(phi)*Math.sin(th)));
-    r.render(sc,cam); };
-  PANO=st; return st;
-}
-function openPano(i){
-  let st; try{ st=panoInit(); }catch(e){ return false; }
-  const slug=PANO_SLUG[i]||("loc"+i);
-  st.root.classList.remove("hide"); st.size(); st.lon=90; st.lat=0;
-  const hint=st.root.querySelector("#panoHint"); hint.style.display=""; hint.textContent="Drag to look around";
-  st.mat.color.set(0xffffff);
-  st.loader.load("../desert-island/p_"+slug+".jpg",
-    tex=>{ if('sRGBEncoding' in window.THREE) tex.encoding=window.THREE.sRGBEncoding; const old=st.mat.map; st.mat.map=tex; st.mat.needsUpdate=true; if(old) old.dispose(); },
-    undefined,
-    ()=>{ const old=st.mat.map; st.mat.map=null; st.mat.color.set(0x16201a); st.mat.needsUpdate=true; if(old) old.dispose(); hint.textContent="The 360° photo for this stop could not be loaded."; });
-  st.root.querySelector("#panoName").textContent=MARKER_NAME[i]||"";
-  buildPanoDecision(i);
-  if(!st.run){ st.run=true; st.loop(); }
-  return true;
-}
-function hidePano(){ if(!PANO) return; PANO.run=false; if(PANO.raf) cancelAnimationFrame(PANO.raf); PANO.root.classList.add("hide"); if(window.world) world.paused=false; }
-function buildPanoDecision(i){
-  const m=LOCATION_GAME.markers[i], dec=PANO.root.querySelector("#panoDec"), chosen=S.game.choices[i];
-  dec.scrollTop=0;
-  dec.innerHTML=`<div class="pdc">${esc(m.code)} of 10</div>
-    <h3>${esc(m.title)}</h3><p class="pdq">${esc(m.q)}</p>
-    <div id="pdOpts">${m.opts.map((o,k)=>`<button class="pdOpt${chosen===k?' sel':''}" data-k="${k}"><span>${esc(o.l)}</span><b>${o.p} of 5</b></button>`).join("")}</div>
-    <div class="pdFb" id="pdFb"></div>
-    <button class="pdLater" id="pdLater">${chosen!=null?"Keep exploring →":"Decide later"}</button>`;
-  const btn=dec.querySelector("#pdLater"); btn.onclick=hidePano;
-  if(chosen!=null){ const o=m.opts[chosen]; dec.querySelector("#pdFb").innerHTML=`<div class="fb"><b>+${o.p} points.</b> ${esc(o.why)}</div>`; }
-  dec.querySelectorAll(".pdOpt").forEach(b=> b.onclick=()=>{ const k=+b.dataset.k, o=m.opts[k];
-    S.game.choices[i]=k; save(); if(window.world&&world.refreshMarker) world.refreshMarker(i);
-    dec.querySelectorAll(".pdOpt").forEach(x=>x.classList.toggle("sel",x===b));
-    dec.querySelector("#pdFb").innerHTML=`<div class="fb"><b>+${o.p} points.</b> ${esc(o.why)}</div>`;
-    btn.textContent="Keep exploring →"; });
-}
 
 function renderSummary(){
   dock.classList.add("hide");
@@ -2275,13 +891,6 @@ function buildRecord(){
     if(sc!=null){ sum+=sc; n++; }
   });
   rec.overallScore = n? Math.round(sum/n):0;
-  // Location Shoot game results — always emit the same columns
-  const played = !!(S.game && S.game.done);
-  let lf=0; if(played) LOCATION_GAME.markers.forEach((m,i)=>{ const c=S.game.choices[i]; lf += (c==null?Math.max(...m.opts.map(o=>o.impact)):m.opts[c].impact); });
-  rec.gameScore = played ? (S.game.score + " / 50") : "not played";
-  rec.gameLocationFootprint = played ? lf : "";
-  rec.gameVPbaseline = played ? VP_BASELINE : "";
-  rec.gameChoices = played ? LOCATION_GAME.markers.map((m,i)=>{ const c=S.game.choices[i]; return m.code+":"+(c==null?"-":m.opts[c].p); }).join(" ") : "";
   return rec;
 }
 function toCSV(){
@@ -2315,7 +924,7 @@ async function submitResults(){
   const p=new URLSearchParams(location.search);
   const st=+p.get("station");
   const rp=p.get("rule"); if(rp==="on"||rp==="off"){ S.rule=(rp==="on"); save(); }
-  S.view="list";
+  S.view="list"; if(S.route==="game") S.route="onboard";
   if(S.student && st && STATIONS.find(x=>x.id===st)){ S.route="station"; S.current=st; }
   render();
 })();
