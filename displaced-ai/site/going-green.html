@@ -9,14 +9,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Displacement Machine">
 <meta property="og:title" content="Going Green · The Displacement Machine">
-<meta property="og:description" content="Going Green: a studio sustainability teaching tool. Students tour a remote island shoot in 360°, work through eight studio departments and decide how to cut the footprint.">
+<meta property="og:description" content="Teaching resources on greener film production: Island Shoot, a 3D game about one shoot day on an island, and Going Green, a question tool on eight studio departments.">
 <meta property="og:url" content="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/going-green.html">
 <meta property="og:image" content="https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A power station beside a data centre, a frame from the project's film From Virtual Production to AI">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Going Green: a studio sustainability teaching tool. Students tour a remote island shoot in 360°, work through eight studio departments and decide how to cut the footprint.">
+<meta name="description" content="Teaching resources on greener film production: Island Shoot, a 3D game about one shoot day on an island, and Going Green, a question tool on eight studio departments.">
 <style>
 @font-face{font-family:"Sofia Sans Extra Condensed";src:url(assets/fonts/sofia-sans-extra-condensed/sofia-sans-extra-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Sofia Sans Extra Condensed";src:url(assets/fonts/sofia-sans-extra-condensed/sofia-sans-extra-condensed-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
@@ -77,6 +77,20 @@ h1 .g{display:block;color:var(--hivis)}
 .roll .tri{width:0;height:0;border-left:15px solid currentColor;border-top:10px solid transparent;border-bottom:10px solid transparent}
 .ghost{font:700 1.3rem/1 var(--display);text-transform:uppercase;color:var(--chalk);text-decoration:none;border-bottom:2px solid var(--spike);padding-bottom:4px}
 .ghost:hover{color:var(--hivis)}
+
+/* Island Shoot opens the page */
+.gg-t{margin:14px 0 0;font:900 clamp(4.2rem,10vw,9rem)/.8 var(--display);text-transform:uppercase;color:var(--chalk)}
+.gg-t .g{display:block;color:var(--hivis)}
+.ig-hero{position:relative;display:flex;align-items:flex-end;min-height:min(88vh,820px);overflow:hidden}
+.ig-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 0}
+.ig-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(21,22,19,.96) 0,rgba(21,22,19,.5) 40%,rgba(21,22,19,0) 74%)}
+.ig-hero .wrap{position:relative;z-index:1;padding:90px 0 44px}
+.ig-hero .kicker{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.ig-hero .lede{max-width:46ch}
+.ig-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:26px 0 90px}
+.ig-pics figure{margin:0}.ig-pics img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.ig-pics figcaption{margin-top:9px;color:var(--chalk-2);font-size:.95rem}
+@media (max-width:760px){.ig-pics{grid-template-columns:1fr;padding-bottom:64px}.ig-hero::after{background:linear-gradient(0deg,rgba(21,22,19,.96) 0,rgba(21,22,19,.76) 50%,rgba(21,22,19,0) 80%)}}
 
 /* field monitor with the tool inside */
 .monitor{position:relative;background:#0a0a09;border:2px solid #000;box-shadow:0 0 0 1px #3a3c36, 0 30px 60px -20px rgba(0,0,0,.8);padding:10px;transform:rotate(1deg);margin:0}
@@ -254,15 +268,32 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <body data-page="teach-1">
 
 <main>
-<section class="hero floor" aria-labelledby="title">
+<section class="ig" aria-labelledby="title">
+  <div class="ig-hero">
+    <img src="assets/island-shoot/hero.webp" alt="An avatar in a yellow jacket stands in the power compound of an island film shoot, looking at generators, a battery trailer and a distribution board." width="1440" height="810">
+    <div class="wrap">
+      <p class="kicker"><b>Teaching resource 1</b> · 3D game, prototype</p>
+      <h1 id="title">Island <span class="g">Shoot</span></h1>
+      <p class="lede">Students spend one shoot day on an island with their own avatar, and decide how the film unit is powered, lit, moved, fed and protected from the weather.</p>
+      <div class="ctas"><a class="roll" href="island-shoot/index.html"><span class="tri" aria-hidden="true"></span>Play the game</a><a class="ghost" href="island-shoot.html">About the game</a></div>
+    </div>
+  </div>
+  <div class="wrap ig-pics">
+    <figure><img src="assets/island-shoot/jetty.webp" alt="The avatar on the jetty beside a buggy, a trailer and the boat crew" width="1440" height="810" loading="lazy"><figcaption>Kit comes off the boat at the jetty and has to reach the villa.</figcaption></figure>
+    <figure><img src="assets/island-shoot/villa.webp" alt="The villa set, with crew, lighting stands and stacked set walls in the yard" width="1440" height="810" loading="lazy"><figcaption>The villa, where three scenes are filmed during the day.</figcaption></figure>
+    <figure><img src="assets/island-shoot/storm.webp" alt="Rain over the villa in a storm, with the crew sheltering under a lit porch" width="1440" height="662" loading="lazy"><figcaption>A storm comes in the afternoon, and students can plan for it.</figcaption></figure>
+  </div>
+</section>
+
+<section class="hero floor" id="tool" aria-labelledby="gg-title" style="border-top:1px dashed var(--line-d)">
   <span class="spikemark" style="left:44%;top:84%;transform:rotate(12deg)" aria-hidden="true"></span>
   <span class="spikemark" style="right:4%;bottom:6%;--c:#e9eae3;transform:rotate(180deg) scale(.8)" aria-hidden="true"></span>
   <div class="wrap hero-grid">
     <div>
-      <p class="kicker"><b>Teaching resource 1</b> · for a 45–90 minute seminar · phone or laptop</p>
-      <h1 id="title">Going <span class="g">Green</span></h1>
+      <p class="kicker"><b>Question tool</b> · for a 45–90 minute seminar · phone or laptop</p>
+      <h2 class="gg-t" id="gg-title">Going <span class="g">Green</span></h2>
       <span class="tape">a studio sustainability field tool</span>
-      <p class="lede">Students walk through a film shoot on location and in the studio, and in each department they work out where the energy and waste come from and decide what to change.</p>
+      <p class="lede">The earlier teaching tool. Students answer written and multiple-choice questions about eight studio departments: where the energy and waste come from, and what they would change. It also has a simple 3D island with ten decisions.</p>
       <div class="ctas">
         <a class="roll" href="resources/going-green/index.html"><span class="tri" aria-hidden="true"></span>Open the tool</a>
         <a class="ghost" href="#order">How to run it in class</a>
@@ -270,20 +301,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     </div>
     <figure class="monitor">
       <div class="screen" id="screen">
-        <img src="assets/going-green/pano-power.webp" alt="Screenshot of the tool: the 360° view of the island's power compound, a solar array among palms, with a card asking where the shoot's power should come from." width="1600" height="1075">
+        <img src="assets/going-green/station-meter.webp" alt="Screenshot of the tool: a multiple-choice question at one studio station, with a chosen answer and a score" width="1160" height="700" style="object-position:50% 20%">
         <button class="golive" id="golive" type="button"><span class="tri" aria-hidden="true"></span>Try it here</button>
       </div>
-      <figcaption class="mon-bot"><span id="moncap">Screenshot: stop 4 of the 3D island game, the power compound.</span><a href="resources/going-green/index.html">Open full screen</a></figcaption>
+      <figcaption class="mon-bot"><span id="moncap">Screenshot: a question at one of the eight studio stations.</span><a href="resources/going-green/index.html">Open full screen</a></figcaption>
     </figure>
-  </div>
-</section>
-
-<section class="parts floor" aria-labelledby="ig-h">
-  <div class="wrap partgrid" style="align-items:center">
-    <a href="island-shoot.html"><img src="assets/island-shoot/jetty.webp" alt="The new game: an avatar on the island jetty beside a buggy, a trailer and the boat crew" width="1440" height="810" loading="lazy" style="width:100%;height:auto"></a>
-    <div class="sc-head" style="margin:0"><h2 id="ig-h">Island Shoot</h2>
-      <p>A 3D game that puts the island and the eight departments together. Students work through one shoot day with their own avatar and carry, plug in, light and pack things themselves. It is a prototype and still being tested.</p>
-      <p style="margin-top:22px"><a class="roll" href="island-shoot.html">About the game</a></p></div>
   </div>
 </section>
 
@@ -294,7 +316,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <div class="partgrid">
       <article class="part">
         <div class="ph"><img src="resources/going-green/led-wall.jpg" alt="The island jetty at sunset, cut from a 360° image" width="1024" height="312" loading="lazy" style="object-position:50% 50%"></div>
-        <div class="pb"><span class="num">Part 1</span><h3>Island shoot</h3>
+        <div class="pb"><span class="num">Part 1</span><h3>Ten island decisions</h3>
           <p>Students walk a character around a 3D island film shoot and make one decision at each of ten stops. A bar compares the footprint of their shoot with a studio version, in teaching points.</p>
           <a class="go" href="resources/going-green/index.html">Open the island</a></div>
       </article>
@@ -385,7 +407,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 
 <section class="order floor" id="order" aria-labelledby="order-h">
   <div class="wrap">
-    <div class="sc-head"><h2 id="order-h">Running a session</h2>
+    <div class="sc-head"><h2 id="order-h">Running a Going Green session</h2>
       <p>A suggested plan for one seminar. Adjust the times to your group.</p></div>
     <div class="sheet">
       <table>
@@ -454,7 +476,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 </section>
 </main>
 
-<footer><div class="wrap"><span>Going Green · studio sustainability field tool · teaching resource 1</span><span><a href="how-made.html">How this site was made</a> · screenshots taken from the tool · fonts: Sofia Sans Extra Condensed and Libre Franklin (SIL Open Font License)</span></div></footer>
+<footer><div class="wrap"><span>Island Shoot and Going Green · teaching resources</span><span><a href="how-made.html">How this site was made</a> · screenshots taken from the tool · fonts: Sofia Sans Extra Condensed and Libre Franklin (SIL Open Font License)</span></div></footer>
 
 <script>
 (() => {
