@@ -41,6 +41,7 @@ function walk(dir, out = []) {
     if (n === '.DS_Store' || n === 'BRIEF.md' || n === 'ISLAND-GAME.md' || /^ROUND\d*\.md$/.test(n)) continue;
     if (relative(SRC, p) === 'island-shoot' && !process.argv.includes('--island')) continue; // the 3D game stays out until it is ready to show
     if (/^island-shoot\/(data\/design\.md|engine\/(tools|API\.md|demo\.js)|ui\/bench\.(html|js))$/.test(relative(SRC, p))) continue; // working notes and test pages
+    if (!COUNTER && relative(SRC, p) === 'shared/count.js') continue;
     if (relative(SRC, p) === 'retired') continue; // pages taken down, kept only in the encrypted backup
     if (relative(SRC, p) === 'resources/sustainable-set') continue; // the 3D walkthrough is withdrawn; a redirect is written below
     if (dir === SRC && n === 'drafts') continue; // unpublished drafts stay in the encrypted source only
@@ -95,6 +96,9 @@ await open(k);
 // The public address, used for canonical links, link previews and the sitemap
 const BASE = 'https://pietarikaapa-cloud.github.io/sustainable/displaced-ai/site/';
 const esc = (s) => s.replace(/"/g, '&quot;');
+// Visit counter: the GoatCounter site code. Empty means no page loads a counter.
+const COUNTER = '';
+const uncounted = /^(island-shoot\/|resources\/|eco-noir\/)/; // the games and the question tool
 const sitemap = [];
 function head(html, rel) {
   if (/name="robots" content="noindex|http-equiv="refresh"/.test(html)) return html; // redirects and unlisted pages
@@ -116,6 +120,7 @@ function head(html, rel) {
     '<meta property="og:image:alt" content="A power station beside a data centre, a frame from the project\'s film From Virtual Production to AI">',
     '<meta name="twitter:card" content="summary_large_image">',
   ].filter((x) => x && !(x.includes('canonical') && /rel="canonical"/.test(html)) && !(x.includes('rel="icon"') && /rel="icon"/.test(html)));
+  if (COUNTER && !uncounted.test(rel)) tags.push(`<script src="${up}shared/count.js" defer data-root="${up || './'}" data-to="https://${COUNTER}.goatcounter.com/count"></script>`);
   return html.replace('</title>', '</title>\n' + tags.join('\n'));
 }
 
